@@ -44,4 +44,6 @@ The [quality and delivery criteria](docs/project/quality/README.md) cover early 
 
 Official references: [Stitch prototype](https://stitch.google.com/projects/7502021487195168571), [HackTheFashion Global’26](https://hackthefashion-global-26.devpost.com/) and [event rules](https://hackthefashion-global-26.devpost.com/rules).
 
+[Domain D validation evidence](docs/domain-d/VALIDATION.md) records the passing tests, captured flow, task progress and remaining live-service/native checks.
+
 Use the [live GitHub Projects board](https://github.com/orgs/Fashion-Victims/projects/1) for current status.
