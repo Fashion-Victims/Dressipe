@@ -1,0 +1,5815 @@
+{
+  "views": {
+    "totalCount": 3,
+    "nodes": [
+      {
+        "id": "PVTV_lADOFd8st84BvNcUzgM7tDI",
+        "number": 1,
+        "name": "View 1",
+        "layout": "TABLE_LAYOUT",
+        "filter": null
+      },
+      {
+        "id": "PVTV_lADOFd8st84BvNcUzgM7xm4",
+        "number": 2,
+        "name": "View 2",
+        "layout": "TABLE_LAYOUT",
+        "filter": null
+      },
+      {
+        "id": "PVTV_lADOFd8st84BvNcUzgM7xpk",
+        "number": 3,
+        "name": "View 3",
+        "layout": "ROADMAP_LAYOUT",
+        "filter": ""
+      }
+    ]
+  },
+  "items": {
+    "totalCount": 87,
+    "pageInfo": {
+      "hasNextPage": false,
+      "endCursor": "Y3Vyc29yOnYyOpK5MDAwMDAwMDAuMDExNDk0MjUyODczNTYzMs4T-PWk"
+    },
+    "nodes": [
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QQQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:40Z",
+        "updatedAt": "2026-12-09T14:42:33Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpwow",
+          "number": 59,
+          "title": "US-13.2 Edge Function analyze-pin: visión → prendas del look",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/59",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:47Z",
+          "updatedAt": "2026-12-09T14:39:33Z",
+          "closedAt": null,
+          "parent": {
+            "number": 57,
+            "id": "I_kwDOWMzzXc8AAAABmvptCA",
+            "title": "US-13 Pantalla 13 · Inspiración",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/57"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QQY",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:40Z",
+        "updatedAt": "2026-12-09T14:42:34Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpydg",
+          "number": 60,
+          "title": "US-13.3 Obtener og:image del link en servidor + fallback captura",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/60",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:48Z",
+          "updatedAt": "2026-12-09T14:39:35Z",
+          "closedAt": null,
+          "parent": {
+            "number": 57,
+            "id": "I_kwDOWMzzXc8AAAABmvptCA",
+            "title": "US-13 Pantalla 13 · Inspiración",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/57"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QQ0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:40Z",
+        "updatedAt": "2026-12-09T14:39:38Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp0RA",
+          "number": 61,
+          "title": "US-14 Pantalla 14 · Tu versión",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/61",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:50Z",
+          "updatedAt": "2026-12-09T14:39:37Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 62,
+                "id": "I_kwDOWMzzXc8AAAABmvp1yQ",
+                "title": "US-14.1 Matching prendas del pin ↔ armario (LLM) → outfit propio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/62",
+                "state": "OPEN"
+              },
+              {
+                "number": 63,
+                "id": "I_kwDOWMzzXc8AAAABmvp3Xg",
+                "title": "US-14.2 UI comparación, cambiar prenda, Probar/Guardar",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/63",
+                "state": "OPEN"
+              },
+              {
+                "number": 64,
+                "id": "I_kwDOWMzzXc8AAAABmvp49A",
+                "title": "US-14.3 Estado sin coincidencias",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/64",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QRI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:40Z",
+        "updatedAt": "2026-12-09T14:42:34Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp1yQ",
+          "number": 62,
+          "title": "US-14.1 Matching prendas del pin ↔ armario (LLM) → outfit propio",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/62",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:51Z",
+          "updatedAt": "2026-12-09T14:39:39Z",
+          "closedAt": null,
+          "parent": {
+            "number": 61,
+            "id": "I_kwDOWMzzXc8AAAABmvp0RA",
+            "title": "US-14 Pantalla 14 · Tu versión",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/61"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QRo",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:41Z",
+        "updatedAt": "2026-12-09T14:42:35Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp3Xg",
+          "number": 63,
+          "title": "US-14.2 UI comparación, cambiar prenda, Probar/Guardar",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/63",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:53Z",
+          "updatedAt": "2026-12-09T14:39:41Z",
+          "closedAt": null,
+          "parent": {
+            "number": 61,
+            "id": "I_kwDOWMzzXc8AAAABmvp0RA",
+            "title": "US-14 Pantalla 14 · Tu versión",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/61"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QSI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:41Z",
+        "updatedAt": "2026-12-09T14:42:35Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp49A",
+          "number": 64,
+          "title": "US-14.3 Estado sin coincidencias",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/64",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:54Z",
+          "updatedAt": "2026-12-09T14:39:43Z",
+          "closedAt": null,
+          "parent": {
+            "number": 61,
+            "id": "I_kwDOWMzzXc8AAAABmvp0RA",
+            "title": "US-14 Pantalla 14 · Tu versión",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/61"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QTA",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:41Z",
+        "updatedAt": "2026-12-09T14:39:47Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp6iw",
+          "number": 65,
+          "title": "US-15 Pantalla 15 · Lookbook",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/65",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:55Z",
+          "updatedAt": "2026-12-09T14:39:46Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 4,
+            "nodes": [
+              {
+                "number": 66,
+                "id": "I_kwDOWMzzXc8AAAABmvp75g",
+                "title": "US-15.1 Hoja SaveLookSheet exportada en features/lookbook (hacer primero)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/66",
+                "state": "OPEN"
+              },
+              {
+                "number": 67,
+                "id": "I_kwDOWMzzXc8AAAABmvp9ag",
+                "title": "US-15.2 UI grid de looks, detalle y estado vacío",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/67",
+                "state": "OPEN"
+              },
+              {
+                "number": 68,
+                "id": "I_kwDOWMzzXc8AAAABmvp_Lg",
+                "title": "US-15.3 Descargar y compartir (expo-sharing, media library)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/68",
+                "state": "OPEN"
+              },
+              {
+                "number": 69,
+                "id": "I_kwDOWMzzXc8AAAABmvqBNA",
+                "title": "US-15.4 Tabla looks + imágenes en storage",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/69",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QUI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:41Z",
+        "updatedAt": "2026-12-09T14:42:35Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp75g",
+          "number": 66,
+          "title": "US-15.1 Hoja SaveLookSheet exportada en features/lookbook (hacer primero)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/66",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:57Z",
+          "updatedAt": "2026-12-09T14:39:48Z",
+          "closedAt": null,
+          "parent": {
+            "number": 65,
+            "id": "I_kwDOWMzzXc8AAAABmvp6iw",
+            "title": "US-15 Pantalla 15 · Lookbook",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/65"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QUw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:41Z",
+        "updatedAt": "2026-12-09T14:42:36Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp9ag",
+          "number": 67,
+          "title": "US-15.2 UI grid de looks, detalle y estado vacío",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/67",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:58Z",
+          "updatedAt": "2026-12-09T14:39:50Z",
+          "closedAt": null,
+          "parent": {
+            "number": 65,
+            "id": "I_kwDOWMzzXc8AAAABmvp6iw",
+            "title": "US-15 Pantalla 15 · Lookbook",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/65"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QVQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:42Z",
+        "updatedAt": "2026-12-09T14:42:36Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvp_Lg",
+          "number": 68,
+          "title": "US-15.3 Descargar y compartir (expo-sharing, media library)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/68",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:59Z",
+          "updatedAt": "2026-12-09T14:39:52Z",
+          "closedAt": null,
+          "parent": {
+            "number": 65,
+            "id": "I_kwDOWMzzXc8AAAABmvp6iw",
+            "title": "US-15 Pantalla 15 · Lookbook",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/65"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QVw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:42Z",
+        "updatedAt": "2026-12-09T14:42:36Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqBNA",
+          "number": 69,
+          "title": "US-15.4 Tabla looks + imágenes en storage",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/69",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:01Z",
+          "updatedAt": "2026-12-09T14:39:54Z",
+          "closedAt": null,
+          "parent": {
+            "number": 65,
+            "id": "I_kwDOWMzzXc8AAAABmvp6iw",
+            "title": "US-15 Pantalla 15 · Lookbook",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/65"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QWE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:42Z",
+        "updatedAt": "2026-12-09T14:40:01Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqDKg",
+          "number": 70,
+          "title": "US-16 Pantalla 16 · Perfil y privacidad",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/70",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:03Z",
+          "updatedAt": "2026-12-09T14:39:59Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 71,
+                "id": "I_kwDOWMzzXc8AAAABmvqFLw",
+                "title": "US-16.1 UI de perfil",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/71",
+                "state": "OPEN"
+              },
+              {
+                "number": 72,
+                "id": "I_kwDOWMzzXc8AAAABmvqHCg",
+                "title": "US-16.2 Edge Function delete-account (BD + storage) y cerrar sesión",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/72",
+                "state": "OPEN"
+              },
+              {
+                "number": 73,
+                "id": "I_kwDOWMzzXc8AAAABmvqI0A",
+                "title": "US-16.3 Texto de privacidad",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/73",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QWk",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:42Z",
+        "updatedAt": "2026-12-09T14:42:36Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqFLw",
+          "number": 71,
+          "title": "US-16.1 UI de perfil",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/71",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:05Z",
+          "updatedAt": "2026-12-09T14:40:03Z",
+          "closedAt": null,
+          "parent": {
+            "number": 70,
+            "id": "I_kwDOWMzzXc8AAAABmvqDKg",
+            "title": "US-16 Pantalla 16 · Perfil y privacidad",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/70"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QXI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:42Z",
+        "updatedAt": "2026-12-09T14:42:36Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqHCg",
+          "number": 72,
+          "title": "US-16.2 Edge Function delete-account (BD + storage) y cerrar sesión",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/72",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:06Z",
+          "updatedAt": "2026-12-09T14:40:22Z",
+          "closedAt": null,
+          "parent": {
+            "number": 70,
+            "id": "I_kwDOWMzzXc8AAAABmvqDKg",
+            "title": "US-16 Pantalla 16 · Perfil y privacidad",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/70"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QXU",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:43Z",
+        "updatedAt": "2026-12-09T14:42:37Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqI0A",
+          "number": 73,
+          "title": "US-16.3 Texto de privacidad",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/73",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:08Z",
+          "updatedAt": "2026-12-09T14:40:25Z",
+          "closedAt": null,
+          "parent": {
+            "number": 70,
+            "id": "I_kwDOWMzzXc8AAAABmvqDKg",
+            "title": "US-16 Pantalla 16 · Perfil y privacidad",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/70"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QXo",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:43Z",
+        "updatedAt": "2026-12-09T14:40:30Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+          "number": 74,
+          "title": "US-17 Validación y paquetes demo independientes por dominio",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/74",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:10Z",
+          "updatedAt": "2026-12-09T14:40:28Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 4,
+            "nodes": [
+              {
+                "number": 75,
+                "id": "I_kwDOWMzzXc8AAAABmvqMmA",
+                "title": "US-17.1 Fixtures B, ~25 prendas reales, revisión y paquete demo del armario",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/75",
+                "state": "OPEN"
+              },
+              {
+                "number": 76,
+                "id": "I_kwDOWMzzXc8AAAABmvqOQw",
+                "title": "US-17.2 Fixtures A, foto y try-ons demo, revisión y paquete visual de acceso/perfil/try-on",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/76",
+                "state": "OPEN"
+              },
+              {
+                "number": 77,
+                "id": "I_kwDOWMzzXc8AAAABmvqPyA",
+                "title": "US-17.3 Fixtures C, outfits demo, revisión y clip de tiempo/outfits",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/77",
+                "state": "OPEN"
+              },
+              {
+                "number": 78,
+                "id": "I_kwDOWMzzXc8AAAABmvqRWA",
+                "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/78",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QYI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:43Z",
+        "updatedAt": "2026-12-09T14:42:37Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqMmA",
+          "number": 75,
+          "title": "US-17.1 Fixtures B, ~25 prendas reales, revisión y paquete demo del armario",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/75",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:11Z",
+          "updatedAt": "2026-12-09T14:40:30Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QYc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:43Z",
+        "updatedAt": "2026-12-09T14:42:37Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqOQw",
+          "number": 76,
+          "title": "US-17.2 Fixtures A, foto y try-ons demo, revisión y paquete visual de acceso/perfil/try-on",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/76",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:12Z",
+          "updatedAt": "2026-12-09T14:40:32Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QYw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:43Z",
+        "updatedAt": "2026-12-09T14:42:37Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqPyA",
+          "number": 77,
+          "title": "US-17.3 Fixtures C, outfits demo, revisión y clip de tiempo/outfits",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/77",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:14Z",
+          "updatedAt": "2026-12-09T14:40:34Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QZA",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:43Z",
+        "updatedAt": "2026-12-09T14:42:38Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqRWA",
+          "number": 78,
+          "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/78",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:15Z",
+          "updatedAt": "2026-12-09T14:40:36Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QZg",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:44Z",
+        "updatedAt": "2026-12-09T14:40:41Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqS3Q",
+          "number": 79,
+          "title": "US-18 Entrega: preparación autónoma y validación final compartida",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/79",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:16Z",
+          "updatedAt": "2026-12-09T14:40:39Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 4,
+            "nodes": [
+              {
+                "number": 80,
+                "id": "I_kwDOWMzzXc8AAAABmvqUyg",
+                "title": "US-18.1 Herramienta y manifiesto de capturas por dominio; montaje visual con fixtures",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/80",
+                "state": "OPEN"
+              },
+              {
+                "number": 81,
+                "id": "I_kwDOWMzzXc8AAAABmvqXFQ",
+                "title": "US-18.2 README en inglés reproducible desde modo demo y contratos",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/81",
+                "state": "OPEN"
+              },
+              {
+                "number": 82,
+                "id": "I_kwDOWMzzXc8AAAABmvqY_Q",
+                "title": "US-18.3 Vídeo demo de 1–3 min: guion y montaje modular con clips por dominio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/82",
+                "state": "OPEN"
+              },
+              {
+                "number": 83,
+                "id": "I_kwDOWMzzXc8AAAABmvqbNA",
+                "title": "US-18.4 Texto Devpost, integración real y publicación final APK/web",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/83",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QZw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:44Z",
+        "updatedAt": "2026-12-09T14:42:38Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqUyg",
+          "number": 80,
+          "title": "US-18.1 Herramienta y manifiesto de capturas por dominio; montaje visual con fixtures",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/80",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:18Z",
+          "updatedAt": "2026-12-09T14:40:43Z",
+          "closedAt": null,
+          "parent": {
+            "number": 79,
+            "id": "I_kwDOWMzzXc8AAAABmvqS3Q",
+            "title": "US-18 Entrega: preparación autónoma y validación final compartida",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/79"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2QaM",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:44Z",
+        "updatedAt": "2026-12-09T14:42:38Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqXFQ",
+          "number": 81,
+          "title": "US-18.2 README en inglés reproducible desde modo demo y contratos",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/81",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:20Z",
+          "updatedAt": "2026-12-09T14:40:45Z",
+          "closedAt": null,
+          "parent": {
+            "number": 79,
+            "id": "I_kwDOWMzzXc8AAAABmvqS3Q",
+            "title": "US-18 Entrega: preparación autónoma y validación final compartida",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/79"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2Qak",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:44Z",
+        "updatedAt": "2026-12-09T14:42:39Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Integración de medios",
+              "optionId": "a6fcaea6",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqY_Q",
+          "number": 82,
+          "title": "US-18.3 Vídeo demo de 1–3 min: guion y montaje modular con clips por dominio",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/82",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:21Z",
+          "updatedAt": "2026-12-09T14:40:47Z",
+          "closedAt": null,
+          "parent": {
+            "number": 79,
+            "id": "I_kwDOWMzzXc8AAAABmvqS3Q",
+            "title": "US-18 Entrega: preparación autónoma y validación final compartida",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/79"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 4,
+            "nodes": [
+              {
+                "number": 78,
+                "id": "I_kwDOWMzzXc8AAAABmvqRWA",
+                "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/78"
+              },
+              {
+                "number": 77,
+                "id": "I_kwDOWMzzXc8AAAABmvqPyA",
+                "title": "US-17.3 Fixtures C, outfits demo, revisión y clip de tiempo/outfits",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/77"
+              },
+              {
+                "number": 76,
+                "id": "I_kwDOWMzzXc8AAAABmvqOQw",
+                "title": "US-17.2 Fixtures A, foto y try-ons demo, revisión y paquete visual de acceso/perfil/try-on",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/76"
+              },
+              {
+                "number": 75,
+                "id": "I_kwDOWMzzXc8AAAABmvqMmA",
+                "title": "US-17.1 Fixtures B, ~25 prendas reales, revisión y paquete demo del armario",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/75"
+              }
+            ]
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP2Qa4",
+        "isArchived": false,
+        "createdAt": "2026-12-09T12:19:44Z",
+        "updatedAt": "2026-12-09T14:42:39Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Integración final",
+              "optionId": "c7696d71",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvqbNA",
+          "number": 83,
+          "title": "US-18.4 Texto Devpost, integración real y publicación final APK/web",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/83",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:17:23Z",
+          "updatedAt": "2026-12-09T14:40:49Z",
+          "closedAt": null,
+          "parent": {
+            "number": 79,
+            "id": "I_kwDOWMzzXc8AAAABmvqS3Q",
+            "title": "US-18 Entrega: preparación autónoma y validación final compartida",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/79"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 24,
+            "nodes": [
+              {
+                "number": 82,
+                "id": "I_kwDOWMzzXc8AAAABmvqY_Q",
+                "title": "US-18.3 Vídeo demo de 1–3 min: guion y montaje modular con clips por dominio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/82"
+              },
+              {
+                "number": 81,
+                "id": "I_kwDOWMzzXc8AAAABmvqXFQ",
+                "title": "US-18.2 README en inglés reproducible desde modo demo y contratos",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/81"
+              },
+              {
+                "number": 80,
+                "id": "I_kwDOWMzzXc8AAAABmvqUyg",
+                "title": "US-18.1 Herramienta y manifiesto de capturas por dominio; montaje visual con fixtures",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/80"
+              },
+              {
+                "number": 78,
+                "id": "I_kwDOWMzzXc8AAAABmvqRWA",
+                "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/78"
+              },
+              {
+                "number": 77,
+                "id": "I_kwDOWMzzXc8AAAABmvqPyA",
+                "title": "US-17.3 Fixtures C, outfits demo, revisión y clip de tiempo/outfits",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/77"
+              },
+              {
+                "number": 76,
+                "id": "I_kwDOWMzzXc8AAAABmvqOQw",
+                "title": "US-17.2 Fixtures A, foto y try-ons demo, revisión y paquete visual de acceso/perfil/try-on",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/76"
+              },
+              {
+                "number": 75,
+                "id": "I_kwDOWMzzXc8AAAABmvqMmA",
+                "title": "US-17.1 Fixtures B, ~25 prendas reales, revisión y paquete demo del armario",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/75"
+              },
+              {
+                "number": 70,
+                "id": "I_kwDOWMzzXc8AAAABmvqDKg",
+                "title": "US-16 Pantalla 16 · Perfil y privacidad",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/70"
+              },
+              {
+                "number": 65,
+                "id": "I_kwDOWMzzXc8AAAABmvp6iw",
+                "title": "US-15 Pantalla 15 · Lookbook",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/65"
+              },
+              {
+                "number": 61,
+                "id": "I_kwDOWMzzXc8AAAABmvp0RA",
+                "title": "US-14 Pantalla 14 · Tu versión",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/61"
+              },
+              {
+                "number": 57,
+                "id": "I_kwDOWMzzXc8AAAABmvptCA",
+                "title": "US-13 Pantalla 13 · Inspiración",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/57"
+              },
+              {
+                "number": 54,
+                "id": "I_kwDOWMzzXc8AAAABmvpoVA",
+                "title": "US-11 Pantalla 11 · Detalle de outfit",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/54"
+              },
+              {
+                "number": 49,
+                "id": "I_kwDOWMzzXc8AAAABmvpgyQ",
+                "title": "US-10 Pantalla 10 · 3 propuestas",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/49"
+              },
+              {
+                "number": 46,
+                "id": "I_kwDOWMzzXc8AAAABmvpb9A",
+                "title": "US-09 Pantalla 9 · ¿Qué me pongo?",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/46"
+              },
+              {
+                "number": 42,
+                "id": "I_kwDOWMzzXc8AAAABmvpVJA",
+                "title": "US-04 Pantalla 4 · Hoy",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/42"
+              },
+              {
+                "number": 39,
+                "id": "I_kwDOWMzzXc8AAAABmvpQLg",
+                "title": "US-08 Pantalla 8 · Detalle de prenda",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/39"
+              },
+              {
+                "number": 35,
+                "id": "I_kwDOWMzzXc8AAAABmvpIqw",
+                "title": "US-07 Pantalla 7 · Etiquetas IA",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/35"
+              },
+              {
+                "number": 31,
+                "id": "I_kwDOWMzzXc8AAAABmvpBRw",
+                "title": "US-06 Pantalla 6 · Añadir prenda",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/31"
+              },
+              {
+                "number": 27,
+                "id": "I_kwDOWMzzXc8AAAABmvo6KQ",
+                "title": "US-05 Pantalla 5 · Mi armario",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/27"
+              },
+              {
+                "number": 20,
+                "id": "I_kwDOWMzzXc8AAAABmvotGg",
+                "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+              },
+              {
+                "number": 16,
+                "id": "I_kwDOWMzzXc8AAAABmvoluQ",
+                "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/16"
+              },
+              {
+                "number": 13,
+                "id": "I_kwDOWMzzXc8AAAABmvof_w",
+                "title": "US-02 Pantalla 2 · Tu estilo y ciudad",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/13"
+              },
+              {
+                "number": 9,
+                "id": "I_kwDOWMzzXc8AAAABmvoZJA",
+                "title": "US-01 Pantalla 1 · Bienvenida y login",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/9"
+              },
+              {
+                "number": 5,
+                "id": "I_kwDOWMzzXc8AAAABmvoRvQ",
+                "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/5"
+              }
+            ]
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iOA",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:49Z",
+        "updatedAt": "2026-12-09T14:36:35Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+          "number": 1,
+          "title": "US-00 Base compartida del proyecto",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/1",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:21Z",
+          "updatedAt": "2026-12-09T14:36:33Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 11,
+            "nodes": [
+              {
+                "number": 2,
+                "id": "I_kwDOWMzzXc8AAAABmvoMoA",
+                "title": "US-00.1 Repo, ramas main/dev protegidas, plantillas de PR/issue y CI de lint",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/2",
+                "state": "OPEN"
+              },
+              {
+                "number": 3,
+                "id": "I_kwDOWMzzXc8AAAABmvoOQA",
+                "title": "US-00.2 Expo + TypeScript + Expo Router + NativeWind; 16 rutas placeholder, tab bar y acceso a Perfil",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/3",
+                "state": "OPEN"
+              },
+              {
+                "number": 4,
+                "id": "I_kwDOWMzzXc8AAAABmvoP_Q",
+                "title": "US-00.3 Tema (Aqua Splash + Pool Party, tipografía, radios) y UI base: Button, Card bento, Pill de estado, EmptyState, ErrorState, Skeleton, badge 'Hecho con IA'",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/4",
+                "state": "OPEN"
+              },
+              {
+                "number": 5,
+                "id": "I_kwDOWMzzXc8AAAABmvoRvQ",
+                "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/5",
+                "state": "OPEN"
+              },
+              {
+                "number": 6,
+                "id": "I_kwDOWMzzXc8AAAABmvoT7Q",
+                "title": "US-00.5 Bootstrap Supabase, entorno local y migraciones base; cada dominio mantiene sus tablas",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/6",
+                "state": "OPEN"
+              },
+              {
+                "number": 7,
+                "id": "I_kwDOWMzzXc8AAAABmvoVwA",
+                "title": "US-00.6 Índice de contratos v1, rutas y propiedad de datos; implementación distribuida por dominio",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/7",
+                "state": "OPEN"
+              },
+              {
+                "number": 8,
+                "id": "I_kwDOWMzzXc8AAAABmvoXow",
+                "title": "US-00.7 Infraestructura Edge Functions, adaptador IA y modo mock; adopción sin bloquear dominios",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/8",
+                "state": "OPEN"
+              },
+              {
+                "number": 84,
+                "id": "I_kwDOWMzzXc8AAAABmyb8rw",
+                "title": "US-00.8 Kit A: contratos v1, fixtures y pruebas aisladas de acceso, perfil y try-on",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/84",
+                "state": "OPEN"
+              },
+              {
+                "number": 85,
+                "id": "I_kwDOWMzzXc8AAAABmycAMw",
+                "title": "US-00.9 Kit B: contratos v1, fixtures y pruebas aisladas de armario y prendas",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/85",
+                "state": "OPEN"
+              },
+              {
+                "number": 86,
+                "id": "I_kwDOWMzzXc8AAAABmycDOw",
+                "title": "US-00.10 Kit C: contratos v1, fixtures y pruebas aisladas de tiempo y outfits",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/86",
+                "state": "OPEN"
+              },
+              {
+                "number": 87,
+                "id": "I_kwDOWMzzXc8AAAABmycGcg",
+                "title": "US-00.11 Kit D: contratos v1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/87",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iOk",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:49Z",
+        "updatedAt": "2026-12-09T13:29:49Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoMoA",
+          "number": 2,
+          "title": "US-00.1 Repo, ramas main/dev protegidas, plantillas de PR/issue y CI de lint",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/2",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:23Z",
+          "updatedAt": "2026-12-09T12:24:51Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iPE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:50Z",
+        "updatedAt": "2026-12-09T13:29:50Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoOQA",
+          "number": 3,
+          "title": "US-00.2 Expo + TypeScript + Expo Router + NativeWind; 16 rutas placeholder, tab bar y acceso a Perfil",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/3",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:24Z",
+          "updatedAt": "2026-12-09T12:24:50Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iPY",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:50Z",
+        "updatedAt": "2026-12-09T14:42:22Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoP_Q",
+          "number": 4,
+          "title": "US-00.3 Tema (Aqua Splash + Pool Party, tipografía, radios) y UI base: Button, Card bento, Pill de estado, EmptyState, ErrorState, Skeleton, badge 'Hecho con IA'",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/4",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:26Z",
+          "updatedAt": "2026-12-09T14:36:36Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iP0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:50Z",
+        "updatedAt": "2026-12-09T14:42:22Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoRvQ",
+          "number": 5,
+          "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/5",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:27Z",
+          "updatedAt": "2026-12-09T14:36:39Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iP8",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:50Z",
+        "updatedAt": "2026-12-09T14:42:22Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoT7Q",
+          "number": 6,
+          "title": "US-00.5 Bootstrap Supabase, entorno local y migraciones base; cada dominio mantiene sus tablas",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/6",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:29Z",
+          "updatedAt": "2026-12-09T14:36:41Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iQM",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:50Z",
+        "updatedAt": "2026-12-09T14:42:22Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoVwA",
+          "number": 7,
+          "title": "US-00.6 Índice de contratos v1, rutas y propiedad de datos; implementación distribuida por dominio",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/7",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:30Z",
+          "updatedAt": "2026-12-09T14:36:43Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iQg",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:51Z",
+        "updatedAt": "2026-12-09T14:42:22Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoXow",
+          "number": 8,
+          "title": "US-00.7 Infraestructura Edge Functions, adaptador IA y modo mock; adopción sin bloquear dominios",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/8",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:32Z",
+          "updatedAt": "2026-12-09T14:36:45Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iQ4",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:51Z",
+        "updatedAt": "2026-12-09T14:36:49Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoZJA",
+          "number": 9,
+          "title": "US-01 Pantalla 1 · Bienvenida y login",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/9",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:33Z",
+          "updatedAt": "2026-12-09T14:36:47Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 10,
+                "id": "I_kwDOWMzzXc8AAAABmvoalg",
+                "title": "US-01.1 UI de bienvenida, login y registro",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/10",
+                "state": "OPEN"
+              },
+              {
+                "number": 11,
+                "id": "I_kwDOWMzzXc8AAAABmvocSQ",
+                "title": "US-01.2 Auth Supabase: sign in/up, sesión persistente y acceso demo",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/11",
+                "state": "OPEN"
+              },
+              {
+                "number": 12,
+                "id": "I_kwDOWMzzXc8AAAABmvod7A",
+                "title": "US-01.3 Redirección onboarding/Hoy y estados de error",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/12",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iRc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:51Z",
+        "updatedAt": "2026-12-09T14:42:23Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoalg",
+          "number": 10,
+          "title": "US-01.1 UI de bienvenida, login y registro",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/10",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:35Z",
+          "updatedAt": "2026-12-09T14:36:50Z",
+          "closedAt": null,
+          "parent": {
+            "number": 9,
+            "id": "I_kwDOWMzzXc8AAAABmvoZJA",
+            "title": "US-01 Pantalla 1 · Bienvenida y login",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/9"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iRw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:51Z",
+        "updatedAt": "2026-12-09T14:42:23Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvocSQ",
+          "number": 11,
+          "title": "US-01.2 Auth Supabase: sign in/up, sesión persistente y acceso demo",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/11",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:36Z",
+          "updatedAt": "2026-12-09T14:36:52Z",
+          "closedAt": null,
+          "parent": {
+            "number": 9,
+            "id": "I_kwDOWMzzXc8AAAABmvoZJA",
+            "title": "US-01 Pantalla 1 · Bienvenida y login",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/9"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iSE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:51Z",
+        "updatedAt": "2026-12-09T14:42:23Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvod7A",
+          "number": 12,
+          "title": "US-01.3 Redirección onboarding/Hoy y estados de error",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/12",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:37Z",
+          "updatedAt": "2026-12-09T14:36:54Z",
+          "closedAt": null,
+          "parent": {
+            "number": 9,
+            "id": "I_kwDOWMzzXc8AAAABmvoZJA",
+            "title": "US-01 Pantalla 1 · Bienvenida y login",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/9"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iSc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:52Z",
+        "updatedAt": "2026-12-09T14:36:57Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvof_w",
+          "number": 13,
+          "title": "US-02 Pantalla 2 · Tu estilo y ciudad",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/13",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:39Z",
+          "updatedAt": "2026-12-09T14:36:56Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 2,
+            "nodes": [
+              {
+                "number": 14,
+                "id": "I_kwDOWMzzXc8AAAABmvoh2A",
+                "title": "US-02.1 UI de chips de estilo y buscador de ciudad",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/14",
+                "state": "OPEN"
+              },
+              {
+                "number": 15,
+                "id": "I_kwDOWMzzXc8AAAABmvojvQ",
+                "title": "US-02.2 Guardar style_tags y ciudad (lat/lon) en profiles",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/15",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iS4",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:52Z",
+        "updatedAt": "2026-12-09T14:42:23Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoh2A",
+          "number": 14,
+          "title": "US-02.1 UI de chips de estilo y buscador de ciudad",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/14",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:41Z",
+          "updatedAt": "2026-12-09T14:36:58Z",
+          "closedAt": null,
+          "parent": {
+            "number": 13,
+            "id": "I_kwDOWMzzXc8AAAABmvof_w",
+            "title": "US-02 Pantalla 2 · Tu estilo y ciudad",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/13"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iTc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:52Z",
+        "updatedAt": "2026-12-09T14:42:24Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvojvQ",
+          "number": 15,
+          "title": "US-02.2 Guardar style_tags y ciudad (lat/lon) en profiles",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/15",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:42Z",
+          "updatedAt": "2026-12-09T14:37:00Z",
+          "closedAt": null,
+          "parent": {
+            "number": 13,
+            "id": "I_kwDOWMzzXc8AAAABmvof_w",
+            "title": "US-02 Pantalla 2 · Tu estilo y ciudad",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/13"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iTs",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:52Z",
+        "updatedAt": "2026-12-09T14:37:05Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoluQ",
+          "number": 16,
+          "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/16",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:44Z",
+          "updatedAt": "2026-12-09T14:37:03Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 17,
+                "id": "I_kwDOWMzzXc8AAAABmvontQ",
+                "title": "US-03.1 UI de captura/galería con guía de pose y consentimiento 18+",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/17",
+                "state": "OPEN"
+              },
+              {
+                "number": 18,
+                "id": "I_kwDOWMzzXc8AAAABmvopgA",
+                "title": "US-03.2 Compresión ≤4 MB y subida a bucket privado; ruta guardada en profiles",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/18",
+                "state": "OPEN"
+              },
+              {
+                "number": 19,
+                "id": "I_kwDOWMzzXc8AAAABmvorGQ",
+                "title": "US-03.3 Estados vacío/error, reintentar y borrar foto",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/19",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iUQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:53Z",
+        "updatedAt": "2026-12-09T14:42:24Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvontQ",
+          "number": 17,
+          "title": "US-03.1 UI de captura/galería con guía de pose y consentimiento 18+",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/17",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:45Z",
+          "updatedAt": "2026-12-09T14:37:05Z",
+          "closedAt": null,
+          "parent": {
+            "number": 16,
+            "id": "I_kwDOWMzzXc8AAAABmvoluQ",
+            "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/16"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iUc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:53Z",
+        "updatedAt": "2026-12-09T14:42:24Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvopgA",
+          "number": 18,
+          "title": "US-03.2 Compresión ≤4 MB y subida a bucket privado; ruta guardada en profiles",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/18",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:47Z",
+          "updatedAt": "2026-12-09T14:37:08Z",
+          "closedAt": null,
+          "parent": {
+            "number": 16,
+            "id": "I_kwDOWMzzXc8AAAABmvoluQ",
+            "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/16"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iU0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:53Z",
+        "updatedAt": "2026-12-09T14:42:24Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvorGQ",
+          "number": 19,
+          "title": "US-03.3 Estados vacío/error, reintentar y borrar foto",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/19",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:48Z",
+          "updatedAt": "2026-12-09T14:37:10Z",
+          "closedAt": null,
+          "parent": {
+            "number": 16,
+            "id": "I_kwDOWMzzXc8AAAABmvoluQ",
+            "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/16"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iVQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:53Z",
+        "updatedAt": "2026-12-09T14:37:13Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvotGg",
+          "number": 20,
+          "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/20",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:50Z",
+          "updatedAt": "2026-12-09T14:37:12Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 6,
+            "nodes": [
+              {
+                "number": 21,
+                "id": "I_kwDOWMzzXc8AAAABmvou8A",
+                "title": "US-12.1 Edge Function tryon: POST /tryons con consent e Idempotency-Key, polling, tope 90 y modo mock",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/21",
+                "state": "OPEN"
+              },
+              {
+                "number": 22,
+                "id": "I_kwDOWMzzXc8AAAABmvoxHw",
+                "title": "US-12.2 Copiar resultado a storage y registrar en tabla tryons",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/22",
+                "state": "OPEN"
+              },
+              {
+                "number": 23,
+                "id": "I_kwDOWMzzXc8AAAABmvozCA",
+                "title": "US-12.3 UI creando + resultado con swipe entre prendas, badge IA y hotspots",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/23",
+                "state": "OPEN"
+              },
+              {
+                "number": 24,
+                "id": "I_kwDOWMzzXc8AAAABmvo0yw",
+                "title": "US-12.4 Pastillas por prenda con estado rechazada (GARMENT_REJECTED) y reintentar",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/24",
+                "state": "OPEN"
+              },
+              {
+                "number": 25,
+                "id": "I_kwDOWMzzXc8AAAABmvo2lg",
+                "title": "US-12.5 Ocultar try-on en prendas no probables (campo tryonable de B) + aviso de caducidad 24 h",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/25",
+                "state": "OPEN"
+              },
+              {
+                "number": 26,
+                "id": "I_kwDOWMzzXc8AAAABmvo4cw",
+                "title": "US-12.6 Spike 'Whole outfit' encadenando prendas (máx. 2 créditos, tras flag; si falla, se oculta)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/26",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iVg",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:54Z",
+        "updatedAt": "2026-12-09T14:42:24Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvou8A",
+          "number": 21,
+          "title": "US-12.1 Edge Function tryon: POST /tryons con consent e Idempotency-Key, polling, tope 90 y modo mock",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/21",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:51Z",
+          "updatedAt": "2026-12-09T14:37:14Z",
+          "closedAt": null,
+          "parent": {
+            "number": 20,
+            "id": "I_kwDOWMzzXc8AAAABmvotGg",
+            "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iV0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:54Z",
+        "updatedAt": "2026-12-09T14:42:25Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoxHw",
+          "number": 22,
+          "title": "US-12.2 Copiar resultado a storage y registrar en tabla tryons",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/22",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:53Z",
+          "updatedAt": "2026-12-09T14:37:16Z",
+          "closedAt": null,
+          "parent": {
+            "number": 20,
+            "id": "I_kwDOWMzzXc8AAAABmvotGg",
+            "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iWE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:54Z",
+        "updatedAt": "2026-12-09T14:42:26Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvozCA",
+          "number": 23,
+          "title": "US-12.3 UI creando + resultado con swipe entre prendas, badge IA y hotspots",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/23",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:55Z",
+          "updatedAt": "2026-12-09T14:37:28Z",
+          "closedAt": null,
+          "parent": {
+            "number": 20,
+            "id": "I_kwDOWMzzXc8AAAABmvotGg",
+            "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3igI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:05Z",
+        "updatedAt": "2026-12-09T14:42:26Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo0yw",
+          "number": 24,
+          "title": "US-12.4 Pastillas por prenda con estado rechazada (GARMENT_REJECTED) y reintentar",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/24",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:56Z",
+          "updatedAt": "2026-12-09T14:37:30Z",
+          "closedAt": null,
+          "parent": {
+            "number": 20,
+            "id": "I_kwDOWMzzXc8AAAABmvotGg",
+            "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3igs",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:05Z",
+        "updatedAt": "2026-12-09T14:42:26Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo2lg",
+          "number": 25,
+          "title": "US-12.5 Ocultar try-on en prendas no probables (campo tryonable de B) + aviso de caducidad 24 h",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/25",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:58Z",
+          "updatedAt": "2026-12-09T14:37:32Z",
+          "closedAt": null,
+          "parent": {
+            "number": 20,
+            "id": "I_kwDOWMzzXc8AAAABmvotGg",
+            "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3itc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:13Z",
+        "updatedAt": "2026-12-09T14:42:27Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo4cw",
+          "number": 26,
+          "title": "US-12.6 Spike 'Whole outfit' encadenando prendas (máx. 2 créditos, tras flag; si falla, se oculta)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/26",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:59Z",
+          "updatedAt": "2026-12-09T14:37:35Z",
+          "closedAt": null,
+          "parent": {
+            "number": 20,
+            "id": "I_kwDOWMzzXc8AAAABmvotGg",
+            "title": "US-12 Pantalla 12 · Try-on con Clothsy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/20"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iuE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:14Z",
+        "updatedAt": "2026-12-09T14:37:39Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo6KQ",
+          "number": 27,
+          "title": "US-05 Pantalla 5 · Mi armario",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/27",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:01Z",
+          "updatedAt": "2026-12-09T14:37:37Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 28,
+                "id": "I_kwDOWMzzXc8AAAABmvo7uw",
+                "title": "US-05.1 UI grid, filtros y búsqueda",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/28",
+                "state": "OPEN"
+              },
+              {
+                "number": 29,
+                "id": "I_kwDOWMzzXc8AAAABmvo9dg",
+                "title": "US-05.2 Hook useGarments sobre Supabase (sustituye el mock)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/29",
+                "state": "OPEN"
+              },
+              {
+                "number": 30,
+                "id": "I_kwDOWMzzXc8AAAABmvo_gg",
+                "title": "US-05.3 Estados vacío, carga y error",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/30",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iuc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:14Z",
+        "updatedAt": "2026-12-09T14:42:27Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo7uw",
+          "number": 28,
+          "title": "US-05.1 UI grid, filtros y búsqueda",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/28",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:02Z",
+          "updatedAt": "2026-12-09T14:37:39Z",
+          "closedAt": null,
+          "parent": {
+            "number": 27,
+            "id": "I_kwDOWMzzXc8AAAABmvo6KQ",
+            "title": "US-05 Pantalla 5 · Mi armario",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/27"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iu4",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:14Z",
+        "updatedAt": "2026-12-09T14:42:27Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo9dg",
+          "number": 29,
+          "title": "US-05.2 Hook useGarments sobre Supabase (sustituye el mock)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/29",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:04Z",
+          "updatedAt": "2026-12-09T14:37:42Z",
+          "closedAt": null,
+          "parent": {
+            "number": 27,
+            "id": "I_kwDOWMzzXc8AAAABmvo6KQ",
+            "title": "US-05 Pantalla 5 · Mi armario",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/27"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ivE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:14Z",
+        "updatedAt": "2026-12-09T14:42:27Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvo_gg",
+          "number": 30,
+          "title": "US-05.3 Estados vacío, carga y error",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/30",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:05Z",
+          "updatedAt": "2026-12-09T14:37:44Z",
+          "closedAt": null,
+          "parent": {
+            "number": 27,
+            "id": "I_kwDOWMzzXc8AAAABmvo6KQ",
+            "title": "US-05 Pantalla 5 · Mi armario",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/27"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ivY",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:14Z",
+        "updatedAt": "2026-12-09T14:37:47Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpBRw",
+          "number": 31,
+          "title": "US-06 Pantalla 6 · Añadir prenda",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/31",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:07Z",
+          "updatedAt": "2026-12-09T14:37:46Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 32,
+                "id": "I_kwDOWMzzXc8AAAABmvpDMA",
+                "title": "US-06.1 UI de captura, galería y recorte",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/32",
+                "state": "OPEN"
+              },
+              {
+                "number": 33,
+                "id": "I_kwDOWMzzXc8AAAABmvpFAg",
+                "title": "US-06.2 Compresión, subida a storage y alta de garment pendiente",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/33",
+                "state": "OPEN"
+              },
+              {
+                "number": 34,
+                "id": "I_kwDOWMzzXc8AAAABmvpGbQ",
+                "title": "US-06.3 Pantalla 'analizando' y errores de subida",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/34",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ivg",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:15Z",
+        "updatedAt": "2026-12-09T14:42:28Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpDMA",
+          "number": 32,
+          "title": "US-06.1 UI de captura, galería y recorte",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/32",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:08Z",
+          "updatedAt": "2026-12-09T14:37:48Z",
+          "closedAt": null,
+          "parent": {
+            "number": 31,
+            "id": "I_kwDOWMzzXc8AAAABmvpBRw",
+            "title": "US-06 Pantalla 6 · Añadir prenda",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/31"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iv0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:15Z",
+        "updatedAt": "2026-12-09T14:42:28Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpFAg",
+          "number": 33,
+          "title": "US-06.2 Compresión, subida a storage y alta de garment pendiente",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/33",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:10Z",
+          "updatedAt": "2026-12-09T14:37:50Z",
+          "closedAt": null,
+          "parent": {
+            "number": 31,
+            "id": "I_kwDOWMzzXc8AAAABmvpBRw",
+            "title": "US-06 Pantalla 6 · Añadir prenda",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/31"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iwI",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:15Z",
+        "updatedAt": "2026-12-09T14:42:28Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpGbQ",
+          "number": 34,
+          "title": "US-06.3 Pantalla 'analizando' y errores de subida",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/34",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:11Z",
+          "updatedAt": "2026-12-09T14:37:52Z",
+          "closedAt": null,
+          "parent": {
+            "number": 31,
+            "id": "I_kwDOWMzzXc8AAAABmvpBRw",
+            "title": "US-06 Pantalla 6 · Añadir prenda",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/31"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iwY",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:15Z",
+        "updatedAt": "2026-12-09T14:37:57Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpIqw",
+          "number": 35,
+          "title": "US-07 Pantalla 7 · Etiquetas IA",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/35",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:13Z",
+          "updatedAt": "2026-12-09T14:37:54Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 36,
+                "id": "I_kwDOWMzzXc8AAAABmvpKvQ",
+                "title": "US-07.1 Edge Function tag-garment: visión → JSON validado (incluye tryonable)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/36",
+                "state": "OPEN"
+              },
+              {
+                "number": 37,
+                "id": "I_kwDOWMzzXc8AAAABmvpMTA",
+                "title": "US-07.2 Prompt probado con 10 prendas reales + fallback manual",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/37",
+                "state": "OPEN"
+              },
+              {
+                "number": 38,
+                "id": "I_kwDOWMzzXc8AAAABmvpONQ",
+                "title": "US-07.3 UI revisar/editar etiquetas y guardar",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/38",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iw0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:15Z",
+        "updatedAt": "2026-12-09T14:42:28Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpKvQ",
+          "number": 36,
+          "title": "US-07.1 Edge Function tag-garment: visión → JSON validado (incluye tryonable)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/36",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:15Z",
+          "updatedAt": "2026-12-09T14:37:56Z",
+          "closedAt": null,
+          "parent": {
+            "number": 35,
+            "id": "I_kwDOWMzzXc8AAAABmvpIqw",
+            "title": "US-07 Pantalla 7 · Etiquetas IA",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/35"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ixA",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:16Z",
+        "updatedAt": "2026-12-09T14:42:29Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpMTA",
+          "number": 37,
+          "title": "US-07.2 Prompt probado con 10 prendas reales + fallback manual",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/37",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:16Z",
+          "updatedAt": "2026-12-09T14:37:59Z",
+          "closedAt": null,
+          "parent": {
+            "number": 35,
+            "id": "I_kwDOWMzzXc8AAAABmvpIqw",
+            "title": "US-07 Pantalla 7 · Etiquetas IA",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/35"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ixQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:16Z",
+        "updatedAt": "2026-12-09T14:42:29Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpONQ",
+          "number": 38,
+          "title": "US-07.3 UI revisar/editar etiquetas y guardar",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/38",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:18Z",
+          "updatedAt": "2026-12-09T14:38:01Z",
+          "closedAt": null,
+          "parent": {
+            "number": 35,
+            "id": "I_kwDOWMzzXc8AAAABmvpIqw",
+            "title": "US-07 Pantalla 7 · Etiquetas IA",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/35"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ixw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:16Z",
+        "updatedAt": "2026-12-09T14:38:06Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpQLg",
+          "number": 39,
+          "title": "US-08 Pantalla 8 · Detalle de prenda",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/39",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:19Z",
+          "updatedAt": "2026-12-09T14:38:04Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 2,
+            "nodes": [
+              {
+                "number": 40,
+                "id": "I_kwDOWMzzXc8AAAABmvpR_A",
+                "title": "US-08.1 UI detalle, editar y borrar",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/40",
+                "state": "OPEN"
+              },
+              {
+                "number": 41,
+                "id": "I_kwDOWMzzXc8AAAABmvpTgQ",
+                "title": "US-08.2 Lectura autónoma de outfits por prenda y usos mediante contrato, sin importar hooks de C",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/41",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3ix8",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:16Z",
+        "updatedAt": "2026-12-09T14:42:29Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpR_A",
+          "number": 40,
+          "title": "US-08.1 UI detalle, editar y borrar",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/40",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:21Z",
+          "updatedAt": "2026-12-09T14:38:06Z",
+          "closedAt": null,
+          "parent": {
+            "number": 39,
+            "id": "I_kwDOWMzzXc8AAAABmvpQLg",
+            "title": "US-08 Pantalla 8 · Detalle de prenda",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/39"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iyQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:17Z",
+        "updatedAt": "2026-12-09T14:42:30Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpTgQ",
+          "number": 41,
+          "title": "US-08.2 Lectura autónoma de outfits por prenda y usos mediante contrato, sin importar hooks de C",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/41",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:22Z",
+          "updatedAt": "2026-12-09T14:38:08Z",
+          "closedAt": null,
+          "parent": {
+            "number": 39,
+            "id": "I_kwDOWMzzXc8AAAABmvpQLg",
+            "title": "US-08 Pantalla 8 · Detalle de prenda",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/39"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iy4",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:17Z",
+        "updatedAt": "2026-12-09T14:38:12Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpVJA",
+          "number": 42,
+          "title": "US-04 Pantalla 4 · Hoy",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/42",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:24Z",
+          "updatedAt": "2026-12-09T14:38:10Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 43,
+                "id": "I_kwDOWMzzXc8AAAABmvpW9g",
+                "title": "US-04.1 UI bento de Hoy",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/43",
+                "state": "OPEN"
+              },
+              {
+                "number": 44,
+                "id": "I_kwDOWMzzXc8AAAABmvpYpw",
+                "title": "US-04.2 src/lib/weather: geocoding + tiempo Open-Meteo (lo usa también A)",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/44",
+                "state": "OPEN"
+              },
+              {
+                "number": 45,
+                "id": "I_kwDOWMzzXc8AAAABmvpaWw",
+                "title": "US-04.3 Estados vacío y sin ciudad",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/45",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iy8",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:17Z",
+        "updatedAt": "2026-12-09T14:42:30Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpW9g",
+          "number": 43,
+          "title": "US-04.1 UI bento de Hoy",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/43",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:25Z",
+          "updatedAt": "2026-12-09T14:38:24Z",
+          "closedAt": null,
+          "parent": {
+            "number": 42,
+            "id": "I_kwDOWMzzXc8AAAABmvpVJA",
+            "title": "US-04 Pantalla 4 · Hoy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/42"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3izM",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:17Z",
+        "updatedAt": "2026-12-09T14:42:31Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpYpw",
+          "number": 44,
+          "title": "US-04.2 src/lib/weather: geocoding + tiempo Open-Meteo (lo usa también A)",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/44",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:26Z",
+          "updatedAt": "2026-12-09T14:38:26Z",
+          "closedAt": null,
+          "parent": {
+            "number": 42,
+            "id": "I_kwDOWMzzXc8AAAABmvpVJA",
+            "title": "US-04 Pantalla 4 · Hoy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/42"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3izc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:18Z",
+        "updatedAt": "2026-12-09T14:42:31Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpaWw",
+          "number": 45,
+          "title": "US-04.3 Estados vacío y sin ciudad",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/45",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:28Z",
+          "updatedAt": "2026-12-09T14:38:28Z",
+          "closedAt": null,
+          "parent": {
+            "number": 42,
+            "id": "I_kwDOWMzzXc8AAAABmvpVJA",
+            "title": "US-04 Pantalla 4 · Hoy",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/42"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iz0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:18Z",
+        "updatedAt": "2026-12-09T14:38:32Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpb9A",
+          "number": 46,
+          "title": "US-09 Pantalla 9 · ¿Qué me pongo?",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/46",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:29Z",
+          "updatedAt": "2026-12-09T14:38:31Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 2,
+            "nodes": [
+              {
+                "number": 47,
+                "id": "I_kwDOWMzzXc8AAAABmvpdjg",
+                "title": "US-09.1 UI de ocasión y tiempo",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/47",
+                "state": "OPEN"
+              },
+              {
+                "number": 48,
+                "id": "I_kwDOWMzzXc8AAAABmvpfOw",
+                "title": "US-09.2 Validación de prendas mínimas por categoría",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/48",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3i0Q",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:18Z",
+        "updatedAt": "2026-12-09T14:42:31Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpdjg",
+          "number": 47,
+          "title": "US-09.1 UI de ocasión y tiempo",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/47",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:30Z",
+          "updatedAt": "2026-12-09T14:38:33Z",
+          "closedAt": null,
+          "parent": {
+            "number": 46,
+            "id": "I_kwDOWMzzXc8AAAABmvpb9A",
+            "title": "US-09 Pantalla 9 · ¿Qué me pongo?",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/46"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3i0Y",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:18Z",
+        "updatedAt": "2026-12-09T14:42:31Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpfOw",
+          "number": 48,
+          "title": "US-09.2 Validación de prendas mínimas por categoría",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/48",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:32Z",
+          "updatedAt": "2026-12-09T14:38:35Z",
+          "closedAt": null,
+          "parent": {
+            "number": 46,
+            "id": "I_kwDOWMzzXc8AAAABmvpb9A",
+            "title": "US-09 Pantalla 9 · ¿Qué me pongo?",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/46"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3i0g",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:18Z",
+        "updatedAt": "2026-12-09T14:38:40Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpgyQ",
+          "number": 49,
+          "title": "US-10 Pantalla 10 · 3 propuestas",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/49",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:33Z",
+          "updatedAt": "2026-12-09T14:38:38Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 4,
+            "nodes": [
+              {
+                "number": 50,
+                "id": "I_kwDOWMzzXc8AAAABmvpiQA",
+                "title": "US-10.1 Edge Function suggest-outfits: LLM con armario + ocasión + tiempo → JSON validado",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/50",
+                "state": "OPEN"
+              },
+              {
+                "number": 51,
+                "id": "I_kwDOWMzzXc8AAAABmvpjvw",
+                "title": "US-10.2 Guardar outfits y outfit_items",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/51",
+                "state": "OPEN"
+              },
+              {
+                "number": 52,
+                "id": "I_kwDOWMzzXc8AAAABmvplJQ",
+                "title": "US-10.3 UI 3 tarjetas, regenerar y carga",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/52",
+                "state": "OPEN"
+              },
+              {
+                "number": 53,
+                "id": "I_kwDOWMzzXc8AAAABmvpmwA",
+                "title": "US-10.4 Estados de error y armario insuficiente",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/53",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3i0w",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:19Z",
+        "updatedAt": "2026-12-09T14:42:32Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 5,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpiQA",
+          "number": 50,
+          "title": "US-10.1 Edge Function suggest-outfits: LLM con armario + ocasión + tiempo → JSON validado",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/50",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:34Z",
+          "updatedAt": "2026-12-09T14:38:40Z",
+          "closedAt": null,
+          "parent": {
+            "number": 49,
+            "id": "I_kwDOWMzzXc8AAAABmvpgyQ",
+            "title": "US-10 Pantalla 10 · 3 propuestas",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/49"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jOw",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:41Z",
+        "updatedAt": "2026-12-09T14:42:32Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpjvw",
+          "number": 51,
+          "title": "US-10.2 Guardar outfits y outfit_items",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/51",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:36Z",
+          "updatedAt": "2026-12-09T14:38:42Z",
+          "closedAt": null,
+          "parent": {
+            "number": 49,
+            "id": "I_kwDOWMzzXc8AAAABmvpgyQ",
+            "title": "US-10 Pantalla 10 · 3 propuestas",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/49"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jPE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:41Z",
+        "updatedAt": "2026-12-09T14:42:32Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvplJQ",
+          "number": 52,
+          "title": "US-10.3 UI 3 tarjetas, regenerar y carga",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/52",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:37Z",
+          "updatedAt": "2026-12-09T14:39:17Z",
+          "closedAt": null,
+          "parent": {
+            "number": 49,
+            "id": "I_kwDOWMzzXc8AAAABmvpgyQ",
+            "title": "US-10 Pantalla 10 · 3 propuestas",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/49"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jPM",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:41Z",
+        "updatedAt": "2026-12-09T14:42:32Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 1,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpmwA",
+          "number": 53,
+          "title": "US-10.4 Estados de error y armario insuficiente",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/53",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:38Z",
+          "updatedAt": "2026-12-09T14:39:20Z",
+          "closedAt": null,
+          "parent": {
+            "number": 49,
+            "id": "I_kwDOWMzzXc8AAAABmvpgyQ",
+            "title": "US-10 Pantalla 10 · 3 propuestas",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/49"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jPg",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:41Z",
+        "updatedAt": "2026-12-09T14:39:24Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpoVA",
+          "number": 54,
+          "title": "US-11 Pantalla 11 · Detalle de outfit",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/54",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:40Z",
+          "updatedAt": "2026-12-09T14:39:22Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 2,
+            "nodes": [
+              {
+                "number": 55,
+                "id": "I_kwDOWMzzXc8AAAABmvpp4w",
+                "title": "US-11.1 UI detalle y cambio de prenda",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/55",
+                "state": "OPEN"
+              },
+              {
+                "number": 56,
+                "id": "I_kwDOWMzzXc8AAAABmvprnA",
+                "title": "US-11.2 Acciones Probar, Guardar y 'Me lo he puesto'",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/56",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jP0",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:41Z",
+        "updatedAt": "2026-12-09T14:42:33Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpp4w",
+          "number": 55,
+          "title": "US-11.1 UI detalle y cambio de prenda",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/55",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:41Z",
+          "updatedAt": "2026-12-09T14:39:24Z",
+          "closedAt": null,
+          "parent": {
+            "number": 54,
+            "id": "I_kwDOWMzzXc8AAAABmvpoVA",
+            "title": "US-11 Pantalla 11 · Detalle de outfit",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/54"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jQA",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:42Z",
+        "updatedAt": "2026-12-09T14:42:33Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvprnA",
+          "number": 56,
+          "title": "US-11.2 Acciones Probar, Guardar y 'Me lo he puesto'",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/56",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:43Z",
+          "updatedAt": "2026-12-09T14:39:26Z",
+          "closedAt": null,
+          "parent": {
+            "number": 54,
+            "id": "I_kwDOWMzzXc8AAAABmvpoVA",
+            "title": "US-11 Pantalla 11 · Detalle de outfit",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/54"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jQU",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:42Z",
+        "updatedAt": "2026-12-09T14:39:30Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvptCA",
+          "number": 57,
+          "title": "US-13 Pantalla 13 · Inspiración",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/57",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:44Z",
+          "updatedAt": "2026-12-09T14:39:28Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 58,
+                "id": "I_kwDOWMzzXc8AAAABmvpuvA",
+                "title": "US-13.1 UI pegar link / subir captura",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/58",
+                "state": "OPEN"
+              },
+              {
+                "number": 59,
+                "id": "I_kwDOWMzzXc8AAAABmvpwow",
+                "title": "US-13.2 Edge Function analyze-pin: visión → prendas del look",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/59",
+                "state": "OPEN"
+              },
+              {
+                "number": 60,
+                "id": "I_kwDOWMzzXc8AAAABmvpydg",
+                "title": "US-13.3 Obtener og:image del link en servidor + fallback captura",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/60",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3jQg",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:30:42Z",
+        "updatedAt": "2026-12-09T14:42:33Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 3,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvpuvA",
+          "number": 58,
+          "title": "US-13.1 UI pegar link / subir captura",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/58",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:16:45Z",
+          "updatedAt": "2026-12-09T14:39:30Z",
+          "closedAt": null,
+          "parent": {
+            "number": 57,
+            "id": "I_kwDOWMzzXc8AAAABmvptCA",
+            "title": "US-13 Pantalla 13 · Inspiración",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/57"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP49Xc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T14:41:13Z",
+        "updatedAt": "2026-12-09T14:42:40Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmyb8rw",
+          "number": 84,
+          "title": "US-00.8 Kit A: contratos v1, fixtures y pruebas aisladas de acceso, perfil y try-on",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/84",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T14:40:51Z",
+          "updatedAt": "2026-12-09T14:40:51Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP49Yc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T14:41:14Z",
+        "updatedAt": "2026-12-09T14:42:40Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmycAMw",
+          "number": 85,
+          "title": "US-00.9 Kit B: contratos v1, fixtures y pruebas aisladas de armario y prendas",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/85",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T14:40:53Z",
+          "updatedAt": "2026-12-09T14:40:53Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP49ZU",
+        "isArchived": false,
+        "createdAt": "2026-12-09T14:41:16Z",
+        "updatedAt": "2026-12-09T14:42:40Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmycDOw",
+          "number": 86,
+          "title": "US-00.10 Kit C: contratos v1, fixtures y pruebas aisladas de tiempo y outfits",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/86",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T14:40:55Z",
+          "updatedAt": "2026-12-09T14:40:55Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP49aQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T14:41:17Z",
+        "updatedAt": "2026-12-09T14:42:41Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 2,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmycGcg",
+          "number": 87,
+          "title": "US-00.11 Kit D: contratos v1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/87",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T14:40:57Z",
+          "updatedAt": "2026-12-09T14:40:58Z",
+          "closedAt": null,
+          "parent": {
+            "number": 1,
+            "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
+            "title": "US-00 Base compartida del proyecto",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-12-09T14:46:18.517387+00:00",
+  "repository": "https://github.com/Fashion-Victims/Dressipe",
+  "project": "https://github.com/orgs/Fashion-Victims/projects/1",
+  "itemCount": 87,
+  "expectedItemCount": 87,
+  "fieldCount": 15,
+  "viewCount": 3,
+  "commentCount": 0,
+  "hasMoreItems": false,
+  "reorganization": {
+    "issuesUpdated": 81,
+    "issuesCreated": 4,
+    "excludedIssuesUnchanged": [
+      2,
+      3
+    ],
+    "taskCount": 66,
+    "estimatedHours": 168,
+    "hoursPerParticipant": 42
+  },
+  "verifiedAt": "2026-12-09T15:09:35.367303+00:00",
+  "sourceOfTruth": "GitHub Projects and repository issues"
+}

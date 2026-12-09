@@ -1,0 +1,121 @@
+{
+  "fields": [
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9I",
+      "name": "Title",
+      "dataType": "TITLE",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9M",
+      "name": "Assignees",
+      "dataType": "ASSIGNEES",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTSSF_lADOFd8st84BvNcUzhtOg9Q",
+      "name": "Status",
+      "options": [
+        {
+          "id": "f75ad846",
+          "name": "Todo"
+        },
+        {
+          "id": "47fc9ee4",
+          "name": "In Progress"
+        },
+        {
+          "id": "98236657",
+          "name": "Done"
+        }
+      ],
+      "type": "ProjectV2SingleSelectField"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9U",
+      "name": "Labels",
+      "dataType": "LABELS",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9Y",
+      "name": "Linked pull requests",
+      "dataType": "LINKED_PULL_REQUESTS",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9c",
+      "name": "Milestone",
+      "dataType": "MILESTONE",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9g",
+      "name": "Repository",
+      "dataType": "REPOSITORY",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9o",
+      "name": "Reviewers",
+      "dataType": "REVIEWERS",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9s",
+      "name": "Parent issue",
+      "dataType": "PARENT_ISSUE",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg9w",
+      "name": "Sub-issues progress",
+      "dataType": "SUB_ISSUES_PROGRESS",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg90",
+      "name": "Created",
+      "dataType": "CREATED",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg94",
+      "name": "Updated",
+      "dataType": "UPDATED",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtOg98",
+      "name": "Closed",
+      "dataType": "CLOSED",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTF_lADOFd8st84BvNcUzhtPpg4",
+      "name": "Estimación (h)",
+      "dataType": "NUMBER",
+      "type": "ProjectV2Field"
+    },
+    {
+      "id": "PVTSSF_lADOFd8st84BvNcUzhtPpg8",
+      "name": "Ejecución",
+      "options": [
+        {
+          "id": "2cbb4aaa",
+          "name": "Autónoma"
+        },
+        {
+          "id": "a6fcaea6",
+          "name": "Integración de medios"
+        },
+        {
+          "id": "c7696d71",
+          "name": "Integración final"
+        }
+      ],
+      "type": "ProjectV2SingleSelectField"
+    }
+  ],
+  "totalCount": 15
+}
