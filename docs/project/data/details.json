@@ -26,17 +26,17 @@
     ]
   },
   "items": {
-    "totalCount": 87,
+    "totalCount": 91,
     "pageInfo": {
       "hasNextPage": false,
-      "endCursor": "Y3Vyc29yOnYyOpK5MDAwMDAwMDAuMDExNDk0MjUyODczNTYzMs4T-PWk"
+      "endCursor": "Y3Vyc29yOnYyOpK5MDAwMDAwMDAuMDEwOTg5MDEwOTg5MDEwOc4T-itk"
     },
     "nodes": [
       {
         "id": "PVTI_lADOFd8st84BvNcUzhP2QQQ",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T14:42:33Z",
+        "updatedAt": "2026-12-09T15:40:06Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -73,7 +73,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/59",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:47Z",
-          "updatedAt": "2026-12-09T14:39:33Z",
+          "updatedAt": "2026-12-09T15:38:32Z",
           "closedAt": null,
           "parent": {
             "number": 57,
@@ -99,7 +99,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QQY",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T14:42:34Z",
+        "updatedAt": "2026-12-09T15:40:06Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -115,7 +115,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 4,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -132,11 +132,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvpydg",
           "number": 60,
-          "title": "US-13.3 Obtener og:image del link en servidor + fallback captura",
+          "title": "US-13.3 Importación HTTPS segura de og:image y fallback de captura",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/60",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:48Z",
-          "updatedAt": "2026-12-09T14:39:35Z",
+          "updatedAt": "2026-12-09T15:38:35Z",
           "closedAt": null,
           "parent": {
             "number": 57,
@@ -162,7 +162,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QQ0",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T14:39:38Z",
+        "updatedAt": "2026-12-09T15:38:38Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -186,7 +186,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/61",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:50Z",
-          "updatedAt": "2026-12-09T14:39:37Z",
+          "updatedAt": "2026-12-09T15:38:37Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -229,7 +229,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QRI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T14:42:34Z",
+        "updatedAt": "2026-12-09T15:40:06Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -266,7 +266,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/62",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:51Z",
-          "updatedAt": "2026-12-09T14:39:39Z",
+          "updatedAt": "2026-12-09T15:38:39Z",
           "closedAt": null,
           "parent": {
             "number": 61,
@@ -292,7 +292,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QRo",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T14:42:35Z",
+        "updatedAt": "2026-12-09T15:40:07Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -329,7 +329,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/63",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:53Z",
-          "updatedAt": "2026-12-09T14:39:41Z",
+          "updatedAt": "2026-12-09T15:38:48Z",
           "closedAt": null,
           "parent": {
             "number": 61,
@@ -355,7 +355,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QSI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T14:42:35Z",
+        "updatedAt": "2026-12-09T15:40:07Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -392,7 +392,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/64",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:54Z",
-          "updatedAt": "2026-12-09T14:39:43Z",
+          "updatedAt": "2026-12-09T15:38:50Z",
           "closedAt": null,
           "parent": {
             "number": 61,
@@ -418,7 +418,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QTA",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T14:39:47Z",
+        "updatedAt": "2026-12-09T15:38:54Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -442,7 +442,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/65",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:55Z",
-          "updatedAt": "2026-12-09T14:39:46Z",
+          "updatedAt": "2026-12-09T15:38:52Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -451,7 +451,7 @@
               {
                 "number": 66,
                 "id": "I_kwDOWMzzXc8AAAABmvp75g",
-                "title": "US-15.1 Hoja SaveLookSheet exportada en features/lookbook (hacer primero)",
+                "title": "US-15.1 Ruta /lookbook/save y SaveLookSheet mediante contrato público",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/66",
                 "state": "OPEN"
               },
@@ -465,7 +465,7 @@
               {
                 "number": 68,
                 "id": "I_kwDOWMzzXc8AAAABmvp_Lg",
-                "title": "US-15.3 Descargar y compartir (expo-sharing, media library)",
+                "title": "US-15.3 Compartir nativo y web con descarga alternativa",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/68",
                 "state": "OPEN"
               },
@@ -492,7 +492,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QUI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T14:42:35Z",
+        "updatedAt": "2026-12-09T15:40:07Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -525,11 +525,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvp75g",
           "number": 66,
-          "title": "US-15.1 Hoja SaveLookSheet exportada en features/lookbook (hacer primero)",
+          "title": "US-15.1 Ruta /lookbook/save y SaveLookSheet mediante contrato público",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/66",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:57Z",
-          "updatedAt": "2026-12-09T14:39:48Z",
+          "updatedAt": "2026-12-09T15:38:54Z",
           "closedAt": null,
           "parent": {
             "number": 65,
@@ -555,7 +555,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QUw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T14:42:36Z",
+        "updatedAt": "2026-12-09T15:40:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -592,7 +592,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/67",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:58Z",
-          "updatedAt": "2026-12-09T14:39:50Z",
+          "updatedAt": "2026-12-09T15:38:56Z",
           "closedAt": null,
           "parent": {
             "number": 65,
@@ -618,7 +618,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QVQ",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-09T14:42:36Z",
+        "updatedAt": "2026-12-09T15:40:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -634,7 +634,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -651,11 +651,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvp_Lg",
           "number": 68,
-          "title": "US-15.3 Descargar y compartir (expo-sharing, media library)",
+          "title": "US-15.3 Compartir nativo y web con descarga alternativa",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/68",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:59Z",
-          "updatedAt": "2026-12-09T14:39:52Z",
+          "updatedAt": "2026-12-09T15:38:58Z",
           "closedAt": null,
           "parent": {
             "number": 65,
@@ -681,7 +681,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QVw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-09T14:42:36Z",
+        "updatedAt": "2026-12-09T15:40:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -718,7 +718,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/69",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:01Z",
-          "updatedAt": "2026-12-09T14:39:54Z",
+          "updatedAt": "2026-12-09T15:39:00Z",
           "closedAt": null,
           "parent": {
             "number": 65,
@@ -744,7 +744,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QWE",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-09T14:40:01Z",
+        "updatedAt": "2026-12-09T15:39:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -768,7 +768,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/70",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:03Z",
-          "updatedAt": "2026-12-09T14:39:59Z",
+          "updatedAt": "2026-12-09T15:39:02Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -784,7 +784,7 @@
               {
                 "number": 72,
                 "id": "I_kwDOWMzzXc8AAAABmvqHCg",
-                "title": "US-16.2 Edge Function delete-account (BD + storage) y cerrar sesión",
+                "title": "US-16.2 Borrado reintentable de Auth, BD y storage; cierre de sesión",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/72",
                 "state": "OPEN"
               },
@@ -811,7 +811,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QWk",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-09T14:42:36Z",
+        "updatedAt": "2026-12-09T15:40:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -848,7 +848,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/71",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:05Z",
-          "updatedAt": "2026-12-09T14:40:03Z",
+          "updatedAt": "2026-12-09T15:39:04Z",
           "closedAt": null,
           "parent": {
             "number": 70,
@@ -874,7 +874,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QXI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-09T14:42:36Z",
+        "updatedAt": "2026-12-09T15:40:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -890,7 +890,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -907,11 +907,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvqHCg",
           "number": 72,
-          "title": "US-16.2 Edge Function delete-account (BD + storage) y cerrar sesión",
+          "title": "US-16.2 Borrado reintentable de Auth, BD y storage; cierre de sesión",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/72",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:06Z",
-          "updatedAt": "2026-12-09T14:40:22Z",
+          "updatedAt": "2026-12-09T15:39:06Z",
           "closedAt": null,
           "parent": {
             "number": 70,
@@ -937,7 +937,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QXU",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T14:42:37Z",
+        "updatedAt": "2026-12-09T15:40:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -974,7 +974,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/73",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:08Z",
-          "updatedAt": "2026-12-09T14:40:25Z",
+          "updatedAt": "2026-12-09T15:39:08Z",
           "closedAt": null,
           "parent": {
             "number": 70,
@@ -1000,7 +1000,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QXo",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T14:40:30Z",
+        "updatedAt": "2026-12-09T15:39:12Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1020,15 +1020,15 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvqLCg",
           "number": 74,
-          "title": "US-17 Validación y paquetes demo independientes por dominio",
+          "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/74",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:10Z",
-          "updatedAt": "2026-12-09T14:40:28Z",
+          "updatedAt": "2026-12-09T15:39:10Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
-            "totalCount": 4,
+            "totalCount": 8,
             "nodes": [
               {
                 "number": 75,
@@ -1057,6 +1057,34 @@
                 "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/78",
                 "state": "OPEN"
+              },
+              {
+                "number": 90,
+                "id": "I_kwDOWMzzXc8AAAABmzprMQ",
+                "title": "US-17.5 Calidad A: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/90",
+                "state": "OPEN"
+              },
+              {
+                "number": 91,
+                "id": "I_kwDOWMzzXc8AAAABmzpuRg",
+                "title": "US-17.6 Calidad B: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/91",
+                "state": "OPEN"
+              },
+              {
+                "number": 92,
+                "id": "I_kwDOWMzzXc8AAAABmzpyJw",
+                "title": "US-17.7 Calidad C: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/92",
+                "state": "OPEN"
+              },
+              {
+                "number": 93,
+                "id": "I_kwDOWMzzXc8AAAABmzp1jA",
+                "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/93",
+                "state": "OPEN"
               }
             ]
           },
@@ -1074,7 +1102,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QYI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T14:42:37Z",
+        "updatedAt": "2026-12-09T15:40:09Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1111,12 +1139,12 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/75",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:11Z",
-          "updatedAt": "2026-12-09T14:40:30Z",
+          "updatedAt": "2026-12-09T15:39:13Z",
           "closedAt": null,
           "parent": {
             "number": 74,
             "id": "I_kwDOWMzzXc8AAAABmvqLCg",
-            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
             "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
           },
           "subIssues": {
@@ -1137,7 +1165,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QYc",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T14:42:37Z",
+        "updatedAt": "2026-12-09T15:40:09Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1174,12 +1202,12 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/76",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:12Z",
-          "updatedAt": "2026-12-09T14:40:32Z",
+          "updatedAt": "2026-12-09T15:39:15Z",
           "closedAt": null,
           "parent": {
             "number": 74,
             "id": "I_kwDOWMzzXc8AAAABmvqLCg",
-            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
             "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
           },
           "subIssues": {
@@ -1200,7 +1228,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QYw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T14:42:37Z",
+        "updatedAt": "2026-12-09T15:40:09Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1237,12 +1265,12 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/77",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:14Z",
-          "updatedAt": "2026-12-09T14:40:34Z",
+          "updatedAt": "2026-12-09T15:39:17Z",
           "closedAt": null,
           "parent": {
             "number": 74,
             "id": "I_kwDOWMzzXc8AAAABmvqLCg",
-            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
             "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
           },
           "subIssues": {
@@ -1263,7 +1291,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QZA",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T14:42:38Z",
+        "updatedAt": "2026-12-09T15:40:09Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1300,12 +1328,12 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/78",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:15Z",
-          "updatedAt": "2026-12-09T14:40:36Z",
+          "updatedAt": "2026-12-09T15:39:19Z",
           "closedAt": null,
           "parent": {
             "number": 74,
             "id": "I_kwDOWMzzXc8AAAABmvqLCg",
-            "title": "US-17 Validación y paquetes demo independientes por dominio",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
             "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
           },
           "subIssues": {
@@ -1326,7 +1354,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QZg",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T14:40:41Z",
+        "updatedAt": "2026-12-09T15:39:22Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1350,7 +1378,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/79",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:16Z",
-          "updatedAt": "2026-12-09T14:40:39Z",
+          "updatedAt": "2026-12-09T15:39:21Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -1380,7 +1408,7 @@
               {
                 "number": 83,
                 "id": "I_kwDOWMzzXc8AAAABmvqbNA",
-                "title": "US-18.4 Texto Devpost, integración real y publicación final APK/web",
+                "title": "US-18.4 Coordinación de integración temprana, validación y publicación final",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/83",
                 "state": "OPEN"
               }
@@ -1400,7 +1428,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QZw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T14:42:38Z",
+        "updatedAt": "2026-12-09T15:40:09Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1437,7 +1465,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/80",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:18Z",
-          "updatedAt": "2026-12-09T14:40:43Z",
+          "updatedAt": "2026-12-09T15:39:22Z",
           "closedAt": null,
           "parent": {
             "number": 79,
@@ -1463,7 +1491,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QaM",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T14:42:38Z",
+        "updatedAt": "2026-12-09T15:40:09Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1500,7 +1528,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/81",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:20Z",
-          "updatedAt": "2026-12-09T14:40:45Z",
+          "updatedAt": "2026-12-09T15:39:24Z",
           "closedAt": null,
           "parent": {
             "number": 79,
@@ -1526,7 +1554,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2Qak",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T14:42:39Z",
+        "updatedAt": "2026-12-09T15:40:10Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1563,7 +1591,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/82",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:21Z",
-          "updatedAt": "2026-12-09T14:40:47Z",
+          "updatedAt": "2026-12-09T15:39:26Z",
           "closedAt": null,
           "parent": {
             "number": 79,
@@ -1614,7 +1642,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2Qa4",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T14:42:39Z",
+        "updatedAt": "2026-12-09T15:40:10Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1630,7 +1658,7 @@
               }
             },
             {
-              "number": 3,
+              "number": 5,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -1647,11 +1675,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvqbNA",
           "number": 83,
-          "title": "US-18.4 Texto Devpost, integración real y publicación final APK/web",
+          "title": "US-18.4 Coordinación de integración temprana, validación y publicación final",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/83",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:23Z",
-          "updatedAt": "2026-12-09T14:40:49Z",
+          "updatedAt": "2026-12-09T15:39:28Z",
           "closedAt": null,
           "parent": {
             "number": 79,
@@ -1664,8 +1692,32 @@
             "nodes": []
           },
           "blockedBy": {
-            "totalCount": 24,
+            "totalCount": 28,
             "nodes": [
+              {
+                "number": 93,
+                "id": "I_kwDOWMzzXc8AAAABmzp1jA",
+                "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/93"
+              },
+              {
+                "number": 92,
+                "id": "I_kwDOWMzzXc8AAAABmzpyJw",
+                "title": "US-17.7 Calidad C: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/92"
+              },
+              {
+                "number": 91,
+                "id": "I_kwDOWMzzXc8AAAABmzpuRg",
+                "title": "US-17.6 Calidad B: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/91"
+              },
+              {
+                "number": 90,
+                "id": "I_kwDOWMzzXc8AAAABmzprMQ",
+                "title": "US-17.5 Calidad A: contratos, seguridad, accesibilidad y evidencia temprana",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/90"
+              },
               {
                 "number": 82,
                 "id": "I_kwDOWMzzXc8AAAABmvqY_Q",
@@ -1822,7 +1874,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iOA",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:49Z",
-        "updatedAt": "2026-12-09T14:36:35Z",
+        "updatedAt": "2026-12-09T15:45:16Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1830,9 +1882,10 @@
             {},
             {},
             {},
+            {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -1846,7 +1899,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/1",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:21Z",
-          "updatedAt": "2026-12-09T14:36:33Z",
+          "updatedAt": "2026-12-09T15:45:13Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -1857,19 +1910,19 @@
                 "id": "I_kwDOWMzzXc8AAAABmvoMoA",
                 "title": "US-00.1 Repo, ramas main/dev protegidas, plantillas de PR/issue y CI de lint",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/2",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 3,
                 "id": "I_kwDOWMzzXc8AAAABmvoOQA",
                 "title": "US-00.2 Expo + TypeScript + Expo Router + NativeWind; 16 rutas placeholder, tab bar y acceso a Perfil",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/3",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 4,
                 "id": "I_kwDOWMzzXc8AAAABmvoP_Q",
-                "title": "US-00.3 Tema (Aqua Splash + Pool Party, tipografía, radios) y UI base: Button, Card bento, Pill de estado, EmptyState, ErrorState, Skeleton, badge 'Hecho con IA'",
+                "title": "US-00.3 Tema y UI base accesible: tokens, foco, contraste y estados",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/4",
                 "state": "OPEN"
               },
@@ -1890,7 +1943,7 @@
               {
                 "number": 7,
                 "id": "I_kwDOWMzzXc8AAAABmvoVwA",
-                "title": "US-00.6 Índice de contratos v1, rutas y propiedad de datos; implementación distribuida por dominio",
+                "title": "US-00.6 Contratos 1.1, rutas canónicas y referencias Stitch/Devpost",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/7",
                 "state": "OPEN"
               },
@@ -1904,28 +1957,28 @@
               {
                 "number": 84,
                 "id": "I_kwDOWMzzXc8AAAABmyb8rw",
-                "title": "US-00.8 Kit A: contratos v1, fixtures y pruebas aisladas de acceso, perfil y try-on",
+                "title": "US-00.8 Kit A: contratos v1.1, fixtures y pruebas aisladas de acceso, perfil y try-on",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/84",
                 "state": "OPEN"
               },
               {
                 "number": 85,
                 "id": "I_kwDOWMzzXc8AAAABmycAMw",
-                "title": "US-00.9 Kit B: contratos v1, fixtures y pruebas aisladas de armario y prendas",
+                "title": "US-00.9 Kit B: contratos v1.1, fixtures y pruebas aisladas de armario y prendas",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/85",
                 "state": "OPEN"
               },
               {
                 "number": 86,
                 "id": "I_kwDOWMzzXc8AAAABmycDOw",
-                "title": "US-00.10 Kit C: contratos v1, fixtures y pruebas aisladas de tiempo y outfits",
+                "title": "US-00.10 Kit C: contratos v1.1, fixtures y pruebas aisladas de tiempo y outfits",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/86",
                 "state": "OPEN"
               },
               {
                 "number": 87,
                 "id": "I_kwDOWMzzXc8AAAABmycGcg",
-                "title": "US-00.11 Kit D: contratos v1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
+                "title": "US-00.11 Kit D: contratos v1.1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/87",
                 "state": "OPEN"
               }
@@ -1945,7 +1998,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iOk",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:49Z",
-        "updatedAt": "2026-12-09T13:29:49Z",
+        "updatedAt": "2026-12-09T15:31:30Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1953,9 +2006,10 @@
             {},
             {},
             {},
+            {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -1967,10 +2021,10 @@
           "number": 2,
           "title": "US-00.1 Repo, ramas main/dev protegidas, plantillas de PR/issue y CI de lint",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/2",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:15:23Z",
-          "updatedAt": "2026-12-09T12:24:51Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-09T15:31:28Z",
+          "closedAt": "2026-12-09T15:31:28Z",
           "parent": {
             "number": 1,
             "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
@@ -1995,7 +2049,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iPE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-09T13:29:50Z",
+        "updatedAt": "2026-12-09T15:31:31Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2003,9 +2057,10 @@
             {},
             {},
             {},
+            {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -2017,10 +2072,10 @@
           "number": 3,
           "title": "US-00.2 Expo + TypeScript + Expo Router + NativeWind; 16 rutas placeholder, tab bar y acceso a Perfil",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/3",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:15:24Z",
-          "updatedAt": "2026-12-09T12:24:50Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-09T15:31:29Z",
+          "closedAt": "2026-12-09T15:31:29Z",
           "parent": {
             "number": 1,
             "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
@@ -2045,7 +2100,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iPY",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-09T14:42:22Z",
+        "updatedAt": "2026-12-09T15:39:58Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2061,7 +2116,7 @@
               }
             },
             {
-              "number": 5,
+              "number": 6,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -2078,11 +2133,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvoP_Q",
           "number": 4,
-          "title": "US-00.3 Tema (Aqua Splash + Pool Party, tipografía, radios) y UI base: Button, Card bento, Pill de estado, EmptyState, ErrorState, Skeleton, badge 'Hecho con IA'",
+          "title": "US-00.3 Tema y UI base accesible: tokens, foco, contraste y estados",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/4",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:26Z",
-          "updatedAt": "2026-12-09T14:36:36Z",
+          "updatedAt": "2026-12-09T15:36:20Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -2108,7 +2163,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iP0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-09T14:42:22Z",
+        "updatedAt": "2026-12-09T15:39:58Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2145,7 +2200,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/5",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:27Z",
-          "updatedAt": "2026-12-09T14:36:39Z",
+          "updatedAt": "2026-12-09T15:36:22Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -2171,7 +2226,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iP8",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-09T14:42:22Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2208,7 +2263,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/6",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:29Z",
-          "updatedAt": "2026-12-09T14:36:41Z",
+          "updatedAt": "2026-12-09T15:36:24Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -2234,7 +2289,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iQM",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-09T14:42:22Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2250,7 +2305,7 @@
               }
             },
             {
-              "number": 1,
+              "number": 2,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -2267,11 +2322,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvoVwA",
           "number": 7,
-          "title": "US-00.6 Índice de contratos v1, rutas y propiedad de datos; implementación distribuida por dominio",
+          "title": "US-00.6 Contratos 1.1, rutas canónicas y referencias Stitch/Devpost",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/7",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:30Z",
-          "updatedAt": "2026-12-09T14:36:43Z",
+          "updatedAt": "2026-12-09T15:36:27Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -2297,7 +2352,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iQg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:51Z",
-        "updatedAt": "2026-12-09T14:42:22Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2334,7 +2389,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/8",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:32Z",
-          "updatedAt": "2026-12-09T14:36:45Z",
+          "updatedAt": "2026-12-09T15:36:30Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -2360,7 +2415,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iQ4",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:51Z",
-        "updatedAt": "2026-12-09T14:36:49Z",
+        "updatedAt": "2026-12-09T15:36:34Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2384,7 +2439,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/9",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:33Z",
-          "updatedAt": "2026-12-09T14:36:47Z",
+          "updatedAt": "2026-12-09T15:36:32Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -2400,14 +2455,14 @@
               {
                 "number": 11,
                 "id": "I_kwDOWMzzXc8AAAABmvocSQ",
-                "title": "US-01.2 Auth Supabase: sign in/up, sesión persistente y acceso demo",
+                "title": "US-01.2 Auth completa: registro, confirmación, recuperación, sesión y demo aislada",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/11",
                 "state": "OPEN"
               },
               {
                 "number": 12,
                 "id": "I_kwDOWMzzXc8AAAABmvod7A",
-                "title": "US-01.3 Redirección onboarding/Hoy y estados de error",
+                "title": "US-01.3 Rutas auth/callback y reset-password, redirects y enlaces caducados",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/12",
                 "state": "OPEN"
               }
@@ -2427,7 +2482,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iRc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:51Z",
-        "updatedAt": "2026-12-09T14:42:23Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2464,7 +2519,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/10",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:35Z",
-          "updatedAt": "2026-12-09T14:36:50Z",
+          "updatedAt": "2026-12-09T15:36:35Z",
           "closedAt": null,
           "parent": {
             "number": 9,
@@ -2490,7 +2545,70 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iRw",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:51Z",
-        "updatedAt": "2026-12-09T14:42:23Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvocSQ",
+          "number": 11,
+          "title": "US-01.2 Auth completa: registro, confirmación, recuperación, sesión y demo aislada",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/11",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:36Z",
+          "updatedAt": "2026-12-09T15:36:37Z",
+          "closedAt": null,
+          "parent": {
+            "number": 9,
+            "id": "I_kwDOWMzzXc8AAAABmvoZJA",
+            "title": "US-01 Pantalla 1 · Bienvenida y login",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/9"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iSE",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:51Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2521,76 +2639,13 @@
           ]
         },
         "content": {
-          "id": "I_kwDOWMzzXc8AAAABmvocSQ",
-          "number": 11,
-          "title": "US-01.2 Auth Supabase: sign in/up, sesión persistente y acceso demo",
-          "url": "https://github.com/Fashion-Victims/Dressipe/issues/11",
-          "state": "OPEN",
-          "createdAt": "2026-12-09T12:15:36Z",
-          "updatedAt": "2026-12-09T14:36:52Z",
-          "closedAt": null,
-          "parent": {
-            "number": 9,
-            "id": "I_kwDOWMzzXc8AAAABmvoZJA",
-            "title": "US-01 Pantalla 1 · Bienvenida y login",
-            "url": "https://github.com/Fashion-Victims/Dressipe/issues/9"
-          },
-          "subIssues": {
-            "totalCount": 0,
-            "nodes": []
-          },
-          "blockedBy": {
-            "totalCount": 0,
-            "nodes": []
-          },
-          "comments": {
-            "totalCount": 0,
-            "nodes": []
-          }
-        }
-      },
-      {
-        "id": "PVTI_lADOFd8st84BvNcUzhP3iSE",
-        "isArchived": false,
-        "createdAt": "2026-12-09T13:29:51Z",
-        "updatedAt": "2026-12-09T14:42:23Z",
-        "fieldValues": {
-          "nodes": [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {
-              "name": "Todo",
-              "optionId": "f75ad846",
-              "field": {
-                "name": "Status"
-              }
-            },
-            {
-              "number": 1,
-              "field": {
-                "name": "Estimación (h)"
-              }
-            },
-            {
-              "name": "Autónoma",
-              "optionId": "2cbb4aaa",
-              "field": {
-                "name": "Ejecución"
-              }
-            }
-          ]
-        },
-        "content": {
           "id": "I_kwDOWMzzXc8AAAABmvod7A",
           "number": 12,
-          "title": "US-01.3 Redirección onboarding/Hoy y estados de error",
+          "title": "US-01.3 Rutas auth/callback y reset-password, redirects y enlaces caducados",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/12",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:37Z",
-          "updatedAt": "2026-12-09T14:36:54Z",
+          "updatedAt": "2026-12-09T15:36:39Z",
           "closedAt": null,
           "parent": {
             "number": 9,
@@ -2616,7 +2671,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iSc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:52Z",
-        "updatedAt": "2026-12-09T14:36:57Z",
+        "updatedAt": "2026-12-09T15:36:42Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2640,7 +2695,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/13",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:39Z",
-          "updatedAt": "2026-12-09T14:36:56Z",
+          "updatedAt": "2026-12-09T15:36:41Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -2676,7 +2731,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iS4",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:52Z",
-        "updatedAt": "2026-12-09T14:42:23Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2713,7 +2768,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/14",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:41Z",
-          "updatedAt": "2026-12-09T14:36:58Z",
+          "updatedAt": "2026-12-09T15:36:43Z",
           "closedAt": null,
           "parent": {
             "number": 13,
@@ -2739,7 +2794,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iTc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:52Z",
-        "updatedAt": "2026-12-09T14:42:24Z",
+        "updatedAt": "2026-12-09T15:39:59Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2776,7 +2831,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/15",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:42Z",
-          "updatedAt": "2026-12-09T14:37:00Z",
+          "updatedAt": "2026-12-09T15:36:45Z",
           "closedAt": null,
           "parent": {
             "number": 13,
@@ -2802,7 +2857,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iTs",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:52Z",
-        "updatedAt": "2026-12-09T14:37:05Z",
+        "updatedAt": "2026-12-09T15:36:49Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2826,7 +2881,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/16",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:44Z",
-          "updatedAt": "2026-12-09T14:37:03Z",
+          "updatedAt": "2026-12-09T15:36:47Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -2869,7 +2924,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iUQ",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:53Z",
-        "updatedAt": "2026-12-09T14:42:24Z",
+        "updatedAt": "2026-12-09T15:40:00Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2906,7 +2961,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/17",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:45Z",
-          "updatedAt": "2026-12-09T14:37:05Z",
+          "updatedAt": "2026-12-09T15:36:49Z",
           "closedAt": null,
           "parent": {
             "number": 16,
@@ -2932,7 +2987,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iUc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:53Z",
-        "updatedAt": "2026-12-09T14:42:24Z",
+        "updatedAt": "2026-12-09T15:40:00Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2969,7 +3024,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/18",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:47Z",
-          "updatedAt": "2026-12-09T14:37:08Z",
+          "updatedAt": "2026-12-09T15:36:52Z",
           "closedAt": null,
           "parent": {
             "number": 16,
@@ -2995,7 +3050,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iU0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:53Z",
-        "updatedAt": "2026-12-09T14:42:24Z",
+        "updatedAt": "2026-12-09T15:40:00Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3032,7 +3087,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/19",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:48Z",
-          "updatedAt": "2026-12-09T14:37:10Z",
+          "updatedAt": "2026-12-09T15:36:54Z",
           "closedAt": null,
           "parent": {
             "number": 16,
@@ -3058,7 +3113,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iVQ",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:53Z",
-        "updatedAt": "2026-12-09T14:37:13Z",
+        "updatedAt": "2026-12-09T15:36:57Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3082,7 +3137,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/20",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:50Z",
-          "updatedAt": "2026-12-09T14:37:12Z",
+          "updatedAt": "2026-12-09T15:36:56Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -3146,7 +3201,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iVg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:54Z",
-        "updatedAt": "2026-12-09T14:42:24Z",
+        "updatedAt": "2026-12-09T15:40:00Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3162,7 +3217,7 @@
               }
             },
             {
-              "number": 5,
+              "number": 6,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -3183,7 +3238,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/21",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:51Z",
-          "updatedAt": "2026-12-09T14:37:14Z",
+          "updatedAt": "2026-12-09T15:36:58Z",
           "closedAt": null,
           "parent": {
             "number": 20,
@@ -3209,7 +3264,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iV0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:54Z",
-        "updatedAt": "2026-12-09T14:42:25Z",
+        "updatedAt": "2026-12-09T15:40:00Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3246,7 +3301,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/22",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:53Z",
-          "updatedAt": "2026-12-09T14:37:16Z",
+          "updatedAt": "2026-12-09T15:37:00Z",
           "closedAt": null,
           "parent": {
             "number": 20,
@@ -3272,7 +3327,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iWE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:54Z",
-        "updatedAt": "2026-12-09T14:42:26Z",
+        "updatedAt": "2026-12-09T15:40:01Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3309,7 +3364,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/23",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:55Z",
-          "updatedAt": "2026-12-09T14:37:28Z",
+          "updatedAt": "2026-12-09T15:37:10Z",
           "closedAt": null,
           "parent": {
             "number": 20,
@@ -3335,7 +3390,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3igI",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:05Z",
-        "updatedAt": "2026-12-09T14:42:26Z",
+        "updatedAt": "2026-12-09T15:40:01Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3372,7 +3427,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/24",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:56Z",
-          "updatedAt": "2026-12-09T14:37:30Z",
+          "updatedAt": "2026-12-09T15:37:13Z",
           "closedAt": null,
           "parent": {
             "number": 20,
@@ -3398,7 +3453,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3igs",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:05Z",
-        "updatedAt": "2026-12-09T14:42:26Z",
+        "updatedAt": "2026-12-09T15:40:01Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3435,7 +3490,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/25",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:58Z",
-          "updatedAt": "2026-12-09T14:37:32Z",
+          "updatedAt": "2026-12-09T15:37:15Z",
           "closedAt": null,
           "parent": {
             "number": 20,
@@ -3461,7 +3516,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3itc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:13Z",
-        "updatedAt": "2026-12-09T14:42:27Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3498,7 +3553,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/26",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:15:59Z",
-          "updatedAt": "2026-12-09T14:37:35Z",
+          "updatedAt": "2026-12-09T15:37:17Z",
           "closedAt": null,
           "parent": {
             "number": 20,
@@ -3524,7 +3579,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iuE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T14:37:39Z",
+        "updatedAt": "2026-12-09T15:37:21Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3548,7 +3603,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/27",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:01Z",
-          "updatedAt": "2026-12-09T14:37:37Z",
+          "updatedAt": "2026-12-09T15:37:19Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -3591,7 +3646,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iuc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T14:42:27Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3628,7 +3683,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/28",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:02Z",
-          "updatedAt": "2026-12-09T14:37:39Z",
+          "updatedAt": "2026-12-09T15:37:21Z",
           "closedAt": null,
           "parent": {
             "number": 27,
@@ -3654,7 +3709,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iu4",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T14:42:27Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3691,7 +3746,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/29",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:04Z",
-          "updatedAt": "2026-12-09T14:37:42Z",
+          "updatedAt": "2026-12-09T15:37:23Z",
           "closedAt": null,
           "parent": {
             "number": 27,
@@ -3717,7 +3772,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ivE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T14:42:27Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3754,7 +3809,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/30",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:05Z",
-          "updatedAt": "2026-12-09T14:37:44Z",
+          "updatedAt": "2026-12-09T15:37:25Z",
           "closedAt": null,
           "parent": {
             "number": 27,
@@ -3780,7 +3835,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ivY",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T14:37:47Z",
+        "updatedAt": "2026-12-09T15:37:28Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3804,7 +3859,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/31",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:07Z",
-          "updatedAt": "2026-12-09T14:37:46Z",
+          "updatedAt": "2026-12-09T15:37:27Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -3847,7 +3902,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ivg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T14:42:28Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3863,7 +3918,7 @@
               }
             },
             {
-              "number": 4,
+              "number": 5,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -3884,7 +3939,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/32",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:08Z",
-          "updatedAt": "2026-12-09T14:37:48Z",
+          "updatedAt": "2026-12-09T15:37:29Z",
           "closedAt": null,
           "parent": {
             "number": 31,
@@ -3910,7 +3965,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iv0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T14:42:28Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3926,7 +3981,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -3947,7 +4002,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/33",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:10Z",
-          "updatedAt": "2026-12-09T14:37:50Z",
+          "updatedAt": "2026-12-09T15:37:31Z",
           "closedAt": null,
           "parent": {
             "number": 31,
@@ -3973,7 +4028,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iwI",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T14:42:28Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4010,7 +4065,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/34",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:11Z",
-          "updatedAt": "2026-12-09T14:37:52Z",
+          "updatedAt": "2026-12-09T15:37:33Z",
           "closedAt": null,
           "parent": {
             "number": 31,
@@ -4036,7 +4091,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iwY",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T14:37:57Z",
+        "updatedAt": "2026-12-09T15:37:37Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4060,7 +4115,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/35",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:13Z",
-          "updatedAt": "2026-12-09T14:37:54Z",
+          "updatedAt": "2026-12-09T15:37:35Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -4103,7 +4158,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iw0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T14:42:28Z",
+        "updatedAt": "2026-12-09T15:40:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4140,7 +4195,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/36",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:15Z",
-          "updatedAt": "2026-12-09T14:37:56Z",
+          "updatedAt": "2026-12-09T15:37:37Z",
           "closedAt": null,
           "parent": {
             "number": 35,
@@ -4166,7 +4221,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ixA",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T14:42:29Z",
+        "updatedAt": "2026-12-09T15:40:03Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4203,7 +4258,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/37",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:16Z",
-          "updatedAt": "2026-12-09T14:37:59Z",
+          "updatedAt": "2026-12-09T15:37:40Z",
           "closedAt": null,
           "parent": {
             "number": 35,
@@ -4229,7 +4284,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ixQ",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T14:42:29Z",
+        "updatedAt": "2026-12-09T15:40:03Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4266,7 +4321,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/38",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:18Z",
-          "updatedAt": "2026-12-09T14:38:01Z",
+          "updatedAt": "2026-12-09T15:37:42Z",
           "closedAt": null,
           "parent": {
             "number": 35,
@@ -4292,7 +4347,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ixw",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T14:38:06Z",
+        "updatedAt": "2026-12-09T15:37:46Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4316,7 +4371,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/39",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:19Z",
-          "updatedAt": "2026-12-09T14:38:04Z",
+          "updatedAt": "2026-12-09T15:37:44Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -4332,7 +4387,7 @@
               {
                 "number": 41,
                 "id": "I_kwDOWMzzXc8AAAABmvpTgQ",
-                "title": "US-08.2 Lectura autónoma de outfits por prenda y usos mediante contrato, sin importar hooks de C",
+                "title": "US-08.2 Lectura autónoma del historial de uso y prendas archivadas",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/41",
                 "state": "OPEN"
               }
@@ -4352,7 +4407,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ix8",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T14:42:29Z",
+        "updatedAt": "2026-12-09T15:40:03Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4368,7 +4423,7 @@
               }
             },
             {
-              "number": 3,
+              "number": 4,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -4389,7 +4444,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/40",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:21Z",
-          "updatedAt": "2026-12-09T14:38:06Z",
+          "updatedAt": "2026-12-09T15:37:46Z",
           "closedAt": null,
           "parent": {
             "number": 39,
@@ -4415,7 +4470,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iyQ",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:17Z",
-        "updatedAt": "2026-12-09T14:42:30Z",
+        "updatedAt": "2026-12-09T15:40:03Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4431,7 +4486,7 @@
               }
             },
             {
-              "number": 1,
+              "number": 2,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -4448,11 +4503,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvpTgQ",
           "number": 41,
-          "title": "US-08.2 Lectura autónoma de outfits por prenda y usos mediante contrato, sin importar hooks de C",
+          "title": "US-08.2 Lectura autónoma del historial de uso y prendas archivadas",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/41",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:22Z",
-          "updatedAt": "2026-12-09T14:38:08Z",
+          "updatedAt": "2026-12-09T15:37:48Z",
           "closedAt": null,
           "parent": {
             "number": 39,
@@ -4478,7 +4533,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iy4",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:17Z",
-        "updatedAt": "2026-12-09T14:38:12Z",
+        "updatedAt": "2026-12-09T15:37:51Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4502,7 +4557,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/42",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:24Z",
-          "updatedAt": "2026-12-09T14:38:10Z",
+          "updatedAt": "2026-12-09T15:37:50Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -4545,7 +4600,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iy8",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:17Z",
-        "updatedAt": "2026-12-09T14:42:30Z",
+        "updatedAt": "2026-12-09T15:40:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4582,7 +4637,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/43",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:25Z",
-          "updatedAt": "2026-12-09T14:38:24Z",
+          "updatedAt": "2026-12-09T15:37:59Z",
           "closedAt": null,
           "parent": {
             "number": 42,
@@ -4608,7 +4663,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3izM",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:17Z",
-        "updatedAt": "2026-12-09T14:42:31Z",
+        "updatedAt": "2026-12-09T15:40:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4624,7 +4679,7 @@
               }
             },
             {
-              "number": 3,
+              "number": 4,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -4645,7 +4700,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/44",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:26Z",
-          "updatedAt": "2026-12-09T14:38:26Z",
+          "updatedAt": "2026-12-09T15:38:01Z",
           "closedAt": null,
           "parent": {
             "number": 42,
@@ -4671,7 +4726,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3izc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:18Z",
-        "updatedAt": "2026-12-09T14:42:31Z",
+        "updatedAt": "2026-12-09T15:40:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4708,7 +4763,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/45",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:28Z",
-          "updatedAt": "2026-12-09T14:38:28Z",
+          "updatedAt": "2026-12-09T15:38:03Z",
           "closedAt": null,
           "parent": {
             "number": 42,
@@ -4734,7 +4789,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iz0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:18Z",
-        "updatedAt": "2026-12-09T14:38:32Z",
+        "updatedAt": "2026-12-09T15:38:07Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4758,7 +4813,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/46",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:29Z",
-          "updatedAt": "2026-12-09T14:38:31Z",
+          "updatedAt": "2026-12-09T15:38:05Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -4794,7 +4849,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3i0Q",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:18Z",
-        "updatedAt": "2026-12-09T14:42:31Z",
+        "updatedAt": "2026-12-09T15:40:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4831,7 +4886,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/47",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:30Z",
-          "updatedAt": "2026-12-09T14:38:33Z",
+          "updatedAt": "2026-12-09T15:38:07Z",
           "closedAt": null,
           "parent": {
             "number": 46,
@@ -4857,7 +4912,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3i0Y",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:18Z",
-        "updatedAt": "2026-12-09T14:42:31Z",
+        "updatedAt": "2026-12-09T15:40:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4894,7 +4949,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/48",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:32Z",
-          "updatedAt": "2026-12-09T14:38:35Z",
+          "updatedAt": "2026-12-09T15:38:09Z",
           "closedAt": null,
           "parent": {
             "number": 46,
@@ -4920,7 +4975,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3i0g",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:18Z",
-        "updatedAt": "2026-12-09T14:38:40Z",
+        "updatedAt": "2026-12-09T15:38:13Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4944,7 +4999,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/49",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:33Z",
-          "updatedAt": "2026-12-09T14:38:38Z",
+          "updatedAt": "2026-12-09T15:38:11Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -4960,7 +5015,7 @@
               {
                 "number": 51,
                 "id": "I_kwDOWMzzXc8AAAABmvpjvw",
-                "title": "US-10.2 Guardar outfits y outfit_items",
+                "title": "US-10.2 Persistencia de outfits y eventos de uso inmutables",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/51",
                 "state": "OPEN"
               },
@@ -4994,7 +5049,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3i0w",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:19Z",
-        "updatedAt": "2026-12-09T14:42:32Z",
+        "updatedAt": "2026-12-09T15:40:05Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5031,7 +5086,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/50",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:34Z",
-          "updatedAt": "2026-12-09T14:38:40Z",
+          "updatedAt": "2026-12-09T15:38:13Z",
           "closedAt": null,
           "parent": {
             "number": 49,
@@ -5057,7 +5112,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jOw",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:41Z",
-        "updatedAt": "2026-12-09T14:42:32Z",
+        "updatedAt": "2026-12-09T15:40:05Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5073,7 +5128,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 4,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -5090,11 +5145,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvpjvw",
           "number": 51,
-          "title": "US-10.2 Guardar outfits y outfit_items",
+          "title": "US-10.2 Persistencia de outfits y eventos de uso inmutables",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/51",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:36Z",
-          "updatedAt": "2026-12-09T14:38:42Z",
+          "updatedAt": "2026-12-09T15:38:15Z",
           "closedAt": null,
           "parent": {
             "number": 49,
@@ -5120,7 +5175,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jPE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:41Z",
-        "updatedAt": "2026-12-09T14:42:32Z",
+        "updatedAt": "2026-12-09T15:40:05Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5157,7 +5212,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/52",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:37Z",
-          "updatedAt": "2026-12-09T14:39:17Z",
+          "updatedAt": "2026-12-09T15:38:17Z",
           "closedAt": null,
           "parent": {
             "number": 49,
@@ -5183,7 +5238,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jPM",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:41Z",
-        "updatedAt": "2026-12-09T14:42:32Z",
+        "updatedAt": "2026-12-09T15:40:05Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5220,7 +5275,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/53",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:38Z",
-          "updatedAt": "2026-12-09T14:39:20Z",
+          "updatedAt": "2026-12-09T15:38:19Z",
           "closedAt": null,
           "parent": {
             "number": 49,
@@ -5246,7 +5301,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jPg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:41Z",
-        "updatedAt": "2026-12-09T14:39:24Z",
+        "updatedAt": "2026-12-09T15:38:23Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5270,7 +5325,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/54",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:40Z",
-          "updatedAt": "2026-12-09T14:39:22Z",
+          "updatedAt": "2026-12-09T15:38:21Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -5286,7 +5341,7 @@
               {
                 "number": 56,
                 "id": "I_kwDOWMzzXc8AAAABmvprnA",
-                "title": "US-11.2 Acciones Probar, Guardar y 'Me lo he puesto'",
+                "title": "US-11.2 Registro idempotente de uso y navegación Probar/Guardar",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/56",
                 "state": "OPEN"
               }
@@ -5306,7 +5361,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jP0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:41Z",
-        "updatedAt": "2026-12-09T14:42:33Z",
+        "updatedAt": "2026-12-09T15:40:05Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5343,7 +5398,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/55",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:41Z",
-          "updatedAt": "2026-12-09T14:39:24Z",
+          "updatedAt": "2026-12-09T15:38:23Z",
           "closedAt": null,
           "parent": {
             "number": 54,
@@ -5369,7 +5424,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jQA",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:42Z",
-        "updatedAt": "2026-12-09T14:42:33Z",
+        "updatedAt": "2026-12-09T15:40:05Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5385,7 +5440,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -5402,11 +5457,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmvprnA",
           "number": 56,
-          "title": "US-11.2 Acciones Probar, Guardar y 'Me lo he puesto'",
+          "title": "US-11.2 Registro idempotente de uso y navegación Probar/Guardar",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/56",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:43Z",
-          "updatedAt": "2026-12-09T14:39:26Z",
+          "updatedAt": "2026-12-09T15:38:26Z",
           "closedAt": null,
           "parent": {
             "number": 54,
@@ -5432,7 +5487,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jQU",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:42Z",
-        "updatedAt": "2026-12-09T14:39:30Z",
+        "updatedAt": "2026-12-09T15:38:30Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5456,7 +5511,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/57",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:44Z",
-          "updatedAt": "2026-12-09T14:39:28Z",
+          "updatedAt": "2026-12-09T15:38:28Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -5479,7 +5534,7 @@
               {
                 "number": 60,
                 "id": "I_kwDOWMzzXc8AAAABmvpydg",
-                "title": "US-13.3 Obtener og:image del link en servidor + fallback captura",
+                "title": "US-13.3 Importación HTTPS segura de og:image y fallback de captura",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/60",
                 "state": "OPEN"
               }
@@ -5499,7 +5554,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jQg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:42Z",
-        "updatedAt": "2026-12-09T14:42:33Z",
+        "updatedAt": "2026-12-09T15:40:06Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5536,7 +5591,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/58",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:45Z",
-          "updatedAt": "2026-12-09T14:39:30Z",
+          "updatedAt": "2026-12-09T15:38:30Z",
           "closedAt": null,
           "parent": {
             "number": 57,
@@ -5562,7 +5617,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP49Xc",
         "isArchived": false,
         "createdAt": "2026-12-09T14:41:13Z",
-        "updatedAt": "2026-12-09T14:42:40Z",
+        "updatedAt": "2026-12-09T15:40:10Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5578,7 +5633,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -5595,11 +5650,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmyb8rw",
           "number": 84,
-          "title": "US-00.8 Kit A: contratos v1, fixtures y pruebas aisladas de acceso, perfil y try-on",
+          "title": "US-00.8 Kit A: contratos v1.1, fixtures y pruebas aisladas de acceso, perfil y try-on",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/84",
           "state": "OPEN",
           "createdAt": "2026-12-09T14:40:51Z",
-          "updatedAt": "2026-12-09T14:40:51Z",
+          "updatedAt": "2026-12-09T15:39:31Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -5625,7 +5680,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP49Yc",
         "isArchived": false,
         "createdAt": "2026-12-09T14:41:14Z",
-        "updatedAt": "2026-12-09T14:42:40Z",
+        "updatedAt": "2026-12-09T15:40:11Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5641,7 +5696,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -5658,11 +5713,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmycAMw",
           "number": 85,
-          "title": "US-00.9 Kit B: contratos v1, fixtures y pruebas aisladas de armario y prendas",
+          "title": "US-00.9 Kit B: contratos v1.1, fixtures y pruebas aisladas de armario y prendas",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/85",
           "state": "OPEN",
           "createdAt": "2026-12-09T14:40:53Z",
-          "updatedAt": "2026-12-09T14:40:53Z",
+          "updatedAt": "2026-12-09T15:39:33Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -5688,7 +5743,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP49ZU",
         "isArchived": false,
         "createdAt": "2026-12-09T14:41:16Z",
-        "updatedAt": "2026-12-09T14:42:40Z",
+        "updatedAt": "2026-12-09T15:40:11Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5704,7 +5759,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -5721,11 +5776,11 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmycDOw",
           "number": 86,
-          "title": "US-00.10 Kit C: contratos v1, fixtures y pruebas aisladas de tiempo y outfits",
+          "title": "US-00.10 Kit C: contratos v1.1, fixtures y pruebas aisladas de tiempo y outfits",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/86",
           "state": "OPEN",
           "createdAt": "2026-12-09T14:40:55Z",
-          "updatedAt": "2026-12-09T14:40:55Z",
+          "updatedAt": "2026-12-09T15:39:35Z",
           "closedAt": null,
           "parent": {
             "number": 1,
@@ -5751,7 +5806,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP49aQ",
         "isArchived": false,
         "createdAt": "2026-12-09T14:41:17Z",
-        "updatedAt": "2026-12-09T14:42:41Z",
+        "updatedAt": "2026-12-09T15:40:11Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5767,7 +5822,7 @@
               }
             },
             {
-              "number": 2,
+              "number": 3,
               "field": {
                 "name": "Estimación (h)"
               }
@@ -5784,17 +5839,269 @@
         "content": {
           "id": "I_kwDOWMzzXc8AAAABmycGcg",
           "number": 87,
-          "title": "US-00.11 Kit D: contratos v1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
+          "title": "US-00.11 Kit D: contratos v1.1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/87",
           "state": "OPEN",
           "createdAt": "2026-12-09T14:40:57Z",
-          "updatedAt": "2026-12-09T14:40:58Z",
+          "updatedAt": "2026-12-09T15:39:37Z",
           "closedAt": null,
           "parent": {
             "number": 1,
             "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
             "title": "US-00 Base compartida del proyecto",
             "url": "https://github.com/Fashion-Victims/Dressipe/issues/1"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP6KxQ",
+        "isArchived": false,
+        "createdAt": "2026-12-09T15:39:54Z",
+        "updatedAt": "2026-12-09T15:40:11Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmzprMQ",
+          "number": 90,
+          "title": "US-17.5 Calidad A: contratos, seguridad, accesibilidad y evidencia temprana",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/90",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T15:35:28Z",
+          "updatedAt": "2026-12-09T15:35:29Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP6Kyo",
+        "isArchived": false,
+        "createdAt": "2026-12-09T15:39:55Z",
+        "updatedAt": "2026-12-09T15:40:11Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmzpuRg",
+          "number": 91,
+          "title": "US-17.6 Calidad B: contratos, seguridad, accesibilidad y evidencia temprana",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/91",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T15:35:30Z",
+          "updatedAt": "2026-12-09T15:35:31Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP6K0s",
+        "isArchived": false,
+        "createdAt": "2026-12-09T15:39:56Z",
+        "updatedAt": "2026-12-09T15:40:12Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmzpyJw",
+          "number": 92,
+          "title": "US-17.7 Calidad C: contratos, seguridad, accesibilidad y evidencia temprana",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/92",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T15:35:33Z",
+          "updatedAt": "2026-12-09T15:35:34Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
+          },
+          "subIssues": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP6K2Q",
+        "isArchived": false,
+        "createdAt": "2026-12-09T15:39:57Z",
+        "updatedAt": "2026-12-09T15:40:12Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "Todo",
+              "optionId": "f75ad846",
+              "field": {
+                "name": "Status"
+              }
+            },
+            {
+              "number": 4,
+              "field": {
+                "name": "Estimación (h)"
+              }
+            },
+            {
+              "name": "Autónoma",
+              "optionId": "2cbb4aaa",
+              "field": {
+                "name": "Ejecución"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmzp1jA",
+          "number": 93,
+          "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/93",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T15:35:35Z",
+          "updatedAt": "2026-12-09T15:35:36Z",
+          "closedAt": null,
+          "parent": {
+            "number": 74,
+            "id": "I_kwDOWMzzXc8AAAABmvqLCg",
+            "title": "US-17 Calidad por dominio, integración temprana y paquetes demo",
+            "url": "https://github.com/Fashion-Victims/Dressipe/issues/74"
           },
           "subIssues": {
             "totalCount": 0,

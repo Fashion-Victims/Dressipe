@@ -8,14 +8,17 @@ Built with Expo (React Native + TypeScript), Expo Router, NativeWind and Supabas
 
 ## Getting started
 
-Requirements: Node.js 20+ and the Expo Go app (SDK 58) on your phone.
+Requirements: Node.js 24 (the CI version) and the Expo Go app (SDK 58) on your phone.
 
 ```bash
-npm install
+npm ci
 npm start          # scan the QR code with Expo Go
 npm run web        # open in the browser
 npm run lint
 npm run typecheck
+npm run test:contracts
+npm run check:project
+npm run build:web   # verifies the current scaffold can be exported
 ```
 
 ## Project structure
@@ -32,6 +35,10 @@ npm run typecheck
 
 ## Project planning
 
-The [work plan and issue snapshot](docs/project/README.md) document domain ownership, estimates, shared contracts and integration dependencies in Spanish. The allocation covers 66 subtasks and 42 estimated hours per participant; US-00.1 and US-00.2 remain outside that total.
+The [work plan and issue snapshot](docs/project/README.md) document domain ownership, estimates, shared contracts and integration dependencies in Spanish. The allocation covers 70 subtasks and 52 estimated hours per participant; US-00.1 and US-00.2 remain outside that total.
+
+The [quality and delivery criteria](docs/project/quality/README.md) cover early integration, security, accessibility and demo evidence. [Contract references](contracts/README.md) test historical wear counts, navigation and sharing policy without credentials or AI calls. These checks do not prove that Supabase, Clothsy or the feature screens are implemented; the current app is a scaffold.
+
+Official references: [Stitch prototype](https://stitch.google.com/projects/7502021487195168571), [HackTheFashion Global’26](https://hackthefashion-global-26.devpost.com/) and [event rules](https://hackthefashion-global-26.devpost.com/rules).
 
 Use the [live GitHub Projects board](https://github.com/orgs/Fashion-Victims/projects/1) for current status.
