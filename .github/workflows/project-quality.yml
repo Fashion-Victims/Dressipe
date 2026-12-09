@@ -1,0 +1,47 @@
+name: Project quality
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+
+concurrency:
+  group: project-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  project-quality:
+    name: Contracts and project consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test contract regressions
+        run: node --test tests/contracts/*.test.mjs
+      - name: Validate planning snapshot and links
+        run: node scripts/check-project.mjs
+  web-build:
+    name: Web export
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Export Expo web app
+        run: npm run build:web
+        env:
+          CI: '1'

@@ -45,7 +45,10 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:contracts": "node --test tests/contracts/*.test.mjs",
+    "check:project": "node scripts/check-project.mjs",
+    "build:web": "expo export --platform web"
   },
   "private": true
 }

@@ -1,0 +1,88 @@
+{
+  "version": "1.1",
+  "routes": {
+    "garmentDetail": "/garments/[id]",
+    "outfitDetail": "/outfits/[id]",
+    "tryon": "/tryon/[id]",
+    "saveLook": "/lookbook/save",
+    "authCallback": "/auth/callback",
+    "resetPassword": "/auth/reset-password"
+  },
+  "routeIds": {
+    "garmentDetail": "garmentId",
+    "outfitDetail": "outfitId",
+    "tryon": "outfitId"
+  },
+  "ownership": {
+    "A": [
+      "profiles",
+      "tryons"
+    ],
+    "B": [
+      "garments"
+    ],
+    "C": [
+      "outfits",
+      "outfit_items",
+      "wear_events",
+      "wear_event_items"
+    ],
+    "D": [
+      "inspirations",
+      "looks"
+    ]
+  },
+  "assetBuckets": {
+    "A": [
+      "body-photos",
+      "tryon-images"
+    ],
+    "B": [
+      "garment-images"
+    ],
+    "C": [],
+    "D": [
+      "inspiration-images",
+      "look-images"
+    ]
+  },
+  "wearEvent": {
+    "required": [
+      "id",
+      "userId",
+      "outfitId",
+      "garmentIds",
+      "occurredAt",
+      "idempotencyKey"
+    ],
+    "immutable": true,
+    "uniqueKey": [
+      "userId",
+      "idempotencyKey"
+    ],
+    "counterSource": "immutable wear_event_items, never the current outfit composition"
+  },
+  "quality": {
+    "hoursPerParticipant": 52,
+    "taskCount": 70,
+    "excludedIssues": [
+      2,
+      3
+    ],
+    "users": [
+      "nagicome03",
+      "elenaalmansacampos",
+      "cdecaprio",
+      "fabileoruf"
+    ],
+    "version": "1.1"
+  },
+  "references": {
+    "design": "https://stitch.google.com/projects/7502021487195168571",
+    "event": "https://hackthefashion-global-26.devpost.com/",
+    "rules": "https://hackthefashion-global-26.devpost.com/rules",
+    "provider": "https://clothsyai.fabricvton.com/docs/api/",
+    "sharing": "https://docs.expo.dev/versions/latest/sdk/sharing/",
+    "auth": "https://supabase.com/docs/guides/auth/native-mobile-deep-linking"
+  }
+}
