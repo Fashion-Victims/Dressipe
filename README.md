@@ -19,6 +19,7 @@ npm run typecheck
 npm run test:contracts
 npm run check:project
 npm run build:web   # verifies the current scaffold can be exported
+npm run test:domain-d
 ```
 
 ## Project structure
@@ -37,7 +38,9 @@ npm run build:web   # verifies the current scaffold can be exported
 
 The [work plan and issue snapshot](docs/project/README.md) document domain ownership, estimates, shared contracts and integration dependencies in Spanish. The allocation covers 70 subtasks and 52 estimated hours per participant; US-00.1 and US-00.2 remain outside that total.
 
-The [quality and delivery criteria](docs/project/quality/README.md) cover early integration, security, accessibility and demo evidence. [Contract references](contracts/README.md) test historical wear counts, navigation and sharing policy without credentials or AI calls. These checks do not prove that Supabase, Clothsy or the feature screens are implemented; the current app is a scaffold.
+The [quality and delivery criteria](docs/project/quality/README.md) cover early integration, security, accessibility and demo evidence. [Contract references](contracts/README.md) test historical wear counts, navigation and sharing policy without credentials or AI calls.
+
+[Domain D](docs/domain-d/README.md) implements Inspiration, Your version and Lookbook with a labelled offline demo, authenticated backend adapters and database/security tests. Other domains remain under development. Open /inspiration to explore the isolated flow. [Preview and release instructions](docs/domain-d/RELEASE.md) cover the APK setup, backend integration and evidence still required before final publication.
 
 Official references: [Stitch prototype](https://stitch.google.com/projects/7502021487195168571), [HackTheFashion Global’26](https://hackthefashion-global-26.devpost.com/) and [event rules](https://hackthefashion-global-26.devpost.com/rules).
 

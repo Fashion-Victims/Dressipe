@@ -1,0 +1,5 @@
+{
+  "nodeModulesDir": "auto",
+  "imports": { "ipaddr.js": "npm:ipaddr.js@2.5.0" },
+  "compilerOptions": { "allowJs": true, "checkJs": false }
+}
