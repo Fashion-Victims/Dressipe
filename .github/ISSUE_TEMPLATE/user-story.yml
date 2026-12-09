@@ -1,0 +1,45 @@
+name: User story
+description: A feature from the user's point of view.
+title: 'US-XX '
+labels: ['user-story']
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: As a [user], I want [goal] so that [benefit].
+      placeholder: As a user, I want ... so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: dropdown
+    id: block
+    attributes:
+      label: Block
+      options: [A, B, C, D, All]
+    validations:
+      required: true
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (hours)
+      placeholder: '4'
+  - type: input
+    id: design
+    attributes:
+      label: Figma link
