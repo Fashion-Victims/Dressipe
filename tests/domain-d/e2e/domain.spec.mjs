@@ -12,6 +12,8 @@ test('domain D: inspiration, matching, replacing, saving, refresh and web downlo
   await page.goto('/inspiration');
   await expect(page.getByRole('heading',{name:'Un look que te gusta. Un armario que ya tienes.'})).toBeVisible();
   await expect(page.getByText('Demo · prendas e inspiración de ejemplo')).toBeVisible();
+  await expect(page.getByText('Imagen no disponible')).toHaveCount(0);
+  await expect(page.locator('img').first()).toHaveJSProperty('naturalWidth', 640);
   await capture(13,'inspiration','Bring a reference outfit or explore an explicitly labelled fixture.');
   await page.getByRole('button',{name:'Explorar el ejemplo',exact:true}).click();
   await expect(page.getByText('3 de 4',{exact:true})).toBeVisible();
@@ -27,6 +29,7 @@ test('domain D: inspiration, matching, replacing, saving, refresh and web downlo
   await expect(page.getByRole('heading',{name:'Un sábado sin planes'})).toBeVisible();
   const download=page.waitForEvent('download');
   await page.getByRole('button',{name:'Descargar imagen',exact:true}).click();
+  await expect(page.getByText('Imagen descargada.',{exact:true})).toBeVisible();
   const file=await download;expect(file.suggestedFilename()).toMatch(/dressipe-look\.(png|jpg)/);
   await page.goto('/lookbook');
   await expect(page.getByRole('button',{name:'Ver Un sábado sin planes'})).toBeVisible();

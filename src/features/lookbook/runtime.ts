@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
-import { Image } from 'react-native';
+import { Asset } from 'expo-asset';
 import type { DomainDPort, OutfitPort, WardrobePort } from '../../contracts/lookbook/index.ts';
 import { DomainError } from '../../contracts/lookbook/index.ts';
 import { fixtureAssets, fixtureInspiration, fixtureWardrobe, DEMO_USER } from '../inspiration/fixtures';
@@ -22,9 +22,9 @@ const demo: DomainRuntime = {
       if (!asset.path.startsWith(DEMO_USER + '/')) throw new DomainError('FORBIDDEN', 'Imagen no disponible.');
       const key = asset.path.split('/').pop()?.replace('.png', '') as keyof typeof fixtureAssets;
       if (!Object.hasOwn(fixtureAssets, key)) throw new DomainError('NOT_FOUND', 'Imagen no disponible.');
-      const source = Image.resolveAssetSource(fixtureAssets[key]);
-      if (!source) throw new DomainError('NOT_FOUND', 'Imagen no disponible.');
-      return source.uri;
+      const source = Asset.fromModule(fixtureAssets[key]);
+      await source.downloadAsync();
+      return source.localUri ?? source.uri;
     },
   },
   wardrobe: { async listGarments() { return JSON.parse(JSON.stringify(fixtureWardrobe)); } },

@@ -4,6 +4,7 @@ import { parseAsset, parsePieces, parseSaveLook, result } from '../../src/contra
 import { matchByAttributes, outfitFromMatch, replaceMatch } from '../../src/features/inspiration/matching.ts';
 import { createLocalLookRepository } from '../../src/features/lookbook/repository.ts';
 import { createRemoteDomainD } from '../../src/features/lookbook/api.ts';
+import { consumePublicPorts, publishLookbookPort } from '../../src/contracts/lookbook/ports.ts';
 
 const inspiration = { id:'pin',userId:'alice',pieces:[{category:'top',colors:['blanco'],description:'Camiseta'},{category:'bag',colors:['beige'],description:'Bolso'}] };
 const garments = [
@@ -52,6 +53,20 @@ test('a failed storage write can be retried without poisoning subsequent operati
   const backing=memory();let fail=true;
   const repo=createLocalLookRepository({...backing,async setItem(k,v){if(fail){fail=false;throw Error('offline');}await backing.setItem(k,v);}},'alice',()=>String(Date.now()));
   await assert.rejects(repo.saveLook(request));assert.equal((await repo.saveLook(request)).name,request.name);
+});
+test('Result envelopes interoperate with other domains and preserve retryable errors',async()=>{
+  const ports=consumePublicPorts({
+    wardrobe:{async listGarments(){return {ok:true,data:garments};}},
+    outfits:{async saveOutfit(){return {ok:false,error:{code:'OFFLINE',message:'Sin conexión',retryable:true}};}},
+  });
+  assert.equal((await ports.wardrobe.listGarments()).length,4);
+  await assert.rejects(ports.outfits.saveOutfit({}),e=>e.code==='OFFLINE'&&e.retryable);
+  const published=publishLookbookPort({async listLooks(){return [];}});
+  assert.deepEqual(await published.listLooks(),{ok:true,data:[]});
+});
+test('network timeout is a retryable domain failure',async()=>{
+  const api=createRemoteDomainD({url:'https://example.supabase.co',publishableKey:'public',session:{userId:'alice',accessToken:'test-session'},fetcher:async()=>{throw new DOMException('timeout','TimeoutError');}});
+  const response=await result(()=>api.listLooks());assert.equal(response.error.code,'NETWORK');assert.equal(response.error.retryable,true);
 });
 test('producer-consumer port serializes the public contract and handles expired sessions',async()=>{
   const calls=[];

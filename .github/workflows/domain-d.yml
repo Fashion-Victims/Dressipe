@@ -40,6 +40,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build:web
       - run: npm run test:web:d
+      - run: node scripts/release/package-evidence.mjs
       - name: Keep preview, screenshots and recorded demo
         if: always()
         uses: actions/upload-artifact@v6
