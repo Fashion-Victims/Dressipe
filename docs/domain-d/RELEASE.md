@@ -12,6 +12,8 @@ La cuenta, el projectId y la firma de Android deben estar configurados antes de 
 
 ## Supabase
 
+Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. La creación no implica que las migraciones, funciones ni el proveedor IA estén desplegados. El acceso autenticado del agente sigue pendiente; no enviar contraseñas o claves por chat.
+
 Una propietaria/administradora crea Dressipe en Fashion Victims. C prepara el proyecto común. Revisar la migración D junto a las migraciones existentes antes de aplicar cambios. Con el CLI autenticado: supabase link --project-ref REF; supabase db push; supabase functions deploy domain-d.
 
 Configurar los secrets desde el panel o un archivo local ignorado; nunca subirlos al repositorio. Activar modo live tras inyectar los adaptadores de sesión/armario/outfit y confirmar que las rutas de imágenes privadas son correctas. Comprobar la función en el runtime Edge real: el test Node no certifica por sí solo compatibilidad del transporte TLS/DNS.
@@ -20,7 +22,7 @@ Configurar los secrets desde el panel o un archivo local ignorado; nunca subirlo
 
 Cada participante exporta sus capturas/clip y un manifiesto con domain, screenId, file, mode (fixture/real), contractVersion v1.1, captionEn, provenance y approved. scripts/release/check-media.mjs valida archivos y etiquetas; compose-media.mjs genera una galería HTML portable.
 
-La validación --final exige medios reales y aprobados. Nunca renombrar un fixture como real para superar el control. Los clips pueden entregarse en webm o mp4; el vídeo final de C combina los cuatro paquetes. Mantener consentimiento/procedencia privada de fotos reales fuera del repo.
+La validación --final exige medios reales y aprobados. Nunca renombrar un fixture como real para superar el control. CI conserva el vídeo original WebM y exporta un MP4 compatible para el paquete de C, junto a PNG, manifiesto y galería HTML. El vídeo final de C combina los cuatro paquetes. Mantener consentimiento/procedencia privada de fotos reales fuera del repo.
 
 ## Hitos de #83
 

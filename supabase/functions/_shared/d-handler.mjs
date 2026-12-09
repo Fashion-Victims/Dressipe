@@ -6,7 +6,7 @@ import { createAIProvider } from './d-ai.mjs';
 
 const lookRef = (row) => ({ id: row.id, userId: row.user_id, name: row.name, outfitId: row.outfit_id ?? undefined, garmentIds: row.garment_ids, assets: row.assets, imagePaths: row.assets.map((a) => a.path), idempotencyKey: row.idempotency_key, createdAt: row.created_at });
 const inspirationRef = (row) => ({ id: row.id, userId: row.user_id, asset: row.asset, pieces: row.pieces, createdAt: row.created_at, mode: 'real' });
-export function createDomainHandler({ url, publishableKey, allowedOrigins = [], ai = createAIProvider({}), fetcher = fetch, imageImporter = importImage }) {
+export function createDomainHandler({ url, publishableKey, allowedOrigins = /** @type {string[]} */ ([]), ai = createAIProvider({}), fetcher = fetch, imageImporter = importImage }) {
   const base = (url ?? '').replace(/\/$/, '');
   return async (request) => {
     const origin = request.headers.get('origin');
@@ -41,7 +41,10 @@ export function createDomainHandler({ url, publishableKey, allowedOrigins = [], 
       const reader = request.body?.getReader(); const chunks = []; let size = 0;
       if (!reader) throw new DomainError('INVALID_INPUT', 'Faltan datos.');
       while (true) { const { done, value } = await reader.read(); if (done) break; size += value.length; if (size > 6 * 1024 * 1024) { await reader.cancel(); throw new DomainError('INVALID_INPUT', 'La imagen es demasiado grande.'); } chunks.push(value); }
-      const { action, input: rawInput } = object(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      let payload;
+      try { payload = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+      catch { throw new DomainError('INVALID_INPUT', 'Los datos enviados no son válidos.'); }
+      const { action, input: rawInput } = object(payload);
       const input = object(rawInput ?? {});
       async function inspiration(id) {
         const rows = await backend('/rest/v1/inspirations?id=eq.' + encodeURIComponent(text(id,'inspiración')) + '&user_id=eq.' + encodeURIComponent(userId));
@@ -56,7 +59,9 @@ export function createDomainHandler({ url, publishableKey, allowedOrigins = [], 
           const raw = text(upload.base64, 'imagen', 5600000);
           if (!/^[A-Za-z0-9+/]*={0,2}$/.test(raw)) throw new DomainError('INVALID_IMAGE', 'Selecciona una imagen JPG o PNG.');
           const bytes = Buffer.from(raw, 'base64');
-          if (!bytes.length || bytes.length > 4194304 || imageType(bytes) !== upload.mimeType) throw new DomainError('INVALID_IMAGE', 'Selecciona una imagen JPG o PNG de hasta 4 MB.');
+          let actualType;
+          try { actualType = imageType(bytes); } catch { /* Report malformed bytes as input errors. */ }
+          if (!bytes.length || bytes.length > 4194304 || actualType !== upload.mimeType) throw new DomainError('INVALID_IMAGE', 'Selecciona una imagen JPG o PNG de hasta 4 MB.');
           image = { bytes, mimeType: upload.mimeType };
         } else {
           try { image = await imageImporter(text(input.url, 'enlace', 2048)); }

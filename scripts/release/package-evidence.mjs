@@ -15,7 +15,10 @@ for(const file of files) {
   const video=join(parent,'video.webm');
   if(!existsSync(video))throw Error('Missing recorded demo: '+video);
   copyFileSync(video,join(dir,'domain-d.webm'));
-  manifest.media.push({domain:'D',screenId:13,file:'domain-d.webm',mode:'fixture',contractVersion:'v1.1',captionEn:'Recorded isolated flow: inspiration, matching, replacing a piece, named look saving and download. Fixture data; no live AI.',provenance:'Automated browser test with original geometric illustrations.',approved:false});
+  const converted=spawnSync('ffmpeg',['-y','-loglevel','error','-i',video,'-an','-c:v','libx264','-pix_fmt','yuv420p','-movflags','+faststart',join(dir,'domain-d.mp4')],{stdio:'inherit'});
+  if(converted.error)throw converted.error;
+  if(converted.status)process.exit(converted.status);
+  manifest.media.push({domain:'D',screenId:13,file:'domain-d.mp4',mode:'fixture',contractVersion:'v1.1',captionEn:'Recorded isolated flow: inspiration, matching, replacing a piece, named look saving and download. Fixture data; no live AI.',provenance:'Automated browser test with original geometric illustrations.',approved:false});
   writeFileSync(file,JSON.stringify(manifest,null,2)+'\n');
   const result=spawnSync(process.execPath,['scripts/release/compose-media.mjs',file,join(dir,'gallery.html')],{stdio:'inherit'});
   if(result.status)process.exit(result.status);

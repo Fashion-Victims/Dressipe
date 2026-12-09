@@ -19,6 +19,8 @@ A inicializa configureDomainD({domain,wardrobe,outfits}) en cada cambio de sesi�
 
 Probar guarda OutfitDraft por el puerto de C antes de navegar a /tryon/[id] con el outfitId devuelto. D no escribe en outfits ni garments. Guardar una versión sin probar no exige un outfitId.
 
+publishLookbookPort(domain, newRequestId) acepta solicitudes v1 sin idempotencyKey y conserva una clave por objeto durante sus reintentos; los consumidores nuevos deben mantener una clave explícita por acción para sobrevivir a recargas. createLookExportPort(domain, exportLookImage) publica downloadLook/shareLook con Result<T>, imagen seleccionable y consentimiento explícito para exportar fotos corporales.
+
 ## Backend y datos
 
 Migración: supabase/migrations/20261209160000_d_inspiration_lookbook.sql. Es propiedad de D: inspirations, looks, RPC d_save_look y buckets privados inspiration-images/look-images. Requiere el bootstrap de Supabase de C; las tablas de B/C solo se consultan al guardar un look real.

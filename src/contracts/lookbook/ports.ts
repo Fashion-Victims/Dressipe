@@ -1,5 +1,5 @@
 import { DomainError, result } from './index.ts';
-import type { DomainDPort, GarmentRef, OutfitDraft, OutfitRef, Result, WardrobePort, OutfitPort } from './index.ts';
+import type { DomainDPort, GarmentRef, OutfitDraft, OutfitRef, Result, WardrobePort, OutfitPort, SaveLookRequest } from './index.ts';
 
 export interface PublicWardrobePort { listGarments(): Promise<Result<GarmentRef[]>> }
 export interface PublicOutfitPort { saveOutfit(draft: OutfitDraft): Promise<Result<OutfitRef>> }
@@ -15,11 +15,16 @@ export function consumePublicPorts(ports: { wardrobe: PublicWardrobePort; outfit
   };
 }
 /** Public producer API: all operations preserve the agreement's Result<T> envelope. */
-export function publishLookbookPort(domain: DomainDPort) {
+export function publishLookbookPort(domain: DomainDPort, newId: () => string = () => globalThis.crypto.randomUUID()) {
+  const keys = new WeakMap<SaveLookRequest, string>();
   return {
     analyzeInspiration: (input: Parameters<DomainDPort['analyzeInspiration']>[0]) => result(() => domain.analyzeInspiration(input)),
     matchInspiration: (...args: Parameters<DomainDPort['matchInspiration']>) => result(() => domain.matchInspiration(...args)),
-    saveLook: (request: Parameters<DomainDPort['saveLook']>[0]) => result(() => domain.saveLook(request)),
+    saveLook: (request: SaveLookRequest & { name: string }) => result(() => {
+      const key = request.idempotencyKey ?? keys.get(request) ?? newId();
+      keys.set(request, key);
+      return domain.saveLook({ ...request, idempotencyKey: key });
+    }),
     listLooks: () => result(() => domain.listLooks()),
     getLook: (id: string) => result(() => domain.getLook(id)),
     resolveAsset: (asset: Parameters<DomainDPort['resolveAsset']>[0]) => result(() => domain.resolveAsset(asset)),

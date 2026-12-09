@@ -1,5 +1,5 @@
 import type { GarmentRef, InspirationRef } from '../../contracts/lookbook/index.ts';
-export const DEMO_USER = '00000000-0000-4000-8000-00000000000d';
+export const DEMO_USER = 'demo-user-001';
 export const fixtureAssets = {
   inspiration: require('../../../assets/domain-d/inspiration.png'),
   top: require('../../../assets/domain-d/top.png'),

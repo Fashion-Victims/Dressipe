@@ -5,6 +5,7 @@ import { matchByAttributes, outfitFromMatch, replaceMatch } from '../../src/feat
 import { createLocalLookRepository } from '../../src/features/lookbook/repository.ts';
 import { createRemoteDomainD } from '../../src/features/lookbook/api.ts';
 import { consumePublicPorts, publishLookbookPort } from '../../src/contracts/lookbook/ports.ts';
+import { createLookExportPort } from '../../src/features/lookbook/export.ts';
 
 const inspiration = { id:'pin',userId:'alice',pieces:[{category:'top',colors:['blanco'],description:'Camiseta'},{category:'bag',colors:['beige'],description:'Bolso'}] };
 const garments = [
@@ -67,6 +68,27 @@ test('Result envelopes interoperate with other domains and preserve retryable er
 test('network timeout is a retryable domain failure',async()=>{
   const api=createRemoteDomainD({url:'https://example.supabase.co',publishableKey:'public',session:{userId:'alice',accessToken:'test-session'},fetcher:async()=>{throw new DOMException('timeout','TimeoutError');}});
   const response=await result(()=>api.listLooks());assert.equal(response.error.code,'NETWORK');assert.equal(response.error.retryable,true);
+});
+test('legacy save requests stay compatible and reuse the generated key on retry', async () => {
+  const repo = createLocalLookRepository(memory(), 'alice', () => 'look-1');
+  const publicPort = publishLookbookPort(repo, () => 'generated-key');
+  const { idempotencyKey: _, ...legacy } = request;
+  const first = await publicPort.saveLook(legacy);
+  const retry = await publicPort.saveLook(legacy);
+  assert.equal(first.ok, true); assert.equal(retry.data.id, first.data.id);
+  assert.equal((await publicPort.listLooks()).data.length, 1);
+});
+test('public exports resolve private assets and require body-photo consent before platform effects', async () => {
+  const calls = [];
+  const domain = {
+    async getLook(id) { return { assets: [{ bucket: id === 'body' ? 'body-photos' : 'look-images', path: 'alice/image.png' }] }; },
+    async resolveAsset(asset) { calls.push(asset); return 'https://storage.example/temporary-url'; },
+  };
+  const exports = createLookExportPort(domain, async (uri, intent) => { calls.push({ uri, intent }); return 'downloaded'; });
+  assert.equal((await exports.shareLook('body')).error.code, 'CONSENT_REQUIRED'); assert.equal(calls.length, 0);
+  assert.equal((await exports.downloadLook('look', { assetIndex: -1 })).error.code, 'NO_IMAGE');
+  assert.deepEqual(await exports.shareLook('body', { bodyPhotoConsent: true }), { ok: true, data: 'downloaded' });
+  assert.equal(calls[1].intent, 'share');
 });
 test('producer-consumer port serializes the public contract and handles expired sessions',async()=>{
   const calls=[];

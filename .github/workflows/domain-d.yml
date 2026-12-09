@@ -26,6 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:domain-d
+      - uses: denoland/setup-deno@v2.0.5
+        with:
+          deno-version: v2.9.9
+      - run: node scripts/check-edge.mjs
   preview:
     name: Domain D web flow and media
     runs-on: ubuntu-latest
@@ -40,6 +44,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build:web
       - run: npm run test:web:d
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: node scripts/release/package-evidence.mjs
       - name: Keep preview, screenshots and recorded demo
         if: always()
@@ -50,4 +55,4 @@ jobs:
             dist
             test-results
             playwright-report
-          retention-days: 14
+          retention-days: 60
