@@ -28,9 +28,11 @@ etiquetas, veces usada, últimos usos, outfits históricos, edición, archivo y 
 
 ## Modo demo (por defecto)
 
-Sin variables de entorno, la pantalla usa prendas de ejemplo (`fixtures.ts`, imágenes en
-`assets/wardrobe/`). No hay llamadas de red, IA ni credenciales. Las prendas archivadas y las que
-están pendientes de procesar no aparecen en el grid.
+Sin variables de entorno, la pantalla usa **25 prendas de ejemplo** con IDs estables (24 visibles y
+1 archivada; imágenes propias en `assets/wardrobe/`). No hay llamadas de red, IA ni credenciales. Las
+prendas archivadas y las pendientes de procesar no aparecen en el grid. El paquete demo incluye
+`docs/project/evidence/domain-b/demo-garments.seed.json` y `media-manifest.json`; el clip MP4 y la
+prueba de comprensión con una persona quedan pendientes y no se simulan.
 
 ## Modo real (Supabase)
 

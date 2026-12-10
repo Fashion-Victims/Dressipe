@@ -1,0 +1,639 @@
+{
+  "domain": "B",
+  "contractVersion": "v1.1",
+  "userId": "demo-user-001",
+  "note": "Contract-format demo seed. Map snake_case in the Supabase adapter; UUID-typed id columns need a stable UUID mapping at import time.",
+  "garments": [
+    {
+      "id": "demo-garment-top-001",
+      "userId": "demo-user-001",
+      "name": "Camiseta blanca",
+      "imagePath": "demo-user-001/tee.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/tee.png"
+      },
+      "category": "top",
+      "colors": [
+        "blanco"
+      ],
+      "seasons": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "básico",
+        "casual"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-top-002",
+      "userId": "demo-user-001",
+      "name": "Camisa azul",
+      "imagePath": "demo-user-001/shirt.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/shirt.png"
+      },
+      "category": "top",
+      "colors": [
+        "azul"
+      ],
+      "seasons": [
+        "primavera",
+        "otoño"
+      ],
+      "styleTags": [
+        "trabajo",
+        "formal"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bottom-001",
+      "userId": "demo-user-001",
+      "name": "Vaquero recto",
+      "imagePath": "demo-user-001/jeans.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/jeans.png"
+      },
+      "category": "bottom",
+      "colors": [
+        "azul"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "casual",
+        "diario"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-dress-001",
+      "userId": "demo-user-001",
+      "name": "Vestido midi",
+      "imagePath": "demo-user-001/dress.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/dress.png"
+      },
+      "category": "dress",
+      "colors": [
+        "rosa"
+      ],
+      "seasons": [
+        "primavera",
+        "verano"
+      ],
+      "styleTags": [
+        "fiesta",
+        "elegante"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-outerwear-001",
+      "userId": "demo-user-001",
+      "name": "Chaqueta de entretiempo",
+      "imagePath": "demo-user-001/jacket.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/jacket.png"
+      },
+      "category": "outerwear",
+      "colors": [
+        "beige"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "casual",
+        "abrigo"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-shoes-001",
+      "userId": "demo-user-001",
+      "name": "Zapatillas blancas",
+      "imagePath": "demo-user-001/sneakers.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/sneakers.png"
+      },
+      "category": "shoes",
+      "colors": [
+        "blanco"
+      ],
+      "seasons": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "casual",
+        "deporte"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bag-001",
+      "userId": "demo-user-001",
+      "name": "Bolso de mano",
+      "imagePath": "demo-user-001/bag.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/bag.png"
+      },
+      "category": "bag",
+      "colors": [
+        "marrón"
+      ],
+      "seasons": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "diario",
+        "complemento"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-top-003",
+      "userId": "demo-user-001",
+      "name": "Jersey de lana",
+      "imagePath": "demo-user-001/tee.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/tee.png"
+      },
+      "category": "top",
+      "colors": [
+        "gris"
+      ],
+      "seasons": [
+        "invierno"
+      ],
+      "styleTags": [
+        "abrigo"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z",
+      "archived": true
+    },
+    {
+      "id": "demo-garment-top-004",
+      "userId": "demo-user-001",
+      "name": "Blusa verde",
+      "imagePath": "demo-user-001/blusa-verde.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/blusa-verde.png"
+      },
+      "category": "top",
+      "colors": [
+        "verde"
+      ],
+      "seasons": [
+        "primavera",
+        "verano"
+      ],
+      "styleTags": [
+        "casual",
+        "trabajo"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-top-005",
+      "userId": "demo-user-001",
+      "name": "Top negro",
+      "imagePath": "demo-user-001/top-negro.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/top-negro.png"
+      },
+      "category": "top",
+      "colors": [
+        "negro"
+      ],
+      "seasons": [
+        "verano"
+      ],
+      "styleTags": [
+        "fiesta",
+        "elegante"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-top-006",
+      "userId": "demo-user-001",
+      "name": "Sudadera beige",
+      "imagePath": "demo-user-001/sudadera-beige.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/sudadera-beige.png"
+      },
+      "category": "top",
+      "colors": [
+        "beige"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "casual",
+        "abrigo"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bottom-002",
+      "userId": "demo-user-001",
+      "name": "Pantalón negro",
+      "imagePath": "demo-user-001/pantalon-negro.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/pantalon-negro.png"
+      },
+      "category": "bottom",
+      "colors": [
+        "negro"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "formal",
+        "trabajo"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bottom-003",
+      "userId": "demo-user-001",
+      "name": "Falda denim",
+      "imagePath": "demo-user-001/falda-denim.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/falda-denim.png"
+      },
+      "category": "bottom",
+      "colors": [
+        "azul"
+      ],
+      "seasons": [
+        "primavera",
+        "verano"
+      ],
+      "styleTags": [
+        "casual",
+        "diario"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bottom-004",
+      "userId": "demo-user-001",
+      "name": "Shorts beige",
+      "imagePath": "demo-user-001/shorts-beige.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/shorts-beige.png"
+      },
+      "category": "bottom",
+      "colors": [
+        "beige"
+      ],
+      "seasons": [
+        "verano"
+      ],
+      "styleTags": [
+        "casual",
+        "deporte"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-dress-002",
+      "userId": "demo-user-001",
+      "name": "Vestido negro",
+      "imagePath": "demo-user-001/vestido-negro.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/vestido-negro.png"
+      },
+      "category": "dress",
+      "colors": [
+        "negro"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "fiesta",
+        "elegante"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-dress-003",
+      "userId": "demo-user-001",
+      "name": "Vestido floral",
+      "imagePath": "demo-user-001/vestido-floral.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/vestido-floral.png"
+      },
+      "category": "dress",
+      "colors": [
+        "azul"
+      ],
+      "seasons": [
+        "primavera",
+        "verano"
+      ],
+      "styleTags": [
+        "fiesta",
+        "casual"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-outerwear-002",
+      "userId": "demo-user-001",
+      "name": "Abrigo gris",
+      "imagePath": "demo-user-001/abrigo-gris.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/abrigo-gris.png"
+      },
+      "category": "outerwear",
+      "colors": [
+        "gris"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "abrigo",
+        "formal"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-outerwear-003",
+      "userId": "demo-user-001",
+      "name": "Cazadora negra",
+      "imagePath": "demo-user-001/cazadora-negra.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/cazadora-negra.png"
+      },
+      "category": "outerwear",
+      "colors": [
+        "negro"
+      ],
+      "seasons": [
+        "primavera",
+        "otoño"
+      ],
+      "styleTags": [
+        "casual",
+        "diario"
+      ],
+      "tryonable": true,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-shoes-002",
+      "userId": "demo-user-001",
+      "name": "Botas marrón",
+      "imagePath": "demo-user-001/botas-marron.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/botas-marron.png"
+      },
+      "category": "shoes",
+      "colors": [
+        "marrón"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "casual",
+        "abrigo"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-shoes-003",
+      "userId": "demo-user-001",
+      "name": "Sandalias beige",
+      "imagePath": "demo-user-001/sandalias-beige.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/sandalias-beige.png"
+      },
+      "category": "shoes",
+      "colors": [
+        "beige"
+      ],
+      "seasons": [
+        "verano"
+      ],
+      "styleTags": [
+        "casual",
+        "fiesta"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bag-002",
+      "userId": "demo-user-001",
+      "name": "Tote negro",
+      "imagePath": "demo-user-001/tote-negro.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/tote-negro.png"
+      },
+      "category": "bag",
+      "colors": [
+        "negro"
+      ],
+      "seasons": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "trabajo",
+        "diario"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-bag-003",
+      "userId": "demo-user-001",
+      "name": "Bolso rosa",
+      "imagePath": "demo-user-001/bolso-rosa.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/bolso-rosa.png"
+      },
+      "category": "bag",
+      "colors": [
+        "rosa"
+      ],
+      "seasons": [
+        "primavera",
+        "verano"
+      ],
+      "styleTags": [
+        "fiesta",
+        "complemento"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-accessory-001",
+      "userId": "demo-user-001",
+      "name": "Bufanda verde",
+      "imagePath": "demo-user-001/bufanda-verde.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/bufanda-verde.png"
+      },
+      "category": "accessory",
+      "colors": [
+        "verde"
+      ],
+      "seasons": [
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "abrigo",
+        "complemento"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-accessory-002",
+      "userId": "demo-user-001",
+      "name": "Cinturón negro",
+      "imagePath": "demo-user-001/cinturon-negro.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/cinturon-negro.png"
+      },
+      "category": "accessory",
+      "colors": [
+        "negro"
+      ],
+      "seasons": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "styleTags": [
+        "formal",
+        "complemento"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "demo-garment-accessory-003",
+      "userId": "demo-user-001",
+      "name": "Gorra azul",
+      "imagePath": "demo-user-001/gorra-azul.png",
+      "asset": {
+        "bucket": "garment-images",
+        "path": "demo-user-001/gorra-azul.png"
+      },
+      "category": "accessory",
+      "colors": [
+        "azul"
+      ],
+      "seasons": [
+        "primavera",
+        "verano"
+      ],
+      "styleTags": [
+        "casual",
+        "deporte"
+      ],
+      "tryonable": false,
+      "status": "ready",
+      "createdAt": "2026-12-09T12:00:00Z"
+    }
+  ]
+}
