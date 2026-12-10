@@ -55,7 +55,8 @@
     "test:kit": "node --experimental-strip-types --test tests/domain-b/kit.test.mjs",
     "test:ui": "node --experimental-strip-types --test tests/ui/*.test.mjs",
     "check:project": "node scripts/check-project.mjs",
-    "build:web": "expo export --platform web"
+    "build:web": "expo export --platform web",
+    "verify:supabase": "node --env-file-if-exists=.env.local scripts/verify-supabase.mjs"
   },
   "private": true
 }

@@ -89,3 +89,6 @@ Notes:
 npm run test:domain-a
 npm run test:domain-b
 ```
+
+For a live check against the real project (two test users, RLS/storage/RPCs), see
+[VERIFY.md](VERIFY.md) and run `npm run verify:supabase`.
