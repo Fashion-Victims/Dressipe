@@ -49,6 +49,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
+    "test:domain-a": "node --experimental-strip-types --test tests/domain-a/*.test.mjs",
     "test:domain-b": "node --experimental-strip-types --test tests/domain-b/*.test.mjs",
     "test:kit": "node --experimental-strip-types --test tests/domain-b/kit.test.mjs",
     "test:ui": "node --experimental-strip-types --test tests/ui/*.test.mjs",
