@@ -412,3 +412,96 @@ test('a tag update cannot target another user', async () => {
   );
   assert.equal(called, false);
 });
+
+const eventRow = (day) => ({
+  event_id: 'e' + day,
+  wear_events: {
+    id: 'e' + day,
+    outfit_id: 'o1',
+    occurred_at: '2026-12-0' + day + 'T09:00:00Z',
+    user_id: user,
+  },
+});
+
+test('usage counts immutable events and resolves the outfits that were worn', async () => {
+  const calls = [];
+  const port = wardrobe(async (url) => {
+    calls.push(url);
+    if (url.includes('/rest/v1/wear_event_items')) {
+      assert.match(url, /wear_events\.user_id=eq\.demo-user-001/);
+      return json([1, 2, 3, 4, 5].map(eventRow));
+    }
+    if (url.includes('/rest/v1/outfits')) {
+      return json([
+        {
+          id: 'o1',
+          user_id: user,
+          garment_ids: ['g-2', 'g-3'],
+          occasion: 'Casual',
+          explanation: 'x',
+        },
+      ]);
+    }
+    throw new Error('unexpected ' + url);
+  });
+  const usage = await port.getGarmentUsage('g-1');
+  assert.equal(usage.wornCount, 5);
+  assert.equal(usage.lastWornAt, '2026-12-05T09:00:00Z');
+  assert.equal(usage.outfits.length, 1);
+  assert.deepEqual(usage.outfits[0].garmentIds, ['g-2', 'g-3']);
+  assert.equal(calls.length, 2);
+
+  const outfits = await port.listOutfitsByGarment('g-1');
+  assert.deepEqual(
+    outfits.map((outfit) => outfit.id),
+    ['o1'],
+  );
+});
+
+test('an unworn garment skips the outfits request entirely', async () => {
+  const calls = [];
+  const port = wardrobe(async (url) => {
+    calls.push(url);
+    return json([]);
+  });
+  const usage = await port.getGarmentUsage('g-1');
+  assert.equal(usage.wornCount, 0);
+  assert.equal(usage.lastWornAt, undefined);
+  assert.deepEqual(usage.outfits, []);
+  assert.equal(calls.length, 1);
+});
+
+test('archiving keeps the row and flags it as archived', async () => {
+  let captured;
+  const port = wardrobe(async (url, init) => {
+    captured = { url, init };
+    return json([row({ archived: true })]);
+  });
+  const garment = await port.archiveGarment('g-1');
+  assert.equal(garment.archived, true);
+  assert.equal(captured.init.method, 'PATCH');
+  assert.deepEqual(JSON.parse(captured.init.body), { archived: true });
+});
+
+test('deleting removes the private image and then the garment row', async () => {
+  const calls = [];
+  const port = wardrobe(async (url, init) => {
+    calls.push({ url, method: init?.method });
+    if (url.includes('/rest/v1/garments?select=') && init?.method === 'GET') return json([row()]);
+    if (url.includes('/storage/v1/object/garment-images/')) {
+      assert.equal(init.method, 'DELETE');
+      assert.deepEqual(JSON.parse(init.body).prefixes, [user + '/tee.png']);
+      return json({});
+    }
+    if (url.includes('/rest/v1/garments?id=eq.')) {
+      assert.equal(init.method, 'DELETE');
+      return new Response(null, { status: 204 });
+    }
+    throw new Error('unexpected ' + url);
+  });
+  await port.deleteGarment('g-1');
+  const deletedStorage = calls.find((c) => c.url.includes('/storage/v1/object/'));
+  const deletedRow = calls.find((c) => c.url.includes('/rest/v1/garments?id=eq.'));
+  assert.ok(deletedStorage);
+  assert.ok(deletedRow);
+});
