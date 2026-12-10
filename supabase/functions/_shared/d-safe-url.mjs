@@ -1,4 +1,5 @@
 import { lookup } from 'node:dns/promises';
+import { Buffer } from 'node:buffer';
 import { request } from 'node:https';
 import ipaddr from 'ipaddr.js';
 

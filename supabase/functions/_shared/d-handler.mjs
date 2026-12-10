@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { Buffer } from 'node:buffer';
 import { DomainError, parseAsset, parseSaveLook, object, text } from '../../../src/contracts/lookbook/index.ts';
 import { matchByAttributes } from '../../../src/features/inspiration/matching.ts';
 import { imageType, importImage } from './d-safe-url.mjs';

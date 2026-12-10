@@ -1,12 +1,11 @@
 # Preview y coordinación de entrega
 
-## Preview publicada · 10 de diciembre
+## Preview verificada · 10 de diciembre
 
-- [Abrir inspiración](https://dressipe-fashion-victims--demo.expo.app/inspiration): demo actualizada desde el artefacto de CI del commit c3bd802, con dev f4cd67b incorporado. [Despliegue identificado](https://dressipe-fashion-victims--gv6z3oaosy.expo.app/inspiration). HTML de inspiración/lookbook, los tres bundles de entrada y dos imágenes comprobados por coincidencia exacta con CI sobre HTTPS.
-- [CI del recorrido y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438): cuatro pruebas web aprobadas en móvil/escritorio; capturas revisadas. [CI del stack Supabase](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113): 106 aserciones pgTAP aprobadas y lint del esquema sin errores. Este stack es desechable y no despliega el proyecto alojado de Fabiana.
-- [Compilación Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9): finalizada con el perfil preview desde a2402f6. [Descargar APK](https://expo.dev/artifacts/eas/9zJGnCy76afc8QMwrOsGXe6Scqo0YnT45K_GR5Vk6kU.apk). La cuenta personal es fabileoruf, no la cuenta de empresa.
-- El APK se instala en el emulador de CI; el recorrido de galería/compartir todavía está en validación en la PR #117. La web y el APK son demos con fixtures, sin proveedor IA ni conexión al Supabase real.
-- Expo indica caducidad de esta build el 24 de diciembre. El APK está conservado localmente; generar una release definitiva para el evento.
+- [Preview web HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration): fixtures, sin proveedor IA ni conexión al proyecto Supabase alojado. Versión publicada b377284; despliegue 2q1tcohv3s. La validación CI posterior tiene ocho recorridos aprobados.
+- [APK actual de CI y prueba instalada](https://github.com/Fashion-Victims/Dressipe/actions/runs/48570342525): artefactos `domain-d-current-android-apk` y `domain-d-android-evidence`, con APK ARM64/x86_64, SHA-256, commit, JUnit y capturas. Dos recorridos Android 35 aprobados; PNG exportado confirmado en MediaStore. Retención 60 días.
+- El APK CI usa una clave de preview desechable. Para instalarlo sobre una app con firma Expo puede ser necesario desinstalar la preview anterior; se perderían sus datos locales de fixture. La distribución con la firma del equipo sigue en Expo.
+- [Nueva build Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6f37a2d5-fcb6-43b3-ae8a-403a9fb799a7): solicitada desde b377284 con las correcciones de compartir, objetivos táctiles y revisión Stitch; en cola al registrar esta revisión. Su estado se consulta en Expo. El primer APK 6d21df33/a2402f6 es histórico y tiene el fallo de exportación; no usarlo como preview corregida. `scripts/release/android-preview.json` conserva el manifiesto histórico, no es la entrada del workflow actual.
 
 ## Web
 
@@ -27,9 +26,9 @@ La cuenta y el projectId están configurados y EAS creó la firma de Android. No
 
 ## Supabase
 
-Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. La creación no implica que las migraciones, funciones ni el proveedor IA estén desplegados. El acceso autenticado del agente sigue pendiente; no enviar contraseñas o claves por chat.
+Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. Acceso personal verificado. Las 11 migraciones de dev y las funciones `domain-d`/`analyze-pin` están desplegadas y se ha probado el adaptador D contra el proyecto real. El proveedor IA sigue sin configurar; véase [VALIDATION.md](VALIDATION.md).
 
-Una propietaria/administradora crea Dressipe en Fashion Victims. C prepara el proyecto común. Revisar la migración D junto a las migraciones existentes antes de aplicar cambios. Con el CLI autenticado: supabase link --project-ref REF; supabase db push; supabase functions deploy domain-d.
+Para cambios futuros, inspeccionar las migraciones remotas y el dry-run antes de aplicar solo cambios revisados. Los dos entrypoints D incluyen su `deno.json`, que el CLI descubre al desplegar; no dependen de un mapa de importación pasado manualmente.
 
 Configurar los secrets desde el panel o un archivo local ignorado; nunca subirlos al repositorio. Activar modo live tras inyectar los adaptadores de sesión/armario/outfit y confirmar que las rutas de imágenes privadas son correctas. Comprobar la función en el runtime Edge real: el test Node no certifica por sí solo compatibilidad del transporte TLS/DNS.
 
@@ -44,7 +43,7 @@ La validación --final exige medios reales y aprobados. Nunca renombrar un fixtu
 | Comprobación | Evidencia necesaria | Estado |
 | --- | --- | --- |
 | Cuenta → armario → outfit, objetivo 16 dic | Sesión real A, garments B y saveOutfit C | Pendiente de adaptadores reales |
-| Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | Pendiente de integración |
+| Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | Backend D verificado; cruce real C/A pendiente |
 | Borrado de cuenta | Auth + todas las tablas/buckets, dos usuarias | Pendiente de integración A |
 | APK/web y medios definitivos | Instalación, HTTPS, vídeo C, README B | Pendiente de entrega conjunta |
 
@@ -52,6 +51,17 @@ Meta interna: 30-12-2026 20:00 Europe/Madrid. Confirmar la diferencia entre hora
 
 ## Smoke del APK instalado
 
-La PR #117 añade el workflow Domain D Android preview con Android 35, Maestro 2.13.0 y un APK EAS cuyo hash se verifica antes de instalar. `scripts/release/android-preview.json` identifica la build ensayada; actualizarlo al generar una nueva preview. La prueba no crea otra build ni consume créditos IA. El enlace de Expo puede caducar; se conserva una copia fuera de Git y debe renovarse antes de la entrega.
+El workflow Domain D Android preview compila la revisión actual y genera un APK con dos arquitecturas. Después verifica su SHA-256, lo instala en Android 35 y ejecuta Maestro 2.13.0. No necesita credenciales Expo ni IA. El artefacto identifica exactamente el commit de integración compilado y su firma desechable.
 
-El recorrido equivale al smoke web: inspiración → cambiar prenda → guardar → reiniciar → lookbook → compartir → descargar. `tests/domain-d/native/run.sh` conserva el informe JUnit, capturas, jerarquía y logcat incluso cuando falla. Para reproducir con un emulador y APK ya instalados: `maestro test tests/domain-d/native/smoke.yaml`. No prueba un dispositivo físico ni iOS.
+El recorrido equivale al web: inspiración → cambiar prenda → guardar → reiniciar → lookbook → compartir → descargar; otro caso abre la galería y selecciona una captura original. `tests/domain-d/native/run.sh` conserva informe, capturas, jerarquía, logcat y MediaStore. La comprobación de objetivos táctiles lee límites reales de la jerarquía Android; no se limita a mirar estilos declarados.
+
+Para reproducir con Java/Maestro y el APK instalado en un emulador:
+
+```sh
+mkdir -p tests/domain-d/native/media android-evidence
+cp assets/domain-d/inspiration.png tests/domain-d/native/media/inspiration.png
+maestro test --test-output-dir android-evidence/flows tests/domain-d/native
+python3 tests/domain-d/native/check-targets.py
+```
+
+No equivale a probar un dispositivo físico ni iOS. Los fixtures están identificados y no consumen créditos IA. El artefacto final del evento se valida en #83.

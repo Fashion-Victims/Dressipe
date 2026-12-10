@@ -52,3 +52,6 @@ Thumbs.db
 # Generated browser evidence (published by CI artifacts)
 test-results/
 playwright-report/
+android-build/
+android-evidence/
+tests/domain-d/native/media/

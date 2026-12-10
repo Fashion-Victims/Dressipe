@@ -99,3 +99,11 @@ test('producer-consumer port serializes the public contract and handles expired 
   const expired=createRemoteDomainD({url:'https://example.supabase.co',publishableKey:'public',session:{userId:'alice',accessToken:'expired'},fetcher:async()=>new Response(JSON.stringify({ok:false,error:{code:'AUTH_REQUIRED',message:'Sesión caducada',retryable:false}}),{status:401})});
   assert.equal((await result(()=>expired.listLooks())).error.code,'AUTH_REQUIRED');
 });
+test('gateway JWT rejection remains AUTH_REQUIRED without an Edge error envelope', async () => {
+  for (const body of [JSON.stringify({ code: 401, message: 'Invalid JWT' }), 'Unauthorized']) {
+    const api = createRemoteDomainD({ url: 'https://example.supabase.co', publishableKey: 'public', session: { userId: 'alice', accessToken: 'invalid' }, fetcher: async () => new Response(body, { status: 401 }) });
+    const response = await publishLookbookPort(api).listLooks();
+    assert.equal(response.error.code, 'AUTH_REQUIRED');
+    assert.equal(response.error.retryable, false);
+  }
+});

@@ -435,7 +435,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QTA",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T16:44:01Z",
+        "updatedAt": "2026-12-10T14:58:54Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -444,8 +444,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -457,10 +457,10 @@
           "number": 65,
           "title": "US-15 Pantalla 15 · Lookbook",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/65",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:55Z",
-          "updatedAt": "2026-12-09T15:38:52Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:58:52Z",
+          "closedAt": "2026-12-10T14:58:52Z",
           "parent": null,
           "subIssues": {
             "totalCount": 4,
@@ -484,7 +484,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvp_Lg",
                 "title": "US-15.3 Compartir nativo y web con descarga alternativa",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/68",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 69,
@@ -635,7 +635,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QVQ",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:58:52Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -644,8 +644,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -670,10 +670,10 @@
           "number": 68,
           "title": "US-15.3 Compartir nativo y web con descarga alternativa",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/68",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:59Z",
-          "updatedAt": "2026-12-09T16:43:47Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:58:48Z",
+          "closedAt": "2026-12-10T14:58:48Z",
           "parent": {
             "number": 65,
             "id": "I_kwDOWMzzXc8AAAABmvp6iw",
@@ -1986,7 +1986,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvoRvQ",
                 "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/5",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 6,
@@ -2218,7 +2218,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iP0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-10T13:47:26Z",
+        "updatedAt": "2026-12-10T14:59:04Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2227,8 +2227,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -2253,10 +2253,10 @@
           "number": 5,
           "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/5",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:15:27Z",
-          "updatedAt": "2026-12-10T13:47:24Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:58:44Z",
+          "closedAt": "2026-12-10T14:58:44Z",
           "parent": {
             "number": 1,
             "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
@@ -2752,6 +2752,133 @@
         }
       },
       {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iTs",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:52Z",
+        "updatedAt": "2026-12-10T14:28:07Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvoluQ",
+          "number": 16,
+          "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/16",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:44Z",
+          "updatedAt": "2026-12-09T15:36:47Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "number": 17,
+                "id": "I_kwDOWMzzXc8AAAABmvontQ",
+                "title": "US-03.1 UI de captura/galería con guía de pose y consentimiento 18+",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/17",
+                "state": "OPEN"
+              },
+              {
+                "number": 18,
+                "id": "I_kwDOWMzzXc8AAAABmvopgA",
+                "title": "US-03.2 Compresión ≤4 MB y subida a bucket privado; ruta guardada en profiles",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/18",
+                "state": "OPEN"
+              },
+              {
+                "number": 19,
+                "id": "I_kwDOWMzzXc8AAAABmvorGQ",
+                "title": "US-03.3 Estados vacío/error, reintentar y borrar foto",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/19",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
+        "id": "PVTI_lADOFd8st84BvNcUzhP3iSc",
+        "isArchived": false,
+        "createdAt": "2026-12-09T13:29:52Z",
+        "updatedAt": "2026-12-10T14:42:59Z",
+        "fieldValues": {
+          "nodes": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
+              "field": {
+                "name": "Status"
+              }
+            }
+          ]
+        },
+        "content": {
+          "id": "I_kwDOWMzzXc8AAAABmvof_w",
+          "number": 13,
+          "title": "US-02 Pantalla 2 · Tu estilo y ciudad",
+          "url": "https://github.com/Fashion-Victims/Dressipe/issues/13",
+          "state": "OPEN",
+          "createdAt": "2026-12-09T12:15:39Z",
+          "updatedAt": "2026-12-09T15:36:41Z",
+          "closedAt": null,
+          "parent": null,
+          "subIssues": {
+            "totalCount": 2,
+            "nodes": [
+              {
+                "number": 14,
+                "id": "I_kwDOWMzzXc8AAAABmvoh2A",
+                "title": "US-02.1 UI de chips de estilo y buscador de ciudad",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/14",
+                "state": "OPEN"
+              },
+              {
+                "number": 15,
+                "id": "I_kwDOWMzzXc8AAAABmvojvQ",
+                "title": "US-02.2 Guardar style_tags y ciudad (lat/lon) en profiles",
+                "url": "https://github.com/Fashion-Victims/Dressipe/issues/15",
+                "state": "OPEN"
+              }
+            ]
+          },
+          "blockedBy": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
+        }
+      },
+      {
         "id": "PVTI_lADOFd8st84BvNcUzhP3iSE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:51Z",
@@ -2804,66 +2931,6 @@
           "subIssues": {
             "totalCount": 0,
             "nodes": []
-          },
-          "blockedBy": {
-            "totalCount": 0,
-            "nodes": []
-          },
-          "comments": {
-            "totalCount": 0,
-            "nodes": []
-          }
-        }
-      },
-      {
-        "id": "PVTI_lADOFd8st84BvNcUzhP3iSc",
-        "isArchived": false,
-        "createdAt": "2026-12-09T13:29:52Z",
-        "updatedAt": "2026-12-09T15:36:42Z",
-        "fieldValues": {
-          "nodes": [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {
-              "name": "Todo",
-              "optionId": "f75ad846",
-              "field": {
-                "name": "Status"
-              }
-            }
-          ]
-        },
-        "content": {
-          "id": "I_kwDOWMzzXc8AAAABmvof_w",
-          "number": 13,
-          "title": "US-02 Pantalla 2 · Tu estilo y ciudad",
-          "url": "https://github.com/Fashion-Victims/Dressipe/issues/13",
-          "state": "OPEN",
-          "createdAt": "2026-12-09T12:15:39Z",
-          "updatedAt": "2026-12-09T15:36:41Z",
-          "closedAt": null,
-          "parent": null,
-          "subIssues": {
-            "totalCount": 2,
-            "nodes": [
-              {
-                "number": 14,
-                "id": "I_kwDOWMzzXc8AAAABmvoh2A",
-                "title": "US-02.1 UI de chips de estilo y buscador de ciudad",
-                "url": "https://github.com/Fashion-Victims/Dressipe/issues/14",
-                "state": "OPEN"
-              },
-              {
-                "number": 15,
-                "id": "I_kwDOWMzzXc8AAAABmvojvQ",
-                "title": "US-02.2 Guardar style_tags y ciudad (lat/lon) en profiles",
-                "url": "https://github.com/Fashion-Victims/Dressipe/issues/15",
-                "state": "OPEN"
-              }
-            ]
           },
           "blockedBy": {
             "totalCount": 0,
@@ -2990,73 +3057,6 @@
           "subIssues": {
             "totalCount": 0,
             "nodes": []
-          },
-          "blockedBy": {
-            "totalCount": 0,
-            "nodes": []
-          },
-          "comments": {
-            "totalCount": 0,
-            "nodes": []
-          }
-        }
-      },
-      {
-        "id": "PVTI_lADOFd8st84BvNcUzhP3iTs",
-        "isArchived": false,
-        "createdAt": "2026-12-09T13:29:52Z",
-        "updatedAt": "2026-12-09T15:36:49Z",
-        "fieldValues": {
-          "nodes": [
-            {},
-            {},
-            {},
-            {},
-            {},
-            {
-              "name": "Todo",
-              "optionId": "f75ad846",
-              "field": {
-                "name": "Status"
-              }
-            }
-          ]
-        },
-        "content": {
-          "id": "I_kwDOWMzzXc8AAAABmvoluQ",
-          "number": 16,
-          "title": "US-03 Pantalla 3 · Foto de cuerpo y consentimiento",
-          "url": "https://github.com/Fashion-Victims/Dressipe/issues/16",
-          "state": "OPEN",
-          "createdAt": "2026-12-09T12:15:44Z",
-          "updatedAt": "2026-12-09T15:36:47Z",
-          "closedAt": null,
-          "parent": null,
-          "subIssues": {
-            "totalCount": 3,
-            "nodes": [
-              {
-                "number": 17,
-                "id": "I_kwDOWMzzXc8AAAABmvontQ",
-                "title": "US-03.1 UI de captura/galería con guía de pose y consentimiento 18+",
-                "url": "https://github.com/Fashion-Victims/Dressipe/issues/17",
-                "state": "OPEN"
-              },
-              {
-                "number": 18,
-                "id": "I_kwDOWMzzXc8AAAABmvopgA",
-                "title": "US-03.2 Compresión ≤4 MB y subida a bucket privado; ruta guardada en profiles",
-                "url": "https://github.com/Fashion-Victims/Dressipe/issues/18",
-                "state": "OPEN"
-              },
-              {
-                "number": 19,
-                "id": "I_kwDOWMzzXc8AAAABmvorGQ",
-                "title": "US-03.3 Estados vacío/error, reintentar y borrar foto",
-                "url": "https://github.com/Fashion-Victims/Dressipe/issues/19",
-                "state": "OPEN"
-              }
-            ]
           },
           "blockedBy": {
             "totalCount": 0,
@@ -5547,7 +5547,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jQU",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:42Z",
-        "updatedAt": "2026-12-09T16:44:01Z",
+        "updatedAt": "2026-12-10T14:39:47Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5556,8 +5556,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -5569,10 +5569,10 @@
           "number": 57,
           "title": "US-13 Pantalla 13 · Inspiración",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/57",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:44Z",
-          "updatedAt": "2026-12-09T15:38:28Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:39:45Z",
+          "closedAt": "2026-12-10T14:39:45Z",
           "parent": null,
           "subIssues": {
             "totalCount": 3,
@@ -5582,7 +5582,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvpuvA",
                 "title": "US-13.1 UI pegar link / subir captura",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/58",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 59,
@@ -5614,7 +5614,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3jQg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:42Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:39:45Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5623,8 +5623,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -5649,10 +5649,10 @@
           "number": 58,
           "title": "US-13.1 UI pegar link / subir captura",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/58",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:45Z",
-          "updatedAt": "2026-12-09T16:43:56Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:39:42Z",
+          "closedAt": "2026-12-10T14:39:42Z",
           "parent": {
             "number": 57,
             "id": "I_kwDOWMzzXc8AAAABmvptCA",
