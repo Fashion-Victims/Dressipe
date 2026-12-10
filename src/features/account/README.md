@@ -56,3 +56,45 @@ npm run lint
 npm run typecheck
 npm run build:web
 ```
+
+## Kit de contrato v1.1 (US-00.8, #84)
+
+Puertos públicos, fixtures, dobles y pruebas aisladas de perfil, consentimiento, foto de cuerpo y
+try-on. Es aditivo: no cambia `AccountPort` ni el flujo de auth anterior.
+
+| Archivo                                  | Rol                                                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/contracts/account/result.ts`        | `Result<T>`, `Failure`, `DomainError`, `result`/`unwrap`                                 |
+| `src/contracts/account/profile.ts`       | Validación de `ProfileRef`, `CityRef`, consentimiento 18+, foto y `AssetRef`             |
+| `src/contracts/account/ports.ts`         | `ProfilePort`, publish/consume de `AccountPort` y `ProfilePort`, `GeocodingPort` (C)     |
+| `src/contracts/tryon/*`                  | `TryonRequest`, `TryonRef`, `TryonPort` y puertos de B/C/D                               |
+| `src/features/account/fixtures.ts`       | `demo-user-001`, perfiles completo/vacío, ciudades y estados de carga/vacío/error/éxito  |
+| `src/features/account/mock.ts`           | `ProfilePort` en memoria (escenarios `success`, `empty`, `error`)                        |
+| `src/features/account/profileApi.ts`     | Adaptador real: `profiles`, bucket `body-photos`, función `delete-account`               |
+| `src/features/account/profileRuntime.ts` | Cambio fixture/live sin tocar las pantallas                                              |
+| `src/features/account/http.ts`           | Cliente HTTP de Supabase y mapeo de errores                                              |
+| `src/features/account/doubles.ts`        | Doble de `searchCities` de C                                                             |
+| `src/features/tryon/*`                   | Fixtures, dobles de B/C/D, proveedor falso, adaptador real (`Idempotency-Key`) y runtime |
+| `assets/account`, `assets/tryon`         | Siluetas sintéticas (sin personas reales)                                                |
+
+La sesión llega desde `AccountPort.getSession()`:
+
+```ts
+// Expo only inlines EXPO_PUBLIC_* read one by one, so build the env object explicitly.
+const env = {
+  EXPO_PUBLIC_ACCOUNT_MODE: process.env.EXPO_PUBLIC_ACCOUNT_MODE,
+  EXPO_PUBLIC_TRYON_MODE: process.env.EXPO_PUBLIC_TRYON_MODE,
+  EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
+  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+};
+const { account } = getAccountRuntime();
+const { profile } = createProfileRuntime(env, () => account.getSession());
+const { tryon } = createTryonRuntime(env, profile, () => account.getSession());
+```
+
+Reglas: `updateProfile` solo acepta `styleTags`, `city` y `consent`; la foto exige consentimiento
+18+ (`CONSENT_VERSION`), JPG/PNG/WebP de hasta 4 MB, ruta `body-photos/<userId>/…` y se deshace si
+falla el perfil. `/tryon/[id]` recibe un `outfitId`; un reintento conserva su `Idempotency-Key`.
+Tras `deleteAccount` la pantalla llama a `account.signOut()`.
+
+Estas pruebas no demuestran RLS, Auth real ni una llamada real a Clothsy (#90, #83).

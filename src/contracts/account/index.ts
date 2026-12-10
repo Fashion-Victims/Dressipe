@@ -18,6 +18,8 @@ export type ProfileRef = {
   city: CityRef | null;
   bodyPhotoPath: string | null;
   consent: ConsentRef | null;
+  /** v1.1 additive field (US-00.8); bodyPhotoPath stays for v1 consumers. */
+  bodyPhotoAsset?: { bucket: string; path: string } | null;
 };
 
 export type Session = {
@@ -93,3 +95,7 @@ export interface AccountPort {
   getSession(): Promise<Session | null>;
   getProfile(): Promise<ProfileRef | null>;
 }
+
+// ---------- US-00.8 kit: additive v1.1 contract (profile, consent, body photo, Result<T>) ----------
+export * from './result.ts';
+export * from './profile.ts';
