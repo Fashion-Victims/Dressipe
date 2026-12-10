@@ -33,6 +33,22 @@ npm run check:project    # project snapshot consistency
 npm run build:web        # static web export smoke test
 ```
 
+## Local Supabase backend
+
+Docker is required for the shared local stack. It applies every domain migration plus a
+read-only demo seed, and includes pgTAP isolation tests for two users and storage. See
+[`supabase/README.md`](supabase/README.md).
+
+```bash
+npm run db:start     # local API, Studio and Mailpit
+npm run db:reset     # migrations + read-only demo seed
+npm run test:rls     # pgTAP isolation tests
+npm run db:lint      # schema/PLpgSQL errors
+```
+
+The app still uses fixtures by default; no shared credentials or AI credits are needed.
+The demo account is local only (`demo@dressipe.local` / `dressipe-demo`) and read-only.
+
 ## Demo mode (default)
 
 With no environment variables, the app uses local fixtures: a demo user (`demo-user-001`), sample

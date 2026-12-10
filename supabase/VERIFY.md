@@ -4,6 +4,10 @@
 **read-only by default**; writes need an explicit opt-in and it cleans up the rows/objects it creates.
 
 > Use a test project or disposable accounts. Do not run write checks against production data.
+>
+> For a local, reproducible alternative without shared credentials, run `npm run test:rls`.
+> It applies the migrations and seed to the local stack and runs the two-user RLS/storage
+> pgTAP suite.
 
 ## 1. Prepare two test users
 

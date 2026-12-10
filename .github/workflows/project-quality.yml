@@ -28,8 +28,27 @@ jobs:
           node-version: 24
       - name: Test contract regressions
         run: node --test tests/contracts/*.test.mjs
+      - name: Validate Supabase migrations
+        run: npm run check:migrations
       - name: Validate planning snapshot and links
         run: node scripts/check-project.mjs
+  database:
+    name: Supabase RLS and demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase
+        run: npm run db:start
+      - name: Reset database and run pgTAP isolation tests
+        run: npm run test:rls
+      - name: Lint database schema
+        run: npm run db:lint
   web-build:
     name: Web export
     runs-on: ubuntu-latest
