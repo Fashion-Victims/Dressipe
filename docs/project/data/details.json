@@ -1101,7 +1101,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmzp1jA",
                 "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/93",
-                "state": "OPEN"
+                "state": "CLOSED"
               }
             ]
           },
@@ -1669,7 +1669,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2Qa4",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-10T13:25:48Z",
+        "updatedAt": "2026-12-10T16:25:34Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1706,7 +1706,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/83",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:17:23Z",
-          "updatedAt": "2026-12-10T13:25:46Z",
+          "updatedAt": "2026-12-10T16:25:32Z",
           "closedAt": null,
           "parent": {
             "number": 79,
@@ -6120,7 +6120,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP6K2Q",
         "isArchived": false,
         "createdAt": "2026-12-09T15:39:57Z",
-        "updatedAt": "2026-12-10T13:25:50Z",
+        "updatedAt": "2026-12-10T16:24:57Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -6129,8 +6129,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -6155,10 +6155,10 @@
           "number": 93,
           "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/93",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T15:35:35Z",
-          "updatedAt": "2026-12-10T13:25:48Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T16:24:54Z",
+          "closedAt": "2026-12-10T16:24:54Z",
           "parent": {
             "number": 74,
             "id": "I_kwDOWMzzXc8AAAABmvqLCg",
