@@ -15,23 +15,9 @@ import { CATEGORY_LABELS } from '../../contracts/wardrobe/index.ts';
 import type { Category, GarmentRef } from '../../contracts/wardrobe/index.ts';
 import { localDemoImage } from './demoAssets.ts';
 import { getWardrobeRuntime } from './runtime.ts';
+import { colors } from './theme.ts';
 
-export const colors = {
-  primary: '#96CDD0',
-  onPrimary: '#1E2A2B',
-  ink: '#1E2A2B',
-  muted: '#546162',
-  surface: '#F6F7F5',
-  card: '#FFFFFF',
-  tint: '#EBF5F5',
-  outline: '#BCC9CA',
-  outlineVariant: '#E2E8E8',
-  error: '#AE2B33',
-  summerSun: '#EDE35B',
-  jasmineGreen: '#8FC658',
-  fruitDove: '#C06378',
-  bajaBlue: '#626EA9',
-};
+export { colors } from './theme.ts';
 
 const SWATCHES: Record<string, string> = {
   blanco: '#FFFFFF',
@@ -567,7 +553,7 @@ export function LoadingState() {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+    <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
       <Text
         style={{ color: colors.error, fontSize: 15, lineHeight: 22 }}
         accessibilityLiveRegion="polite"

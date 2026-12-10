@@ -165,7 +165,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
           )}
 
           {detail.status === 'error' && (
-            <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+            <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
               <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 15 }}>
                 {detail.error.message}
               </Text>
@@ -223,8 +223,8 @@ export function GarmentDetailScreen({ id }: { id: string }) {
               </View>
 
               {detail.garment.archived && (
-                <View style={[styles.card, { backgroundColor: '#FBF3E6' }]}>
-                  <Text style={{ color: '#7a5410', fontSize: 14, lineHeight: 21 }}>
+                <View style={[styles.card, { backgroundColor: colors.warningBg }]}>
+                  <Text style={{ color: colors.warning, fontSize: 14, lineHeight: 21 }}>
                     Esta prenda está archivada: conserva su historial pero no aparecerá en nuevas
                     propuestas.
                   </Text>
@@ -232,7 +232,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
               )}
 
               {detail.action.error && (
-                <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+                <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
                   <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 15 }}>
                     {detail.action.error}
                   </Text>

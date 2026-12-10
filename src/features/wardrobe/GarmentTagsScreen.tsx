@@ -134,8 +134,10 @@ export function GarmentTagsScreen({ id }: { id: string }) {
             )}
 
             {tag.notice && (
-              <View style={[styles.card, { backgroundColor: '#FBF3E6' }]}>
-                <Text style={{ color: '#7a5410', fontSize: 14, lineHeight: 21 }}>{tag.notice}</Text>
+              <View style={[styles.card, { backgroundColor: colors.warningBg }]}>
+                <Text style={{ color: colors.warning, fontSize: 14, lineHeight: 21 }}>
+                  {tag.notice}
+                </Text>
                 <Text style={styles.small}>
                   Puedes rellenar las etiquetas a mano o volver a intentar el análisis.
                 </Text>
@@ -237,14 +239,14 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                 </View>
 
                 {tag.status === 'error' && tag.error && (
-                  <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+                  <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
                     <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 15 }}>
                       {tag.error.message}
                     </Text>
                   </View>
                 )}
                 {tag.validation && (
-                  <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+                  <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
                     <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 15 }}>
                       {tag.validation}
                     </Text>

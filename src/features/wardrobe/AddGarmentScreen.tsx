@@ -258,7 +258,7 @@ export function AddGarmentScreen() {
                 <Preview uri={flow.previewUri} />
               </View>
             )}
-            <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+            <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
               <Text
                 accessibilityRole="alert"
                 accessibilityLiveRegion="polite"
