@@ -32,7 +32,8 @@ jobs:
       - run: node scripts/check-edge.mjs
   preview:
     name: Domain D web flow and media
-    runs-on: ubuntu-latest
+    # Keep Playwright's font dependencies stable across runner image rollouts.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
