@@ -1,0 +1,28 @@
+appId: com.fashionvictims.dressipe
+name: Domain D Android capture picker and honest demo fallback
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Entrar con cuenta demo
+    timeout: 60000
+- tapOn: Entrar con cuenta demo
+- openLink: dressipe://inspiration
+- assertVisible: Un look que te gusta. Un armario que ya tienes.
+- addMedia:
+    - ../../../assets/domain-d/inspiration.png
+- scrollUntilVisible:
+    element: Subir una captura
+- tapOn: Subir una captura
+- takeScreenshot: android-evidence/06-photo-picker
+- tapOn:
+    id: '.*:id/icon_thumbnail'
+    index: 0
+- scrollUntilVisible:
+    element: Cambiar captura seleccionada
+- assertVisible: Cambiar captura seleccionada
+- tapOn: Crear mi versión
+- scrollUntilVisible:
+    element: La demo usa una inspiración de ejemplo.*
+- assertVisible: La demo usa una inspiración de ejemplo.*
+- takeScreenshot: android-evidence/07-capture-fallback

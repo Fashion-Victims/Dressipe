@@ -28,6 +28,7 @@ name: Domain D installed preview - fixture journey
     direction: UP
 - tapOn: Guardar mi versión
 - tapOn: Nombre del look
+- eraseText
 - inputText: Sabado Android
 - hideKeyboard
 - tapOn: Guardar en mi lookbook
