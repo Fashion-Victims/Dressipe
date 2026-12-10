@@ -47,3 +47,29 @@ test('empty lookbook, malformed deep link and unavailable analysis have useful s
   await page.getByRole('button',{name:'Crear mi versión'}).click();
   await expect(page.getByRole('alert')).toContainText('La demo usa una inspiración de ejemplo');
 });
+
+test('capture fallback accepts an original image without pretending that demo analysis is live', async ({ page }) => {
+  await page.goto('/inspiration');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Subir una captura', exact: true }).click();
+  await (await chooser).setFiles('assets/domain-d/inspiration.png');
+  await expect(page.getByText('Captura seleccionada: inspiration.png', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Crear mi versión', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('El análisis de tus imágenes no está disponible en esta demo');
+  await expect(page).toHaveURL(/\/inspiration$/);
+});
+
+test('Try first persists the OutfitDraft and navigates with its returned outfit id', async ({ page }) => {
+  await page.goto('/inspiration');
+  await page.getByRole('button', { name: 'Explorar el ejemplo', exact: true }).click();
+  await page.getByRole('button', { name: 'Probar el outfit', exact: true }).click();
+  await expect(page).toHaveURL(/\/tryon\/[a-f0-9-]{36}$/);
+  const id = new URL(page.url()).pathname.split('/').pop();
+  const saved = await page.evaluate((outfitId) => {
+    const key = Object.keys(localStorage).find((key) => key.endsWith('dressipe:domain-d:demo-outfit:' + outfitId));
+    return key ? JSON.parse(localStorage.getItem(key)) : null;
+  }, id);
+  expect(saved).toMatchObject({ id });
+  expect(saved.garmentIds).toHaveLength(3);
+  expect(new Set(saved.garmentIds).size).toBe(3);
+});

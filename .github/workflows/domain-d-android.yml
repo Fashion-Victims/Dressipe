@@ -51,8 +51,7 @@ jobs:
           profile: pixel_5
           disable-animations: true
           script: |
-            adb install /tmp/dressipe-preview.apk
-            maestro test --format junit --output android-evidence/results.xml --debug-output android-evidence/debug tests/domain-d/native/smoke.yaml
+            bash tests/domain-d/native/run.sh
       - name: Retain installed-preview evidence
         if: always()
         uses: actions/upload-artifact@v6
