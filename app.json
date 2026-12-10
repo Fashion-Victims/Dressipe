@@ -32,6 +32,13 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Dressipe usa tus fotos para añadir prendas a tu armario.",
+          "cameraPermission": "Dressipe usa la cámara para fotografiar prendas de tu armario."
+        }
       ]
     ],
     "experiments": {

@@ -193,6 +193,118 @@ export function isGarmentVisible(garment: GarmentRef): boolean {
   return garment.status === 'ready' && garment.archived !== true;
 }
 
+export const MAX_GARMENT_IMAGE_BYTES = 4 * 1024 * 1024;
+export const ALLOWED_IMAGE_MIME_TYPES = [
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/heic',
+  'image/heif',
+] as const;
+
+export type GarmentImageInput = {
+  uri: string;
+  width?: number;
+  height?: number;
+  mimeType?: string;
+  fileName?: string;
+  fileSize?: number;
+};
+
+export type PreparedGarmentImage = {
+  uri: string;
+  mimeType: 'image/jpeg';
+  size: number;
+  width: number;
+  height: number;
+};
+
+export type CreateGarmentInput = {
+  id: string;
+  userId: string;
+  asset: AssetRef;
+  category: Category;
+  status: 'pending';
+  name?: string;
+  colors?: string[];
+  seasons?: string[];
+  styleTags?: string[];
+  tryonable?: boolean;
+};
+
+export function assertImageAsset(input: GarmentImageInput): void {
+  if (typeof input.uri !== 'string' || input.uri.trim() === '') {
+    throw new DomainError('INVALID_IMAGE', 'No hemos podido leer la imagen. Prueba con otra.');
+  }
+  if (
+    input.width !== undefined &&
+    input.height !== undefined &&
+    (!Number.isFinite(input.width) ||
+      !Number.isFinite(input.height) ||
+      input.width <= 0 ||
+      input.height <= 0)
+  ) {
+    throw new DomainError('INVALID_IMAGE', 'Las dimensiones de la imagen no son válidas.');
+  }
+  if (input.mimeType !== undefined && input.mimeType !== null && input.mimeType !== '') {
+    if (
+      !ALLOWED_IMAGE_MIME_TYPES.includes(
+        input.mimeType.toLowerCase() as (typeof ALLOWED_IMAGE_MIME_TYPES)[number],
+      )
+    ) {
+      throw new DomainError('INVALID_IMAGE', 'El archivo debe ser una imagen JPG, PNG o WebP.');
+    }
+  }
+  if (input.fileSize !== undefined && input.fileSize > MAX_GARMENT_IMAGE_BYTES * 6) {
+    throw new DomainError(
+      'IMAGE_TOO_LARGE',
+      'La imagen original es demasiado grande. Prueba con otra.',
+    );
+  }
+}
+
+export function assertImageWithinLimit(size: number): void {
+  if (!Number.isFinite(size) || size <= 0) {
+    throw new DomainError('INVALID_IMAGE', 'No hemos podido leer la imagen. Prueba con otra.');
+  }
+  if (size > MAX_GARMENT_IMAGE_BYTES) {
+    throw new DomainError(
+      'IMAGE_TOO_LARGE',
+      'La imagen supera los 4 MB. Prueba con otra o recórtala.',
+    );
+  }
+}
+
+export function parseCreateGarment(value: unknown, expectedUserId?: string): CreateGarmentInput {
+  const raw = object(value);
+  const userId = text(raw.userId, 'userId', 100);
+  if (expectedUserId !== undefined && userId !== expectedUserId) {
+    throw new DomainError('FORBIDDEN_ASSET', 'Esta prenda no pertenece a tu armario.');
+  }
+  const category = text(raw.category, 'categoría', 40);
+  if (!CATEGORIES.includes(category as Category)) {
+    throw new DomainError('INVALID_DATA', 'La categoría de la prenda no es válida.');
+  }
+  const status = raw.status ?? 'pending';
+  if (status !== 'pending') {
+    throw new DomainError('INVALID_DATA', 'Una prenda nueva debe empezar en estado pendiente.');
+  }
+  const input: CreateGarmentInput = {
+    id: text(raw.id, 'id', 100),
+    userId,
+    asset: parseAsset(raw.asset, userId),
+    category: category as Category,
+    status: 'pending',
+    colors: stringList(raw.colors ?? [], 'colores'),
+    seasons: stringList(raw.seasons ?? [], 'temporadas'),
+    styleTags: stringList(raw.styleTags ?? [], 'etiquetas'),
+    tryonable: raw.tryonable === true,
+  };
+  if (raw.name !== undefined) input.name = text(raw.name, 'nombre', 80);
+  return input;
+}
+
 export function errorMessage(error: unknown): string {
   return error instanceof DomainError
     ? error.message

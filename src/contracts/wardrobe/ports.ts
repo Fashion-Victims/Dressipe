@@ -1,11 +1,25 @@
 import { DomainError, result } from './index.ts';
-import type { AssetRef, GarmentFilter, GarmentRef, Result } from './index.ts';
+import type { AssetRef, CreateGarmentInput, GarmentFilter, GarmentRef, Result } from './index.ts';
+
+export type UploadGarmentImageInput = {
+  id: string;
+  uri: string;
+  mimeType: string;
+  size: number;
+};
 
 export interface WardrobeReadPort {
   listGarments(filter?: GarmentFilter): Promise<GarmentRef[]>;
   getGarment(id: string): Promise<GarmentRef>;
   resolveAsset(asset: AssetRef): Promise<string>;
 }
+
+export interface WardrobeWritePort {
+  uploadGarmentImage(input: UploadGarmentImageInput): Promise<AssetRef>;
+  createGarment(input: CreateGarmentInput): Promise<GarmentRef>;
+}
+
+export type WardrobePort = WardrobeReadPort & WardrobeWritePort;
 
 export interface PublicWardrobePort {
   listGarments(filter?: GarmentFilter): Promise<Result<GarmentRef[]>>;
