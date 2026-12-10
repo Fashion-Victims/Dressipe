@@ -8,6 +8,7 @@ on:
       - 'scripts/release/android-preview.json'
       - 'src/features/lookbook/**'
       - 'src/features/inspiration/**'
+      - 'src/app/lookbook/**'
       - 'app.json'
       - 'package-lock.json'
   workflow_dispatch:

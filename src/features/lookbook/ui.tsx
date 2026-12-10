@@ -31,9 +31,11 @@ export function Page({ title, eyebrow, children }: { title: string; eyebrow: str
 }
 export function Button({ label, onPress, disabled = false, secondary = false }: { label: string; onPress: () => void; disabled?: boolean; secondary?: boolean }) {
   const [focused, setFocused] = useState(false);
+  const [pressed, setPressed] = useState(false);
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
     onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-    style={({ pressed }) => ({ paddingHorizontal: 20, paddingVertical: 14, minHeight: 50, borderRadius: 14, backgroundColor: secondary ? colors.white : colors.teal, borderWidth: 2, borderColor: focused ? colors.ink : secondary ? colors.line : colors.teal, opacity: disabled ? 0.55 : pressed ? 0.8 : 1 })}>
+    onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}
+    style={{ paddingHorizontal: 20, paddingVertical: 14, minHeight: 50, borderRadius: 14, backgroundColor: secondary ? colors.white : colors.teal, borderWidth: 2, borderColor: focused ? colors.ink : secondary ? colors.line : colors.teal, opacity: disabled ? 0.55 : pressed ? 0.8 : 1 }}>
     <Text style={{ fontSize: 15, fontWeight: '700', textAlign: 'center', color: secondary ? colors.teal : colors.white }}>{label}</Text>
   </Pressable>;
 }

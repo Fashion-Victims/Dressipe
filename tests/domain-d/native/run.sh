@@ -13,3 +13,4 @@ mkdir -p tests/domain-d/native/media
 cp assets/domain-d/inspiration.png tests/domain-d/native/media/inspiration.png
 adb install /tmp/dressipe-preview.apk
 maestro test --format junit --output android-evidence/results.xml --test-output-dir android-evidence/flows tests/domain-d/native
+python3 tests/domain-d/native/check-targets.py

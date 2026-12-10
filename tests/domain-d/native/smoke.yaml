@@ -29,12 +29,14 @@ name: Domain D installed preview - fixture journey
     element: Guardar mi versión
     direction: UP
 - tapOn: Guardar mi versión
+- assertVisible: Guardar look
 - tapOn: Nombre del look
 - eraseText
 - inputText: Sabado Android
 - hideKeyboard
 - tapOn: Guardar en mi lookbook
 - assertVisible: Sabado Android
+- assertVisible: Tu look
 - stopApp
 - launchApp:
     clearState: false
@@ -65,3 +67,6 @@ name: Domain D installed preview - fixture journey
 - scrollUntilVisible:
     element: Ver Sabado Android
 - takeScreenshot: android-evidence/05-persisted-look
+- openLink: dressipe://inspiration
+- scrollUntilVisible:
+    element: Crear mi versión
