@@ -4,9 +4,11 @@ name: Domain D Android capture picker and honest demo fallback
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: Entrar con cuenta demo
+    visible: Dressipe
     timeout: 60000
-- tapOn: Entrar con cuenta demo
+- scrollUntilVisible:
+    element: Probar la cuenta demo
+- tapOn: Probar la cuenta demo
 - openLink: dressipe://inspiration
 - assertVisible: Un look que te gusta. Un armario que ya tienes.
 - addMedia:
