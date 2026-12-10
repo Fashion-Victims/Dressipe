@@ -15,23 +15,9 @@ import { CATEGORY_LABELS } from '../../contracts/wardrobe/index.ts';
 import type { Category, GarmentRef } from '../../contracts/wardrobe/index.ts';
 import { localDemoImage } from './demoAssets.ts';
 import { getWardrobeRuntime } from './runtime.ts';
+import { colors } from './theme.ts';
 
-export const colors = {
-  primary: '#96CDD0',
-  onPrimary: '#1E2A2B',
-  ink: '#1E2A2B',
-  muted: '#546162',
-  surface: '#F6F7F5',
-  card: '#FFFFFF',
-  tint: '#EBF5F5',
-  outline: '#BCC9CA',
-  outlineVariant: '#E2E8E8',
-  error: '#AE2B33',
-  summerSun: '#EDE35B',
-  jasmineGreen: '#8FC658',
-  fruitDove: '#C06378',
-  bajaBlue: '#626EA9',
-};
+export { colors } from './theme.ts';
 
 const SWATCHES: Record<string, string> = {
   blanco: '#FFFFFF',
@@ -210,11 +196,13 @@ function Chip({
   selected,
   onPress,
   accessibilityLabel,
+  swatch,
 }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   accessibilityLabel?: string;
+  swatch?: string;
 }) {
   const [focused, setFocused] = useState(false);
   return (
@@ -231,11 +219,26 @@ function Chip({
         paddingVertical: 10,
         borderRadius: 999,
         borderWidth: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
         justifyContent: 'center',
         backgroundColor: selected ? colors.primary : colors.card,
         borderColor: focused ? colors.ink : selected ? colors.primary : colors.outlineVariant,
       }}
     >
+      {swatch && (
+        <View
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: 5,
+            backgroundColor: swatch,
+            borderWidth: 1,
+            borderColor: colors.outline,
+          }}
+        />
+      )}
       <Text style={{ fontSize: 13, fontWeight: '500', color: colors.onPrimary }}>{label}</Text>
     </Pressable>
   );
@@ -373,7 +376,7 @@ export function ValueChips({
   );
 }
 
-function GarmentPhoto({ garment, height }: { garment: GarmentRef; height: number }) {
+export function GarmentPhoto({ garment, height }: { garment: GarmentRef; height: number }) {
   const local = localDemoImage(garment.asset);
   const [remote, setRemote] = useState<{ uri?: string; failed?: boolean }>({});
 
@@ -550,7 +553,7 @@ export function LoadingState() {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <View style={[styles.card, { backgroundColor: '#FBEDEE' }]}>
+    <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
       <Text
         style={{ color: colors.error, fontSize: 15, lineHeight: 22 }}
         accessibilityLiveRegion="polite"

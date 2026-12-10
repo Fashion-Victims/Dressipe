@@ -6,13 +6,21 @@ import {
   parseAsset,
   parseCreateGarment,
   parseGarment,
+  parseGarmentTags,
+  parseUpdateGarment,
+  parseUpdateGarmentTags,
 } from '../../contracts/wardrobe/index.ts';
 import type {
   AssetRef,
   CreateGarmentInput,
   GarmentFilter,
   GarmentRef,
+  GarmentTags,
+  GarmentUsage,
+  OutfitRef,
   Session,
+  UpdateGarmentInput,
+  UpdateGarmentTagsInput,
 } from '../../contracts/wardrobe/index.ts';
 import type { UploadGarmentImageInput, WardrobePort } from '../../contracts/wardrobe/ports.ts';
 import { filterGarments } from './filter.ts';
@@ -63,6 +71,20 @@ export function mapGarmentRow(row: unknown, userId: string): GarmentRef {
     },
     userId,
   );
+}
+
+export function mapOutfitRow(row: unknown): OutfitRef {
+  if (!isRecord(row) || typeof row.id !== 'string' || typeof row.user_id !== 'string') {
+    throw new DomainError('INVALID_DATA', 'La respuesta de outfits no es válida.');
+  }
+  const garmentIds = Array.isArray(row.garment_ids)
+    ? row.garment_ids.filter((value): value is string => typeof value === 'string')
+    : [];
+  const outfit: OutfitRef = { id: row.id, userId: row.user_id, garmentIds };
+  if (typeof row.occasion === 'string') outfit.occasion = row.occasion;
+  if (typeof row.explanation === 'string') outfit.explanation = row.explanation;
+  if (typeof row.worn_count === 'number') outfit.wornCount = row.worn_count;
+  return outfit;
 }
 
 function statusError(status: number): DomainError {
@@ -167,6 +189,52 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
     return rows[0];
   }
 
+  async function getGarmentUsage(garmentId: string): Promise<GarmentUsage> {
+    if (!garmentId.trim())
+      throw new DomainError('INVALID_INPUT', 'Falta el identificador de la prenda.');
+    const items = await request(
+      '/rest/v1/wear_event_items?select=event_id,wear_events!inner(id,outfit_id,occurred_at,user_id)&garment_id=eq.' +
+        encodeURIComponent(garmentId) +
+        '&wear_events.user_id=eq.' +
+        encodeURIComponent(session.userId),
+      { method: 'GET' },
+    );
+    if (!Array.isArray(items)) {
+      throw new DomainError('INVALID_DATA', 'La respuesta del historial no es válida.');
+    }
+    const events = new Map<string, { outfitId: string; occurredAt: string }>();
+    for (const item of items) {
+      if (!isRecord(item) || !isRecord(item.wear_events)) continue;
+      const event = item.wear_events;
+      if (typeof event.id !== 'string' || typeof event.occurred_at !== 'string') continue;
+      if (typeof event.outfit_id !== 'string') continue;
+      events.set(event.id, { outfitId: event.outfit_id, occurredAt: event.occurred_at });
+    }
+    const occurrences = [...events.values()];
+    const dates = occurrences.map((event) => event.occurredAt).sort();
+    const outfitIds = [...new Set(occurrences.map((event) => event.outfitId))];
+
+    let outfits: OutfitRef[] = [];
+    if (outfitIds.length > 0) {
+      const raw = await request(
+        '/rest/v1/outfits?select=id,user_id,garment_ids,occasion,explanation&user_id=eq.' +
+          encodeURIComponent(session.userId),
+        { method: 'GET' },
+      );
+      const all = Array.isArray(raw) ? raw.map(mapOutfitRow) : [];
+      outfits = outfitIds
+        .map((id) => all.find((outfit) => outfit.id === id))
+        .filter((outfit): outfit is OutfitRef => Boolean(outfit));
+    }
+
+    const usage: GarmentUsage = {
+      wornCount: occurrences.length,
+      outfits,
+    };
+    if (dates.length > 0) usage.lastWornAt = dates[dates.length - 1];
+    return usage;
+  }
+
   return {
     async listGarments(filter?: GarmentFilter) {
       const query =
@@ -254,6 +322,133 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
       const body = await response.json().catch(() => null);
       const created = Array.isArray(body) ? body[0] : body;
       return mapGarmentRow(created, session.userId);
+    },
+
+    async tagGarment(id: string) {
+      if (!id.trim()) throw new DomainError('INVALID_INPUT', 'Falta la prenda a etiquetar.');
+      const response = await send(
+        '/functions/v1/tag-garment',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ garmentId: id }),
+        },
+        40000,
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      if (!isRecord(body) || body.ok !== true) {
+        const error = isRecord(body) && isRecord(body.error) ? body.error : null;
+        throw new DomainError(
+          typeof error?.code === 'string' ? error.code : 'UNAVAILABLE',
+          typeof error?.message === 'string'
+            ? error.message
+            : 'No hemos podido etiquetar la prenda.',
+          error?.retryable === true,
+        );
+      }
+      return parseGarmentTags(body.data) as GarmentTags;
+    },
+
+    async updateGarment(input: UpdateGarmentInput) {
+      const parsed = parseUpdateGarment(input, session.userId);
+      const patch: Record<string, unknown> = {};
+      if (parsed.name !== undefined) patch.name = parsed.name;
+      if (parsed.category !== undefined) patch.category = parsed.category;
+      if (parsed.colors !== undefined) patch.colors = parsed.colors;
+      if (parsed.seasons !== undefined) patch.seasons = parsed.seasons;
+      if (parsed.styleTags !== undefined) patch.style_tags = parsed.styleTags;
+      if (parsed.tryonable !== undefined) patch.tryonable = parsed.tryonable;
+      if (parsed.status !== undefined) patch.status = parsed.status;
+      if (parsed.archived !== undefined) patch.archived = parsed.archived;
+      const response = await send(
+        '/rest/v1/garments?id=eq.' +
+          encodeURIComponent(parsed.id) +
+          '&user_id=eq.' +
+          encodeURIComponent(parsed.userId),
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify(patch),
+        },
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      const row = Array.isArray(body) ? body[0] : body;
+      if (!row) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return mapGarmentRow(row, session.userId);
+    },
+
+    async updateGarmentTags(input: UpdateGarmentTagsInput) {
+      const parsed = parseUpdateGarmentTags(input, session.userId);
+      const response = await send(
+        '/rest/v1/garments?id=eq.' +
+          encodeURIComponent(parsed.id) +
+          '&user_id=eq.' +
+          encodeURIComponent(parsed.userId),
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify({
+            category: parsed.tags.category,
+            colors: parsed.tags.colors,
+            seasons: parsed.tags.seasons,
+            style_tags: parsed.tags.styleTags,
+            tryonable: parsed.tags.tryonable,
+            status: 'ready',
+          }),
+        },
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      const row = Array.isArray(body) ? body[0] : body;
+      if (!row) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return mapGarmentRow(row, session.userId);
+    },
+
+    getGarmentUsage,
+    listOutfitsByGarment: async (garmentId: string) => (await getGarmentUsage(garmentId)).outfits,
+
+    async archiveGarment(id: string) {
+      if (!id.trim()) throw new DomainError('INVALID_INPUT', 'Falta la prenda a archivar.');
+      const response = await send(
+        '/rest/v1/garments?id=eq.' +
+          encodeURIComponent(id) +
+          '&user_id=eq.' +
+          encodeURIComponent(session.userId),
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify({ archived: true }),
+        },
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      const row = Array.isArray(body) ? body[0] : body;
+      if (!row) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return mapGarmentRow(row, session.userId);
+    },
+
+    async deleteGarment(id: string) {
+      if (!id.trim()) throw new DomainError('INVALID_INPUT', 'Falta la prenda a eliminar.');
+      const garment = await getGarmentById(id);
+      try {
+        await send('/storage/v1/object/garment-images/' + garment.imagePath, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prefixes: [garment.imagePath] }),
+        });
+      } catch {
+        // The row must still be removable if the private object was already gone.
+      }
+      const response = await send(
+        '/rest/v1/garments?id=eq.' +
+          encodeURIComponent(id) +
+          '&user_id=eq.' +
+          encodeURIComponent(session.userId),
+        { method: 'DELETE', headers: { Prefer: 'return=minimal' } },
+      );
+      if (!response.ok && response.status !== 404) throw statusError(response.status);
     },
   };
 }

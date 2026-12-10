@@ -50,6 +50,20 @@ export type OutfitRef = {
   wornCount?: number;
 };
 
+export type GarmentUsage = {
+  wornCount: number;
+  lastWornAt?: string;
+  outfits: OutfitRef[];
+};
+
+export type WearEventRef = {
+  id: string;
+  userId: string;
+  outfitId: string;
+  garmentIds: string[];
+  occurredAt: string;
+};
+
 export type GarmentFilter = {
   category?: Category;
   colors?: string[];
@@ -72,7 +86,7 @@ export class DomainError extends Error {
   }
 }
 
-function text(value: unknown, field: string, max = 200): string {
+export function text(value: unknown, field: string, max = 200): string {
   if (typeof value !== 'string' || value.trim() === '' || value.length > max) {
     throw new DomainError('INVALID_DATA', 'El campo ' + field + ' no es válido.');
   }
@@ -86,7 +100,7 @@ function stringList(value: unknown, field: string, limit = 20): string[] {
   return [...new Set(value.map((item) => text(item, field)))];
 }
 
-function object(value: unknown): Record<string, unknown> {
+export function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new DomainError('INVALID_DATA', 'Los datos de la prenda no son válidos.');
   }
@@ -232,6 +246,152 @@ export type CreateGarmentInput = {
   styleTags?: string[];
   tryonable?: boolean;
 };
+
+export const SEASON_OPTIONS = ['primavera', 'verano', 'otoño', 'invierno'] as const;
+export const COLOR_OPTIONS = [
+  'blanco',
+  'negro',
+  'azul',
+  'rosa',
+  'beige',
+  'marrón',
+  'gris',
+  'verde',
+  'rojo',
+  'amarillo',
+  'lila',
+] as const;
+export const STYLE_TAG_OPTIONS = [
+  'casual',
+  'formal',
+  'trabajo',
+  'fiesta',
+  'deporte',
+  'básico',
+  'elegante',
+  'abrigo',
+  'diario',
+] as const;
+
+export type GarmentTags = {
+  category: Category;
+  colors: string[];
+  seasons: string[];
+  styleTags: string[];
+  tryonable: boolean;
+};
+
+export type UpdateGarmentTagsInput = {
+  id: string;
+  userId: string;
+  tags: GarmentTags;
+};
+
+export function parseGarmentTags(value: unknown): GarmentTags {
+  const raw = object(value);
+  const category = text(raw.category, 'categoría', 40);
+  if (!CATEGORIES.includes(category as Category)) {
+    throw new DomainError('INVALID_TAGS', 'La categoría detectada no es válida.');
+  }
+  const colors = stringList(raw.colors, 'colores');
+  if (colors.length === 0) {
+    throw new DomainError('INVALID_TAGS', 'Indica al menos un color.');
+  }
+  const seasons = stringList(raw.seasons, 'temporadas');
+  if (seasons.length === 0) {
+    throw new DomainError('INVALID_TAGS', 'Indica al menos una temporada.');
+  }
+  const styleTags = stringList(raw.styleTags ?? [], 'etiquetas');
+  if (typeof raw.tryonable !== 'boolean') {
+    throw new DomainError('INVALID_TAGS', 'No se ha podido determinar si la prenda es probable.');
+  }
+  return { category: category as Category, colors, seasons, styleTags, tryonable: raw.tryonable };
+}
+
+export function parseUpdateGarmentTags(
+  value: unknown,
+  expectedUserId?: string,
+): UpdateGarmentTagsInput {
+  const raw = object(value);
+  const userId = text(raw.userId, 'userId', 100);
+  if (expectedUserId !== undefined && userId !== expectedUserId) {
+    throw new DomainError('FORBIDDEN_ASSET', 'Esta prenda no pertenece a tu armario.');
+  }
+  return { id: text(raw.id, 'id', 100), userId, tags: parseGarmentTags(raw.tags) };
+}
+
+export type UpdateGarmentInput = {
+  id: string;
+  userId: string;
+  name?: string;
+  category?: Category;
+  colors?: string[];
+  seasons?: string[];
+  styleTags?: string[];
+  tryonable?: boolean;
+  status?: GarmentStatus;
+  archived?: boolean;
+};
+
+export function parseUpdateGarment(value: unknown, expectedUserId?: string): UpdateGarmentInput {
+  const raw = object(value);
+  const userId = text(raw.userId, 'userId', 100);
+  if (expectedUserId !== undefined && userId !== expectedUserId) {
+    throw new DomainError('FORBIDDEN_ASSET', 'Esta prenda no pertenece a tu armario.');
+  }
+  const update: UpdateGarmentInput = { id: text(raw.id, 'id', 100), userId };
+  let changes = 0;
+  if (raw.name !== undefined) {
+    update.name = text(raw.name, 'nombre', 80);
+    changes += 1;
+  }
+  if (raw.category !== undefined) {
+    const category = text(raw.category, 'categoría', 40);
+    if (!CATEGORIES.includes(category as Category)) {
+      throw new DomainError('INVALID_DATA', 'La categoría de la prenda no es válida.');
+    }
+    update.category = category as Category;
+    changes += 1;
+  }
+  if (raw.colors !== undefined) {
+    update.colors = stringList(raw.colors, 'colores');
+    changes += 1;
+  }
+  if (raw.seasons !== undefined) {
+    update.seasons = stringList(raw.seasons, 'temporadas');
+    changes += 1;
+  }
+  if (raw.styleTags !== undefined) {
+    update.styleTags = stringList(raw.styleTags, 'etiquetas');
+    changes += 1;
+  }
+  if (raw.tryonable !== undefined) {
+    if (typeof raw.tryonable !== 'boolean') {
+      throw new DomainError('INVALID_DATA', 'El campo tryonable no es válido.');
+    }
+    update.tryonable = raw.tryonable;
+    changes += 1;
+  }
+  if (raw.status !== undefined) {
+    const status = text(raw.status, 'estado', 20);
+    if (!GARMENT_STATUSES.includes(status as GarmentStatus)) {
+      throw new DomainError('INVALID_DATA', 'El estado de la prenda no es válido.');
+    }
+    update.status = status as GarmentStatus;
+    changes += 1;
+  }
+  if (raw.archived !== undefined) {
+    if (typeof raw.archived !== 'boolean') {
+      throw new DomainError('INVALID_DATA', 'El campo archived no es válido.');
+    }
+    update.archived = raw.archived;
+    changes += 1;
+  }
+  if (changes === 0) {
+    throw new DomainError('INVALID_INPUT', 'No hay cambios para guardar.');
+  }
+  return update;
+}
 
 export function assertImageAsset(input: GarmentImageInput): void {
   if (typeof input.uri !== 'string' || input.uri.trim() === '') {

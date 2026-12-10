@@ -1,9 +1,9 @@
 import { Platform } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { DomainError } from '../../contracts/wardrobe/index.ts';
 import type { GarmentImageInput } from '../../contracts/wardrobe/index.ts';
+import { permissionDenied, type ImageSource } from './intakeAccess.ts';
 
-export type ImageSource = 'camera' | 'library';
+export type { ImageSource } from './intakeAccess.ts';
 
 function toInput(asset: ImagePicker.ImagePickerAsset): GarmentImageInput {
   return {
@@ -16,7 +16,7 @@ function toInput(asset: ImagePicker.ImagePickerAsset): GarmentImageInput {
   };
 }
 
-async function launch(kind: 'camera' | 'library'): Promise<GarmentImageInput | null> {
+async function launch(kind: ImageSource): Promise<GarmentImageInput | null> {
   const options: ImagePicker.ImagePickerOptions = {
     mediaTypes: ['images'],
     allowsEditing: true,
@@ -38,21 +38,11 @@ export async function pickGarmentImage(source: ImageSource): Promise<GarmentImag
       return launch('library');
     }
     const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      throw new DomainError(
-        'PERMISSION_DENIED',
-        'Necesitamos permiso para usar la cámara. Actívalo en los ajustes y vuelve a intentarlo.',
-      );
-    }
+    if (!permission.granted) throw permissionDenied('camera');
     return launch('camera');
   }
 
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) {
-    throw new DomainError(
-      'PERMISSION_DENIED',
-      'Necesitamos permiso para acceder a tus fotos. Actívalo en los ajustes y vuelve a intentarlo.',
-    );
-  }
+  if (!permission.granted) throw permissionDenied('library');
   return launch('library');
 }

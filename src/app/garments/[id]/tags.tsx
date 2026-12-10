@@ -1,14 +1,7 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { useLocalSearchParams } from 'expo-router';
+import { GarmentTagsScreen } from '@/features/wardrobe/GarmentTagsScreen';
 
-export default function GarmentTagsScreen() {
-  return (
-    <PlaceholderScreen
-      number={7}
-      title="Etiquetas IA"
-      story="US-07"
-      links={[
-        { label: 'Guardar prenda', href: { pathname: '/garments/[id]', params: { id: 'demo' } } },
-      ]}
-    />
-  );
+export default function GarmentTagsRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <GarmentTagsScreen id={typeof id === 'string' ? id : ''} />;
 }
