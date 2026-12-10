@@ -10,16 +10,27 @@ Referencia visual: [Stitch oficial](https://stitch.google.com/projects/750202148
 
 ## Capturas
 
-| Pantalla | Imagen | Qué se comprueba |
-| --- | --- | --- |
-| 5 · Mi armario | ![Mi armario](./screen-5-wardrobe.png) | Grid 2 columnas, búsqueda, píldora «Filtros» como en Stitch, chips de categoría, conteo y tarjetas con foto, temporada y colores. |
-| 5 · Filtros | ![Filtros](./screen-5-filters.png) | Panel de color y temporada bajo demanda; mantiene el armario despejado hasta que se necesita. |
-| 5 · Sin resultados | ![Sin resultados](./screen-5-no-results.png) | Búsqueda «zzz» → «0 de 7 prendas», mensaje comprensible y acción «Limpiar filtros». Estado distinto del armario vacío. |
-| 6 · Añadir prenda | ![Añadir prenda](./screen-6-add.png) | Guía de encuadre, límite de 4 MB anunciado, botones de cámara/galería y nota de web. |
-| 6 · Analizando | ![Analizando](./screen-6-analyzing.png) | Previsualización de la prenda, estado «Analizando tu prenda…», acciones revisar/cancelar. |
-| 7 · Etiquetas IA | ![Etiquetas IA](./screen-7-tags.png) | Badge «Hecho con IA», categoría/color/temporada/estilo editables, `Prueba virtual`, guardar y repetir foto. |
-| 8 · Detalle | ![Detalle](./screen-8-detail.png) | Foto, etiquetas, «Usada 5 veces», última vez, outfits históricos y CTA para crear outfit. |
-| 8 · Gestión | ![Gestión](./screen-8-manage.png) | Confirmación con archivar (conserva historial) y eliminar definitivamente. |
+| Pantalla           | Imagen                                       | Qué se comprueba                                                                                                                  |
+| ------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 5 · Mi armario     | ![Mi armario](./screen-5-wardrobe.png)       | Grid 2 columnas, búsqueda, píldora «Filtros» como en Stitch, chips de categoría, conteo y tarjetas con foto, temporada y colores. |
+| 5 · Filtros        | ![Filtros](./screen-5-filters.png)           | Panel de color y temporada bajo demanda; mantiene el armario despejado hasta que se necesita.                                     |
+| 5 · Sin resultados | ![Sin resultados](./screen-5-no-results.png) | Búsqueda «zzz» → «0 de 24 prendas», mensaje comprensible y acción «Limpiar filtros». Estado distinto del armario vacío.           |
+| 6 · Añadir prenda  | ![Añadir prenda](./screen-6-add.png)         | Guía de encuadre, límite de 4 MB anunciado, botones de cámara/galería y nota de web.                                              |
+| 6 · Analizando     | ![Analizando](./screen-6-analyzing.png)      | Previsualización de la prenda, estado «Analizando tu prenda…», acciones revisar/cancelar.                                         |
+| 7 · Etiquetas IA   | ![Etiquetas IA](./screen-7-tags.png)         | Badge «Hecho con IA», categoría/color/temporada/estilo editables, `Prueba virtual`, guardar y repetir foto.                       |
+| 8 · Detalle        | ![Detalle](./screen-8-detail.png)            | Foto, etiquetas, «Usada 5 veces», última vez, outfits históricos y CTA para crear outfit.                                         |
+| 8 · Gestión        | ![Gestión](./screen-8-manage.png)            | Confirmación con archivar (conserva historial) y eliminar definitivamente.                                                        |
+
+## Paquete demo del armario (US-17.1)
+
+- **25 fixtures sintéticos propios** con IDs estables (`demo-garment-*`), 24 visibles y 1 archivada,
+  repartidos en 7 categorías; imágenes generadas por el equipo en `assets/wardrobe/`.
+- **Seed en formato contrato** para la BD/adaptador: [`demo-garments.seed.json`](./demo-garments.seed.json).
+  Las columnas `id` de tipo UUID necesitan un mapeo estable al importar (documentado en el propio JSON).
+- **Manifiesto de medios** con las capturas de las pantallas 5–8:
+  [`media-manifest.json`](./media-manifest.json) (`mode: fixture`, `contractVersion: v1.1`).
+- **Pendiente real, no fabricado:** clip MP4 de una sesión en dispositivo y prueba de comprensión con
+  una persona consentida. Sin evidencia de participantes reales no se declara aprobado.
 
 ## Comparación con Stitch y desviaciones
 
@@ -42,15 +53,15 @@ Referencia visual: [Stitch oficial](https://stitch.google.com/projects/750202148
 - Contraste WCAG calculado en `src/features/wardrobe/a11y.ts` y verificado en
   `tests/domain-b/a11y.test.mjs` (AA texto normal ≥ 4,5:1):
 
-  | Combinación | Ratio |
-  | --- | ---: |
-  | `onPrimary` sobre `primary` | 8.40 |
-  | `ink` sobre `card` | 14.78 |
-  | `muted` sobre `surface` | 5.99 |
-  | `muted` sobre `card` | 6.44 |
-  | `onPrimary` sobre `tint` | 13.31 |
-  | `error` sobre `errorBg` | 5.78 |
-  | `warning` sobre `warningBg` | 6.14 |
+  | Combinación                 | Ratio |
+  | --------------------------- | ----: |
+  | `onPrimary` sobre `primary` |  8.40 |
+  | `ink` sobre `card`          | 14.78 |
+  | `muted` sobre `surface`     |  5.99 |
+  | `muted` sobre `card`        |  6.44 |
+  | `onPrimary` sobre `tint`    | 13.31 |
+  | `error` sobre `errorBg`     |  5.78 |
+  | `warning` sobre `warningBg` |  6.14 |
 
 - Roles y etiquetas: botones con `accessibilityRole="button"` y `accessibilityLabel`; chips con
   `accessibilityState.selected`; encabezados con `accessibilityRole="header"`; errores con
