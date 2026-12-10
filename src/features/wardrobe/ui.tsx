@@ -210,11 +210,13 @@ function Chip({
   selected,
   onPress,
   accessibilityLabel,
+  swatch,
 }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   accessibilityLabel?: string;
+  swatch?: string;
 }) {
   const [focused, setFocused] = useState(false);
   return (
@@ -231,11 +233,26 @@ function Chip({
         paddingVertical: 10,
         borderRadius: 999,
         borderWidth: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
         justifyContent: 'center',
         backgroundColor: selected ? colors.primary : colors.card,
         borderColor: focused ? colors.ink : selected ? colors.primary : colors.outlineVariant,
       }}
     >
+      {swatch && (
+        <View
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: 5,
+            backgroundColor: swatch,
+            borderWidth: 1,
+            borderColor: colors.outline,
+          }}
+        />
+      )}
       <Text style={{ fontSize: 13, fontWeight: '500', color: colors.onPrimary }}>{label}</Text>
     </Pressable>
   );
@@ -373,7 +390,7 @@ export function ValueChips({
   );
 }
 
-function GarmentPhoto({ garment, height }: { garment: GarmentRef; height: number }) {
+export function GarmentPhoto({ garment, height }: { garment: GarmentRef; height: number }) {
   const local = localDemoImage(garment.asset);
   const [remote, setRemote] = useState<{ uri?: string; failed?: boolean }>({});
 

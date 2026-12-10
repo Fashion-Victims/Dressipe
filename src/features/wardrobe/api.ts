@@ -6,13 +6,17 @@ import {
   parseAsset,
   parseCreateGarment,
   parseGarment,
+  parseGarmentTags,
+  parseUpdateGarmentTags,
 } from '../../contracts/wardrobe/index.ts';
 import type {
   AssetRef,
   CreateGarmentInput,
   GarmentFilter,
   GarmentRef,
+  GarmentTags,
   Session,
+  UpdateGarmentTagsInput,
 } from '../../contracts/wardrobe/index.ts';
 import type { UploadGarmentImageInput, WardrobePort } from '../../contracts/wardrobe/ports.ts';
 import { filterGarments } from './filter.ts';
@@ -254,6 +258,59 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
       const body = await response.json().catch(() => null);
       const created = Array.isArray(body) ? body[0] : body;
       return mapGarmentRow(created, session.userId);
+    },
+
+    async tagGarment(id: string) {
+      if (!id.trim()) throw new DomainError('INVALID_INPUT', 'Falta la prenda a etiquetar.');
+      const response = await send(
+        '/functions/v1/tag-garment',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ garmentId: id }),
+        },
+        40000,
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      if (!isRecord(body) || body.ok !== true) {
+        const error = isRecord(body) && isRecord(body.error) ? body.error : null;
+        throw new DomainError(
+          typeof error?.code === 'string' ? error.code : 'UNAVAILABLE',
+          typeof error?.message === 'string'
+            ? error.message
+            : 'No hemos podido etiquetar la prenda.',
+          error?.retryable === true,
+        );
+      }
+      return parseGarmentTags(body.data) as GarmentTags;
+    },
+
+    async updateGarmentTags(input: UpdateGarmentTagsInput) {
+      const parsed = parseUpdateGarmentTags(input, session.userId);
+      const response = await send(
+        '/rest/v1/garments?id=eq.' +
+          encodeURIComponent(parsed.id) +
+          '&user_id=eq.' +
+          encodeURIComponent(parsed.userId),
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify({
+            category: parsed.tags.category,
+            colors: parsed.tags.colors,
+            seasons: parsed.tags.seasons,
+            style_tags: parsed.tags.styleTags,
+            tryonable: parsed.tags.tryonable,
+            status: 'ready',
+          }),
+        },
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      const row = Array.isArray(body) ? body[0] : body;
+      if (!row) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return mapGarmentRow(row, session.userId);
     },
   };
 }

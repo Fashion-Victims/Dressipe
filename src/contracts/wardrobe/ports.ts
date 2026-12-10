@@ -1,5 +1,13 @@
 import { DomainError, result } from './index.ts';
-import type { AssetRef, CreateGarmentInput, GarmentFilter, GarmentRef, Result } from './index.ts';
+import type {
+  AssetRef,
+  CreateGarmentInput,
+  GarmentFilter,
+  GarmentRef,
+  GarmentTags,
+  Result,
+  UpdateGarmentTagsInput,
+} from './index.ts';
 
 export type UploadGarmentImageInput = {
   id: string;
@@ -17,6 +25,8 @@ export interface WardrobeReadPort {
 export interface WardrobeWritePort {
   uploadGarmentImage(input: UploadGarmentImageInput): Promise<AssetRef>;
   createGarment(input: CreateGarmentInput): Promise<GarmentRef>;
+  tagGarment(id: string): Promise<GarmentTags>;
+  updateGarmentTags(input: UpdateGarmentTagsInput): Promise<GarmentRef>;
 }
 
 export type WardrobePort = WardrobeReadPort & WardrobeWritePort;

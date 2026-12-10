@@ -6,10 +6,13 @@ import {
 } from '../../contracts/wardrobe/index.ts';
 import type {
   AssetRef,
+  Category,
   CreateGarmentInput,
   GarmentFilter,
   GarmentRef,
+  GarmentTags,
   Session,
+  UpdateGarmentTagsInput,
 } from '../../contracts/wardrobe/index.ts';
 import type { UploadGarmentImageInput, WardrobePort } from '../../contracts/wardrobe/ports.ts';
 import { createSupabaseWardrobe } from './api.ts';
@@ -33,7 +36,73 @@ const demoCreated: GarmentRef[] = [];
 const demoUploaded = new Map<string, string>();
 
 function demoGarments(): GarmentRef[] {
-  return [...demoCreated, ...fixtureGarments];
+  const created = new Set(demoCreated.map((garment) => garment.id));
+  return [...demoCreated, ...fixtureGarments.filter((garment) => !created.has(garment.id))];
+}
+
+function upsertDemo(garment: GarmentRef) {
+  const index = demoCreated.findIndex((item) => item.id === garment.id);
+  if (index >= 0) demoCreated[index] = garment;
+  else demoCreated.unshift(garment);
+}
+
+const TAG_DEFAULTS: Record<
+  Category,
+  { colors: string[]; seasons: string[]; styleTags: string[]; tryonable: boolean }
+> = {
+  top: {
+    colors: ['blanco'],
+    seasons: ['primavera', 'verano'],
+    styleTags: ['casual', 'básico'],
+    tryonable: true,
+  },
+  bottom: {
+    colors: ['azul'],
+    seasons: ['otoño', 'invierno'],
+    styleTags: ['casual', 'diario'],
+    tryonable: true,
+  },
+  dress: {
+    colors: ['rosa'],
+    seasons: ['primavera', 'verano'],
+    styleTags: ['fiesta', 'elegante'],
+    tryonable: true,
+  },
+  outerwear: {
+    colors: ['beige'],
+    seasons: ['otoño', 'invierno'],
+    styleTags: ['abrigo', 'casual'],
+    tryonable: true,
+  },
+  shoes: {
+    colors: ['blanco'],
+    seasons: ['primavera', 'verano', 'otoño', 'invierno'],
+    styleTags: ['casual', 'deporte'],
+    tryonable: false,
+  },
+  bag: {
+    colors: ['marrón'],
+    seasons: ['primavera', 'verano', 'otoño', 'invierno'],
+    styleTags: ['diario', 'complemento'],
+    tryonable: false,
+  },
+  accessory: {
+    colors: ['negro'],
+    seasons: ['primavera', 'verano', 'otoño', 'invierno'],
+    styleTags: ['complemento'],
+    tryonable: false,
+  },
+};
+
+function fixtureTagsFor(garment: GarmentRef): GarmentTags {
+  const defaults = TAG_DEFAULTS[garment.category];
+  return {
+    category: garment.category,
+    colors: garment.colors.length > 0 ? garment.colors : defaults.colors,
+    seasons: garment.seasons.length > 0 ? garment.seasons : defaults.seasons,
+    styleTags: garment.styleTags.length > 0 ? garment.styleTags : defaults.styleTags,
+    tryonable: defaults.tryonable,
+  };
 }
 
 const demo: WardrobeRuntime = {
@@ -93,9 +162,29 @@ const demo: WardrobeRuntime = {
         createdAt: new Date().toISOString(),
       };
       if (input.name) garment.name = input.name;
-      const existing = demoCreated.findIndex((item) => item.id === input.id);
-      if (existing >= 0) demoCreated[existing] = garment;
-      else demoCreated.unshift(garment);
+      upsertDemo(garment);
+      return garment;
+    },
+    async tagGarment(id: string): Promise<GarmentTags> {
+      await delay(DEMO_LATENCY_MS);
+      const garment = demoGarments().find((item) => item.id === id);
+      if (!garment) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return fixtureTagsFor(garment);
+    },
+    async updateGarmentTags(input: UpdateGarmentTagsInput): Promise<GarmentRef> {
+      await delay(DEMO_LATENCY_MS);
+      const existing = demoGarments().find((item) => item.id === input.id);
+      if (!existing) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      const garment: GarmentRef = {
+        ...existing,
+        category: input.tags.category,
+        colors: input.tags.colors,
+        seasons: input.tags.seasons,
+        styleTags: input.tags.styleTags,
+        tryonable: input.tags.tryonable,
+        status: 'ready',
+      };
+      upsertDemo(garment);
       return garment;
     },
   },

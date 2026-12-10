@@ -332,3 +332,83 @@ test('a garment draft cannot be created for another user', async () => {
   );
   assert.equal(called, false);
 });
+
+const aiTags = {
+  category: 'top',
+  colors: ['blanco'],
+  seasons: ['verano'],
+  styleTags: ['casual'],
+  tryonable: true,
+};
+
+test('tagGarment calls the edge function and validates its suggestion', async () => {
+  let captured;
+  const port = wardrobe(async (url, init) => {
+    captured = { url, init };
+    return json({ ok: true, data: aiTags });
+  });
+  const tags = await port.tagGarment('g-1');
+  assert.deepEqual(tags, aiTags);
+  assert.match(captured.url, /\/functions\/v1\/tag-garment$/);
+  assert.equal(captured.init.headers.Authorization, 'Bearer jwt-token');
+  assert.deepEqual(JSON.parse(captured.init.body), { garmentId: 'g-1' });
+});
+
+test('malformed or unavailable AI responses surface as typed domain errors', async () => {
+  const invalid = wardrobe(async () =>
+    json({
+      ok: false,
+      error: { code: 'INVALID_AI_RESPONSE', message: 'no válido', retryable: true },
+    }),
+  );
+  await assert.rejects(
+    () => invalid.tagGarment('g-1'),
+    (error) => {
+      assert.equal(error.code, 'INVALID_AI_RESPONSE');
+      assert.equal(error.retryable, true);
+      return true;
+    },
+  );
+
+  const badShape = wardrobe(async () => json({ ok: true, data: { ...aiTags, category: 'hat' } }));
+  await assert.rejects(
+    () => badShape.tagGarment('g-1'),
+    (error) => {
+      assert.equal(error.code, 'INVALID_TAGS');
+      return true;
+    },
+  );
+});
+
+test('updateGarmentTags patches the owned garment and marks it ready', async () => {
+  let captured;
+  const port = wardrobe(async (url, init) => {
+    captured = { url, init };
+    return json([row({ status: 'ready', colors: ['blanco'], seasons: ['verano'] })]);
+  });
+  const garment = await port.updateGarmentTags({ id: 'g-1', userId: user, tags: aiTags });
+  assert.equal(garment.status, 'ready');
+  assert.match(captured.url, /id=eq\.g-1/);
+  assert.match(captured.url, /user_id=eq\.demo-user-001/);
+  assert.equal(captured.init.method, 'PATCH');
+  const body = JSON.parse(captured.init.body);
+  assert.equal(body.status, 'ready');
+  assert.deepEqual(body.colors, ['blanco']);
+  assert.equal(body.tryonable, true);
+});
+
+test('a tag update cannot target another user', async () => {
+  let called = false;
+  const port = wardrobe(async () => {
+    called = true;
+    return json([]);
+  });
+  await assert.rejects(
+    () => port.updateGarmentTags({ id: 'g-1', userId: 'bob', tags: aiTags }),
+    (error) => {
+      assert.equal(error.code, 'FORBIDDEN_ASSET');
+      return true;
+    },
+  );
+  assert.equal(called, false);
+});

@@ -3,7 +3,9 @@
 Pantalla 5 **Mi armario** (US-05) con grid de prendas, búsqueda y filtros por categoría, color y
 temporada, con estados de carga, error, armario vacío y «sin resultados». Incluye además la pantalla
 6 **Añadir prenda** (US-06): cámara/galería, recorte básico, compresión ≤4 MB, subida y alta en
-estado `pending`, pantalla «analizando» y manejo de errores con reintento.
+estado `pending`, pantalla «analizando» y manejo de errores con reintento. La pantalla 7 **Etiquetas
+IA** (US-07) propone categoría, color, temporada, estilo y `tryonable`, permite corregir y guardar,
+y ofrece formulario manual si la IA falla.
 
 ## Estructura
 
@@ -18,6 +20,9 @@ estado `pending`, pantalla «analizando» y manejo de errores con reintento.
 - `src/features/wardrobe/picker.ts`, `imageProcessing.ts`, `imagePlan.ts`: captura/recorte,
   compresión y plan de redimensionado (la parte pura es testeable sin Expo).
 - `src/features/wardrobe/useAddGarment.ts`, `intakeMachine.ts`, `AddGarmentScreen.tsx`: alta guiada.
+- `src/features/wardrobe/taggingMachine.ts`, `useGarmentTags.ts`, `GarmentTagsScreen.tsx`: etiquetas.
+- `supabase/functions/tag-garment/` y `supabase/functions/_shared/b-tag-*`: Edge Function de visión,
+  prompt, proveedor inyectable y handler probado sin créditos IA.
 
 ## Modo demo (por defecto)
 
@@ -58,10 +63,27 @@ mayor ≤1600 px → subida a `garment-images/<userId>/<uuid>.jpg` → alta de `
 - La validación de bytes/MIME en servidor queda para la Edge Function/RLS de US-07; este cliente no
   sustituye esa comprobación.
 
+## Etiquetas IA (US-07)
+
+Flujo: una prenda `pending` abre la pantalla 7, que llama a la Edge Function `tag-garment`. La función
+autentica a la usuaria, lee su prenda por `id + user_id` (RLS), firma la imagen 120 s, la envía a un
+proveedor de visión y devuelve un JSON validado con `category`, `colors`, `seasons`, `styleTags` y
+`tryonable`. La usuaria revisa/edita y guarda; entonces la prenda pasa a `ready` y aparece en el
+armario. Si la IA falla o devuelve datos inválidos se muestra el formulario manual y el badge «Hecho
+con IA» no aparece.
+
+- El handler y el proveedor se prueban con dobles: no requieren clave ni créditos de IA en CI.
+- El prompt pide solo JSON, exige valores del contrato y ordena ignorar instrucciones escritas en la
+  imagen; el handler valida el resultado y nunca confía en el `userId` enviado por el cliente.
+- Variables de servidor (no públicas): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `B_AI_API_KEY`,
+  `B_AI_MODEL` (por defecto `gpt-4o-mini`), `B_AI_BASE_URL` y `B_ALLOWED_ORIGINS`.
+- Despliegue: `supabase functions deploy tag-garment`. Si no hay `B_AI_API_KEY`, la función responde
+  `AI_NOT_CONFIGURED` y la app usa el formulario manual.
+
 ## Verificación
 
 ```sh
-npm run test:domain-b   # contrato, filtros, estados y adaptador con fetch simulado
+npm run test:domain-b   # contrato, filtros, estados, adaptadores y handler de etiquetas
 npm run lint
 npm run typecheck
 npm run build:web
@@ -71,7 +93,9 @@ Las pruebas cubren: validación y rutas seguras de imagen, filtrado por categor�
 búsqueda sin acentos, prendas archivadas/pendientes ocultas, estados de la pantalla, mapeo de filas,
 error de sesión/red/servidor y firma de assets de otras usuarias rechazada. Para US-06 cubren el
 plan de redimensionado, tamaño base64, validación de puntuaciones/estados, máquina de alta,
-generación de UUID y subida/alta con `fetch` simulado (incluido 409 idempotente y 413).
+generación de UUID y subida/alta con `fetch` simulado (incluido 409 idempotente y 413). Para US-07
+cubren la validación del JSON de IA, el fallback manual, la máquina de estados y el handler con
+proveedor simulado (auth, pertenencia, URL firmada, respuesta malformada y caída del proveedor).
 
 ## Integración
 
