@@ -13,8 +13,8 @@ import {
   View,
 } from 'react-native';
 import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
-import { DEMO_EMAIL, DEMO_PASSWORD } from './demoAccount.ts';
 import { destinationFor, type AuthResult } from './authMachine.ts';
+import { demoCredentials } from './runtime.ts';
 import { useAuth, type AuthMode } from './useAuth.ts';
 
 const welcomeImages = {
@@ -108,6 +108,7 @@ export function WelcomeScreen() {
   const [confirmation, setConfirmation] = useState<string | null>(null);
 
   const submitting = auth.status === 'submitting';
+  const demoHint = demoCredentials();
 
   function openForm(next: AuthMode) {
     auth.reset();
@@ -434,13 +435,13 @@ export function WelcomeScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Usar credenciales de la cuenta demo"
                 onPress={() => {
-                  setEmail(DEMO_EMAIL);
-                  setPassword(DEMO_PASSWORD);
+                  setEmail(demoHint.email);
+                  setPassword(demoHint.password);
                 }}
                 style={{ minHeight: touchTarget, justifyContent: 'center' }}
               >
                 <AppText variant="bodySm" tone="muted">
-                  Demo: {DEMO_EMAIL} · {DEMO_PASSWORD}
+                  Demo: {demoHint.email} · {demoHint.password}
                 </AppText>
               </Pressable>
             )}

@@ -16,10 +16,18 @@ import type { SessionStore } from './sessionStoreCore.ts';
 
 export const SESSION_KEY = 'dressipe:account:session';
 
+/** Read-only demo account created by supabase/seed.sql (RLS blocks its writes). */
+export const LIVE_DEMO_CREDENTIALS: Credentials = {
+  email: 'demo@dressipe.local',
+  password: 'dressipe-demo',
+};
+
 export type SupabaseAccountOptions = {
   url: string;
   publishableKey: string;
   sessionStore: SessionStore;
+  /** Defaults to the seeded demo account; override it for a hosted project. */
+  demoCredentials?: Credentials;
   fetcher?: typeof fetch;
   timeoutMs?: number;
   now?: () => number;
@@ -95,7 +103,13 @@ function mapProfile(row: unknown): ProfileRef | null {
 }
 
 export function createSupabaseAccount(options: SupabaseAccountOptions): AccountPort {
-  const { sessionStore, fetcher = fetch, timeoutMs = 20000, now = Date.now } = options;
+  const {
+    sessionStore,
+    demoCredentials = LIVE_DEMO_CREDENTIALS,
+    fetcher = fetch,
+    timeoutMs = 20000,
+    now = Date.now,
+  } = options;
   const base = ensureHttps(options.url);
   if (!options.publishableKey.trim()) {
     throw new AccountError('UNAVAILABLE', 'Falta la clave pública de Supabase.');
@@ -275,7 +289,7 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
     },
 
     async signInDemo() {
-      const session = await port.signIn({ email: 'demo@dressipe.app', password: 'demo1234' });
+      const session = await port.signIn(demoCredentials);
       const demo: Session = { ...session, isDemo: true };
       await persist(demo);
       return demo;
