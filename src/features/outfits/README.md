@@ -1,0 +1,83 @@
+# Bloque C — Outfits, tiempo y registro de uso
+
+Contrato v1.1 de C (US-00.10 / #86): propuestas de outfits, detalle, guardado, sustitución de
+prendas, outfits por prenda, registro de uso inmutable e idempotente, geocoding y tiempo. Este kit
+prepara los puertos y las pruebas; las pantallas 4 y 9–11 llegan en F1.
+
+## Estructura
+
+- `src/contracts/outfits/index.ts`: tipos públicos (`OutfitRef`, `OutfitDraft`, `WearEvent`,
+  `MarkedWear`, `CityRef`…), validación estricta y `DomainError`/`Result`.
+- `src/contracts/outfits/ports.ts`: puerto interno de C, frontera pública `Result<T>` y puertos
+  ajenos (`GarmentCatalogPort`, `ProfileLookupPort`, `TryonRequestPort`, `SaveLookRequestPort`).
+- `src/contracts/weather/index.ts` y `ports.ts`: ciudad, tiempo, etiquetas y climatología pura.
+- `src/features/outfits/suggest.ts`: motor determinista de propuestas (sin LLM).
+- `src/features/outfits/mock.ts`: implementación en memoria con escenarios
+  `success | empty | error | loading`.
+- `src/features/outfits/doubles.ts`: dobles locales de A/B/D; registran lo que reciben y nunca
+  importan sus módulos.
+- `src/features/outfits/handoff.ts`: escenario productor/consumidor C → A (try-on) y C → D (look).
+- `src/features/outfits/harness.ts`: arnés aislado con todos los dobles y el mock.
+- `src/features/outfits/api.ts` y `http.ts`: adaptador real (PostgREST + RPC) con sesión inyectada.
+- `src/features/outfits/runtime.ts`: selección `fixture`/`live` sin cambiar las pantallas.
+- `src/lib/weather/mock.ts`, `openMeteo.ts` y `fixtures.ts`: mock, adaptador HTTP real y datos demo.
+- `assets/outfits/outfit-demo.png`: imagen sintética propia (sin personas reales).
+
+## Datos demo
+
+IDs compartidos de #1: `demo-user-001`, `demo-garment-top-001`, `demo-garment-bottom-001` y
+`demo-outfit-001`. El outfit demo tiene 5 eventos de uso inmutables; dos outfits, diez prendas
+(solo algunas visibles), cuatro ciudades y clima frío, cálido y lluvioso. No hay llamadas de red,
+IA ni credenciales.
+
+## Comandos reproducibles
+
+```sh
+npm run test:domain-c     # contrato, escenarios, hand-off y adaptadores reales con HTTP simulado
+npm run test:contracts    # manifest 1.1, documentación y referencia de historial
+npm run typecheck
+npm run lint
+npm run check:project
+npm run check:migrations
+```
+
+Los tests de `tests/domain-c/` no necesitan Supabase, claves ni funciones de otras participantes.
+`adapters.test.mjs` sustituye `fetch` por un doble: comprueba serialización, cabeceras, mapeo de
+errores y compensación, pero **no demuestra RLS, Auth ni transacciones reales**. Eso se verifica en
+F1/#83 y en la tarea de calidad #92.
+
+## Contrato y comportamiento
+
+- `suggestOutfits`: máximo 5 propuestas, solo prendas `ready` y no archivadas. Sin clima, el texto
+  dice explícitamente «sin datos de tiempo»; nunca inventa una observación.
+- `saveOutfit`: el `userId` sale de la sesión; el borrador no puede enviarlo. Máximo 8 prendas.
+- `replaceGarment`: cambia la composición actual, no el historial.
+- `listOutfitsByGarment`: consulta `outfit_items` y filtra por la usuaria de la sesión.
+- `markOutfitWorn`: usa eventos inmutables; `(userId, idempotencyKey)` es único. Repetir la misma
+  clave devuelve `replayed: true` sin incrementar; reutilizarla con otro outfit produce
+  `IDEMPOTENCY_CONFLICT`. `wornCount` se deriva de los eventos, no de la composición mutable.
+- Errores de dominio habituales: `INVALID_INPUT`, `NOT_FOUND`, `FORBIDDEN`, `INVALID_GARMENTS`,
+  `IDEMPOTENCY_CONFLICT`, `DEMO_READ_ONLY`, `SESSION_REQUIRED`, `SESSION_EXPIRED`,
+  `WEATHER_UNAVAILABLE`, `RATE_LIMITED`, `NETWORK`, `UNAVAILABLE`.
+
+## Modo real
+
+```sh
+EXPO_PUBLIC_OUTFITS_MODE=live
+EXPO_PUBLIC_SUPABASE_URL=https://<proyecto>.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<clave-publica>
+```
+
+El dominio A inyecta `session()` con `{ userId, accessToken }`. Opcionalmente B puede inyectar
+`garments`; si no, C lee `garments` por PostgREST bajo RLS. El tiempo usa Open-Meteo (sin clave) y
+solo se llama desde `runtime.ts` en modo live.
+
+Limitaciones conocidas del adaptador real: las escrituras de varias filas (`outfits` +
+`outfit_items`) no son una transacción; se compensan y pueden dejar una fila huérfana si falla la
+compensación. RLS, Auth, cuotas y la prueba con proveedor real quedan para F1/#83.
+
+## Sustitución mock → real
+
+`createFixtureOutfits()` y `createSupabaseOutfits()` implementan el mismo `OutfitsPort`; el mock de
+tiempo y Open-Meteo implementan `WeatherPort`/`GeocodingPort`. `createOutfitsRuntime(env, deps)`
+elige uno u otro y las pantallas consumen siempre los mismos métodos.
