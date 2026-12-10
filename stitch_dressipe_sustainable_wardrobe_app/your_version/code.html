@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Version — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+          Inspiration match
+        </span>
+
+        <div class="w-10" aria-hidden="true"></div>
+      </header>
+
+      <!-- Title: "Your version" -->
+      <section class="flex flex-col gap-0.5">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Matched from your closet
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+          Your version
+        </h1>
+      </section>
+
+      <!-- Side-by-Side Comparison: Pinterest Image (Left) & Closet Collage (Right) -->
+      <section aria-label="Side by side comparison" class="grid grid-cols-2 gap-gutter-bento items-stretch">
+        <!-- Left: Pinterest Inspiration Image -->
+        <article class="rounded-card bg-surface-container p-2.5 flex flex-col gap-gutter-xs">
+          <div class="relative w-full h-52 rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdsHfVhT2uOsCzRHjUiXNM5oIz3wDLdEg3IiLnKZq72CudUhRocbXHnCmVwq35EbwUft3x8n0b0qEzJX1iwPJfOlkWWvanS5b2YAzIxidp1K42zACzN3osJLOvuUy4ECs-_3Yr3hVAGR5FDxq97U4xMF55YAiOc-YgimVCQvPyaFH1LO_zYzI7dKfyiaH6aXSxd87BU0LIknJCHpht-BWdSxCPhzyD1YVfiLj21gsaYNcjCLZCkzpmZ7RFFnDg_Q" alt="Saved Pinterest inspiration look" class="w-full h-full object-cover object-top">
+            <span class="absolute top-2 left-2 rounded-full bg-surface-container px-2.5 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              Inspiration
+            </span>
+          </div>
+        </article>
+
+        <!-- Right: Collage of Matching Garments from Closet -->
+        <article class="rounded-card bg-surface-container-tint p-2.5 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between px-1">
+            <span class="rounded-full bg-primary px-2.5 py-0.5 font-label text-label-sm text-on-primary" data-design-text-token="label-sm">
+              Your closet
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 flex-1">
+            <div class="col-span-2 rounded-sm bg-surface-container p-1.5 flex items-center justify-center h-24">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA83X-GnRPeMOezIgsuzopM5O26oo5k3XUOe1aztVC7eyao0ZEh3Uqb-3Rs6V2u9gfTDM10pXDGcb9TvMrj2e5kBiGhqyW0IJvKO7X7Eo3pqT31u3EtLa_a7byH3qKv5NOfLCt1Ycyc_v0dbJHqgiOshVG1-jHxJJMEbYNRv5Dqn3gUFFuEmX9ptBbWaidzzbbHzaUlTZ8cfR2xq5ou-LvrYc1lI9MVvxUg0POSgZb7Iva9LaYDdlOHYSeHz0k" alt="Cotton trench" class="w-full h-full object-contain">
+            </div>
+            <div class="rounded-sm bg-surface-container p-1.5 flex items-center justify-center h-20">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-vVqhajNqFaPQbWSu4Z2rqRAEPxA-EsHlvZRGGf34Ax5bNlilf88e5T6fqASilC6nrICO5axGUHzOC-pQ_ul-htg-9H1LRC-dhZ13KGSIsw2UH1CQhZlJF49ThU9I5W32xfD2o8nZKNjuVF7A3eLGnadYsZ0-Wd2kL0jqVFkzgQDpG0i8Xt6z6saurkrO9Y8Pu_D7K7VLrWdjrYOqhFo5DI_GUStSsHi1Xv2xVbJJzWhwsDageeMNYB77WUdO" alt="Ribbed cardigan" class="w-full h-full object-contain">
+            </div>
+            <div class="rounded-sm bg-surface-container p-1.5 flex items-center justify-center h-20">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Penny loafers" class="w-full h-full object-contain">
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- List of Matches with Similarity Badges -->
+      <section aria-label="Matched pieces" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Matched pieces
+          </h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            3 of 4 found
+          </span>
+        </div>
+
+        <!-- Match 1 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-12 h-12 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA83X-GnRPeMOezIgsuzopM5O26oo5k3XUOe1aztVC7eyao0ZEh3Uqb-3Rs6V2u9gfTDM10pXDGcb9TvMrj2e5kBiGhqyW0IJvKO7X7Eo3pqT31u3EtLa_a7byH3qKv5NOfLCt1Ycyc_v0dbJHqgiOshVG1-jHxJJMEbYNRv5Dqn3gUFFuEmX9ptBbWaidzzbbHzaUlTZ8cfR2xq5ou-LvrYc1lI9MVvxUg0POSgZb7Iva9LaYDdlOHYSeHz0k" alt="Cotton trench" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cotton trench</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Outerwear · Sage</p>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-tint px-3 py-1 font-label text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+            92% match
+          </span>
+        </div>
+
+        <!-- Match 2 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-12 h-12 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-vVqhajNqFaPQbWSu4Z2rqRAEPxA-EsHlvZRGGf34Ax5bNlilf88e5T6fqASilC6nrICO5axGUHzOC-pQ_ul-htg-9H1LRC-dhZ13KGSIsw2UH1CQhZlJF49ThU9I5W32xfD2o8nZKNjuVF7A3eLGnadYsZ0-Wd2kL0jqVFkzgQDpG0i8Xt6z6saurkrO9Y8Pu_D7K7VLrWdjrYOqhFo5DI_GUStSsHi1Xv2xVbJJzWhwsDageeMNYB77WUdO" alt="Ribbed cardigan" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ribbed cardigan</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Knits · Oat</p>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-tint px-3 py-1 font-label text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+            88% match
+          </span>
+        </div>
+
+        <!-- Match 3 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-12 h-12 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Penny loafers" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Penny loafers</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shoes · Espresso</p>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-tint px-3 py-1 font-label text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-baja-blue" aria-hidden="true"></span>
+            85% match
+          </span>
+        </div>
+      </section>
+
+      <!-- Small Section: Missing Piece with Greyed Placeholder -->
+      <section aria-label="Missing piece" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Missing piece
+        </h2>
+
+        <div class="rounded-card bg-surface-container-low border border-dashed border-outline p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px]">checkroom</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Beige pleated trousers</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Not in your closet yet</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Primary CTA -->
+    <footer class="pt-gutter-xs">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-4 font-label text-label-lg transition-[transform,opacity] duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Open outfit</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../inspiration/Inspiration.html';
+      });
+    }
+    document.querySelectorAll('footer button').forEach(function (btn) {
+      if (btn.textContent.trim() === 'Open outfit') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../outfit-detail/OutfitDetail.html';
+        });
+      }
+    });
+    document.querySelectorAll('section[aria-label="Matched pieces"] > div:not(:first-child)').forEach(function (row) {
+      row.classList.add('cursor-pointer');
+      row.addEventListener('click', function () {
+        window.location.href = '../garment-detail/GarmentDetail.html';
+      });
+    });
+  </script>
+
+</body></html>

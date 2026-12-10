@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Closet — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header: Title "My closet" with item count -->
+    <header class="flex items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-0.5">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Everything you already own
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+          My closet
+        </h1>
+      </div>
+      <span class="inline-flex items-center rounded-full bg-surface-container-tint px-3.5 py-1.5 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+        42 items
+      </span>
+    </header>
+
+    <!-- Search Bar + Colour & Season Filter Button -->
+    <section aria-label="Search and filter wardrobe" class="flex items-center gap-gutter-sm">
+      <div class="flex-1 rounded-full bg-surface-container border border-outline-variant px-gutter-md py-2.5 flex items-center gap-gutter-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">search</span>
+        <input id="closet-search" type="search" placeholder="Search pieces, colours..." aria-label="Search closet" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+      </div>
+
+      <!-- Colour & Season Filter Button -->
+      <button type="button" aria-label="Filter by colour and season" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container border border-outline-variant px-3.5 py-2.5 font-label text-label-md text-on-surface shrink-0 transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-md">Filters</span>
+      </button>
+    </section>
+
+    <!-- Horizontal Filter Chips -->
+    <section aria-label="Garment categories">
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar -mx-page-margin px-page-margin py-0.5">
+        <!-- COMPONENT: chip-filter-selected -->
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter-chip="all" aria-pressed="true" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter-chip="tops" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Tops</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter-chip="bottoms" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Bottoms</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter-chip="shoes" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Shoes</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter-chip="outerwear" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Outerwear</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter-chip="accessories" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Accessories</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2-Column Garment Bento Grid -->
+    <section aria-label="Wardrobe items" class="grid grid-cols-2 gap-gutter-bento">
+
+      <!-- Card 1: Linen camp shirt -->
+      <!-- COMPONENT: card-filled -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" data-category="tops" class="rounded-card bg-surface-container p-3 flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-36 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden p-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5YpJRFU9szQ2hmJVoabnAfwNYJVK1qNaTHP0ODfdR8ft2ShHpMor6v7HCShCYDsUsk0m0o0DFPju2_s9-pzEpajuUbbheZeKrP6V6dy5UZ4bb6rvfSE3IN01KjPVpamHrPXfuJhGrIEflpgWOW9pEx7TkZAke82nm1buf1GHvMSrZsiFT3tErqsnw5sap2mrJVMTzijD5uoMFTGdzoETg-JLPaBBujLMBTr6wCXFwe3rebl9ahQyxvdcYC0w" alt="Sage linen camp shirt" class="w-full h-full object-contain">
+          <span class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+            Spring
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          <span class="w-3 h-1 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+        </div>
+        <header class="flex flex-col gap-0.5 px-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Linen shirt</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tops · worn 4x</p>
+        </header>
+      </article>
+
+      <!-- Card 2: Ribbed cardigan -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" data-category="tops" class="rounded-card bg-surface-container p-3 flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-36 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden p-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8STqHBgpKAiFtJjNl72ERLftNZpOK3Kzuo0c24hh979Ka2CR2AXRCv38oZX5JUFNlc3AJWzdUblaHIZg3veadcTELIolGVYC-e_Roz3-TjnB4aH9Af1YBOW5iKlvkSYkPEQUWrspwPjxN19UtTleTfvn6dQQydDvHFpVuAF7yZee58kJIby7rx5gCWYqOrrtF1ZrftiWftnMOsMkMYq5SvsGXs2QwtHMkaf8ZaaQ4bnFPM_9jqUn5w-ZW561O" alt="Oat ribbed cardigan" class="w-full h-full object-contain">
+          <span class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-summer-sun" aria-hidden="true"></span>
+            Warm
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          <span class="w-3 h-1 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+        </div>
+        <header class="flex flex-col gap-0.5 px-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ribbed cardigan</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Knits · worn 1x</p>
+        </header>
+      </article>
+
+      <!-- Card 3: Cotton trench -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" data-category="outerwear" class="rounded-card bg-surface-container p-3 flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-36 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden p-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA83X-GnRPeMOezIgsuzopM5O26oo5k3XUOe1aztVC7eyao0ZEh3Uqb-3Rs6V2u9gfTDM10pXDGcb9TvMrj2e5kBiGhqyW0IJvKO7X7Eo3pqT31u3EtLa_a7byH3qKv5NOfLCt1Ycyc_v0dbJHqgiOshVG1-jHxJJMEbYNRv5Dqn3gUFFuEmX9ptBbWaidzzbbHzaUlTZ8cfR2xq5ou-LvrYc1lI9MVvxUg0POSgZb7Iva9LaYDdlOHYSeHz0k" alt="Sage cotton trench" class="w-full h-full object-contain">
+          <span class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-baja-blue" aria-hidden="true"></span>
+            Rain
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          <span class="w-3 h-1 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+        </div>
+        <header class="flex flex-col gap-0.5 px-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cotton trench</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Outerwear · Sage</p>
+        </header>
+      </article>
+
+      <!-- Card 4: Denim midi skirt -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" data-category="bottoms" class="rounded-card bg-surface-container p-3 flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-36 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden p-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Light-wash denim midi skirt" class="w-full h-full object-contain">
+          <span class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-baja-blue" aria-hidden="true"></span>
+            Denim
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          <span class="w-3 h-1 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+        </div>
+        <header class="flex flex-col gap-0.5 px-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Denim skirt</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bottoms · worn 2x</p>
+        </header>
+      </article>
+
+      <!-- Card 5: Leather loafers -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" data-category="shoes" class="rounded-card bg-surface-container p-3 flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-36 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden p-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Espresso leather loafers" class="w-full h-full object-contain">
+          <span class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-fruit-dove" aria-hidden="true"></span>
+            Classic
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          <span class="w-3 h-1 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+        </div>
+        <header class="flex flex-col gap-0.5 px-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Penny loafers</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shoes · worn 9x</p>
+        </header>
+      </article>
+
+      <!-- Card 6: Canvas tote -->
+      <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" data-category="accessories" class="rounded-card bg-surface-container p-3 flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-36 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden p-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Natural cream canvas tote" class="w-full h-full object-contain">
+          <span class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+            Daily
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-1" aria-hidden="true">
+          <span class="w-3 h-1 rounded-full bg-secondary"></span>
+          <span class="w-1 h-1 rounded-full bg-outline"></span>
+        </div>
+        <header class="flex flex-col gap-0.5 px-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Canvas tote</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bags · worn 14x</p>
+        </header>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- White Bottom Tab Bar with Rounded Top & Raised Central "+" Button -->
+  <nav aria-label="Primary navigation" class="relative w-full max-w-md mx-auto bg-surface-container rounded-t-card shadow-[0_-4px_24px_rgba(30,42,43,0.06)] px-3 pt-2.5 pb-4 mt-gutter-sm">
+    <div class="grid grid-cols-5 items-end">
+      <!-- Today -->
+      <a href="../today/Today.html" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">wb_sunny</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Today</span>
+      </a>
+
+      <!-- Closet (Active) -->
+      <a href="../closet/Closet.html" aria-current="page" class="flex flex-col items-center gap-1 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">checkroom</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Closet</span>
+      </a>
+
+      <!-- Central Raised "+" Button in Charcoal -->
+      <div class="flex flex-col items-center justify-end">
+        <button type="button" data-add-item-btn aria-label="Add garment or outfit" class="w-14 h-14 -mt-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-[0_8px_24px_rgba(30,42,43,0.18)] transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[26px]">add</span>
+        </button>
+      </div>
+
+      <!-- Inspiration -->
+      <a href="../inspiration/Inspiration.html" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inspiration</span>
+      </a>
+
+      <!-- Lookbook -->
+      <a href="../lookbook/Lookbook.html" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">style</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lookbook</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    var filterChips = document.querySelectorAll('[data-filter-chip]');
+    var cards = document.querySelectorAll('[data-category]');
+
+    filterChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var selected = chip.getAttribute('data-filter-chip');
+        filterChips.forEach(function (c) {
+          var isActive = c === chip;
+          c.setAttribute('aria-pressed', String(isActive));
+          c.classList.toggle('bg-primary', isActive);
+          c.classList.toggle('text-on-primary', isActive);
+          c.classList.toggle('bg-surface-container', !isActive);
+          c.classList.toggle('text-on-surface', !isActive);
+          c.classList.toggle('border', !isActive);
+          c.classList.toggle('border-outline-variant', !isActive);
+        });
+        cards.forEach(function (card) {
+          var match = selected === 'all' || card.getAttribute('data-category') === selected;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    cards.forEach(function (card) {
+      card.classList.add('cursor-pointer');
+      card.addEventListener('click', function () {
+        window.location.href = '../garment-detail/GarmentDetail.html';
+      });
+    });
+
+    var addBtn = document.querySelector('[data-add-item-btn]');
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        window.location.href = '../add-item/AddItem.html';
+      });
+    }
+  </script>
+
+
+
+</body></html>

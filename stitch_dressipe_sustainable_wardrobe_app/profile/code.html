@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+          Account &amp; settings
+        </span>
+
+        <div class="w-10" aria-hidden="true"></div>
+      </header>
+
+      <!-- Avatar & Name Card -->
+      <section aria-label="User profile">
+        <article class="rounded-card bg-surface-container p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container-tint shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjv54W5EfMgpOhnI-RNJ4IrQXd9kB1UsVS0b1SZ7jGU-BENPTDmLATEBAqBvbY6TyGRj5UdV5dW4S7_mfAGSxc_uAQSk42o2kceviZ0qLl5RMljf-xp8Y4HHIvRhnpVQ9dMYfXvJnvXKzsmBI2roAUoncChTO7-Upv97JtutivrLEvcTGxZ8hnCsFGUnRNbDJ7SkFfTf5_db9LBtMwX7PhKnfd8zrSWPOcI4tp3ygnIanEeg" alt="Maya Lindqvist" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">
+              Maya Lindqvist
+            </h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              42 closet pieces · 12 rediscovered
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- My Try-On Photo Section (Thumbnail + Change) -->
+      <section aria-label="My try-on photo">
+        <article class="rounded-card bg-surface-container-tint p-gutter-md flex items-center justify-between gap-gutter-bento">
+          <div class="flex items-center gap-gutter-bento min-w-0">
+            <div class="w-14 h-16 rounded-lg overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt="Maya full-body try-on photo" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                My try-on photo
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Updated 3 weeks ago
+              </p>
+            </div>
+          </div>
+
+          <button type="button" class="rounded-full bg-surface-container text-on-surface px-4 py-2 font-label text-label-md shrink-0 transition-colors duration-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Change</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Style & City + Language Bento Cards -->
+      <section aria-label="Preferences" class="flex flex-col gap-gutter-bento">
+        <!-- Style and city -->
+        <button type="button" class="w-full rounded-card bg-surface-container p-gutter-md flex items-center justify-between gap-gutter-bento text-left transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="flex items-center gap-gutter-bento min-w-0">
+            <span class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">style</span>
+            </span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Style and city</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Casual · Minimal · Copenhagen</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <!-- Language -->
+        <button type="button" class="w-full rounded-card bg-surface-container p-gutter-md flex items-center justify-between gap-gutter-bento text-left transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="flex items-center gap-gutter-bento min-w-0">
+            <span class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">language</span>
+            </span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Language</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">English</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Privacy Section with "Delete my photo and data" in Racing Red -->
+      <section aria-label="Privacy">
+        <article class="rounded-card bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Privacy
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Your try-on photo and wardrobe stay private and are never shared.
+            </p>
+          </div>
+
+          <button type="button" class="w-full rounded-full bg-surface-container-low px-gutter-md py-3 flex items-center justify-center gap-gutter-sm text-error font-label text-label-md transition-colors duration-state-change hover:bg-error/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-md">Delete my photo and data</span>
+          </button>
+        </article>
+      </section>
+    </div>
+
+    <!-- Bottom Action: Log out -->
+    <footer class="pt-gutter-xs">
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,background-color] duration-state-change hover:bg-surface-container-low active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Log out</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../today/Today.html';
+      });
+    }
+    document.querySelectorAll('button').forEach(function (btn) {
+      var text = btn.textContent.trim();
+      if (text === 'Change') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../onboarding-tryon/YourTryOnPhoto.html';
+        });
+      } else if (text.indexOf('Style and city') !== -1) {
+        btn.addEventListener('click', function () {
+          window.location.href = '../onboarding-style/YourStyle.html';
+        });
+      } else if (text === 'Log out') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../welcome/Welcome.html';
+        });
+      }
+    });
+  </script>
+
+
+
+</body></html>
