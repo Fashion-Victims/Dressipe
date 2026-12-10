@@ -1,0 +1,17 @@
+-- Bloque: <shared|a|b|c|d> · <área>
+-- Responsable: <usuario> (<issue>)
+--
+-- Qué cambia:
+--   - ...
+-- Por qué:
+--   - ...
+-- Seguridad:
+--   - RLS activa, política de dueña y grants explícitos.
+--   - Sin tablas de otros bloques; los IDs ajenos son opacos salvo que el contrato
+--     documente una FK cruzada.
+-- Pruebas:
+--   - supabase/tests/<bloque>_<tema>_rls.test.sql
+--
+-- Convención de nombre:
+--   <YYYYMMDDHHMMSS>_<shared|a|b|c|d>_<slug>.sql
+-- No editar migraciones ya aplicadas: crear una nueva.

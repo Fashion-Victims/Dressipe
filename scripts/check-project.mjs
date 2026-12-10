@@ -4,7 +4,7 @@ import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (path) => readFileSync(join(root, path), 'utf8');
+const read = (path) => readFileSync(join(root, path), 'utf8').replace(/\r\n/g, '\n');
 const json = (path) => JSON.parse(read(path));
 const contract = json('contracts/manifest.json');
 const manifest = json('docs/project/data/manifest.json');

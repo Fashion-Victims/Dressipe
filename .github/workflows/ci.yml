@@ -33,3 +33,11 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      - name: Test contracts, UI and domains
+        run: |
+          npm run test:contracts
+          npm run test:ui
+          npm run test:domain-a
+          npm run test:domain-b
+          npm run test:domain-c

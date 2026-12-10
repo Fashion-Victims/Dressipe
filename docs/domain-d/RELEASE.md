@@ -1,14 +1,28 @@
 # Preview y coordinación de entrega
 
+## Preview publicada · 10 de diciembre
+
+- [Abrir inspiración](https://dressipe-fashion-victims--demo.expo.app/inspiration): demo del commit a2402f6, publicada en EAS Hosting. HTML y bundle JavaScript servidos por HTTPS comprobados contra la exportación local. La UI de esa versión ya pasó los recorridos automatizados de móvil/escritorio; la integración más reciente de dev se valida aparte en la PR.
+- [Compilación Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9): solicitada con el perfil preview desde a2402f6; consultar su estado en Expo. La cuenta personal es fabileoruf, no la cuenta de empresa.
+- El APK todavía requiere instalación y prueba de galería/compartir en un dispositivo. La web y el APK son demos con fixtures, sin proveedor IA ni conexión al Supabase real.
+- Expo indica caducidad de esta build el 24 de diciembre. Conservar el APK cuando termine y generar una release definitiva para el evento.
+
 ## Web
 
-npm ci → npm run build:web → npm run preview:web. La preview local abre /inspiration. El workflow del dominio exporta web y conserva el artefacto junto a capturas, vídeo del recorrido y resultados de pruebas. Un artefacto descargable no es un despliegue público.
+npm ci → npm run build:web → npm run preview:web. La preview local abre /inspiration. El workflow del dominio exporta web y conserva el artefacto junto a capturas, vídeo del recorrido y resultados de pruebas. La preview HTTPS se publica con:
+
+```sh
+EXPO_PUBLIC_ACCOUNT_MODE=fixture EXPO_PUBLIC_WARDROBE_MODE=fixture EXPO_PUBLIC_DOMAIN_D_MODE=demo npm run build:web
+npx eas-cli@28.2.0 deploy --environment preview --dev-domain dressipe-fashion-victims --alias demo --non-interactive --no-source-maps
+```
+
+El alias demo puede actualizarse; registrar siempre el commit publicado. No confundir el artefacto de CI con el despliegue público.
 
 ## APK con Expo
 
 La configuración eas.json incluye preview Android como APK con modo demo. Proyecto vinculado a la cuenta personal fabileoruf: [Dressipe en Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe), ID 9730ffea-156a-43f3-bcee-416454243b23. La sesión se comprobó con EAS CLI; no se guardan credenciales en el repositorio. Para iniciar sesión desde otra máquina: npx eas-cli@28.2.0 login --device. Después: npx eas-cli@28.2.0 build --platform android --profile preview.
 
-La cuenta, el projectId y la firma de Android deben estar configurados antes de lanzar una build remota. No se han inventado identificadores ni generado cargos. Instalar el APK y recorrer inspiración → cambiar prenda → guardar → descargar/compartir, incluyendo permiso denegado y retorno desde galería.
+La cuenta y el projectId están configurados y EAS creó la firma de Android. No se contrató un plan de pago. Instalar el APK y recorrer inspiración → cambiar prenda → guardar → descargar/compartir, incluyendo permiso denegado y retorno desde galería.
 
 ## Supabase
 

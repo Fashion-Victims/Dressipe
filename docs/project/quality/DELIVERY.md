@@ -25,8 +25,8 @@ Cada dominio aporta su clip con manifiesto y consentimiento/licencias comprobado
 
 ## Calendario y acceso
 
-Meta interna: **30 de diciembre de 2026 a las 20:00 Europe/Madrid (19:00 UTC)**, conservando el día previsto y explicitando la zona del equipo. No es una afirmación del plazo oficial.
+Meta interna: **30 de diciembre de 2026 a las 20:00 Europe/Madrid** (`2026-12-30T20:00:00+01:00`, 19:00 UTC), conservando el día previsto y explicitando la zona del equipo. **No es una afirmación del plazo oficial.**
 
-El reglamento y la cabecera de Devpost muestran horas diferentes; verificar el plazo con la organización y conservar la meta interna anterior. Hay también diferencias entre resumen y reglas sobre premios/elegibilidad; no basar una decisión en el resumen.
+El reglamento marca el cierre el **31 de diciembre de 2026 a las 23:45 UTC** (`2026-12-31T23:45:00Z`); la cabecera de Devpost muestra **1 de enero 03:30 IST** (`2027-01-01T03:30:00+05:30`), equivalente a `2026-12-31T22:00:00Z`. Ambas horas son diferentes entre sí y de la meta interna: verificar el plazo con la organización y conservar la meta interna anterior. Hay también diferencias entre resumen y reglas sobre premios/elegibilidad; no basar una decisión en el resumen.
 
 D prepara el paquete y coordina el cierre; el equipo designa quién lo presenta como representante. Verificar repo accesible, instrucciones, assets con licencia, enlace/build, credenciales demo, vídeo público y disponibilidad durante la evaluación. No se publica automáticamente ni se cambia la visibilidad del repositorio desde esta PR.

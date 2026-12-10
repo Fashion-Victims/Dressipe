@@ -1,0 +1,135 @@
+# Bloque A · Cuenta y acceso
+
+Pantalla 1 **Bienvenida y login** (US-01.1): hero de bienvenida, alta e inicio de sesión con email,
+cuenta demo aislada, estados de carga y errores visibles. La sesión demo vive en memoria; la
+persistencia real, recuperación de contraseña y redirects de auth son #11/#12.
+
+## Estructura
+
+- `src/contracts/account/index.ts`: tipos `Session`, `ProfileRef`, `Credentials`, errores y validación.
+- `src/features/account/demoAccount.ts`: store puro en memoria con la cuenta demo (`demo@dressipe.app` /
+  `demo1234`), alta de cuentas sin perfil y login/logo.
+- `src/features/account/authMachine.ts`: estados `idle/submitting/success/error`, normalización de
+  fallos y `destinationFor(hasProfile)`.
+- `src/features/account/runtime.ts`: runtime fixture (inyectable para el adaptador real de #11).
+- `src/features/account/useAuth.ts`: hook de envío y demo.
+- `src/features/account/WelcomeScreen.tsx`: UI con collage, modal de login/registro y navegación a
+  `/today` (con perfil) o `/onboarding/style` (usuaria nueva).
+
+## Comportamiento
+
+- Email normalizado y validado; contraseña mínima de 8 caracteres.
+- Credenciales incorrectas → error visible y reintentable; email repetido → `EMAIL_IN_USE`.
+- La cuenta demo entra siempre en el perfil aislado `demo-user-001` y va a Hoy.
+- Una cuenta nueva queda sin perfil y va al onboarding.
+- Sin credenciales reales ni red: todo el flujo funciona en modo fixture.
+
+## Modo real (Supabase)
+
+Define en `.env.local`:
+
+```sh
+EXPO_PUBLIC_ACCOUNT_MODE=live
+EXPO_PUBLIC_SUPABASE_URL=https://<proyecto>.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<clave-publica>
+```
+
+El adaptador `createSupabaseAccount` usa Auth por REST (`/auth/v1/token`, `/auth/v1/signup`,
+`/auth/v1/logout`), guarda la sesión en AsyncStorage (también en web), renueva el token caducado con
+`refresh_token` y mapea `profiles` desde PostgREST. Con confirmación de email activa, el alta devuelve
+«Revisa tu correo» en vez de una sesión. La cuenta demo usa las credenciales
+`demo@dressipe.app` / `demo1234`; créala en Auth si quieres el botón demo en live.
+
+Migraciones y buckets: [`supabase/README.md`](../../../supabase/README.md).
+
+## Pendiente (no simulado como terminado)
+
+- `#12`: rutas `/auth/callback` y `/auth/reset-password`, redirects y enlaces caducados.
+- Validación real de Auth/RLS con dos usuarias en los hitos de #83.
+- Las imágenes del hero son ilustraciones propias de `assets/wardrobe/`; no fotos reales.
+
+## Verificación
+
+```sh
+npm run test:domain-a   # validación, store demo, máquina de auth y destino
+npm run lint
+npm run typecheck
+npm run build:web
+```
+
+## Kit de contrato v1.1 (US-00.8, #84)
+
+Puertos públicos, fixtures, dobles y pruebas aisladas de perfil, consentimiento, foto de cuerpo y
+try-on. Es aditivo: no cambia `AccountPort` ni el flujo de auth anterior.
+
+| Archivo                                  | Rol                                                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/contracts/account/result.ts`        | `Result<T>`, `Failure`, `DomainError`, `result`/`unwrap`                                 |
+| `src/contracts/account/profile.ts`       | Validación de `ProfileRef`, `CityRef`, consentimiento 18+, foto y `AssetRef`             |
+| `src/contracts/account/ports.ts`         | `ProfilePort`, publish/consume de `AccountPort` y `ProfilePort`, `GeocodingPort` (C)     |
+| `src/contracts/tryon/*`                  | `TryonRequest`, `TryonRef`, `TryonPort` y puertos de B/C/D                               |
+| `src/features/account/fixtures.ts`       | `demo-user-001`, perfiles completo/vacío, ciudades y estados de carga/vacío/error/éxito  |
+| `src/features/account/mock.ts`           | `ProfilePort` en memoria (escenarios `success`, `empty`, `error`)                        |
+| `src/features/account/profileApi.ts`     | Adaptador real: `profiles`, bucket `body-photos`, función `delete-account`               |
+| `src/features/account/profileRuntime.ts` | Cambio fixture/live sin tocar las pantallas                                              |
+| `src/features/account/http.ts`           | Cliente HTTP de Supabase y mapeo de errores                                              |
+| `src/features/account/doubles.ts`        | Doble de `searchCities` de C                                                             |
+| `src/features/tryon/*`                   | Fixtures, dobles de B/C/D, proveedor falso, adaptador real (`Idempotency-Key`) y runtime |
+| `assets/account/welcome`, `assets/tryon` | Fotos del diseño: collage de bienvenida y resultado demo del try-on                      |
+
+La sesión llega desde `AccountPort.getSession()`:
+
+```ts
+// Expo only inlines EXPO_PUBLIC_* read one by one, so build the env object explicitly.
+const env = {
+  EXPO_PUBLIC_ACCOUNT_MODE: process.env.EXPO_PUBLIC_ACCOUNT_MODE,
+  EXPO_PUBLIC_TRYON_MODE: process.env.EXPO_PUBLIC_TRYON_MODE,
+  EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
+  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+};
+const { account } = getAccountRuntime();
+const { profile } = createProfileRuntime(env, () => account.getSession());
+const { tryon } = createTryonRuntime(env, profile, () => account.getSession());
+```
+
+Reglas: `updateProfile` solo acepta `styleTags`, `city` y `consent`; la foto exige consentimiento
+18+ (`CONSENT_VERSION`), JPG/PNG/WebP de hasta 4 MB, ruta `body-photos/<userId>/…` y se deshace si
+falla el perfil. `/tryon/[id]` recibe un `outfitId`; un reintento conserva su `Idempotency-Key`.
+Tras `deleteAccount` la pantalla llama a `account.signOut()`.
+
+Estas pruebas no demuestran RLS, Auth real ni una llamada real a Clothsy (#90, #83).
+
+## Enlaces de correo: confirmación y recuperación (US-01.3, #12)
+
+Rutas nuevas, sin tocar el layout de US-00.2 (Expo Router las descubre solo):
+
+| Ruta                   | Qué hace                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/auth/callback`       | Valida el enlace de confirmación y redirige a `/today` u `/onboarding/style`. Un enlace de recuperación sigue en `/auth/reset-password`.                     |
+| `/auth/reset-password` | Sin enlace: pide el email y envía el correo. Con enlace válido: nueva contraseña (dos veces). Al terminar cierra la sesión de recuperación y vuelve a login. |
+
+| Archivo                                    | Papel                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `src/contracts/account/authLinks.ts`       | `AuthLinkPort`, `parseAuthLink`, `linkParamsFromUrl`, `safeRedirect` y su allowlist.  |
+| `src/features/account/authLinksApi.ts`     | Adaptador Supabase: `/recover`, `/resend`, `/verify`, `/user` (GET y PUT), `/logout`. |
+| `src/features/account/authLinksDemo.ts`    | Adaptador fixture con bandeja de salida (`outbox`, `lastEmail`) para tests y demo.    |
+| `src/features/account/authLinkFlow.ts`     | Lógica pura de las dos pantallas (`resolveAuthCallback`, `resolveResetStage`).        |
+| `src/features/account/authLinksRuntime.ts` | Elige fixture o live con `EXPO_PUBLIC_ACCOUNT_MODE`, como `runtime.ts`.               |
+| `src/features/account/AuthLinkScreens.tsx` | UI de ambas rutas.                                                                    |
+
+Reglas:
+
+- Solo se redirige a rutas internas exactas de `AUTH_REDIRECT_ALLOWLIST`; un `next` externo o desconocido se ignora.
+- Errores visibles: `LINK_INVALID`, `LINK_EXPIRED`, `LINK_USED`, `RATE_LIMITED`, `SAME_PASSWORD`, `WEAK_PASSWORD`, `NETWORK`.
+- Un enlace se usa una vez: se guarda una huella (no el token) de los últimos 20 enlaces consumidos.
+- Pedir recuperación o reenvío responde igual exista o no la cuenta.
+- En web los tokens se borran de la barra de direcciones tras leerlos.
+- Los enlaces PKCE (`?code=`) no se aceptan: este cliente usa el flujo de enlaces con tokens.
+
+Modo demo: tras «Enviar enlace» aparece «Abrir enlace de prueba», que abre el enlace de la bandeja falsa.
+
+Modo real: en Supabase → Authentication → URL Configuration, añadir a _Redirect URLs_
+`dressipe://auth/callback`, `dressipe://auth/reset-password` y las mismas rutas del dominio web
+(por ejemplo `http://localhost:8081/auth/callback`). En Expo Go la URL lleva el prefijo `exp://…/--/`.
+
+Pruebas: `npm run test:domain-a` (archivo `tests/domain-a/authLinks.test.mjs`).

@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
-const a='00000000-0000-4000-8000-000000000001', b='00000000-0000-4000-8000-000000000002';
+const a='00000000-0000-4000-8000-000000000011', b='00000000-0000-4000-8000-000000000012';
 const db=await PGlite.create();
 await db.exec(readFileSync(new URL('./bootstrap.sql',import.meta.url),'utf8'));
-await db.exec(readFileSync(new URL('../../supabase/migrations/20261209160000_d_inspiration_lookbook.sql',import.meta.url),'utf8'));
+for (const migration of ['20261210124000_d_inspiration_lookbook.sql', '20261210130000_shared_demo_helpers.sql', '20261210140000_d_demo_readonly.sql']) {
+  await db.exec(readFileSync(new URL('../../supabase/migrations/' + migration,import.meta.url),'utf8'));
+}
 async function asUser(user,fn) {
   return db.transaction(async(tx)=>{await tx.exec('set local role authenticated');await tx.query("select set_config('request.jwt.claim.sub',$1,true)",[user]);return fn(tx);});
 }
@@ -39,5 +41,20 @@ test('deleting Auth identity cascades domain records (storage cleanup remains an
   await db.query('delete from auth.users where id=$1',[a]);
   assert.equal((await db.query('select * from public.looks')).rows.length,0);
   assert.equal((await db.query('select * from public.inspirations')).rows.length,0);
+});
+test('shared demo is readable anonymously but cannot mutate D through tables or the definer RPC', async () => {
+  const demo = '00000000-0000-4000-8000-000000000001';
+  await db.query('insert into auth.users values($1)', [demo]);
+  await db.query('insert into public.inspirations(user_id,asset,pieces) values($1,$2,$3)', [demo, JSON.stringify({bucket:'inspiration-images',path:demo+'/pin.png'}), '[{}]']);
+  await db.query('insert into public.inspirations(user_id,asset,pieces) values($1,$2,$3)', [b, JSON.stringify({bucket:'inspiration-images',path:b+'/private.png'}), '[{}]']);
+  const anonymous = await db.transaction(async tx => {
+    await tx.exec('set local role anon');
+    return tx.query('select user_id from public.inspirations');
+  });
+  assert.deepEqual(anonymous.rows.map(row => row.user_id), [demo]);
+  await assert.rejects(asUser(demo, tx => save(tx, {key:'demo-write'})), /DEMO_READ_ONLY/);
+  await assert.rejects(asUser(demo, tx => tx.query('insert into public.inspirations(user_id,asset,pieces) values($1,$2,$3)', [demo, JSON.stringify({bucket:'inspiration-images',path:demo+'/new.png'}), '[{}]'])), /row-level security/);
+  assert.equal((await asUser(demo, tx => tx.query('delete from public.inspirations returning *'))).rows.length, 0);
+  assert.equal((await asUser(demo, tx => tx.query('select * from public.inspirations'))).rows.length, 1);
 });
 test.after(()=>db.close());

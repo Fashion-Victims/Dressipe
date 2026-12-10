@@ -1,5 +1,6 @@
 -- Disposable PostgreSQL harness only. Never deploy this file.
 create role anon;
+create role service_role;
 create role authenticated;
 create schema auth;
 create table auth.users(id uuid primary key);
@@ -16,9 +17,9 @@ create function storage.foldername(text) returns text[] language sql immutable a
 $$;
 grant usage on schema storage to authenticated;
 grant select,insert,delete on storage.objects to authenticated;
-insert into auth.users values('00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000002');
+insert into auth.users values('00000000-0000-4000-8000-000000000011'),('00000000-0000-4000-8000-000000000012');
 create table public.garments(id text primary key,user_id uuid,category text,status text,archived boolean);
 insert into public.garments values
- ('a-top','00000000-0000-4000-8000-000000000001','top','ready',false),
- ('b-top','00000000-0000-4000-8000-000000000002','top','ready',false),
- ('archived','00000000-0000-4000-8000-000000000001','top','ready',true);
+ ('a-top','00000000-0000-4000-8000-000000000011','top','ready',false),
+ ('b-top','00000000-0000-4000-8000-000000000012','top','ready',false),
+ ('archived','00000000-0000-4000-8000-000000000011','top','ready',true);

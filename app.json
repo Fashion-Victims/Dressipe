@@ -37,8 +37,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Selecciona una captura para recrear tu look.",
-          "cameraPermission": false,
+          "photosPermission": "Dressipe usa tus fotos para añadir prendas y recrear looks.",
+          "cameraPermission": "Dressipe usa la cámara para fotografiar prendas de tu armario.",
           "microphonePermission": false
         }
       ],

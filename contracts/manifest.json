@@ -13,6 +13,85 @@
     "outfitDetail": "outfitId",
     "tryon": "outfitId"
   },
+  "types": {
+    "CityRef": "{ name: string, latitude: number, longitude: number, countryCode?: string }",
+    "ProfileRef": "{ id: string, userId: string, styleTags: string[], city: CityRef | null, bodyPhotoPath: string | null, consent: { acceptedAt: string, version: string, adultConfirmed: boolean } | null }",
+    "GarmentRef": "{ id: string, userId: string, imagePath: string, category: string, colors: string[], seasons: string[], styleTags: string[], tryonable: boolean, status: 'pending' | 'ready' | 'error' }",
+    "WeatherRef": "{ city: CityRef, observedAt: string, temperatureC: number, precipitationMm: number, weatherCode: string }",
+    "OutfitRef": "{ id: string, userId: string, garmentIds: string[], occasion: string, explanation: string, wornCount: number }",
+    "OutfitDraft": "OutfitRef sin id; el userId se toma de la sesión",
+    "TryonRequest": "{ outfitId?: string, garmentIds: string[] }",
+    "TryonRef": "{ id: string, userId: string, garmentId: string, outfitId?: string, status: 'pending' | 'processing' | 'ready' | 'rejected' | 'error', imagePath?: string, errorCode?: string }",
+    "SaveLookRequest": "{ outfitId?: string, garmentIds: string[], imagePaths: string[], suggestedName?: string }",
+    "LookRef": "{ id: string, userId: string, name: string, outfitId?: string, garmentIds: string[], imagePaths: string[] }",
+    "AssetRef": "{ bucket: string, path: string }",
+    "Result": "{ ok: true, data: T } | { ok: false, error: { code: string, message: string, retryable: boolean } }"
+  },
+  "operations": {
+    "A": [
+      "signIn",
+      "signUp",
+      "signOut",
+      "getProfile",
+      "updateProfile",
+      "uploadBodyPhoto",
+      "deleteBodyPhoto",
+      "createTryon",
+      "getTryon",
+      "deleteAccount"
+    ],
+    "B": [
+      "listGarments",
+      "getGarment",
+      "createGarment",
+      "updateGarment",
+      "deleteGarment",
+      "tagGarment",
+      "listOutfitsByGarment"
+    ],
+    "C": [
+      "searchCities",
+      "getWeather",
+      "suggestOutfits",
+      "getOutfit",
+      "saveOutfit",
+      "replaceGarment",
+      "listOutfitsByGarment",
+      "markOutfitWorn"
+    ],
+    "D": [
+      "analyzeInspiration",
+      "matchInspiration",
+      "saveLook",
+      "listLooks",
+      "getLook",
+      "downloadLook",
+      "shareLook"
+    ]
+  },
+  "signatures": {
+    "searchCities": "searchCities(query: string) → CityRef[]",
+    "getWeather": "getWeather(city: CityRef) → WeatherRef",
+    "listGarments": "listGarments(filter?: { category?, colors?, seasons?, query? }) → GarmentRef[]",
+    "getGarment": "getGarment(id: string) → GarmentRef",
+    "getOutfit": "getOutfit(id: string) → OutfitRef",
+    "saveOutfit": "saveOutfit(draft: OutfitDraft) → OutfitRef",
+    "listOutfitsByGarment": "listOutfitsByGarment(garmentId: string) → OutfitRef[]",
+    "markOutfitWorn": "markOutfitWorn(request: { outfitId: string, idempotencyKey: string }) → { outfit: OutfitRef, event: WearEvent, replayed: boolean }",
+    "createTryon": "createTryon(request: TryonRequest) → TryonRef[]",
+    "getTryon": "getTryon(id: string) → TryonRef",
+    "saveLook": "saveLook(request: SaveLookRequest & { name: string }) → LookRef",
+    "listLooks": "listLooks() → LookRef[]"
+  },
+  "asyncResult": "Todas las firmas devuelven Promise<Result<T>> con el formato de Result.",
+  "fixtures": {
+    "user": "demo-user-001",
+    "garments": [
+      "demo-garment-top-001",
+      "demo-garment-bottom-001"
+    ],
+    "outfit": "demo-outfit-001"
+  },
   "ownership": {
     "A": [
       "profiles",
@@ -84,5 +163,26 @@
     "provider": "https://clothsyai.fabricvton.com/docs/api/",
     "sharing": "https://docs.expo.dev/versions/latest/sdk/sharing/",
     "auth": "https://supabase.com/docs/guides/auth/native-mobile-deep-linking"
+  },
+  "design": {
+    "reference": "https://stitch.google.com/projects/7502021487195168571",
+    "screensByDomain": {
+      "A": [1, 2, 3, 12, 16],
+      "B": [5, 6, 7, 8],
+      "C": [4, 9, 10, 11],
+      "D": [13, 14, 15]
+    },
+    "note": "Stitch es la referencia visual; cada dominio registra sus desviaciones y evidencias propias."
+  },
+  "calendar": {
+    "timezone": "Europe/Madrid",
+    "internalGoal": "2026-12-30T20:00:00+01:00",
+    "internalGoalUtc": "2026-12-30T19:00:00Z",
+    "officialDeadline": "2026-12-31T23:45:00Z",
+    "officialSource": "https://hackthefashion-global-26.devpost.com/rules",
+    "headerDeadline": "2027-01-01T03:30:00+05:30",
+    "headerDeadlineUtc": "2026-12-31T22:00:00Z",
+    "notice": "La meta interna no es el plazo oficial. El reglamento prevalece; confirmar con la organización la diferencia entre reglamento y cabecera.",
+    "eligibilityNotice": "El resumen y el reglamento difieren en premios/elegibilidad; no basar decisiones en el resumen y confirmar los requisitos con la organización."
   }
 }

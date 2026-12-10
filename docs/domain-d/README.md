@@ -23,7 +23,7 @@ publishLookbookPort(domain, newRequestId) acepta solicitudes v1 sin idempotencyK
 
 ## Backend y datos
 
-Migración: supabase/migrations/20261209160000_d_inspiration_lookbook.sql. Es propiedad de D: inspirations, looks, RPC d_save_look y buckets privados inspiration-images/look-images. Requiere el bootstrap de Supabase de C; las tablas de B/C solo se consultan al guardar un look real.
+Migración: supabase/migrations/20261210124000_d_inspiration_lookbook.sql. La migración 20261210140000_d_demo_readonly.sql impide escrituras de la cuenta demo, incluso mediante el RPC con privilegios. Es propiedad de D: inspirations, looks, RPC d_save_look y buckets privados inspiration-images/look-images. Requiere el bootstrap de Supabase de C; las tablas de B/C solo se consultan al guardar un look real.
 
 El RPC obtiene auth.uid(), valida prendas propias/activas e imágenes bajo el prefijo de la usuaria y serializa reintentos por clave. Un payload distinto con la misma clave produce conflicto. Se impiden inserciones directas que salten estas comprobaciones. No se crean claves foráneas sobre garments/outfits para que archivar piezas no borre looks históricos.
 

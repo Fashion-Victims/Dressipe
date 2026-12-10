@@ -2,7 +2,17 @@
 
 Implementación: [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95), dirigida a dev. Esta entrega implementa el alcance aislado de Fabiana y conserva abiertos los puntos que requieren cuentas, dispositivo, diseño o integración real.
 
-## Actualización del 10 de diciembre
+## Cuenta personal y preview HTTPS
+
+Expo autenticado como fabileoruf con es.fabileo@gmail.com. Proyecto real 9730ffea-156a-43f3-bcee-416454243b23. [Preview web](https://dressipe-fashion-victims--demo.expo.app/inspiration) publicada desde a2402f6; respuestas HTTPS 200 y coincidencia exacta del HTML/bundle JavaScript con el export local verificadas. [Build Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada a EAS; instalación y recorrido nativo pendientes. Véase RELEASE.md para reproducir y consultar el estado.
+
+## Sincronización de la base compartida
+
+252 pruebas de contratos/UI y dominios A/B/C/D aprobadas localmente tras la integración, junto con lint, TypeScript, exportación web, deno check y validación de migraciones/plan. Las 30 pruebas D incluyen el esquema compartido y la protección de la cuenta demo. El workflow de Supabase ejecutará también el nuevo pgTAP de D contra el stack completo.
+
+Incorporada dev 366b0dd: contratos A/B/C, cuenta, armario y stack Supabase local. Los conflictos de configuración se concilian conservando ambos conjuntos de dependencias, scripts, permisos de cámara B, galería D y la cuenta Expo personal. Se elimina la copia anterior no desplegada de la migración D y se usa la incluida en el stack compartido. Una migración adicional impide modificar los datos demo de D, incluso mediante el RPC con privilegios; la prueba PostgreSQL cubre lectura anónima limitada al demo y rechazo de escrituras.
+
+## Actualización del 10 de diciembre por la mañana
 
 Sincronizada la rama con dev tras la incorporación de la PR #96 (armario B). Los conflictos se limitaban a .env.example y tsconfig.json: se conservan ambos modos demo, la configuración pública compartida y la exclusión de funciones Deno de la compilación móvil. Los archivos del dominio B se mantienen idénticos a dev.
 
@@ -33,14 +43,14 @@ La primera ejecución detectó una incompatibilidad de Image.resolveAssetSource 
 | #69 datos/privacidad | Migración y pruebas de PostgreSQL/RLS | Verificación en proyecto Supabase real |
 | #68 exportación | Web verificada y adaptador nativo implementado | Compartir/guardar/permisos en APK instalado |
 | #78, #80 medios | PNG, MP4/WebM, manifiesto y galería; validación final rechaza fixtures | Revisión visual y medios definitivos para #83 |
-| #5 preview | EAS configurado, web validada, bundle Android compilado | Cuenta Expo, APK instalado y URL web HTTPS |
+| #5 preview | Cuenta Expo vinculada, preview HTTPS publicada y build APK solicitada | Compilación finalizada y prueba del APK instalado |
 | #93 calidad | Pruebas y evidencias propias ejecutadas | Stitch, accesibilidad completa, nativo y servicio real |
 | #83 entrega final | Guía, hitos y borrador Devpost en inglés | Integración, Clothsy, demo, medios y publicación |
 
-Las 17 subtareas están en In Progress mientras se revisa la PR y se completan estas verificaciones. No se modifican responsable, estimación ni el reparto de 52 h por participante. Las historias de coordinación permanecen abiertas.
+Las tareas propias pendientes se mantienen en revisión/validación mientras se revisa la PR y se completan estas comprobaciones; la instantánea de Projects conserva también los avances posteriores del equipo. No se modifican responsable, estimación ni el reparto de 52 h por participante. Las historias de coordinación permanecen abiertas.
 
 ## Accesos y límites
 
-Fabiana creó el proyecto Supabase lfzcvixuyobcpdpwbbem en Fashion Victims. Aún no se han aplicado allí las migraciones ni desplegado las funciones; hace falta la conexión autenticada. Expo/EAS y el proveedor IA siguen sin configurar en esta entrega. No se consumieron créditos IA ni se publicaron credenciales o fotos de personas.
+Fabiana creó el proyecto Supabase lfzcvixuyobcpdpwbbem en Fashion Victims. Aún no se han aplicado allí las migraciones ni desplegado las funciones; hace falta la conexión autenticada. Expo/EAS ya está vinculado a la cuenta personal; el proveedor IA sigue sin configurar. No se consumieron créditos IA ni se publicaron credenciales o fotos de personas.
 
 Las reglas del evento exigen integrar Clothsy. Supabase es una decisión técnica del proyecto para persistencia, no un requisito ni un recurso de almacenamiento anunciado por el organizador. El proveedor de visión del bloque D y Clothsy son integraciones distintas.
