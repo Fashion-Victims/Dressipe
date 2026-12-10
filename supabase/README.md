@@ -27,6 +27,10 @@ Migrations in `supabase/migrations/` (run in filename order):
 2. `20261210121000_b_garments.sql` — `garments`, own-row RLS and `updated_at` trigger.
 3. `20261210122000_a_b_storage.sql` — private buckets `garment-images`, `body-photos`,
    `tryon-images` with per-user prefix policies and size/MIME limits.
+4. `20261210123000_c_outfits_history.sql` — `outfits`, `outfit_items`, immutable `wear_events` /
+   `wear_event_items`, own-row reads and the transactional `c_mark_outfit_worn` RPC.
+5. `20261210124000_d_inspiration_lookbook.sql` — `inspirations`, `looks`, the idempotent
+   `d_save_look` RPC and the `inspiration-images` / `look-images` private buckets.
 
 With the Supabase CLI:
 
@@ -58,16 +62,20 @@ supabase functions deploy analyze-pin
 `B_AI_API_KEY` is optional: without it the functions return `AI_NOT_CONFIGURED` and the UI offers the
 manual/capture fallback. Tests never call a real provider.
 
-## 5. Scope and ownership
+## 5. Scope
 
-Included here: **A** (`profiles`, body/try-on buckets) and **B** (`garments`, `garment-images`).
-Still required for the full circuit (owned by other blocks):
+Base schema for all four blocks is included: **A** profiles and body/try-on buckets, **B** garments
+and `garment-images`, **C** outfits/history with the `c_mark_outfit_worn` RPC, and **D**
+inspirations/looks with the `d_save_look` RPC and its buckets. The app adapters already use the v1.1
+contract.
 
-- **C**: `outfits`, `outfit_items`, `wear_events`, `wear_event_items` and their RLS.
-- **D**: `inspirations`, `looks`, `inspiration-images`, `look-images` and their RLS.
+Notes:
 
-Add those migrations before expecting outfit/history/look persistence. The app adapters already use
-the v1.1 contract, so no screen change is required.
+- `wear_events.outfit_id` and `wear_event_items.garment_id` intentionally have no FK so history
+  survives outfit/garment edits; the event rows are written only by the transactional RPC.
+- B reads outfit composition from `outfit_items` for the garment detail.
+- Deleting the account cascades database rows; deleting storage objects is #72's responsibility.
+- Validate RLS/auth/storage with two real users in the #83 milestones; automated tests use fakes.
 
 ## 6. Data and security checks
 
