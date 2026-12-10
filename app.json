@@ -45,8 +45,8 @@
       [
         "expo-media-library",
         {
-          "photosPermission": "Accede a las im\u00e1genes que quieras guardar.",
-          "savePhotosPermission": "Guarda tus looks de Dressipe en la galer\u00eda.",
+          "photosPermission": "Accede a las imágenes que quieras guardar.",
+          "savePhotosPermission": "Guarda tus looks de Dressipe en la galería.",
           "granularPermissions": [
             "photo"
           ]
@@ -56,6 +56,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9730ffea-156a-43f3-bcee-416454243b23"
+      }
+    },
+    "owner": "fabileoruf"
   }
 }

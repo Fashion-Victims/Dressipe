@@ -6,7 +6,7 @@ npm ci → npm run build:web → npm run preview:web. La preview local abre /ins
 
 ## APK con Expo
 
-La configuración eas.json incluye preview Android como APK con modo demo. En una terminal propia, iniciar sesión con npx eas-cli login y vincular el proyecto con npx eas-cli init. La usuaria conserva sus credenciales. Después: npx eas-cli build --platform android --profile preview.
+La configuración eas.json incluye preview Android como APK con modo demo. Proyecto vinculado a la cuenta personal fabileoruf: [Dressipe en Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe), ID 9730ffea-156a-43f3-bcee-416454243b23. La sesión se comprobó con EAS CLI; no se guardan credenciales en el repositorio. Para iniciar sesión desde otra máquina: npx eas-cli@28.2.0 login --device. Después: npx eas-cli@28.2.0 build --platform android --profile preview.
 
 La cuenta, el projectId y la firma de Android deben estar configurados antes de lanzar una build remota. No se han inventado identificadores ni generado cargos. Instalar el APK y recorrer inspiración → cambiar prenda → guardar → descargar/compartir, incluyendo permiso denegado y retorno desde galería.
 
