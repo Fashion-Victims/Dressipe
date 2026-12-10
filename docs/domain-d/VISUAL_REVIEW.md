@@ -21,8 +21,12 @@ Las imágenes remotas de Google del export redirigen a inicio de sesión y no ca
 - D presenta textos en castellano y una insignia de demo. No copia los cuatro looks, porcentajes de similitud ni contadores mensuales del mockup como si fueran datos reales.
 - La portada conserva un ejemplo ilustrado y las validaciones de URL/captura. El historial de inspiraciones del mockup no forma parte del puerto v1.1 disponible; la colección persistente es Lookbook.
 - La navegación global pertenece a A y los tokens compartidos a B; esta corrección los consume sin reemplazar sus módulos.
-- No se declara equivalencia píxel a píxel, revisión con lector de pantalla ni validación de fotos reales. El cotejo final de la experiencia integrada se conserva en #93/#83.
+- No se declara equivalencia píxel a píxel, revisión con lector de pantalla ni validación de fotos reales. El cotejo final de la experiencia integrada se conserva en #83.
 
 ## Evidencia reproducible
 
 La PR #118 ejecuta los ocho recorridos web en móvil/escritorio y compila el APK actual para los dos recorridos Android. Sus artefactos conservan capturas, vídeo, JUnit y `touch-targets.json` con dimensiones de la jerarquía nativa. Consultar los checks de esa PR para el resultado de la revisión exacta. Los tests del kit compartido comprueban contraste de los pares usados por D; lint y TypeScript verifican su consumo.
+
+Capturas adicionales revisadas de la interfaz b377284 (la interfaz no cambia en c93c6ac), con fixtures originales: [foco visible](evidence/visual/01-inspiration-focus.png), [comparación móvil](evidence/visual/02-comparison-mobile.png) y [rejilla Lookbook](evidence/visual/03-lookbook-grid-mobile.png). El [informe de medición web](evidence/visual/checks.json) registra foco, dimensiones y ausencia de errores de página.
+
+Android #118: dos recorridos aprobados y controles medidos en 52 dp. [Evidencia nativa](evidence/android-runtime.json).

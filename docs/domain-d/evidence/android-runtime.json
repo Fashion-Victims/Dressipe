@@ -1,0 +1,34 @@
+{
+  "run": "https://github.com/Fashion-Victims/Dressipe/actions/runs/48586231171",
+  "build": {
+    "mode": "fixture",
+    "sourceCommit": "3648adb400a9de568c474e74ac0bd3502f35f2ba",
+    "sha256": "d5451240becf50581b075c53a3e1ab0d4c9690cee6d6ab6581a14ae3f8a2b733",
+    "bytes": 61073531,
+    "signing": "Disposable Android preview key; not the Expo distribution key",
+    "architectures": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "runId": "48586231171"
+  },
+  "tests": {
+    "platform": "Android 35 emulator",
+    "maestro": "2.13.0",
+    "passed": 2,
+    "failed": 0
+  },
+  "touchTargets": [
+    {
+      "label": "Cambiar captura seleccionada",
+      "widthDp": 320.72727272727275,
+      "heightDp": 52.0
+    },
+    {
+      "label": "Crear mi versión",
+      "widthDp": 320.72727272727275,
+      "heightDp": 52.0
+    }
+  ],
+  "exportedImageVerifiedInMediaStore": true
+}

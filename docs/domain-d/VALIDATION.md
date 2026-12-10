@@ -1,6 +1,6 @@
 # Verificación del bloque D
 
-Las PR [#95](https://github.com/Fashion-Victims/Dressipe/pull/95) y [#117](https://github.com/Fashion-Victims/Dressipe/pull/117) están integradas en dev. **15 subtareas y tres historias de Fabiana están en Done**. La planificación sigue en 52 h por participante; #2/#3 no se modificaron.
+Las PR [#95](https://github.com/Fashion-Victims/Dressipe/pull/95), [#117](https://github.com/Fashion-Victims/Dressipe/pull/117) y [#118](https://github.com/Fashion-Victims/Dressipe/pull/118) están integradas en dev. **15 subtareas y tres historias de Fabiana están en Done**. La planificación sigue en 52 h por participante; #2/#3 no se modificaron.
 
 ## Estado vigente
 
@@ -8,7 +8,7 @@ Las PR [#95](https://github.com/Fashion-Victims/Dressipe/pull/95) y [#117](https
 | --- | --- | --- |
 | Done | #5, #8, #58–#60, #62–#64, #66–#69, #78, #80, #87 | Preview, infraestructura/contratos D, inspiración, matching, lookbook, exportación y medios propios |
 | Done | #57, #61, #65 | Historias D con sus subtareas verificadas |
-| In Progress | #93 | Adaptador alojado verificado; cierre tras integrar #118 y confirmar sus checks Android |
+| In Progress | #93 | Adaptador alojado y Android verificados; cierre tras integrar la corrección HTTPS con su CI |
 | In Progress | #83 | Backend alojado, proveedor/Clothsy, cruces reales A/B/C y entrega final |
 | In Progress | #74, #79 | Historias compartidas: dependen de criterios y entregas pendientes, no solo del paquete D |
 
@@ -29,7 +29,7 @@ Capturas D de pantallas 13–15 revisadas en móvil y escritorio; imágenes carg
 
 D consume ahora los tokens de `src/ui/theme.ts`, con contraste comprobado por `npm run test:ui`. Se contrastó la exportación oficial de Stitch de la PR #105: [hallazgos y diferencias](VISUAL_REVIEW.md). La PR #118 alinea la paleta, formas, espaciado y escala de texto; añade collage comparativo móvil y rejilla de looks adaptable. La fuente del sistema conserva la desviación de Lato documentada por el kit común.
 
-La inspección de la jerarquía Android detectó que el estilo callback de Pressable no conservaba los 50 dp declarados: algunos objetivos medían unos 21 dp. Se cambia a estilo de objeto con estado pressed explícito y se añade una comprobación de límites nativos de al menos 48 dp. También se sustituyen títulos de ruta internos por «Tu look» y «Guardar look». Consultar los checks/artefactos de #118 para esa revisión exacta. #93 permanece abierta hasta confirmar los checks e integrar #118. El adaptador alojado ya está verificado; no se declara una auditoría completa de accesibilidad.
+La inspección de la jerarquía Android detectó que el estilo callback de Pressable no conservaba los 50 dp declarados: algunos objetivos medían unos 21 dp. Se cambia a estilo de objeto con estado pressed explícito y se añade una comprobación de límites nativos de al menos 48 dp. También se sustituyen títulos de ruta internos por «Tu look» y «Guardar look». [Los ocho checks de #118](https://github.com/Fashion-Victims/Dressipe/pull/118/checks) están aprobados: dos recorridos Android y ambos botones medidos en **52 dp**. [Informe del APK y medición](evidence/android-runtime.json). #93 permanece abierta hasta integrar la corrección adicional HTTPS con su CI. El adaptador alojado ya está verificado; no se declara una auditoría completa de accesibilidad.
 
 ## Supabase alojado y límites
 

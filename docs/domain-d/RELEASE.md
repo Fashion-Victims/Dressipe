@@ -3,7 +3,7 @@
 ## Preview verificada · 10 de diciembre
 
 - [Preview web HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration): fixtures, sin proveedor IA ni conexión al proyecto Supabase alojado. Versión publicada c93c6ac; despliegue noorhpcapi. La validación CI posterior tiene ocho recorridos aprobados.
-- [APK actual de CI y prueba instalada](https://github.com/Fashion-Victims/Dressipe/actions/runs/48570342525): artefactos `domain-d-current-android-apk` y `domain-d-android-evidence`, con APK ARM64/x86_64, SHA-256, commit, JUnit y capturas. Dos recorridos Android 35 aprobados; PNG exportado confirmado en MediaStore. Retención 60 días.
+- [APK actual de CI y prueba instalada](https://github.com/Fashion-Victims/Dressipe/actions/runs/48586231171): artefactos `domain-d-current-android-apk` y `domain-d-android-evidence`, con APK ARM64/x86_64, SHA-256, commit, JUnit y capturas. Dos recorridos Android 35 aprobados; botones medidos en 52 dp y PNG exportado confirmado en MediaStore. Retención 60 días.
 - El APK CI usa una clave de preview desechable. Para instalarlo sobre una app con firma Expo puede ser necesario desinstalar la preview anterior; se perderían sus datos locales de fixture. La distribución con la firma del equipo sigue en Expo.
 - [Nueva build Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6f37a2d5-fcb6-43b3-ae8a-403a9fb799a7): solicitada desde b377284 con las correcciones de compartir, objetivos táctiles y revisión Stitch; en cola al registrar esta revisión. Su estado se consulta en Expo. El primer APK 6d21df33/a2402f6 es histórico y tiene el fallo de exportación; no usarlo como preview corregida. `scripts/release/android-preview.json` conserva el manifiesto histórico, no es la entrada del workflow actual.
 
