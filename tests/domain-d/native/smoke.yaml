@@ -1,0 +1,54 @@
+appId: com.fashionvictims.dressipe
+name: Domain D installed preview - fixture journey
+---
+- launchApp:
+    clearState: true
+- openLink: dressipe://lookbook
+- assertVisible: Tu próximo favorito empieza aquí
+- openLink: dressipe://inspiration
+- assertVisible: Un look que te gusta. Un armario que ya tienes.
+- takeScreenshot: android-evidence/01-inspiration
+- scrollUntilVisible:
+    element: Explorar el ejemplo
+- tapOn: Explorar el ejemplo
+- scrollUntilVisible:
+    element: 3 de 4
+- assertVisible: 3 de 4
+- scrollUntilVisible:
+    element: Cambiar camiseta.*
+- tapOn: Cambiar camiseta.*
+- assertVisible: Tu prenda · verde
+- takeScreenshot: android-evidence/02-replace
+- scrollUntilVisible:
+    element: Guardar mi versión
+    direction: UP
+- tapOn: Guardar mi versión
+- tapOn: Nombre del look
+- inputText: Sabado Android
+- hideKeyboard
+- tapOn: Guardar en mi lookbook
+- assertVisible: Sabado Android
+- stopApp
+- launchApp:
+    clearState: false
+- openLink: dressipe://lookbook
+- scrollUntilVisible:
+    element: Ver Sabado Android
+- tapOn: Ver Sabado Android
+- scrollUntilVisible:
+    element: Compartir imagen
+- tapOn: Compartir imagen
+- takeScreenshot: android-evidence/03-native-share
+- back
+- scrollUntilVisible:
+    element: Se han abierto las opciones para compartir.
+- assertVisible: Se han abierto las opciones para compartir.
+- tapOn: Descargar imagen
+- scrollUntilVisible:
+    element: Imagen descargada.
+- assertVisible: Imagen descargada.
+- takeScreenshot: android-evidence/04-native-download
+- openLink: dressipe://lookbook
+- scrollUntilVisible:
+    element: Ver Sabado Android
+- takeScreenshot: android-evidence/05-persisted-look
