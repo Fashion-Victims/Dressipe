@@ -4,13 +4,13 @@ import type { CityRef, Failure, ProfileRef, Session } from '../../contracts/acco
 /** Pure data: no React Native imports, safe for `node --test`. Images live in demoAssets.ts. */
 
 export { DEMO_USER };
-export const DEMO_EMAIL = 'demo@dressipe.app';
-export const DEMO_PASSWORD = 'demo-password-001';
 
+/** Same shape as the demo store session (demoAccount.ts, US-01.1). */
 export const demoSession: Session = {
   userId: DEMO_USER,
+  email: 'demo@dressipe.app',
   accessToken: 'fixture-token-demo-user-001',
-  expiresAt: '2030-01-01T00:00:00Z',
+  isDemo: true,
 };
 
 export const fixtureCities: CityRef[] = [

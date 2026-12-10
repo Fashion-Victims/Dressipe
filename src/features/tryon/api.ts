@@ -5,6 +5,7 @@
  */
 import { DomainError } from '../../contracts/account/index.ts';
 import type { Session } from '../../contracts/account/index.ts';
+import type { SessionSource } from '../../contracts/account/ports.ts';
 import { parseTryon, parseTryonRequest } from '../../contracts/tryon/index.ts';
 import type { TryonRef } from '../../contracts/tryon/index.ts';
 import type { TryonPort } from '../../contracts/tryon/ports.ts';
@@ -14,7 +15,7 @@ import type { SupabaseConfig } from '../account/http.ts';
 const TRYON_COLUMNS = 'id,user_id,garment_id,outfit_id,status,image_path,error_code,created_at';
 
 export type SupabaseTryonOptions = SupabaseConfig & {
-  session: () => Session | null;
+  session: SessionSource;
   newKey?: () => string;
 };
 
@@ -49,8 +50,8 @@ export function createSupabaseTryon(options: SupabaseTryonOptions): TryonPort {
   /** Same action → same key across network retries; a new key only after a definitive answer. */
   const pendingKeys = new Map<string, string>();
 
-  function requireSession(): Session {
-    const session = options.session();
+  async function requireSession(): Promise<Session> {
+    const session = await options.session();
     if (!session?.accessToken) {
       throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para continuar.');
     }
@@ -59,7 +60,7 @@ export function createSupabaseTryon(options: SupabaseTryonOptions): TryonPort {
 
   return {
     async createTryon(input) {
-      const session = requireSession();
+      const session = await requireSession();
       const request = parseTryonRequest(input);
       const fingerprint = JSON.stringify([
         request.outfitId ?? null,
@@ -88,7 +89,7 @@ export function createSupabaseTryon(options: SupabaseTryonOptions): TryonPort {
     },
 
     async getTryon(id) {
-      const session = requireSession();
+      const session = await requireSession();
       if (!id.trim())
         throw new DomainError('INVALID_INPUT', 'Falta el identificador de la prueba.');
       const { body } = await http.request(

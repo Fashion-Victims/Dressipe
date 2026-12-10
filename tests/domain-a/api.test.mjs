@@ -4,15 +4,21 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSupabaseAccount, mapProfileRow } from '../../src/features/account/api.ts';
+import { createSupabaseProfile, mapProfileRow } from '../../src/features/account/profileApi.ts';
 import { createSupabaseTryon } from '../../src/features/tryon/api.ts';
-import { createAccountRuntime } from '../../src/features/account/runtime.ts';
+import { createProfileRuntime } from '../../src/features/account/profileRuntime.ts';
+import { createTryonRuntime } from '../../src/features/tryon/runtime.ts';
+import { CONSENT_VERSION } from '../../src/contracts/account/index.ts';
 
 const user = 'demo-user-001';
-const session = { userId: user, accessToken: 'jwt' };
+const session = { userId: user, email: 'demo@dressipe.app', accessToken: 'jwt', isDemo: false };
 const base = 'https://project.supabase.co';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
-const consent = { acceptedAt: '2026-12-10T09:00:00Z', version: '2026-12', adultConfirmed: true };
+const consent = {
+  acceptedAt: '2026-12-10T09:00:00Z',
+  version: CONSENT_VERSION,
+  adultConfirmed: true,
+};
 const row = (changes = {}) => ({
   id: 'p-1',
   user_id: user,
@@ -38,11 +44,11 @@ function recorder(responder) {
 }
 
 const account = (fetcher, extra = {}) =>
-  createSupabaseAccount({
+  createSupabaseProfile({
     url: base,
     publishableKey: 'pk',
     fetcher,
-    initialSession: session,
+    session: async () => session,
     now: () => new Date('2026-12-10T10:00:00Z'),
     ...extra,
   });
@@ -58,49 +64,12 @@ test('profile rows map snake_case → camelCase and stay scoped to the user', as
   assert.throws(() => mapProfileRow(row({ user_id: 'other' }), user), { code: 'FORBIDDEN' });
 });
 
-test('signIn stores the session, notifies listeners and maps bad credentials', async () => {
-  const seen = [];
-  const { calls, fetcher } = recorder((url) =>
-    url.includes('grant_type=password')
-      ? json({ access_token: 'new', expires_in: 3600, user: { id: user } })
-      : json([row()]),
-  );
-  const port = account(fetcher, { initialSession: null, onSession: (s) => seen.push(s) });
-  const signed = await port.signIn({ email: 'Demo@Dressipe.app', password: 'password-123' });
-  assert.equal(signed.expiresAt, '2026-12-10T11:00:00.000Z');
-  assert.equal(JSON.parse(calls[0].body).email, 'demo@dressipe.app');
-  assert.equal(seen[0].accessToken, 'new');
-
-  const denied = recorder(() => json({ error_code: 'invalid_credentials', msg: 'x' }, 400));
-  await assert.rejects(
-    () => account(denied.fetcher).signIn({ email: 'a@b.co', password: 'password-123' }),
-    {
-      code: 'INVALID_CREDENTIALS',
-    },
-  );
-});
-
-test('signUp without a session means email confirmation is pending', async () => {
-  const { fetcher } = recorder(() => json({ id: 'u-2', email: 'a@b.co' }));
-  assert.deepEqual(await account(fetcher).signUp({ email: 'a@b.co', password: 'password-123' }), {
-    session: null,
-    needsConfirmation: true,
+test('no session means SESSION_REQUIRED before any request', async () => {
+  const { calls, fetcher } = recorder(() => json([row()]));
+  await assert.rejects(() => account(fetcher, { session: async () => null }).getProfile(), {
+    code: 'SESSION_REQUIRED',
   });
-  const taken = recorder(() => json({ error_code: 'user_already_exists' }, 422));
-  await assert.rejects(
-    () => account(taken.fetcher).signUp({ email: 'a@b.co', password: 'password-123' }),
-    {
-      code: 'EMAIL_TAKEN',
-    },
-  );
-});
-
-test('signOut clears the session even if the token already expired', async () => {
-  const { fetcher } = recorder(() => json({ message: 'expired' }, 401));
-  const port = account(fetcher);
-  await port.signOut();
-  assert.equal(await port.getSession(), null);
-  await assert.rejects(() => port.getProfile(), { code: 'SESSION_REQUIRED' });
+  assert.equal(calls.length, 0);
 });
 
 test('uploadBodyPhoto: needs consent, uploads to body-photos/<user>/ and replaces the old one', async () => {
@@ -164,12 +133,11 @@ test('uploadBodyPhoto rolls back the stored file if the profile update fails', a
   );
 });
 
-test('deleteAccount calls the server function and ends the session', async () => {
+test('deleteAccount calls the server function with the user token', async () => {
   const { calls, fetcher } = recorder(() => json({ ok: true }));
-  const port = account(fetcher);
-  await port.deleteAccount();
+  await account(fetcher).deleteAccount();
   assert.equal(calls[0].url, base + '/functions/v1/delete-account');
-  assert.equal(await port.getSession(), null);
+  assert.equal(calls[0].headers.Authorization, 'Bearer jwt');
 });
 
 test('network errors are retryable and hide raw messages; HTTP is refused', async () => {
@@ -185,7 +153,7 @@ test('network errors are retryable and hide raw messages; HTTP is refused', asyn
       return true;
     },
   );
-  assert.throws(() => createSupabaseAccount({ url: 'http://example.com', publishableKey: 'pk' }), {
+  assert.throws(() => account(fetch, { url: 'http://example.com' }), {
     code: 'CONFIGURATION',
   });
 });
@@ -195,7 +163,7 @@ const tryonAdapter = (fetcher, keys = ['key-1', 'key-2']) =>
     url: base,
     publishableKey: 'pk',
     fetcher,
-    session: () => session,
+    session: async () => session,
     newKey: () => keys.shift(),
   });
 
@@ -288,19 +256,30 @@ test('getTryon is scoped to the user and rejects foreign images', async () => {
   await assert.rejects(() => tryonAdapter(empty.fetcher).getTryon('t'), { code: 'NOT_FOUND' });
 });
 
-test('the runtime swaps mock and real adapter behind the same port', () => {
-  const fixture = createAccountRuntime({});
-  const live = createAccountRuntime({
+test('the runtimes swap mock and real adapters behind the same ports', () => {
+  const live = {
     EXPO_PUBLIC_ACCOUNT_MODE: 'live',
+    EXPO_PUBLIC_TRYON_MODE: 'live',
     EXPO_PUBLIC_SUPABASE_URL: base,
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'pk',
-  });
-  assert.equal(fixture.mode, 'fixture');
-  assert.equal(live.mode, 'live');
+  };
+  const getSession = async () => session;
+  const fixtureProfile = createProfileRuntime({}, getSession);
+  const liveProfile = createProfileRuntime(live, getSession);
+  assert.deepEqual([fixtureProfile.mode, liveProfile.mode], ['fixture', 'live']);
   assert.deepEqual(
-    Object.keys(fixture.account)
+    Object.keys(fixtureProfile.profile)
       .filter((k) => k !== 'inspect')
       .sort(),
-    Object.keys(live.account).sort(),
+    Object.keys(liveProfile.profile).sort(),
+  );
+  const fixtureTryon = createTryonRuntime({}, fixtureProfile.profile, getSession);
+  const liveTryon = createTryonRuntime(live, liveProfile.profile, getSession);
+  assert.deepEqual([fixtureTryon.mode, liveTryon.mode], ['fixture', 'live']);
+  assert.deepEqual(
+    Object.keys(fixtureTryon.tryon)
+      .filter((k) => k !== 'creditsLeft')
+      .sort(),
+    Object.keys(liveTryon.tryon).sort(),
   );
 });

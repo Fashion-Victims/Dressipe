@@ -9,7 +9,6 @@ import {
   hasValidConsent,
   parseBodyPhotoUpload,
   parseCity,
-  parseCredentials,
   parseProfile,
   parseProfileUpdate,
 } from '../../src/contracts/account/index.ts';
@@ -84,7 +83,7 @@ test('the client cannot set userId or bodyPhotoPath through updateProfile', () =
   });
 });
 
-test('cities, consent and credentials are validated', () => {
+test('cities and consent are validated', () => {
   assert.deepEqual(
     parseCity({ name: 'Roses', latitude: 42.26, longitude: 3.17, countryCode: 'es' }),
     {
@@ -99,14 +98,6 @@ test('cities, consent and credentials are validated', () => {
   assert.equal(hasValidConsent({ ...completeProfile.consent, adultConfirmed: false }), false);
   assert.equal(hasValidConsent({ ...completeProfile.consent, version: 'old' }), false);
   assert.equal(CONSENT_VERSION, completeProfile.consent.version);
-  assert.throws(
-    () => parseCredentials({ email: 'no-email', password: '12345678' }),
-    code('INVALID_INPUT'),
-  );
-  assert.throws(
-    () => parseCredentials({ email: 'a@b.co', password: 'short' }),
-    code('INVALID_INPUT'),
-  );
 });
 
 test('body photos must be an image of at most 4 MB', () => {
@@ -175,4 +166,14 @@ test('A builds a SaveLookRequest for D with only ready images', () => {
     imagePaths: ['demo-user-001/tryon-demo.png'],
   });
   assert.throws(() => toSaveLookRequest([readyTryons[1]]), code('INVALID_INPUT'));
+});
+
+test('the US-01.1 demo store profile satisfies the kit contract and consent version', async () => {
+  const { createDemoAccountStore, DEMO_EMAIL, DEMO_PASSWORD } =
+    await import('../../src/features/account/demoAccount.ts');
+  const store = createDemoAccountStore();
+  await store.signIn({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
+  const profile = await store.getProfile();
+  assert.equal(parseProfile(profile, user).userId, user);
+  assert.equal(hasValidConsent(profile.consent), true);
 });

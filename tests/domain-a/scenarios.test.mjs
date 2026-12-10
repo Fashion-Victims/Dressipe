@@ -4,12 +4,21 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { consumePublicAccount, publishAccountPort } from '../../src/contracts/account/ports.ts';
+import {
+  consumePublicProfile,
+  publishAccountPort,
+  publishProfilePort,
+} from '../../src/contracts/account/ports.ts';
 import { consumePublicTryon, publishTryonPort } from '../../src/contracts/tryon/ports.ts';
 import { toSaveLookRequest } from '../../src/contracts/tryon/index.ts';
-import { createMockAccount } from '../../src/features/account/mock.ts';
+import { CONSENT_VERSION } from '../../src/contracts/account/index.ts';
+import { createMockProfile } from '../../src/features/account/mock.ts';
 import { createFakeGeocoding } from '../../src/features/account/doubles.ts';
-import { DEMO_EMAIL, DEMO_PASSWORD } from '../../src/features/account/fixtures.ts';
+import {
+  DEMO_EMAIL,
+  DEMO_PASSWORD,
+  createDemoAccountStore,
+} from '../../src/features/account/demoAccount.ts';
 import { createMockTryon } from '../../src/features/tryon/mock.ts';
 import {
   createFakeGarments,
@@ -24,16 +33,21 @@ import {
 } from '../../src/features/tryon/fixtures.ts';
 
 const photo = { uri: 'file:///body.jpg', mimeType: 'image/jpeg', sizeBytes: 200_000 };
+const consent = (adultConfirmed) => ({
+  acceptedAt: '2026-12-10T09:00:00Z',
+  version: CONSENT_VERSION,
+  adultConfirmed,
+});
 
-function setup(accountOptions = {}, tryonOptions = {}) {
-  const account = createMockAccount(accountOptions);
+function setup(profileOptions = {}, tryonOptions = {}) {
+  const profile = createMockProfile(profileOptions);
   const tryon = createMockTryon({
-    profile: () => account.getProfile(),
+    profile: () => profile.getProfile(),
     garments: createFakeGarments(),
     outfits: createFakeOutfits(),
     ...tryonOptions,
   });
-  return { account, tryon };
+  return { profile, tryon };
 }
 
 async function pollUntilDone(port, id) {
@@ -44,38 +58,32 @@ async function pollUntilDone(port, id) {
   throw new Error('never finished');
 }
 
-test('producer: account operations keep the Result envelope, including errors', async () => {
-  const sessions = [];
-  const port = publishAccountPort(
-    createMockAccount({ signedIn: false, onSession: (s) => sessions.push(s?.userId ?? null) }),
-  );
+test('producer: auth (US-01.1 demo store) keeps the Result envelope, including errors', async () => {
+  const port = publishAccountPort(createDemoAccountStore());
   const bad = await port.signIn({ email: DEMO_EMAIL, password: 'wrong-password' });
-  assert.deepEqual(bad, {
-    ok: false,
-    error: {
-      code: 'INVALID_CREDENTIALS',
-      message: 'El email o la contraseña no son correctos.',
-      retryable: false,
-    },
-  });
-  const noSession = await port.getProfile();
-  assert.equal(noSession.ok, false);
-  assert.equal(noSession.error.code, 'SESSION_REQUIRED');
+  assert.equal(bad.ok, false);
+  assert.equal(bad.error.code, 'INVALID_CREDENTIALS');
+  assert.equal(typeof bad.error.retryable, 'boolean');
 
   const ok = await port.signIn({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
   assert.equal(ok.ok, true);
   assert.equal(ok.data.userId, 'demo-user-001');
   assert.equal((await port.signOut()).ok, true);
-  assert.deepEqual(sessions, ['demo-user-001', null]);
 });
 
-test('producer: error scenario returns retryable failures for every operation', async () => {
-  const port = publishAccountPort(createMockAccount({ scenario: 'error' }));
-  for (const call of [
-    () => port.getProfile(),
-    () => port.signOut(),
-    () => port.updateProfile({}),
-  ]) {
+test('producer: profile requires the injected session and maps errors to Result', async () => {
+  const account = createDemoAccountStore();
+  const port = publishProfilePort(createMockProfile({ session: () => account.getSession() }));
+  const noSession = await port.getProfile();
+  assert.deepEqual([noSession.ok, noSession.error.code], [false, 'SESSION_REQUIRED']);
+
+  await account.signIn({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
+  const ok = await port.getProfile();
+  assert.equal(ok.ok, true);
+  assert.equal(ok.data.userId, 'demo-user-001');
+
+  const failing = publishProfilePort(createMockProfile({ scenario: 'error' }));
+  for (const call of [() => failing.getProfile(), () => failing.updateProfile({})]) {
     const out = await call();
     assert.equal(out.ok, false);
     assert.equal(out.error.retryable, true);
@@ -83,10 +91,10 @@ test('producer: error scenario returns retryable failures for every operation', 
 });
 
 test('onboarding: empty profile → style and city (C double) → consent → body photo', async () => {
-  const account = consumePublicAccount(
-    publishAccountPort(createMockAccount({ scenario: 'empty' })),
+  const profile = consumePublicProfile(
+    publishProfilePort(createMockProfile({ scenario: 'empty' })),
   );
-  const empty = await account.getProfile();
+  const empty = await profile.getProfile();
   assert.deepEqual(
     [empty.styleTags, empty.city, empty.consent, empty.bodyPhotoPath],
     [[], null, null, null],
@@ -94,25 +102,19 @@ test('onboarding: empty profile → style and city (C double) → consent → bo
 
   const cities = await createFakeGeocoding().searchCities('ROSES');
   assert.equal(cities.ok, true);
-  const withCity = await account.updateProfile({ styleTags: ['casual'], city: cities.data[0] });
+  const withCity = await profile.updateProfile({ styleTags: ['casual'], city: cities.data[0] });
   assert.equal(withCity.city.name, 'Roses');
 
-  await assert.rejects(() => account.uploadBodyPhoto(photo), { code: 'CONSENT_REQUIRED' });
-  await assert.rejects(
-    () =>
-      account.updateProfile({
-        consent: { acceptedAt: '2026-12-10T09:00:00Z', version: '2026-12', adultConfirmed: false },
-      }),
-    { code: 'CONSENT_REQUIRED' },
-  );
-  await account.updateProfile({
-    consent: { acceptedAt: '2026-12-10T09:00:00Z', version: '2026-12', adultConfirmed: true },
+  await assert.rejects(() => profile.uploadBodyPhoto(photo), { code: 'CONSENT_REQUIRED' });
+  await assert.rejects(() => profile.updateProfile({ consent: consent(false) }), {
+    code: 'CONSENT_REQUIRED',
   });
-  const done = await account.uploadBodyPhoto(photo);
+  await profile.updateProfile({ consent: consent(true) });
+  const done = await profile.uploadBodyPhoto(photo);
   assert.match(done.bodyPhotoPath, /^demo-user-001\/body-.+\.jpg$/);
   assert.deepEqual(done.bodyPhotoAsset, { bucket: 'body-photos', path: done.bodyPhotoPath });
 
-  const removed = await account.deleteBodyPhoto();
+  const removed = await profile.deleteBodyPhoto();
   assert.equal(removed.bodyPhotoPath, null);
 });
 
@@ -124,12 +126,12 @@ test('C double: geocoding failure surfaces as a retryable Result', async () => {
   assert.equal((await createFakeGeocoding().searchCities('malaga')).data[0].name, 'Málaga');
 });
 
-test('deleteAccount removes profile, photos and session', async () => {
-  const account = createMockAccount();
-  await account.deleteAccount();
-  const state = account.inspect();
-  assert.deepEqual([state.session, state.profile, state.storedPhotos], [null, null, []]);
-  await assert.rejects(() => account.getProfile(), { code: 'SESSION_REQUIRED' });
+test('deleteAccount removes profile and photos; later calls need a new session', async () => {
+  const profile = createMockProfile();
+  await profile.deleteAccount();
+  const state = profile.inspect();
+  assert.deepEqual([state.profile, state.storedPhotos, state.deleted], [null, [], true]);
+  await assert.rejects(() => profile.getProfile(), { code: 'SESSION_REQUIRED' });
 });
 
 test('consumer: try-on an outfit (B and C doubles) → poll → ready image → D save request', async () => {
@@ -159,8 +161,8 @@ test('try-on errors: consent, body photo, not tryonable, foreign, outside outfit
     code: 'CONSENT_REQUIRED',
   });
 
-  const { account, tryon } = setup();
-  await account.deleteBodyPhoto();
+  const { profile, tryon } = setup();
+  await profile.deleteBodyPhoto();
   await assert.rejects(() => tryon.createTryon({ garmentIds: [DEMO_TOP_ID] }), {
     code: 'BODY_PHOTO_REQUIRED',
   });

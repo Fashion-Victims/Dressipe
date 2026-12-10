@@ -1,253 +1,335 @@
-/**
- * Real Supabase adapter for AccountPort (GoTrue + PostgREST + Storage + Edge Function).
- * Session persistence (SecureStore), deep links and the delete-account function itself
- * belong to #11, #12 and #72; this adapter only keeps the contract boundary.
- */
 import {
-  BODY_PHOTO_BUCKET,
-  DomainError,
-  bodyPhotoPathFor,
-  hasValidConsent,
-  parseBodyPhotoUpload,
-  parseCredentials,
-  parseProfile,
-  parseProfileUpdate,
+  AccountError,
+  normalizeEmail,
+  validateCredentials,
 } from '../../contracts/account/index.ts';
-import type { ProfileRef, ProfileUpdate, Session } from '../../contracts/account/index.ts';
-import type { AccountPort, SessionListener } from '../../contracts/account/ports.ts';
-import { createSupabaseHttp, isRecord } from './http.ts';
-import type { SupabaseConfig } from './http.ts';
+import type {
+  AccountPort,
+  CityRef,
+  ConsentRef,
+  Credentials,
+  ProfileRef,
+  Session,
+  SignUpOutcome,
+} from '../../contracts/account/index.ts';
+import type { SessionStore } from './sessionStoreCore.ts';
 
-const PROFILE_COLUMNS = 'id,user_id,style_tags,city,body_photo_path,consent';
+const SESSION_KEY = 'dressipe:account:session';
 
-export type SupabaseAccountOptions = SupabaseConfig & {
-  initialSession?: Session | null;
-  onSession?: SessionListener;
-  now?: () => Date;
+export type SupabaseAccountOptions = {
+  url: string;
+  publishableKey: string;
+  sessionStore: SessionStore;
+  fetcher?: typeof fetch;
+  timeoutMs?: number;
+  now?: () => number;
 };
 
-/** DB row (snake_case) → contract (camelCase). The only place that knows column names. */
-export function mapProfileRow(row: unknown, userId: string): ProfileRef {
-  if (!isRecord(row))
-    throw new DomainError('INVALID_DATA', 'La respuesta del perfil no es válida.');
-  return parseProfile(
-    {
-      id: row.id,
-      userId: row.user_id,
-      styleTags: row.style_tags ?? [],
-      city: row.city ?? null,
-      bodyPhotoPath: row.body_photo_path ?? null,
-      consent: row.consent ?? null,
-    },
-    userId,
-  );
+type PersistedSession = {
+  userId: string;
+  email: string;
+  accessToken: string;
+  refreshToken?: string;
+  expiresAt?: number;
+  isDemo?: boolean;
+};
+
+function ensureHttps(base: string): string {
+  const trimmed = base.replace(/\/$/, '');
+  if (!/^https:\/\//.test(trimmed) && !/^http:\/\/(127\.0\.0\.1|localhost):/.test(trimmed)) {
+    throw new AccountError('UNAVAILABLE', 'La conexión con Supabase requiere HTTPS.');
+  }
+  return trimmed;
 }
 
-export function toProfileRow(update: ProfileUpdate): Record<string, unknown> {
-  const row: Record<string, unknown> = {};
-  if (update.styleTags !== undefined) row.style_tags = update.styleTags;
-  if (update.city !== undefined) row.city = update.city;
-  if (update.consent !== undefined) row.consent = update.consent;
-  return row;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
-function sessionFrom(body: unknown, now: Date): Session | null {
-  if (!isRecord(body) || typeof body.access_token !== 'string') return null;
-  const user = isRecord(body.user) ? body.user : null;
-  if (!user || typeof user.id !== 'string') {
-    throw new DomainError('INVALID_DATA', 'La respuesta de acceso no es válida.');
-  }
-  const session: Session = { userId: user.id, accessToken: body.access_token };
-  if (typeof body.expires_in === 'number') {
-    session.expiresAt = new Date(now.getTime() + body.expires_in * 1000).toISOString();
-  }
-  return session;
+function textList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
 }
 
-function mapAuthError(error: unknown): never {
-  if (error instanceof DomainError) {
-    if (['invalid_grant', 'invalid_credentials'].includes(error.code)) {
-      throw new DomainError('INVALID_CREDENTIALS', 'El email o la contraseña no son correctos.');
-    }
-    if (['user_already_exists', 'email_exists'].includes(error.code)) {
-      throw new DomainError('EMAIL_TAKEN', 'Ya existe una cuenta con este email.');
-    }
-    if (error.code === 'email_not_confirmed') {
-      throw new DomainError('EMAIL_NOT_CONFIRMED', 'Confirma tu email antes de entrar.');
-    }
+function mapCity(value: unknown): CityRef | null {
+  if (!isRecord(value)) return null;
+  if (
+    typeof value.name !== 'string' ||
+    typeof value.latitude !== 'number' ||
+    typeof value.longitude !== 'number'
+  ) {
+    return null;
   }
-  throw error;
+  const city: CityRef = { name: value.name, latitude: value.latitude, longitude: value.longitude };
+  if (typeof value.countryCode === 'string') city.countryCode = value.countryCode;
+  return city;
+}
+
+function mapConsent(value: unknown): ConsentRef | null {
+  if (!isRecord(value)) return null;
+  if (
+    typeof value.acceptedAt !== 'string' ||
+    typeof value.version !== 'string' ||
+    typeof value.adultConfirmed !== 'boolean'
+  ) {
+    return null;
+  }
+  return {
+    acceptedAt: value.acceptedAt,
+    version: value.version,
+    adultConfirmed: value.adultConfirmed,
+  };
+}
+
+function mapProfile(row: unknown): ProfileRef | null {
+  if (!isRecord(row) || typeof row.id !== 'string' || typeof row.user_id !== 'string') return null;
+  return {
+    id: row.id,
+    userId: row.user_id,
+    styleTags: textList(row.style_tags),
+    city: mapCity(row.city),
+    bodyPhotoPath: typeof row.body_photo_path === 'string' ? row.body_photo_path : null,
+    consent: mapConsent(row.consent),
+  };
 }
 
 export function createSupabaseAccount(options: SupabaseAccountOptions): AccountPort {
-  const http = createSupabaseHttp(options);
-  const now = options.now ?? (() => new Date());
-  let session: Session | null = options.initialSession ?? null;
-
-  function setSession(next: Session | null) {
-    session = next;
-    options.onSession?.(next);
+  const { sessionStore, fetcher = fetch, timeoutMs = 20000, now = Date.now } = options;
+  const base = ensureHttps(options.url);
+  if (!options.publishableKey.trim()) {
+    throw new AccountError('UNAVAILABLE', 'Falta la clave pública de Supabase.');
   }
 
-  function requireSession(): Session {
-    if (!session?.accessToken) {
-      throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para continuar.');
+  const headers = {
+    apikey: options.publishableKey,
+    'Content-Type': 'application/json',
+  };
+
+  async function send(path: string, init: RequestInit, token?: string): Promise<Response> {
+    try {
+      return await fetcher(base + path, {
+        ...init,
+        headers: {
+          ...headers,
+          ...(token ? { Authorization: 'Bearer ' + token } : {}),
+          ...(init.headers as Record<string, string> | undefined),
+        },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch {
+      throw new AccountError(
+        'NETWORK',
+        'La conexión está tardando demasiado. Inténtalo de nuevo.',
+        true,
+      );
     }
+  }
+
+  function sessionFromToken(body: unknown, isDemo = false): Session {
+    if (
+      !isRecord(body) ||
+      typeof body.access_token !== 'string' ||
+      !isRecord(body.user) ||
+      typeof body.user.id !== 'string' ||
+      typeof body.user.email !== 'string'
+    ) {
+      throw new AccountError('UNAVAILABLE', 'La respuesta de sesión no es válida.', true);
+    }
+    const session: Session = {
+      userId: body.user.id,
+      email: body.user.email,
+      accessToken: body.access_token,
+      isDemo,
+    };
+    if (typeof body.refresh_token === 'string') session.refreshToken = body.refresh_token;
+    if (typeof body.expires_in === 'number') session.expiresAt = now() + body.expires_in * 1000;
     return session;
   }
 
-  const profileQuery = (userId: string) =>
-    '/rest/v1/profiles?select=' + PROFILE_COLUMNS + '&user_id=eq.' + encodeURIComponent(userId);
+  async function persist(session: Session) {
+    const stored: PersistedSession = {
+      userId: session.userId,
+      email: session.email,
+      accessToken: session.accessToken,
+      isDemo: session.isDemo,
+      ...(session.refreshToken ? { refreshToken: session.refreshToken } : {}),
+      ...(session.expiresAt ? { expiresAt: session.expiresAt } : {}),
+    };
+    await sessionStore.setItem(SESSION_KEY, JSON.stringify(stored));
+  }
 
-  async function readProfile(current: Session): Promise<ProfileRef> {
-    const { body } = await http.request(profileQuery(current.userId) + '&limit=1', {
-      method: 'GET',
-      token: current.accessToken,
-    });
-    if (!Array.isArray(body) || body.length === 0) {
-      throw new DomainError('NOT_FOUND', 'No se ha encontrado tu perfil.');
+  async function readStored(): Promise<PersistedSession | null> {
+    const raw = await sessionStore.getItem(SESSION_KEY);
+    if (!raw) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (
+        !isRecord(value) ||
+        typeof value.userId !== 'string' ||
+        typeof value.email !== 'string' ||
+        typeof value.accessToken !== 'string'
+      ) {
+        return null;
+      }
+      return value as PersistedSession;
+    } catch {
+      return null;
     }
-    return mapProfileRow(body[0], current.userId);
   }
 
-  async function patchProfile(current: Session, row: Record<string, unknown>) {
-    const { body } = await http.request(profileQuery(current.userId), {
-      method: 'PATCH',
-      token: current.accessToken,
-      headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
-      body: JSON.stringify(row),
-    });
-    if (!Array.isArray(body) || body.length === 0) {
-      throw new DomainError('NOT_FOUND', 'No se ha encontrado tu perfil.');
+  function toSession(stored: PersistedSession): Session {
+    const session: Session = {
+      userId: stored.userId,
+      email: stored.email,
+      accessToken: stored.accessToken,
+      isDemo: stored.isDemo === true,
+    };
+    if (stored.refreshToken) session.refreshToken = stored.refreshToken;
+    if (stored.expiresAt) session.expiresAt = stored.expiresAt;
+    return session;
+  }
+
+  async function refresh(stored: PersistedSession): Promise<Session | null> {
+    if (!stored.refreshToken) {
+      await sessionStore.removeItem(SESSION_KEY);
+      return null;
     }
-    return mapProfileRow(body[0], current.userId);
-  }
-
-  const objectUrl = (path: string) =>
-    '/storage/v1/object/' +
-    BODY_PHOTO_BUCKET +
-    '/' +
-    path.split('/').map(encodeURIComponent).join('/');
-
-  async function removeObject(current: Session, path: string) {
-    await http.request(objectUrl(path), {
-      method: 'DELETE',
-      token: current.accessToken,
-      allow404: true,
+    const response = await send('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      body: JSON.stringify({ refresh_token: stored.refreshToken }),
     });
+    if (!response.ok) {
+      if (response.status === 400 || response.status === 401) {
+        await sessionStore.removeItem(SESSION_KEY);
+        return null;
+      }
+      throw new AccountError('UNAVAILABLE', 'No hemos podido renovar la sesión.', true);
+    }
+    const session = sessionFromToken(
+      await response.json().catch(() => null),
+      stored.isDemo === true,
+    );
+    await persist(session);
+    return session;
   }
 
-  return {
-    async signIn(credentials) {
-      const safe = parseCredentials(credentials);
-      const { body } = await http
-        .request('/auth/v1/token?grant_type=password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(safe),
-        })
-        .catch(mapAuthError);
-      const next = sessionFrom(body, now());
-      if (!next) throw new DomainError('INVALID_DATA', 'La respuesta de acceso no es válida.');
-      setSession(next);
-      return next;
-    },
-
-    async signUp(credentials) {
-      const safe = parseCredentials(credentials);
-      const { body } = await http
-        .request('/auth/v1/signup', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(safe),
-        })
-        .catch(mapAuthError);
-      const next = sessionFrom(body, now());
-      if (next) setSession(next);
-      return { session: next, needsConfirmation: next === null };
-    },
-
-    async signOut() {
-      const current = session;
-      setSession(null);
-      if (!current) return;
-      // Local sign-out always succeeds; a revoked/expired token on the server is fine.
-      await http
-        .request('/auth/v1/logout', { method: 'POST', token: current.accessToken })
-        .catch((error) => {
-          if (!(error instanceof DomainError) || error.code !== 'SESSION_EXPIRED') throw error;
-        });
-    },
-
-    async getSession() {
+  const port: AccountPort = {
+    async signIn(credentials: Credentials) {
+      const valid = validateCredentials(credentials);
+      const response = await send('/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        body: JSON.stringify({ email: valid.email, password: valid.password }),
+      });
+      if (!response.ok) {
+        if (response.status === 400 || response.status === 401 || response.status === 403) {
+          throw new AccountError('INVALID_CREDENTIALS', 'Email o contraseña incorrectos.');
+        }
+        throw new AccountError(
+          response.status === 429 ? 'UNAVAILABLE' : 'UNAVAILABLE',
+          response.status === 429
+            ? 'Demasiados intentos. Espera un momento.'
+            : 'No hemos podido iniciar sesión.',
+          response.status === 429 || response.status >= 500,
+        );
+      }
+      const session = sessionFromToken(await response.json().catch(() => null));
+      await persist(session);
       return session;
     },
 
-    async getProfile() {
-      return readProfile(requireSession());
-    },
-
-    async updateProfile(update) {
-      const current = requireSession();
-      const safe = parseProfileUpdate(update);
-      if (safe.consent && !safe.consent.adultConfirmed) {
-        throw new DomainError('CONSENT_REQUIRED', 'Debes confirmar que eres mayor de edad.');
-      }
-      return patchProfile(current, toProfileRow(safe));
-    },
-
-    async uploadBodyPhoto(photo) {
-      const current = requireSession();
-      const safe = parseBodyPhotoUpload(photo);
-      const before = await readProfile(current);
-      if (!hasValidConsent(before.consent)) {
-        throw new DomainError(
-          'CONSENT_REQUIRED',
-          'Acepta el consentimiento antes de subir tu foto.',
+    async signUp(credentials: Credentials): Promise<SignUpOutcome> {
+      const valid = validateCredentials(credentials);
+      const response = await send('/auth/v1/signup', {
+        method: 'POST',
+        body: JSON.stringify({ email: valid.email, password: valid.password }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        const message =
+          isRecord(body) && typeof body.msg === 'string'
+            ? body.msg
+            : isRecord(body) && typeof body.message === 'string'
+              ? body.message
+              : '';
+        if (/already|registered|exists/i.test(message)) {
+          throw new AccountError('EMAIL_IN_USE', 'Ese email ya tiene una cuenta.');
+        }
+        throw new AccountError(
+          'UNAVAILABLE',
+          'No hemos podido crear la cuenta. Inténtalo de nuevo.',
+          response.status >= 500 || response.status === 429,
         );
       }
-      let blob: Blob;
-      try {
-        blob = await (await http.fetcher(safe.uri)).blob();
-      } catch {
-        throw new DomainError('INVALID_INPUT', 'No se ha podido leer la foto.');
+      const body = await response.json().catch(() => null);
+      if (isRecord(body) && typeof body.access_token === 'string') {
+        const session = sessionFromToken(body);
+        await persist(session);
+        return { status: 'session', session };
       }
-      const path = bodyPhotoPathFor(current.userId, safe.mimeType, now().toISOString());
-      await http.request(objectUrl(path), {
-        method: 'POST',
-        token: current.accessToken,
-        headers: { 'Content-Type': safe.mimeType, 'x-upsert': 'false' },
-        body: blob,
-      });
-      let updated: ProfileRef;
-      try {
-        updated = await patchProfile(current, { body_photo_path: path });
-      } catch (error) {
-        await removeObject(current, path).catch(() => undefined); // rollback orphan upload
-        throw error;
-      }
-      if (before.bodyPhotoPath && before.bodyPhotoPath !== path) {
-        await removeObject(current, before.bodyPhotoPath).catch(() => undefined);
-      }
-      return updated;
+      const email =
+        isRecord(body) && isRecord(body.user) && typeof body.user.email === 'string'
+          ? normalizeEmail(body.user.email)
+          : valid.email;
+      return { status: 'confirmation_required', email };
     },
 
-    async deleteBodyPhoto() {
-      const current = requireSession();
-      const before = await readProfile(current);
-      if (before.bodyPhotoPath) await removeObject(current, before.bodyPhotoPath);
-      return patchProfile(current, { body_photo_path: null });
+    async signInDemo() {
+      const session = await port.signIn({ email: 'demo@dressipe.app', password: 'demo1234' });
+      const demo: Session = { ...session, isDemo: true };
+      await persist(demo);
+      return demo;
     },
 
-    async deleteAccount() {
-      const current = requireSession();
-      await http.request('/functions/v1/delete-account', {
-        method: 'POST',
-        token: current.accessToken,
-        headers: { 'Content-Type': 'application/json' },
-        body: '{}',
-      });
-      setSession(null);
+    async signOut() {
+      const stored = await readStored();
+      if (stored) {
+        try {
+          await send('/auth/v1/logout', { method: 'POST' }, stored.accessToken);
+        } catch {
+          // Local sign-out must work even when the network is unavailable.
+        }
+      }
+      await sessionStore.removeItem(SESSION_KEY);
+    },
+
+    async getSession() {
+      const stored = await readStored();
+      if (!stored) return null;
+      if (stored.expiresAt && stored.expiresAt - now() < 30_000) {
+        return refresh(stored);
+      }
+      return toSession(stored);
+    },
+
+    async getProfile() {
+      const session = await port.getSession();
+      if (!session) return null;
+      const response = await send(
+        '/rest/v1/profiles?id=eq.' +
+          encodeURIComponent(session.userId) +
+          '&select=id,user_id,style_tags,city,body_photo_path,consent',
+        { method: 'GET' },
+        session.accessToken,
+      );
+      if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+          throw new AccountError(
+            'AUTH_REQUIRED',
+            'Tu sesión ha caducado. Vuelve a iniciar sesión.',
+          );
+        }
+        throw new AccountError('UNAVAILABLE', 'No hemos podido cargar tu perfil.', true);
+      }
+      const rows = await response.json().catch(() => null);
+      if (!Array.isArray(rows) || rows.length === 0) return null;
+      const profile = mapProfile(rows[0]);
+      if (!profile) {
+        throw new AccountError('UNAVAILABLE', 'El perfil recibido no es válido.');
+      }
+      return profile;
     },
   };
+
+  return port;
 }
