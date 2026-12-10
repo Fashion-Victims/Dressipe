@@ -33,6 +33,16 @@ La integración completa requiere colaboración: #83 coordina cruces reales dura
 
 Meta interna de entrega: **30-12-2026 20:00 Europe/Madrid (19:00 UTC)**. Verificar con la organización la discrepancia de hora entre portada y reglas antes de enviar. Materiales públicos en inglés o con traducción. Priorizar el circuito armario → outfit → Clothsy → guardar → registrar uso y los fallbacks.
 
+## Seguimiento de cada participante
+
+Cada participante mantiene actualizadas sus propias subtareas mientras trabaja; si utiliza un agente, este actualiza las tarjetas de ese mismo alcance.
+
+- **Todo**: todavía no se ha empezado.
+- **In Progress**: trabajo iniciado, PR en revisión o validaciones propias pendientes. Añadir el enlace a la PR, las pruebas/evidencias y lo que falte.
+- **Done**: criterios del alcance cumplidos y comprobados; cuando hay código, PR revisada e incorporada en dev. Abrir una PR por sí solo no completa la tarea.
+- Registrar los accesos o verificaciones pendientes sin esperar a que todas terminen ni dar por hecha la integración real. #82 y #83 conservan sus condiciones de cierre conjunto.
+- Cada responsable actualiza sus tarjetas; las historias madre se cierran cuando sus subtareas y criterios están completos. Mantener el reparto y las estimaciones acordadas.
+
 
 ## Acuerdos de trabajo
 

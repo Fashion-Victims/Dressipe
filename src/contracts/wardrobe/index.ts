@@ -1,0 +1,219 @@
+export const CATEGORIES = [
+  'top',
+  'bottom',
+  'dress',
+  'outerwear',
+  'shoes',
+  'bag',
+  'accessory',
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  top: 'Parte de arriba',
+  bottom: 'Parte de abajo',
+  dress: 'Vestido',
+  outerwear: 'Abrigo',
+  shoes: 'Calzado',
+  bag: 'Bolso',
+  accessory: 'Accesorio',
+};
+
+export const GARMENT_STATUSES = ['pending', 'ready', 'error'] as const;
+export type GarmentStatus = (typeof GARMENT_STATUSES)[number];
+
+export type AssetRef = { bucket: string; path: string };
+
+export type GarmentRef = {
+  id: string;
+  userId: string;
+  name?: string;
+  imagePath: string;
+  asset?: AssetRef;
+  imageUrl?: string;
+  category: Category;
+  colors: string[];
+  seasons: string[];
+  styleTags: string[];
+  tryonable: boolean;
+  status: GarmentStatus;
+  archived?: boolean;
+  createdAt?: string;
+};
+
+export type OutfitRef = {
+  id: string;
+  userId: string;
+  garmentIds: string[];
+  occasion?: string;
+  explanation?: string;
+  wornCount?: number;
+};
+
+export type GarmentFilter = {
+  category?: Category;
+  colors?: string[];
+  seasons?: string[];
+  query?: string;
+};
+
+export type Failure = { code: string; message: string; retryable: boolean };
+export type Result<T> = { ok: true; data: T } | { ok: false; error: Failure };
+export type Session = { userId: string; accessToken: string };
+
+export class DomainError extends Error {
+  code: string;
+  retryable: boolean;
+  constructor(code: string, message: string, retryable = false) {
+    super(message);
+    this.name = 'DomainError';
+    this.code = code;
+    this.retryable = retryable;
+  }
+}
+
+function text(value: unknown, field: string, max = 200): string {
+  if (typeof value !== 'string' || value.trim() === '' || value.length > max) {
+    throw new DomainError('INVALID_DATA', 'El campo ' + field + ' no es válido.');
+  }
+  return value.trim();
+}
+
+function stringList(value: unknown, field: string, limit = 20): string[] {
+  if (!Array.isArray(value) || value.length > limit) {
+    throw new DomainError('INVALID_DATA', 'El campo ' + field + ' no es válido.');
+  }
+  return [...new Set(value.map((item) => text(item, field)))];
+}
+
+function object(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new DomainError('INVALID_DATA', 'Los datos de la prenda no son válidos.');
+  }
+  return value as Record<string, unknown>;
+}
+
+const ALLOWED_BUCKETS = ['garment-images'];
+
+export function parseAsset(value: unknown, userId?: string): AssetRef {
+  const asset = object(value);
+  const bucket = text(asset.bucket, 'bucket', 60);
+  const path = text(asset.path, 'imagen', 500);
+  if (
+    !ALLOWED_BUCKETS.includes(bucket) ||
+    path.includes('..') ||
+    path.includes('\\') ||
+    /[%?:#]/.test(path) ||
+    path.startsWith('/') ||
+    (userId !== undefined && !path.startsWith(userId + '/'))
+  ) {
+    throw new DomainError('FORBIDDEN_ASSET', 'La imagen no pertenece a tu armario.');
+  }
+  return { bucket, path };
+}
+
+export function isSafeImagePath(path: string, userId: string): boolean {
+  return (
+    path.startsWith(userId + '/') &&
+    !path.includes('..') &&
+    !path.includes('\\') &&
+    !/^(https?:)?\/\//.test(path) &&
+    !/[%?:#]/.test(path)
+  );
+}
+
+export function parseGarment(value: unknown, expectedUserId?: string): GarmentRef {
+  const raw = object(value);
+  const userId = text(raw.userId, 'userId', 100);
+  if (expectedUserId !== undefined && userId !== expectedUserId) {
+    throw new DomainError('FORBIDDEN_ASSET', 'Esta prenda no pertenece a tu armario.');
+  }
+  const category = text(raw.category, 'categoría', 40);
+  if (!CATEGORIES.includes(category as Category)) {
+    throw new DomainError('INVALID_DATA', 'La categoría de la prenda no es válida.');
+  }
+  const status = text(raw.status, 'estado', 20);
+  if (!GARMENT_STATUSES.includes(status as GarmentStatus)) {
+    throw new DomainError('INVALID_DATA', 'El estado de la prenda no es válido.');
+  }
+  const imagePath = text(raw.imagePath, 'imagen', 500);
+  if (!isSafeImagePath(imagePath, userId)) {
+    throw new DomainError('FORBIDDEN_ASSET', 'La imagen no pertenece a tu armario.');
+  }
+  if (typeof raw.tryonable !== 'boolean') {
+    throw new DomainError('INVALID_DATA', 'El campo tryonable no es válido.');
+  }
+  const garment: GarmentRef = {
+    id: text(raw.id, 'id', 100),
+    userId,
+    imagePath,
+    category: category as Category,
+    colors: stringList(raw.colors ?? [], 'colores'),
+    seasons: stringList(raw.seasons ?? [], 'temporadas'),
+    styleTags: stringList(raw.styleTags ?? [], 'etiquetas'),
+    tryonable: raw.tryonable,
+    status: status as GarmentStatus,
+  };
+  if (raw.name !== undefined) garment.name = text(raw.name, 'nombre', 80);
+  if (raw.createdAt !== undefined) garment.createdAt = text(raw.createdAt, 'fecha', 40);
+  if (raw.archived === true) garment.archived = true;
+  if (raw.asset !== undefined) garment.asset = parseAsset(raw.asset, userId);
+  if (raw.imageUrl !== undefined) garment.imageUrl = text(raw.imageUrl, 'imagen', 1000);
+  return garment;
+}
+
+export function parseGarmentFilter(value: unknown): GarmentFilter {
+  if (value === undefined || value === null) return {};
+  const raw = object(value);
+  const filter: GarmentFilter = {};
+  if (raw.category !== undefined && raw.category !== null && raw.category !== '') {
+    const category = text(raw.category, 'categoría', 40);
+    if (!CATEGORIES.includes(category as Category)) {
+      throw new DomainError('INVALID_INPUT', 'La categoría del filtro no es válida.');
+    }
+    filter.category = category as Category;
+  }
+  if (raw.colors !== undefined) {
+    const colors = stringList(raw.colors, 'colores');
+    if (colors.length > 0) filter.colors = colors;
+  }
+  if (raw.seasons !== undefined) {
+    const seasons = stringList(raw.seasons, 'temporadas');
+    if (seasons.length > 0) filter.seasons = seasons;
+  }
+  if (raw.query !== undefined && raw.query !== null) {
+    if (typeof raw.query === 'string' && raw.query.trim() !== '') {
+      filter.query = text(raw.query, 'búsqueda', 80);
+    }
+  }
+  return filter;
+}
+
+export function isGarmentVisible(garment: GarmentRef): boolean {
+  return garment.status === 'ready' && garment.archived !== true;
+}
+
+export function errorMessage(error: unknown): string {
+  return error instanceof DomainError
+    ? error.message
+    : 'No se ha podido cargar tu armario. Inténtalo de nuevo.';
+}
+
+export function toFailure(error: unknown): Failure {
+  if (error instanceof DomainError) {
+    return { code: error.code, message: error.message, retryable: error.retryable };
+  }
+  return {
+    code: 'UNAVAILABLE',
+    message: 'No se ha podido cargar tu armario. Inténtalo de nuevo.',
+    retryable: true,
+  };
+}
+
+export async function result<T>(operation: () => Promise<T>): Promise<Result<T>> {
+  try {
+    return { ok: true, data: await operation() };
+  } catch (error) {
+    return { ok: false, error: toFailure(error) };
+  }
+}

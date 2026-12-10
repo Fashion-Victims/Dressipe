@@ -1102,7 +1102,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QYI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T15:40:09Z",
+        "updatedAt": "2026-12-10T09:29:36Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1111,8 +1111,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -1491,7 +1491,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QaM",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T15:40:09Z",
+        "updatedAt": "2026-12-10T09:29:52Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1500,8 +1500,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -2100,7 +2100,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iPY",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:50Z",
-        "updatedAt": "2026-12-09T15:39:58Z",
+        "updatedAt": "2026-12-10T09:25:22Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2109,8 +2109,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3579,7 +3579,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iuE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T15:37:21Z",
+        "updatedAt": "2026-12-10T08:11:34Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3588,8 +3588,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3603,7 +3603,7 @@
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/27",
           "state": "OPEN",
           "createdAt": "2026-12-09T12:16:01Z",
-          "updatedAt": "2026-12-09T15:37:19Z",
+          "updatedAt": "2026-12-10T07:42:24Z",
           "closedAt": null,
           "parent": null,
           "subIssues": {
@@ -3646,7 +3646,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iuc",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:11:35Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3655,8 +3655,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3709,7 +3709,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iu4",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:11:36Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3718,8 +3718,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3772,7 +3772,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ivE",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:11:37Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3781,8 +3781,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3835,7 +3835,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ivY",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:14Z",
-        "updatedAt": "2026-12-09T15:37:28Z",
+        "updatedAt": "2026-12-10T08:24:16Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3844,8 +3844,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3902,7 +3902,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ivg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:24:17Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3911,8 +3911,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -3965,7 +3965,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iv0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:24:17Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -3974,8 +3974,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4028,7 +4028,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iwI",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:24:18Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4037,8 +4037,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4091,7 +4091,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iwY",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T15:37:37Z",
+        "updatedAt": "2026-12-10T08:36:31Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4100,8 +4100,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4158,7 +4158,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iw0",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:15Z",
-        "updatedAt": "2026-12-09T15:40:02Z",
+        "updatedAt": "2026-12-10T08:36:32Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4167,8 +4167,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4221,7 +4221,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ixA",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T15:40:03Z",
+        "updatedAt": "2026-12-10T08:36:33Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4230,8 +4230,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4284,7 +4284,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ixQ",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T15:40:03Z",
+        "updatedAt": "2026-12-10T08:36:34Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4293,8 +4293,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4347,7 +4347,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ixw",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T15:37:46Z",
+        "updatedAt": "2026-12-10T08:46:55Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4356,8 +4356,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4407,7 +4407,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3ix8",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:16Z",
-        "updatedAt": "2026-12-09T15:40:03Z",
+        "updatedAt": "2026-12-10T08:46:56Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4416,8 +4416,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -4470,7 +4470,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iyQ",
         "isArchived": false,
         "createdAt": "2026-12-09T13:30:17Z",
-        "updatedAt": "2026-12-09T15:40:03Z",
+        "updatedAt": "2026-12-10T08:46:56Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -4479,8 +4479,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -5680,7 +5680,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP49Yc",
         "isArchived": false,
         "createdAt": "2026-12-09T14:41:14Z",
-        "updatedAt": "2026-12-09T15:40:11Z",
+        "updatedAt": "2026-12-10T08:55:42Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5689,8 +5689,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }
@@ -5932,7 +5932,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP6Kyo",
         "isArchived": false,
         "createdAt": "2026-12-09T15:39:55Z",
-        "updatedAt": "2026-12-09T15:40:11Z",
+        "updatedAt": "2026-12-10T09:03:49Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5941,8 +5941,8 @@
             {},
             {},
             {
-              "name": "Todo",
-              "optionId": "f75ad846",
+              "name": "In Progress",
+              "optionId": "47fc9ee4",
               "field": {
                 "name": "Status"
               }

@@ -115,7 +115,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 6,
       "execution": "Autónoma"
     },
@@ -793,7 +793,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP3iuE",
       "title": "US-05 Pantalla 5 · Mi armario",
       "content": {
-        "body": "Como usuaria quiero ver todas mis prendas y filtrarlas para saber qué tengo.\n\nCriterios de aceptación:\n- [ ] Grid de prendas con foto\n- [ ] Filtros por categoría, color y temporada + búsqueda\n- [ ] Estado vacío con CTA 'Añade tu primera prenda'\n- [ ] Carga y error visibles\n\n\n## Organización y autonomía\n\nResponsable del flujo completo: @elenaalmansacampos (bloque B). Incluye UI, lógica, persistencia, funciones propias y pruebas. Kit: US-00.9.\n\nLas subtareas se implementan en ramas separadas y se verifican con contratos/fixtures v1. No esperar servicios ni componentes internos ajenos. El alcance real de cada módulo debe estar implementado; la validación cruzada se ejecuta progresivamente durante F1 y se registra en #83. Los únicos cierres que requieren entregas ajenas son el montaje audiovisual definitivo #82 y la publicación/integración final #83.\n\n## Subtareas y carga\n\n- #28 — @elenaalmansacampos — 4 h\n- #29 — @elenaalmansacampos — 2 h\n- #30 — @elenaalmansacampos — 1 h\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: B · Estimación agregada: 7 h (suma de subtareas; no volver a contabilizar)\n",
+        "body": "Como usuaria quiero ver todas mis prendas y filtrarlas para saber qué tengo.\n\nCriterios de aceptación:\n- [x] Grid de prendas con foto\n- [x] Filtros por categoría, color y temporada + búsqueda\n- [x] Estado vacío con CTA 'Añade tu primera prenda'\n- [x] Carga y error visibles\n\n\n## Organización y autonomía\n\nResponsable del flujo completo: @elenaalmansacampos (bloque B). Incluye UI, lógica, persistencia, funciones propias y pruebas. Kit: US-00.9.\n\nLas subtareas se implementan en ramas separadas y se verifican con contratos/fixtures v1. No esperar servicios ni componentes internos ajenos. El alcance real de cada módulo debe estar implementado; la validación cruzada se ejecuta progresivamente durante F1 y se registra en #83. Los únicos cierres que requieren entregas ajenas son el montaje audiovisual definitivo #82 y la publicación/integración final #83.\n\n## Subtareas y carga\n\n- #28 — @elenaalmansacampos — 4 h\n- #29 — @elenaalmansacampos — 2 h\n- #30 — @elenaalmansacampos — 1 h\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: B · Estimación agregada: 7 h (suma de subtareas; no volver a contabilizar)\n",
         "number": 27,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-05 Pantalla 5 · Mi armario",
@@ -815,7 +815,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "In Progress"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iuc",
@@ -844,7 +844,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -875,7 +875,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -906,7 +906,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
@@ -936,7 +936,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "In Progress"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3ivg",
@@ -965,7 +965,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 5,
       "execution": "Autónoma"
     },
@@ -996,7 +996,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -1027,7 +1027,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
@@ -1057,7 +1057,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "In Progress"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iw0",
@@ -1086,7 +1086,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -1117,7 +1117,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -1148,7 +1148,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -1178,7 +1178,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "In Progress"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3ix8",
@@ -1207,7 +1207,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -1238,7 +1238,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -2264,7 +2264,7 @@
         "title": "F2 Pulido"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 5,
       "execution": "Autónoma"
     },
@@ -2446,7 +2446,7 @@
         "title": "F3 Entrega"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2570,7 +2570,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2692,7 +2692,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "In Progress",
       "estimateHours": 4,
       "execution": "Autónoma"
     },

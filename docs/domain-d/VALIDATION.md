@@ -2,6 +2,12 @@
 
 Implementación: [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95), dirigida a dev. Esta entrega implementa el alcance aislado de Fabiana y conserva abiertos los puntos que requieren cuentas, dispositivo, diseño o integración real.
 
+## Actualización del 10 de diciembre
+
+Sincronizada la rama con dev tras la incorporación de la PR #96 (armario B). Los conflictos se limitaban a .env.example y tsconfig.json: se conservan ambos modos demo, la configuración pública compartida y la exclusión de funciones Deno de la compilación móvil. Los archivos del dominio B se mantienen idénticos a dev.
+
+Después de resolverlos: 24 pruebas B y 29 pruebas D aprobadas, junto con lint y TypeScript. La convivencia de los módulos no equivale todavía a su integración con una sesión y backend reales. Projects documenta que cada participante actualiza sus propias tareas y enlaza PR/evidencias; Done requiere criterios comprobados y, para código, PR incorporada en dev.
+
 ## Evidencia ejecutada
 
 Verificado el 9 de diciembre de 2026:
