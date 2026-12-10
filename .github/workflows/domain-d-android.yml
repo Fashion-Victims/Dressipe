@@ -1,0 +1,62 @@
+name: Domain D Android preview
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - '.github/workflows/domain-d-android.yml'
+      - 'tests/domain-d/android/**'
+      - 'scripts/release/android-preview.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: domain-d-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    name: Installed Android preview smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch and verify the published preview and Maestro
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p android-evidence
+          cp scripts/release/android-preview.json android-evidence/build.json
+          curl --fail --location --retry 3 "$(jq -r .url scripts/release/android-preview.json)" -o /tmp/dressipe-preview.apk
+          echo "$(jq -r .sha256 scripts/release/android-preview.json)  /tmp/dressipe-preview.apk" | sha256sum --check
+          curl --fail --location --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/maestro.zip -o /tmp/maestro.zip
+          echo 'ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff  /tmp/maestro.zip' | sha256sum --check
+          unzip -q /tmp/maestro.zip -d /tmp/maestro-cli
+          echo /tmp/maestro-cli/maestro/bin >> "$GITHUB_PATH"
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install APK and exercise the fixture journey
+        uses: reactivecircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808 # v2
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: 'true'
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: |
+            adb install /tmp/dressipe-preview.apk
+            maestro test --format junit --output android-evidence/results.xml --debug-output android-evidence/debug tests/domain-d/android/smoke.yaml
+      - name: Retain installed-preview evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: domain-d-android-evidence
+          path: android-evidence
+          retention-days: 60

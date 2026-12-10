@@ -1,0 +1,9 @@
+{
+  "mode": "fixture",
+  "appId": "com.fashionvictims.dressipe",
+  "sourceCommit": "a2402f62686caedeb0b60b88d0e6ba8079ec9a16",
+  "buildId": "6d21df33-1728-4e0b-9ede-b29b485484b9",
+  "url": "https://expo.dev/artifacts/eas/9zJGnCy76afc8QMwrOsGXe6Scqo0YnT45K_GR5Vk6kU.apk",
+  "sha256": "2e4e39c4a7c8c867947f883f8842edc520fc36e3a2fb01aabfe9479d61ee45b3",
+  "note": "Tests the published isolated preview, not the current PR binary. Refresh this manifest after each EAS preview build. No live backend or AI provider is used."
+}
