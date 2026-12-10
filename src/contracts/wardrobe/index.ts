@@ -50,6 +50,20 @@ export type OutfitRef = {
   wornCount?: number;
 };
 
+export type GarmentUsage = {
+  wornCount: number;
+  lastWornAt?: string;
+  outfits: OutfitRef[];
+};
+
+export type WearEventRef = {
+  id: string;
+  userId: string;
+  outfitId: string;
+  garmentIds: string[];
+  occurredAt: string;
+};
+
 export type GarmentFilter = {
   category?: Category;
   colors?: string[];

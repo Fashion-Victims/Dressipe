@@ -11,6 +11,8 @@ import type {
   GarmentFilter,
   GarmentRef,
   GarmentTags,
+  GarmentUsage,
+  OutfitRef,
   Session,
   UpdateGarmentTagsInput,
 } from '../../contracts/wardrobe/index.ts';
@@ -19,6 +21,7 @@ import { createSupabaseWardrobe } from './api.ts';
 import { localDemoImage } from './demoAssets.ts';
 import { filterGarments } from './filter.ts';
 import { DEMO_USER, fixtureGarments } from './fixtures.ts';
+import { fixtureOutfits, fixtureWearEvents, usageForGarment } from './usage.ts';
 
 export type WardrobeMode = 'fixture' | 'live';
 export type WardrobeRuntime = { mode: WardrobeMode; userId: string; wardrobe: WardrobePort };
@@ -34,10 +37,13 @@ function delay(ms: number) {
 
 const demoCreated: GarmentRef[] = [];
 const demoUploaded = new Map<string, string>();
+const demoDeleted = new Set<string>();
 
 function demoGarments(): GarmentRef[] {
   const created = new Set(demoCreated.map((garment) => garment.id));
-  return [...demoCreated, ...fixtureGarments.filter((garment) => !created.has(garment.id))];
+  return [...demoCreated, ...fixtureGarments.filter((garment) => !created.has(garment.id))].filter(
+    (garment) => !demoDeleted.has(garment.id),
+  );
 }
 
 function upsertDemo(garment: GarmentRef) {
@@ -186,6 +192,35 @@ const demo: WardrobeRuntime = {
       };
       upsertDemo(garment);
       return garment;
+    },
+    async getGarmentUsage(id: string): Promise<GarmentUsage> {
+      await delay(DEMO_LATENCY_MS);
+      const garment = demoGarments().find((item) => item.id === id);
+      if (!garment) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return usageForGarment(fixtureWearEvents, fixtureOutfits, id);
+    },
+    async listOutfitsByGarment(id: string): Promise<OutfitRef[]> {
+      await delay(DEMO_LATENCY_MS);
+      const garment = demoGarments().find((item) => item.id === id);
+      if (!garment) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return usageForGarment(fixtureWearEvents, fixtureOutfits, id).outfits;
+    },
+    async archiveGarment(id: string): Promise<GarmentRef> {
+      await delay(DEMO_LATENCY_MS);
+      const existing = demoGarments().find((item) => item.id === id);
+      if (!existing) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      const garment: GarmentRef = { ...existing, archived: true };
+      upsertDemo(garment);
+      return garment;
+    },
+    async deleteGarment(id: string): Promise<void> {
+      await delay(DEMO_LATENCY_MS);
+      const existing = demoGarments().find((item) => item.id === id);
+      if (!existing) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      const index = demoCreated.findIndex((item) => item.id === id);
+      if (index >= 0) demoCreated.splice(index, 1);
+      demoDeleted.add(id);
+      if (existing.asset) demoUploaded.delete(existing.asset.path);
     },
   },
 };

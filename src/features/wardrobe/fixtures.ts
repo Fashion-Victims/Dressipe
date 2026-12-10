@@ -1,6 +1,7 @@
 import type { GarmentRef } from '../../contracts/wardrobe/index.ts';
+import { DEMO_USER } from './demoUser.ts';
 
-export const DEMO_USER = 'demo-user-001';
+export { DEMO_USER };
 
 export const fixtureAssets = {
   tee: require('../../../assets/wardrobe/tee.png'),

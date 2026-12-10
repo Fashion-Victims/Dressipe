@@ -5,6 +5,8 @@ import type {
   GarmentFilter,
   GarmentRef,
   GarmentTags,
+  GarmentUsage,
+  OutfitRef,
   Result,
   UpdateGarmentTagsInput,
 } from './index.ts';
@@ -20,6 +22,8 @@ export interface WardrobeReadPort {
   listGarments(filter?: GarmentFilter): Promise<GarmentRef[]>;
   getGarment(id: string): Promise<GarmentRef>;
   resolveAsset(asset: AssetRef): Promise<string>;
+  getGarmentUsage(garmentId: string): Promise<GarmentUsage>;
+  listOutfitsByGarment(garmentId: string): Promise<OutfitRef[]>;
 }
 
 export interface WardrobeWritePort {
@@ -27,6 +31,8 @@ export interface WardrobeWritePort {
   createGarment(input: CreateGarmentInput): Promise<GarmentRef>;
   tagGarment(id: string): Promise<GarmentTags>;
   updateGarmentTags(input: UpdateGarmentTagsInput): Promise<GarmentRef>;
+  archiveGarment(id: string): Promise<GarmentRef>;
+  deleteGarment(id: string): Promise<void>;
 }
 
 export type WardrobePort = WardrobeReadPort & WardrobeWritePort;
@@ -35,6 +41,8 @@ export interface PublicWardrobePort {
   listGarments(filter?: GarmentFilter): Promise<Result<GarmentRef[]>>;
   getGarment(id: string): Promise<Result<GarmentRef>>;
   resolveAsset(asset: AssetRef): Promise<Result<string>>;
+  getGarmentUsage(garmentId: string): Promise<Result<GarmentUsage>>;
+  listOutfitsByGarment(garmentId: string): Promise<Result<OutfitRef[]>>;
 }
 
 export function unwrap<T>(value: Result<T>): T {
@@ -48,6 +56,8 @@ export function consumePublicWardrobe(port: PublicWardrobePort): WardrobeReadPor
     listGarments: async (filter) => unwrap(await port.listGarments(filter)),
     getGarment: async (id) => unwrap(await port.getGarment(id)),
     resolveAsset: async (asset) => unwrap(await port.resolveAsset(asset)),
+    getGarmentUsage: async (id) => unwrap(await port.getGarmentUsage(id)),
+    listOutfitsByGarment: async (id) => unwrap(await port.listOutfitsByGarment(id)),
   };
 }
 
@@ -57,5 +67,7 @@ export function publishWardrobePort(port: WardrobeReadPort): PublicWardrobePort 
     listGarments: (filter) => result(() => port.listGarments(filter)),
     getGarment: (id) => result(() => port.getGarment(id)),
     resolveAsset: (asset) => result(() => port.resolveAsset(asset)),
+    getGarmentUsage: (id) => result(() => port.getGarmentUsage(id)),
+    listOutfitsByGarment: (id) => result(() => port.listOutfitsByGarment(id)),
   };
 }

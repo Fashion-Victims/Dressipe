@@ -5,7 +5,8 @@ temporada, con estados de carga, error, armario vacío y «sin resultados». Inc
 6 **Añadir prenda** (US-06): cámara/galería, recorte básico, compresión ≤4 MB, subida y alta en
 estado `pending`, pantalla «analizando» y manejo de errores con reintento. La pantalla 7 **Etiquetas
 IA** (US-07) propone categoría, color, temporada, estilo y `tryonable`, permite corregir y guardar,
-y ofrece formulario manual si la IA falla.
+y ofrece formulario manual si la IA falla. La pantalla 8 **Detalle de prenda** (US-08) muestra foto,
+etiquetas, veces usada, últimos usos, outfits históricos, edición, archivo y borrado con confirmación.
 
 ## Estructura
 
@@ -21,6 +22,7 @@ y ofrece formulario manual si la IA falla.
   compresión y plan de redimensionado (la parte pura es testeable sin Expo).
 - `src/features/wardrobe/useAddGarment.ts`, `intakeMachine.ts`, `AddGarmentScreen.tsx`: alta guiada.
 - `src/features/wardrobe/taggingMachine.ts`, `useGarmentTags.ts`, `GarmentTagsScreen.tsx`: etiquetas.
+- `src/features/wardrobe/usage.ts`, `useGarmentDetail.ts`, `GarmentDetailScreen.tsx`: detalle e historial.
 - `supabase/functions/tag-garment/` y `supabase/functions/_shared/b-tag-*`: Edge Function de visión,
   prompt, proveedor inyectable y handler probado sin créditos IA.
 
@@ -80,6 +82,22 @@ con IA» no aparece.
 - Despliegue: `supabase functions deploy tag-garment`. Si no hay `B_AI_API_KEY`, la función responde
   `AI_NOT_CONFIGURED` y la app usa el formulario manual.
 
+## Detalle e historial (US-08)
+
+El detalle lee la prenda y su historial con un adaptador propio de B sobre el contrato de C:
+
+- `getGarmentUsage(garmentId)` consulta `wear_event_items` con `wear_events` (RLS por usuaria) y cuenta
+  eventos inmutables. **Nunca** usa `outfits.worn_count` ni la composición actual del outfit.
+- Los outfits de la lista se obtienen de los eventos históricos y luego se resuelven contra `outfits`
+  para mostrar su composición actual. Editar un outfit no transfiere usos a una prenda nueva.
+- Fixture de referencia (`usage.ts` + `tests/domain-b/usage.test.mjs`): outfit vestido 5 veces con
+  `top-001`; al sustituirlo por `top-002`, la prenda nueva sigue con 0 usos y los 5 históricos se
+  mantienen en `bottom-001`/`top-001`.
+- Editar abre la pantalla de etiquetas (US-07). El menú de borrado permite **Archivar** (conserva
+  historial, oculta de nuevas propuestas) o **Eliminar definitivamente** (borra fila e imagen privada,
+  sin dejar URL accesible). B no escribe tablas de C.
+- La comparación con la BD real (relación `wear_events`/`wear_event_items` y RLS) se valida en #83.
+
 ## Verificación
 
 ```sh
@@ -95,7 +113,9 @@ error de sesión/red/servidor y firma de assets de otras usuarias rechazada. Par
 plan de redimensionado, tamaño base64, validación de puntuaciones/estados, máquina de alta,
 generación de UUID y subida/alta con `fetch` simulado (incluido 409 idempotente y 413). Para US-07
 cubren la validación del JSON de IA, el fallback manual, la máquina de estados y el handler con
-proveedor simulado (auth, pertenencia, URL firmada, respuesta malformada y caída del proveedor).
+proveedor simulado (auth, pertenencia, URL firmada, respuesta malformada y caída del proveedor). Para
+US-08 cubren el historial inmutable (5 usos, pieza sustituida, 0 usos heredados), la consulta de
+eventos/outfits, el archivado y el borrado de imagen + fila con `fetch` simulado.
 
 ## Integración
 
