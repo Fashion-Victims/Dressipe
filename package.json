@@ -39,6 +39,7 @@
     "eslint-config-expo": "~58.0.4",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "supabase": "^3.5.0",
     "tailwindcss": "^3.4.19",
     "typescript": "~6.0.3"
   },
@@ -54,6 +55,12 @@
     "test:domain-b": "node --experimental-strip-types --test tests/domain-b/*.test.mjs",
     "test:kit": "node --experimental-strip-types --test tests/domain-b/kit.test.mjs",
     "test:ui": "node --experimental-strip-types --test tests/ui/*.test.mjs",
+    "test:rls": "supabase db reset && supabase test db",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:lint": "supabase db lint --level warning --fail-on error",
+    "check:migrations": "node scripts/check-migrations.mjs",
     "check:project": "node scripts/check-project.mjs",
     "build:web": "expo export --platform web",
     "verify:supabase": "node --env-file-if-exists=.env.local scripts/verify-supabase.mjs"
