@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit Detail — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .bento-cutout-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      background-color: #FFFFFF;
+      border-top-left-radius: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+    .bento-cutout-corner::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 0 0, transparent 24px, #FFFFFF 24.5px);
+    }
+    .bento-cutout-corner::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -24px;
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 0 0, transparent 24px, #FFFFFF 24.5px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header: Back, Save to lookbook, Share -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-3.5 py-2 font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span data-design-text-token="label-md">Save to lookbook</span>
+        </button>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Share outfit" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-on-secondary shadow-[0_8px_24px_rgba(30,42,43,0.08)] transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0">
+          <span class="material-symbols-outlined text-[20px]">share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Title -->
+    <section class="flex flex-col gap-0.5">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        18°C Cloudy · Workday
+      </p>
+      <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+        Sage &amp; Denim
+      </h1>
+    </section>
+
+    <!-- Large Bento Outfit Collage -->
+    <section aria-label="Outfit collage">
+      <article class="rounded-card bg-surface-container p-3.5 relative">
+        <div class="grid grid-cols-12 gap-gutter-bento">
+          <!-- Tall Top Left -->
+          <div class="col-span-6 row-span-2 rounded-lg bg-surface-container-low p-3 flex items-center justify-center min-h-[216px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5YpJRFU9szQ2hmJVoabnAfwNYJVK1qNaTHP0ODfdR8ft2ShHpMor6v7HCShCYDsUsk0m0o0DFPju2_s9-pzEpajuUbbheZeKrP6V6dy5UZ4bb6rvfSE3IN01KjPVpamHrPXfuJhGrIEflpgWOW9pEx7TkZAke82nm1buf1GHvMSrZsiFT3tErqsnw5sap2mrJVMTzijD5uoMFTGdzoETg-JLPaBBujLMBTr6wCXFwe3rebl9ahQyxvdcYC0w" alt="Sage linen camp shirt" class="w-full h-44 object-contain">
+          </div>
+
+          <!-- Top Right -->
+          <div class="col-span-6 rounded-lg bg-surface-container-low p-2.5 flex items-center justify-center h-28">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Denim midi skirt" class="w-full h-full object-contain">
+          </div>
+
+          <!-- Bottom Right Split: Shoes + Bag -->
+          <div class="col-span-6 grid grid-cols-2 gap-gutter-bento">
+            <div class="rounded-lg bg-surface-container-low p-2 flex items-center justify-center h-24">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Penny loafers" class="w-full h-full object-contain">
+            </div>
+            <div class="rounded-lg bg-surface-container-tint p-2 flex items-center justify-center h-24">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Canvas tote" class="w-full h-full object-contain">
+            </div>
+          </div>
+        </div>
+
+        <!-- Soft Inverted-Corner Cutout Holding Heart Button -->
+        <div class="bento-cutout-corner">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Favorite outfit" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-on-secondary shadow-[0_8px_24px_rgba(30,42,43,0.08)] transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Why It Works Stylist Paragraph + Thumbs Up / Down -->
+    <section aria-label="Stylist note">
+      <article class="rounded-card bg-surface-container-tint p-gutter-md flex flex-col gap-gutter-bento">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Why it works
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Breathable sage linen keeps you comfortable under 18°C clouds, while the structured denim midi skirt and espresso loafers bring calm polish for a workday.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            How does this feel?
+          </span>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Like this outfit" class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span class="material-symbols-outlined text-[18px]">thumb_up</span>
+            </button>
+            <button type="button" aria-label="Dislike this outfit" class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span class="material-symbols-outlined text-[18px]">thumb_down</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- List of Garments with Thumbnails & Small "Try on" Pill -->
+    <section aria-label="Garments in this outfit" class="flex flex-col gap-gutter-bento">
+      <div class="flex items-baseline justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          In this outfit
+        </h2>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          4 pieces
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <!-- Row 1 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-14 h-14 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5YpJRFU9szQ2hmJVoabnAfwNYJVK1qNaTHP0ODfdR8ft2ShHpMor6v7HCShCYDsUsk0m0o0DFPju2_s9-pzEpajuUbbheZeKrP6V6dy5UZ4bb6rvfSE3IN01KjPVpamHrPXfuJhGrIEflpgWOW9pEx7TkZAke82nm1buf1GHvMSrZsiFT3tErqsnw5sap2mrJVMTzijD5uoMFTGdzoETg-JLPaBBujLMBTr6wCXFwe3rebl9ahQyxvdcYC0w" alt="Linen camp shirt" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Linen camp shirt</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tops · Sage · worn 4x</p>
+          </div>
+          <button type="button" data-open-sheet class="rounded-full bg-surface-container-tint text-on-surface px-3.5 py-1.5 font-label text-label-sm shrink-0 transition-colors duration-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-sm">Try on</span>
+          </button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-14 h-14 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Denim midi skirt" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Denim midi skirt</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bottoms · Indigo · worn 2x</p>
+          </div>
+          <button type="button" data-open-sheet class="rounded-full bg-surface-container-tint text-on-surface px-3.5 py-1.5 font-label text-label-sm shrink-0 transition-colors duration-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-sm">Try on</span>
+          </button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-14 h-14 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Penny loafers" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Penny loafers</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shoes · Espresso · worn 9x</p>
+          </div>
+          <button type="button" data-open-sheet class="rounded-full bg-surface-container-tint text-on-surface px-3.5 py-1.5 font-label text-label-sm shrink-0 transition-colors duration-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-sm">Try on</span>
+          </button>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="rounded-card bg-surface-container p-2.5 flex items-center gap-gutter-bento">
+          <div class="w-14 h-14 rounded-lg bg-surface-container-low p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Canvas tote" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Canvas tote</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bags · Cream · worn 14x</p>
+          </div>
+          <button type="button" data-open-sheet class="rounded-full bg-surface-container-tint text-on-surface px-3.5 py-1.5 font-label text-label-sm shrink-0 transition-colors duration-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-sm">Try on</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary CTA: "Try it on me" with sparkle icon -->
+    <footer class="pt-gutter-xs">
+      <!-- COMPONENT: button-with-icon -->
+      <button id="try-on-me-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-4 font-label text-label-lg transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">Try it on me</span>
+      </button>
+    </footer>
+
+    <!-- Interactive Bottom Sheet: "What do you want to try on?" -->
+    <div id="tryon-sheet-backdrop" class="hidden fixed inset-0 z-40 bg-secondary/30 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="w-full max-w-md rounded-t-card bg-surface-container p-gutter-lg shadow-[0_-8px_32px_rgba(30,42,43,0.16)] flex flex-col gap-gutter-md">
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="sheet-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            What do you want to try on?
+          </h2>
+          <button id="close-sheet-btn" type="button" aria-label="Close try-on options" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center hover:bg-surface-container-tint">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <!-- Selectable Garment Carousel (Top, Bottom, Shoes) -->
+        <div class="flex gap-gutter-bento overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-sheet-option class="w-28 shrink-0 rounded-card bg-surface-container-tint ring-2 ring-primary p-2.5 flex flex-col items-center gap-1.5">
+            <div class="w-full h-20 rounded-lg bg-surface-container p-1.5 flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5YpJRFU9szQ2hmJVoabnAfwNYJVK1qNaTHP0ODfdR8ft2ShHpMor6v7HCShCYDsUsk0m0o0DFPju2_s9-pzEpajuUbbheZeKrP6V6dy5UZ4bb6rvfSE3IN01KjPVpamHrPXfuJhGrIEflpgWOW9pEx7TkZAke82nm1buf1GHvMSrZsiFT3tErqsnw5sap2mrJVMTzijD5uoMFTGdzoETg-JLPaBBujLMBTr6wCXFwe3rebl9ahQyxvdcYC0w" alt="Top" class="w-full h-full object-contain">
+            </div>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Top</span>
+          </button>
+
+          <button type="button" data-sheet-option class="w-28 shrink-0 rounded-card bg-surface-container-low p-2.5 flex flex-col items-center gap-1.5">
+            <div class="w-full h-20 rounded-lg bg-surface-container p-1.5 flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Bottom" class="w-full h-full object-contain">
+            </div>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Bottom</span>
+          </button>
+
+          <button type="button" data-sheet-option class="w-28 shrink-0 rounded-card bg-surface-container-low p-2.5 flex flex-col items-center gap-1.5">
+            <div class="w-full h-20 rounded-lg bg-surface-container p-1.5 flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Shoes" class="w-full h-full object-contain">
+            </div>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Shoes</span>
+          </button>
+        </div>
+
+        <!-- Whole Outfit Option -->
+        <button type="button" data-sheet-option class="w-full rounded-full bg-surface-container-low px-gutter-md py-3 flex items-center justify-between font-label text-label-md text-on-surface hover:bg-surface-container-tint">
+          <span data-design-text-token="label-md">Whole outfit (4 pieces)</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+        </button>
+
+        <button type="button" class="w-full rounded-full bg-primary text-on-primary py-3.5 font-label text-label-lg">
+          <span data-design-text-token="label-lg">Start try-on</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    var backdrop = document.getElementById('tryon-sheet-backdrop');
+    var openBtns = document.querySelectorAll('#try-on-me-btn, [data-open-sheet]');
+    var closeBtn = document.getElementById('close-sheet-btn');
+
+    openBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (backdrop) backdrop.classList.remove('hidden');
+      });
+    });
+
+    if (closeBtn && backdrop) {
+      closeBtn.addEventListener('click', function () {
+        backdrop.classList.add('hidden');
+      });
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    }
+
+    var sheetOptions = document.querySelectorAll('[data-sheet-option]');
+    sheetOptions.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        sheetOptions.forEach(function (o) {
+          var active = o === opt;
+          o.classList.toggle('bg-surface-container-tint', active);
+          o.classList.toggle('ring-2', active);
+          o.classList.toggle('ring-primary', active);
+          o.classList.toggle('bg-surface-container-low', !active);
+        });
+      });
+    });
+
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '../outfit-results/OutfitResults.html';
+        }
+      });
+    }
+
+    document.querySelectorAll('button').forEach(function (btn) {
+      var text = btn.textContent.trim();
+      if (text.indexOf('Save to lookbook') !== -1) {
+        btn.addEventListener('click', function () {
+          window.location.href = '../tryon-save/TryOnSaveSheet.html';
+        });
+      } else if (text.indexOf('Start try-on') !== -1) {
+        btn.addEventListener('click', function () {
+          window.location.href = '../tryon-creating/TryOnCreating.html';
+        });
+      }
+    });
+
+    document.querySelectorAll('section[aria-label="Garments in this outfit"] > div > div').forEach(function (row) {
+      row.classList.add('cursor-pointer');
+      row.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-sheet]')) return;
+        window.location.href = '../garment-detail/GarmentDetail.html';
+      });
+    });
+  </script>
+
+</body></html>
