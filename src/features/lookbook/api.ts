@@ -10,7 +10,15 @@ export function createRemoteDomainD(options: { url: string; publishableKey: stri
     try { response = await fetcher(base + '/functions/v1/domain-d', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: publishableKey, Authorization: 'Bearer ' + session.accessToken }, body: JSON.stringify({ action, input }), signal: AbortSignal.timeout(35000) }); }
     catch { throw new DomainError('NETWORK', 'La conexión está tardando demasiado. Inténtalo de nuevo.', true); }
     const body = await response.json().catch(() => null);
-    if (!response.ok || !body?.ok) throw new DomainError(body?.error?.code ?? 'UNAVAILABLE', body?.error?.message ?? 'No se ha podido completar la solicitud.', body?.error?.retryable ?? response.status >= 500);
+    if (!response.ok || !body?.ok) {
+      // Supabase's gateway rejects invalid JWTs before our typed Edge handler runs.
+      const needsSession = response.status === 401;
+      throw new DomainError(
+        body?.error?.code ?? (needsSession ? 'AUTH_REQUIRED' : 'UNAVAILABLE'),
+        body?.error?.message ?? (needsSession ? 'Tu sesión ha caducado. Vuelve a iniciar sesión.' : 'No se ha podido completar la solicitud.'),
+        body?.error?.retryable ?? response.status >= 500,
+      );
+    }
     return body.data as T;
   }
   return {

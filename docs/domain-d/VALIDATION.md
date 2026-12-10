@@ -8,7 +8,7 @@ Las PR [#95](https://github.com/Fashion-Victims/Dressipe/pull/95) y [#117](https
 | --- | --- | --- |
 | Done | #5, #8, #58–#60, #62–#64, #66–#69, #78, #80, #87 | Preview, infraestructura/contratos D, inspiración, matching, lookbook, exportación y medios propios |
 | Done | #57, #61, #65 | Historias D con sus subtareas verificadas |
-| In Progress | #93 | Revisión visual mediante export Stitch, adaptación D y cierre de calidad/adaptador real en curso |
+| In Progress | #93 | Adaptador alojado verificado; cierre tras integrar #118 y confirmar sus checks Android |
 | In Progress | #83 | Backend alojado, proveedor/Clothsy, cruces reales A/B/C y entrega final |
 | In Progress | #74, #79 | Historias compartidas: dependen de criterios y entregas pendientes, no solo del paquete D |
 
@@ -29,10 +29,22 @@ Capturas D de pantallas 13–15 revisadas en móvil y escritorio; imágenes carg
 
 D consume ahora los tokens de `src/ui/theme.ts`, con contraste comprobado por `npm run test:ui`. Se contrastó la exportación oficial de Stitch de la PR #105: [hallazgos y diferencias](VISUAL_REVIEW.md). La PR #118 alinea la paleta, formas, espaciado y escala de texto; añade collage comparativo móvil y rejilla de looks adaptable. La fuente del sistema conserva la desviación de Lato documentada por el kit común.
 
-La inspección de la jerarquía Android detectó que el estilo callback de Pressable no conservaba los 50 dp declarados: algunos objetivos medían unos 21 dp. Se cambia a estilo de objeto con estado pressed explícito y se añade una comprobación de límites nativos de al menos 48 dp. También se sustituyen títulos de ruta internos por «Tu look» y «Guardar look». Consultar los checks/artefactos de #118 para esa revisión exacta. #93 permanece abierta por la validación del adaptador alojado y los límites visuales descritos; no se declara una auditoría completa de accesibilidad.
+La inspección de la jerarquía Android detectó que el estilo callback de Pressable no conservaba los 50 dp declarados: algunos objetivos medían unos 21 dp. Se cambia a estilo de objeto con estado pressed explícito y se añade una comprobación de límites nativos de al menos 48 dp. También se sustituyen títulos de ruta internos por «Tu look» y «Guardar look». Consultar los checks/artefactos de #118 para esa revisión exacta. #93 permanece abierta hasta confirmar los checks e integrar #118. El adaptador alojado ya está verificado; no se declara una auditoría completa de accesibilidad.
 
-## Accesos y límites
+## Supabase alojado y límites
 
-La cuenta Expo personal fabileoruf está autenticada. Supabase es el proyecto lfzcvixuyobcpdpwbbem de Fashion Victims. Fabiana confirmó que `supabase whoami` muestra es.fabileo@gmail.com en su Terminal; la sesión de ejecución del agente sigue devolviendo «Access token not provided». Se preparó una inspección local de solo lectura que usa esa Terminal y guarda un informe sin compartir credenciales.
+Acceso verificado con la cuenta personal es.fabileo@gmail.com al proyecto `lfzcvixuyobcpdpwbbem` de Fashion Victims. Se revisó el esquema vacío y el dry-run antes de aplicar las **11 migraciones ya integradas en dev**. No se ejecutó el seed ni se reinició la base alojada. Se desplegaron `domain-d` y `analyze-pin`.
 
-No se han aplicado migraciones ni desplegado funciones en ese proyecto alojado desde esta sesión. El stack Supabase de CI es desechable y no sustituye esa comprobación. El proveedor de visión D y Clothsy son integraciones distintas; no se han consumido créditos ni publicado fotos personales. Supabase es una decisión técnica del proyecto, no un almacenamiento prometido por el organizador.
+La prueba contra Auth → Edge → PostgREST/RPC → Storage usa dos identidades temporales y PNG propios. Comprueba guardado/consulta idempotente, conflicto de payload, aislamiento entre usuarias, rechazo de prendas ajenas, firma/descarga privada desde la URL pública del proyecto, matching por reglas y errores de sesión/configuración. [Informe verificable](evidence/hosted-runtime.json), con fecha y hashes del código probado, sin credenciales. Cuentas y objetos se eliminan al terminar, incluso ante fallos.
+
+La ejecución real detectó dos fallos que Node no mostraba: `ipaddr.js` sin mapa de importación descubierto por el despliegue y `Buffer` global ausente en Edge. Cada función incluye ahora `deno.json`; los módulos importan Buffer explícitamente. También se conserva `AUTH_REQUIRED` cuando el gateway de Supabase rechaza el JWT antes de entrar al handler. CI ejecuta una regresión de parsing en Deno, además del chequeo de tipos.
+
+Repetición **explícita** con el CLI autenticado y sin proveedor IA configurado:
+
+```sh
+node --experimental-strip-types tests/domain-d/runtime/check.mjs --hosted-dressipe
+```
+
+El comando crea y elimina datos temporales únicamente en ese proyecto; guarda el informe en `test-results/domain-d-runtime/hosted.json`. Rechaza la ejecución si existe `D_AI_API_KEY`, para no consumir créditos. La clave administrativa solo se usa en memoria para las cuentas efímeras; las operaciones de producto usan el JWT de cada usuaria.
+
+La cuenta Expo personal fabileoruf está autenticada. El proveedor de visión D y Clothsy son integraciones distintas y siguen pendientes en #83; no se han consumido créditos ni publicado fotos personales. La preview continúa identificada como demo y no cambia automáticamente a live. La integración completa con las pantallas/adaptadores reales A/B/C, la IA y el borrado de cuenta se verifica por separado en #83. Supabase es una decisión técnica del proyecto, no un almacenamiento prometido por el organizador.

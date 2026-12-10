@@ -2,10 +2,10 @@
 
 ## Preview verificada · 10 de diciembre
 
-- [Preview web HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration): fixtures, sin proveedor IA ni conexión al proyecto Supabase alojado. Versión publicada c3bd802; despliegue gv6z3oaosy. La validación CI posterior tiene ocho recorridos aprobados.
+- [Preview web HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration): fixtures, sin proveedor IA ni conexión al proyecto Supabase alojado. Versión publicada b377284; despliegue 2q1tcohv3s. La validación CI posterior tiene ocho recorridos aprobados.
 - [APK actual de CI y prueba instalada](https://github.com/Fashion-Victims/Dressipe/actions/runs/48570342525): artefactos `domain-d-current-android-apk` y `domain-d-android-evidence`, con APK ARM64/x86_64, SHA-256, commit, JUnit y capturas. Dos recorridos Android 35 aprobados; PNG exportado confirmado en MediaStore. Retención 60 días.
 - El APK CI usa una clave de preview desechable. Para instalarlo sobre una app con firma Expo puede ser necesario desinstalar la preview anterior; se perderían sus datos locales de fixture. La distribución con la firma del equipo sigue en Expo.
-- [Nueva build Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/33fdbe1e-1f1d-4e1a-9008-8af6430c2fd1): solicitada desde 03118a4 con la corrección de compartir; su estado se consulta en Expo. El primer APK 6d21df33/a2402f6 es histórico y tiene el fallo de exportación; no usarlo como preview corregida. `scripts/release/android-preview.json` conserva el manifiesto histórico, no es la entrada del workflow actual.
+- [Nueva build Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6f37a2d5-fcb6-43b3-ae8a-403a9fb799a7): solicitada desde b377284 con las correcciones de compartir, objetivos táctiles y revisión Stitch; en cola al registrar esta revisión. Su estado se consulta en Expo. El primer APK 6d21df33/a2402f6 es histórico y tiene el fallo de exportación; no usarlo como preview corregida. `scripts/release/android-preview.json` conserva el manifiesto histórico, no es la entrada del workflow actual.
 
 ## Web
 
@@ -26,9 +26,9 @@ La cuenta y el projectId están configurados y EAS creó la firma de Android. No
 
 ## Supabase
 
-Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. La creación no implica que las migraciones, funciones ni el proveedor IA estén desplegados. El acceso autenticado del agente sigue pendiente; no enviar contraseñas o claves por chat.
+Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. Acceso personal verificado. Las 11 migraciones de dev y las funciones `domain-d`/`analyze-pin` están desplegadas y se ha probado el adaptador D contra el proyecto real. El proveedor IA sigue sin configurar; véase [VALIDATION.md](VALIDATION.md).
 
-El proyecto ya existe. C prepara la base común. Antes de desplegar, inspeccionar las migraciones remotas y el dry-run del proyecto lfzcvixuyobcpdpwbbem con el CLI autenticado. Aplicar solo los cambios revisados y desplegar los entrypoints D necesarios (`domain-d` y `analyze-pin`).
+Para cambios futuros, inspeccionar las migraciones remotas y el dry-run antes de aplicar solo cambios revisados. Los dos entrypoints D incluyen su `deno.json`, que el CLI descubre al desplegar; no dependen de un mapa de importación pasado manualmente.
 
 Configurar los secrets desde el panel o un archivo local ignorado; nunca subirlos al repositorio. Activar modo live tras inyectar los adaptadores de sesión/armario/outfit y confirmar que las rutas de imágenes privadas son correctas. Comprobar la función en el runtime Edge real: el test Node no certifica por sí solo compatibilidad del transporte TLS/DNS.
 
@@ -43,7 +43,7 @@ La validación --final exige medios reales y aprobados. Nunca renombrar un fixtu
 | Comprobación | Evidencia necesaria | Estado |
 | --- | --- | --- |
 | Cuenta → armario → outfit, objetivo 16 dic | Sesión real A, garments B y saveOutfit C | Pendiente de adaptadores reales |
-| Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | Pendiente de integración |
+| Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | Backend D verificado; cruce real C/A pendiente |
 | Borrado de cuenta | Auth + todas las tablas/buckets, dos usuarias | Pendiente de integración A |
 | APK/web y medios definitivos | Instalación, HTTPS, vídeo C, README B | Pendiente de entrega conjunta |
 

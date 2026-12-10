@@ -43,6 +43,6 @@ El matching usa IA cuando está disponible y valida todos los IDs y categorías.
 
 Las pruebas de PostgreSQL usan PGlite con un bootstrap desechable de Auth/Storage y tablas de contrato. Ejecutan la migración real, políticas RLS, RPC e idempotencia con dos usuarias; no equivalen a haber desplegado Supabase.
 
-El APK instalado tiene pruebas reproducibles en CI; la revisión de la exportación Stitch se registra en [VISUAL_REVIEW.md](VISUAL_REVIEW.md). La comprobación real en el runtime Edge alojado y la integración con A/B/C requieren sus respectivos accesos o entregas. No cerrar #83 por disponer de una demo aislada. El borrado de cuenta de A elimina las filas por cascade de Auth y debe borrar explícitamente ambos buckets privados de D.
+El APK instalado tiene pruebas reproducibles en CI; la revisión de la exportación Stitch se registra en [VISUAL_REVIEW.md](VISUAL_REVIEW.md). El adaptador D ya está probado contra Auth, Edge, RPC y Storage alojados; [VALIDATION.md](VALIDATION.md) registra el alcance y la reproducción. El cruce completo con las pantallas reales A/B/C y los proveedores IA sigue pendiente. No cerrar #83 por disponer de una demo aislada. El borrado de cuenta de A elimina las filas por cascade de Auth y debe borrar explícitamente ambos buckets privados de D.
 
 Referencia visual: https://stitch.google.com/projects/7502021487195168571, exportada en PR #105. D consume los tokens comunes de `src/ui/theme.ts`; el informe visual distingue correcciones, diferencias funcionales y límites de la referencia.
