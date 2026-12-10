@@ -320,6 +320,79 @@ export function parseUpdateGarmentTags(
   return { id: text(raw.id, 'id', 100), userId, tags: parseGarmentTags(raw.tags) };
 }
 
+export type UpdateGarmentInput = {
+  id: string;
+  userId: string;
+  name?: string;
+  category?: Category;
+  colors?: string[];
+  seasons?: string[];
+  styleTags?: string[];
+  tryonable?: boolean;
+  status?: GarmentStatus;
+  archived?: boolean;
+};
+
+export function parseUpdateGarment(value: unknown, expectedUserId?: string): UpdateGarmentInput {
+  const raw = object(value);
+  const userId = text(raw.userId, 'userId', 100);
+  if (expectedUserId !== undefined && userId !== expectedUserId) {
+    throw new DomainError('FORBIDDEN_ASSET', 'Esta prenda no pertenece a tu armario.');
+  }
+  const update: UpdateGarmentInput = { id: text(raw.id, 'id', 100), userId };
+  let changes = 0;
+  if (raw.name !== undefined) {
+    update.name = text(raw.name, 'nombre', 80);
+    changes += 1;
+  }
+  if (raw.category !== undefined) {
+    const category = text(raw.category, 'categoría', 40);
+    if (!CATEGORIES.includes(category as Category)) {
+      throw new DomainError('INVALID_DATA', 'La categoría de la prenda no es válida.');
+    }
+    update.category = category as Category;
+    changes += 1;
+  }
+  if (raw.colors !== undefined) {
+    update.colors = stringList(raw.colors, 'colores');
+    changes += 1;
+  }
+  if (raw.seasons !== undefined) {
+    update.seasons = stringList(raw.seasons, 'temporadas');
+    changes += 1;
+  }
+  if (raw.styleTags !== undefined) {
+    update.styleTags = stringList(raw.styleTags, 'etiquetas');
+    changes += 1;
+  }
+  if (raw.tryonable !== undefined) {
+    if (typeof raw.tryonable !== 'boolean') {
+      throw new DomainError('INVALID_DATA', 'El campo tryonable no es válido.');
+    }
+    update.tryonable = raw.tryonable;
+    changes += 1;
+  }
+  if (raw.status !== undefined) {
+    const status = text(raw.status, 'estado', 20);
+    if (!GARMENT_STATUSES.includes(status as GarmentStatus)) {
+      throw new DomainError('INVALID_DATA', 'El estado de la prenda no es válido.');
+    }
+    update.status = status as GarmentStatus;
+    changes += 1;
+  }
+  if (raw.archived !== undefined) {
+    if (typeof raw.archived !== 'boolean') {
+      throw new DomainError('INVALID_DATA', 'El campo archived no es válido.');
+    }
+    update.archived = raw.archived;
+    changes += 1;
+  }
+  if (changes === 0) {
+    throw new DomainError('INVALID_INPUT', 'No hay cambios para guardar.');
+  }
+  return update;
+}
+
 export function assertImageAsset(input: GarmentImageInput): void {
   if (typeof input.uri !== 'string' || input.uri.trim() === '') {
     throw new DomainError('INVALID_IMAGE', 'No hemos podido leer la imagen. Prueba con otra.');

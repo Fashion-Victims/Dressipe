@@ -8,6 +8,7 @@ import type {
   GarmentUsage,
   OutfitRef,
   Result,
+  UpdateGarmentInput,
   UpdateGarmentTagsInput,
 } from './index.ts';
 
@@ -30,6 +31,7 @@ export interface WardrobeWritePort {
   uploadGarmentImage(input: UploadGarmentImageInput): Promise<AssetRef>;
   createGarment(input: CreateGarmentInput): Promise<GarmentRef>;
   tagGarment(id: string): Promise<GarmentTags>;
+  updateGarment(input: UpdateGarmentInput): Promise<GarmentRef>;
   updateGarmentTags(input: UpdateGarmentTagsInput): Promise<GarmentRef>;
   archiveGarment(id: string): Promise<GarmentRef>;
   deleteGarment(id: string): Promise<void>;
