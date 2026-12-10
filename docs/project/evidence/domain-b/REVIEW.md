@@ -12,7 +12,8 @@ Referencia visual: [Stitch oficial](https://stitch.google.com/projects/750202148
 
 | Pantalla | Imagen | Qué se comprueba |
 | --- | --- | --- |
-| 5 · Mi armario | ![Mi armario](./screen-5-wardrobe.png) | Grid 2 columnas, búsqueda, chips de categoría, filtros de color/temporada, conteo y tarjetas con foto, temporada y colores. |
+| 5 · Mi armario | ![Mi armario](./screen-5-wardrobe.png) | Grid 2 columnas, búsqueda, píldora «Filtros» como en Stitch, chips de categoría, conteo y tarjetas con foto, temporada y colores. |
+| 5 · Filtros | ![Filtros](./screen-5-filters.png) | Panel de color y temporada bajo demanda; mantiene el armario despejado hasta que se necesita. |
 | 5 · Sin resultados | ![Sin resultados](./screen-5-no-results.png) | Búsqueda «zzz» → «0 de 7 prendas», mensaje comprensible y acción «Limpiar filtros». Estado distinto del armario vacío. |
 | 6 · Añadir prenda | ![Añadir prenda](./screen-6-add.png) | Guía de encuadre, límite de 4 MB anunciado, botones de cámara/galería y nota de web. |
 | 6 · Analizando | ![Analizando](./screen-6-analyzing.png) | Previsualización de la prenda, estado «Analizando tu prenda…», acciones revisar/cancelar. |
@@ -29,6 +30,8 @@ Referencia visual: [Stitch oficial](https://stitch.google.com/projects/750202148
 - **Cabecera:** Expo muestra la cabecera nativa de navegación y la pantalla añade su propio título.
   Se mantiene por seguridad del área superior en móvil.
 - **Ancho:** el grid se limita a 2 columnas y 720 px de contenido en web; Stitch es mobile-first.
+- **Filtros:** se adopta la píldora compacta «Filtros» de `my_closet`; color y temporada se despliegan
+  en un panel para no ocupar el alto del mockup en la vista principal.
 - **Cámara en web:** abre el selector de archivos (limitación de la plataforma); el recorte nativo
   funciona en Android/iOS.
 - **Analizando:** la pantalla es persistente y ofrece «Revisar etiquetas»; no auto-avanza como el
