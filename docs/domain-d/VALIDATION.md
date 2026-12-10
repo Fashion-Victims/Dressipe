@@ -33,7 +33,7 @@ La inspección de la jerarquía Android detectó que el estilo callback de Press
 
 ## Supabase alojado y límites
 
-Acceso verificado con la cuenta personal es.fabileo@gmail.com al proyecto `lfzcvixuyobcpdpwbbem` de Fashion Victims. Se revisó el esquema vacío y el dry-run antes de aplicar las **11 migraciones ya integradas en dev**. No se ejecutó el seed ni se reinició la base alojada. Se desplegaron `domain-d` y `analyze-pin`.
+Acceso verificado con la cuenta personal de Fabiana al proyecto `lfzcvixuyobcpdpwbbem` de Fashion Victims. Se revisó el esquema vacío y el dry-run antes de aplicar las **11 migraciones ya integradas en dev**. No se ejecutó el seed ni se reinició la base alojada. Se desplegaron `domain-d` y `analyze-pin`; [estado de migraciones y funciones](evidence/hosted-setup.json).
 
 La prueba contra Auth → Edge → PostgREST/RPC → Storage usa dos identidades temporales y PNG propios. Comprueba guardado/consulta idempotente, conflicto de payload, aislamiento entre usuarias, rechazo de prendas ajenas, firma/descarga privada desde la URL pública del proyecto, matching por reglas y errores de sesión/configuración. [Informe verificable](evidence/hosted-runtime.json), con fecha y hashes del código probado, sin credenciales. Cuentas y objetos se eliminan al terminar, incluso ante fallos.
 
