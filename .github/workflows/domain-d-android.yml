@@ -1,0 +1,116 @@
+name: Domain D Android preview
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - '.github/workflows/domain-d-android.yml'
+      - 'tests/domain-d/native/**'
+      - 'scripts/release/android-preview.json'
+      - 'src/features/lookbook/**'
+      - 'src/features/inspiration/**'
+      - 'app.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: domain-d-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Build current Android fixture APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_ACCOUNT_MODE: fixture
+      EXPO_PUBLIC_WARDROBE_MODE: fixture
+      EXPO_PUBLIC_DOMAIN_D_MODE: demo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+      - name: Build the release bundle with the disposable preview signing key
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a,x86_64
+      - name: Identify the exact artifact
+        run: |
+          mkdir -p android-build
+          cp android/app/build/outputs/apk/release/app-release.apk android-build/Dressipe-preview.apk
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+          const bytes = readFileSync('android-build/Dressipe-preview.apk');
+          writeFileSync('android-build/build.json', JSON.stringify({
+            mode: 'fixture', sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+            sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length,
+            signing: 'Disposable Android preview key; not the Expo distribution key',
+            architectures: ['arm64-v8a', 'x86_64'], runId: process.env.GITHUB_RUN_ID,
+          }, null, 2));
+          JS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: domain-d-current-android-apk
+          path: android-build
+          retention-days: 60
+  preview:
+    name: Installed Android preview smoke
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: domain-d-current-android-apk
+          path: android-build
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify the current preview and fetch Maestro
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p android-evidence
+          cp android-build/build.json android-evidence/build.json
+          cp android-build/Dressipe-preview.apk /tmp/dressipe-preview.apk
+          echo "$(jq -r .sha256 android-build/build.json)  /tmp/dressipe-preview.apk" | sha256sum --check
+          curl --fail --location --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/maestro.zip -o /tmp/maestro.zip
+          echo 'ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff  /tmp/maestro.zip' | sha256sum --check
+          unzip -q /tmp/maestro.zip -d /tmp/maestro-cli
+          echo /tmp/maestro-cli/maestro/bin >> "$GITHUB_PATH"
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install APK and exercise the fixture journey
+        uses: reactivecircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808 # v2
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: 'true'
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: |
+            bash tests/domain-d/native/run.sh
+      - name: Retain installed-preview evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: domain-d-android-evidence
+          path: android-evidence
+          retention-days: 60

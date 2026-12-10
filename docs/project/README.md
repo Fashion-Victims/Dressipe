@@ -1,6 +1,6 @@
 # Plan de trabajo y seguimiento
 
-Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projects/1) verificada el 2026-12-10T13:47:52.256222+00:00.
+Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projects/1) verificada el 2026-12-10T14:26:12.318007+00:00.
 
 **52 h estimadas por participante, 70 subtareas y 208 h**. US-00.1 (#2) y US-00.2 (#3) quedan fuera de ese total; su contenido se conservó. El equipo las completó al integrar la base Expo. La historia #1 sigue en curso mientras haya subtareas pendientes.
 
@@ -8,7 +8,7 @@ Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projec
 - [Calidad, contratos, demo y referencias](quality/README.md).
 - [Contratos ejecutables](../../contracts/README.md).
 
-La exportación contiene 91 issues, 15 campos y 4 vistas. Los estados de las tarjetas reflejan el trabajo real: el bloque D tiene implementación y evidencias en la PR #95, con tareas en revisión/validación. La preview web HTTPS está publicada y Expo vinculado a la cuenta personal; siguen pendientes Supabase real, APK instalado, revisión Stitch e integración conjunta. La fuente vigente es GitHub; [manifest.json](data/manifest.json) identifica la fecha de esta copia.
+La exportación contiene 91 issues, 15 campos y 4 vistas. Los estados de las tarjetas reflejan el trabajo real. La PR #95 está integrada en dev y doce subtareas D verificadas y la historia #61 están en Done (#8, #59, #60, #62, #63, #64, #66, #67, #69, #78, #80 y #87). La preview web HTTPS está publicada y Expo vinculado a la cuenta personal. Las pruebas nativas continúan en la PR #117; Supabase alojado, revisión Stitch e integración conjunta siguen pendientes. La fuente vigente es GitHub; [manifest.json](data/manifest.json) identifica la fecha de esta copia.
 
 | Issue | Título | Responsable | Estimación | Ejecución |
 | --- | --- | --- | ---: | --- |

@@ -1,6 +1,6 @@
 # Verificación del bloque D
 
-Implementación: [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95), dirigida a dev. Esta entrega implementa el alcance aislado de Fabiana y conserva abiertos los puntos que requieren cuentas, dispositivo, diseño o integración real.
+Implementación: [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95), integrada en dev el 10 de diciembre de 2026 (merge e615bcd). Esta entrega implementa el alcance aislado de Fabiana y conserva abiertos los puntos que requieren cuentas, dispositivo, diseño o integración real.
 
 ## Cuenta personal y preview HTTPS
 
@@ -14,7 +14,7 @@ Por indicación de Fabiana, #59 vuelve a su responsabilidad (4 h). El reparto vu
 
 Reutilizado el trabajo inicial de Elena y trasladada la implementación de analyze-pin a D, manteniendo reexportaciones de compatibilidad. Se comparten proveedor, prompt y validación con domain-d. Corregidos la pérdida de errores HTTP en el cliente, la aceptación de firmas/MIME falsos, los límites que dependían de Content-Length y la delegación de URLs al proveedor sin comprobar su destino. Los entrypoints usan los secrets propios D_*.
 
-Las 60 pruebas D pasan, incluidas las 11 regresiones nuevas de #59; también se verificaron los módulos A/B/C, lint, TypeScript y ambos entrypoints Deno. La tarea aislada tiene pruebas sin cuotas ni red real de IA; el despliegue y la prueba con proveedor autorizado se mantienen en #83. No se presenta la llamada simulada como resultado de visión real. #59 permanece In Progress hasta que se incorpore su código revisado en dev.
+Las 60 pruebas D pasan, incluidas las 11 regresiones nuevas de #59; también se verificaron los módulos A/B/C, lint, TypeScript y ambos entrypoints Deno. La tarea aislada tiene pruebas sin cuotas ni red real de IA; el despliegue y la prueba con proveedor autorizado se mantienen en #83. No se presenta la llamada simulada como resultado de visión real. #59 está Done: código revisado incorporado a dev y todos los checks aprobados.
 
 ## Sincronización de la base compartida
 
@@ -45,19 +45,25 @@ La primera ejecución detectó una incompatibilidad de Image.resolveAssetSource 
 
 ## Estado de las tareas
 
-| Alcance | Entrega disponible | Pendiente |
-| --- | --- | --- |
-| #87 contratos/kit | Puertos, fixtures, productor/consumidor, guía | Revisión de PR |
-| #8, #59, #60, #62 backend/IA | Handler, importación segura, matching y adaptador configurable | Despliegue Supabase y proveedor autorizado |
-| #58, #63, #64, #66, #67 pantallas | Flujo completo aislado, estados y persistencia | Comparación Stitch y cruces reales A/B/C |
-| #69 datos/privacidad | Migración y pruebas de PostgreSQL/RLS | Verificación en proyecto Supabase real |
-| #68 exportación | Web verificada y adaptador nativo implementado | Compartir/guardar/permisos en APK instalado |
-| #78, #80 medios | PNG, MP4/WebM, manifiesto y galería; validación final rechaza fixtures | Revisión visual y medios definitivos para #83 |
-| #5 preview | Cuenta Expo vinculada, preview HTTPS publicada y APK generado | Instalación y prueba del APK en un dispositivo |
-| #93 calidad | Pruebas y evidencias propias ejecutadas | Stitch, accesibilidad completa, nativo y servicio real |
-| #83 entrega final | Guía, hitos y borrador Devpost en inglés | Integración, Clothsy, demo, medios y publicación |
+La PR #95 está integrada. Se cierran únicamente los alcances independientes que ya tienen implementación y pruebas aprobadas; las comprobaciones conjuntas conservan sus tareas propias.
 
-Las tareas propias pendientes se mantienen en revisión/validación mientras se revisa la PR y se completan estas comprobaciones; la instantánea de Projects conserva también los avances posteriores del equipo. No se modifican responsable, estimación ni el reparto de 52 h por participante. Las historias de coordinación permanecen abiertas.
+| Estado | Tareas | Evidencia o siguiente paso |
+| --- | --- | --- |
+| Done | #8, #59, #60, #62, #64, #66, #67, #69, #80, #87 | [D y web](https://github.com/Fashion-Victims/Dressipe/actions/runs/48560639318), [Supabase local](https://github.com/Fashion-Victims/Dressipe/actions/runs/48560639328), [lint/tipos/A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48560639382); código 2cb0590, integrado por e615bcd |
+| Done | #63, #78 y su historia #61 | [Ocho pruebas web aprobadas](https://github.com/Fashion-Victims/Dressipe/actions/runs/48566077775): captura, persistencia, descarga y outfit guardado antes de navegar; medios revisados |
+| In Progress | #5, #58, #68 | PR #117: comprobaciones de APK instalado, selector y exportación nativa |
+| In Progress | #93 | Comparación con Stitch y cierre de revisión de accesibilidad; acceso al prototipo pendiente |
+| In Progress | #83 | Supabase alojado autenticado, proveedor/Clothsy, cruces reales A/B/C, medios y entrega definitiva |
+
+El stack Supabase desechable sí ejecutó RLS con dos identidades; no es una certificación del proyecto alojado. El APK publicado procede de a2402f6: las pantallas, runtime y adaptador de compartir de D no cambiaron entre ese commit y dev e615bcd. El manifiesto de la prueba nativa conserva su origen y SHA-256, sin confundirlo con una nueva build de la PR.
+
+No se modifican responsable, estimación ni el reparto de 52 h por participante. Las historias de coordinación permanecen abiertas mientras tengan criterios o subtareas pendientes.
+
+## Revisión de accesibilidad disponible
+
+Las pantallas D usan etiquetas explícitas para los campos y botones, títulos con rol header, mensajes con región viva y estado disabled. Botones de altura mínima 50 dp y campos de 52 dp; el foco del botón cambia a borde oscuro. Contrastes calculados a partir de los colores efectivos de ui.tsx: texto/papel 11,13:1; texto secundario/papel 5,86:1; texto secundario/blanco 6,28:1; botón blanco/verde 7,62:1; insignia 6,38:1; error/blanco 8,69:1. Son comprobaciones del código y de las capturas disponibles, no una auditoría de lector de pantalla.
+
+Falta cotejar el prototipo oficial de Stitch y verificar navegación asistida completa; #93 permanece abierta. El navegador conectado no está disponible en esta sesión y el proyecto Stitch no es legible desde la consulta pública.
 
 ## Accesos y límites
 
