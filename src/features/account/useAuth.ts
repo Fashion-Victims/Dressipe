@@ -12,12 +12,20 @@ export function useAuth() {
     dispatch({ type: 'submitting' });
     try {
       const runtime = getAccountRuntime();
-      const session =
-        mode === 'signIn'
-          ? await runtime.account.signIn(credentials)
-          : await runtime.account.signUp(credentials);
-      const profile = await runtime.account.getProfile();
-      const result: AuthResult = { session, hasProfile: Boolean(profile) };
+      let result: AuthResult;
+      if (mode === 'signIn') {
+        const session = await runtime.account.signIn(credentials);
+        const profile = await runtime.account.getProfile();
+        result = { kind: 'session', session, hasProfile: Boolean(profile) };
+      } else {
+        const outcome = await runtime.account.signUp(credentials);
+        if (outcome.status === 'confirmation_required') {
+          result = { kind: 'confirmation', email: outcome.email };
+        } else {
+          const profile = await runtime.account.getProfile();
+          result = { kind: 'session', session: outcome.session, hasProfile: Boolean(profile) };
+        }
+      }
       dispatch({ type: 'success', result });
       return result;
     } catch (error) {
@@ -32,7 +40,7 @@ export function useAuth() {
       const runtime = getAccountRuntime();
       const session = await runtime.account.signInDemo();
       const profile = await runtime.account.getProfile();
-      const result: AuthResult = { session, hasProfile: Boolean(profile) };
+      const result: AuthResult = { kind: 'session', session, hasProfile: Boolean(profile) };
       dispatch({ type: 'success', result });
       return result;
     } catch (error) {

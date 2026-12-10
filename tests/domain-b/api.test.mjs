@@ -505,3 +505,25 @@ test('deleting removes the private image and then the garment row', async () => 
   assert.ok(deletedStorage);
   assert.ok(deletedRow);
 });
+
+test('usage resolves the current outfit composition from outfit_items', async () => {
+  const port = wardrobe(async (url) => {
+    if (url.includes('/rest/v1/wear_event_items')) return json([eventRow(1)]);
+    if (url.includes('/rest/v1/outfits')) {
+      assert.match(url, /outfit_items\(garment_id\)/);
+      return json([
+        {
+          id: 'o1',
+          user_id: user,
+          occasion: 'Casual',
+          explanation: null,
+          outfit_items: [{ garment_id: 'g-2' }, { garment_id: 'g-3' }],
+        },
+      ]);
+    }
+    throw new Error('unexpected ' + url);
+  });
+  const usage = await port.getGarmentUsage('g-1');
+  assert.equal(usage.wornCount, 1);
+  assert.deepEqual(usage.outfits[0].garmentIds, ['g-2', 'g-3']);
+});

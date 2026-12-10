@@ -77,7 +77,9 @@ test('wrong passwords and duplicate registrations fail visibly', async () => {
 
 test('a new account has no profile and can sign in again later', async () => {
   const account = createDemoAccountStore();
-  const created = await account.signUp({ email: '  New@Dressipe.App ', password: 'newpass123' });
+  const outcome = await account.signUp({ email: '  New@Dressipe.App ', password: 'newpass123' });
+  assert.equal(outcome.status, 'session');
+  const created = outcome.session;
   assert.equal(created.isDemo, false);
   assert.equal(await account.getProfile(), null);
 
@@ -102,6 +104,7 @@ test('the auth state machine exposes loading, success and recoverable errors', (
   const success = authReducer(submitting, {
     type: 'success',
     result: {
+      kind: 'session',
       session: {
         userId: 'user-1',
         email: 'a@b.co',
@@ -112,7 +115,7 @@ test('the auth state machine exposes loading, success and recoverable errors', (
     },
   });
   assert.equal(success.status, 'success');
-  assert.equal(success.result?.hasProfile, false);
+  assert.equal(success.result?.kind, 'session');
 
   const failure = authReducer(submitting, {
     type: 'error',

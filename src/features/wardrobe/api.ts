@@ -77,9 +77,17 @@ export function mapOutfitRow(row: unknown): OutfitRef {
   if (!isRecord(row) || typeof row.id !== 'string' || typeof row.user_id !== 'string') {
     throw new DomainError('INVALID_DATA', 'La respuesta de outfits no es válida.');
   }
-  const garmentIds = Array.isArray(row.garment_ids)
+  const fromColumn = Array.isArray(row.garment_ids)
     ? row.garment_ids.filter((value): value is string => typeof value === 'string')
     : [];
+  const fromItems = Array.isArray(row.outfit_items)
+    ? row.outfit_items
+        .map((item) =>
+          isRecord(item) && typeof item.garment_id === 'string' ? item.garment_id : null,
+        )
+        .filter((value): value is string => Boolean(value))
+    : [];
+  const garmentIds = fromColumn.length > 0 ? fromColumn : fromItems;
   const outfit: OutfitRef = { id: row.id, userId: row.user_id, garmentIds };
   if (typeof row.occasion === 'string') outfit.occasion = row.occasion;
   if (typeof row.explanation === 'string') outfit.explanation = row.explanation;
@@ -217,7 +225,7 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
     let outfits: OutfitRef[] = [];
     if (outfitIds.length > 0) {
       const raw = await request(
-        '/rest/v1/outfits?select=id,user_id,garment_ids,occasion,explanation&user_id=eq.' +
+        '/rest/v1/outfits?select=id,user_id,occasion,explanation,outfit_items(garment_id)&user_id=eq.' +
           encodeURIComponent(session.userId),
         { method: 'GET' },
       );

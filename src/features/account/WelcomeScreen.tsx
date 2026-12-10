@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
 import { DEMO_EMAIL, DEMO_PASSWORD } from './demoAccount.ts';
-import { destinationFor } from './authMachine.ts';
+import { destinationFor, type AuthResult } from './authMachine.ts';
 import { useAuth, type AuthMode } from './useAuth.ts';
 
 const welcomeImages = {
@@ -31,11 +31,13 @@ export function WelcomeScreen() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [focused, setFocused] = useState<'email' | 'password' | null>(null);
+  const [confirmation, setConfirmation] = useState<string | null>(null);
 
   const submitting = auth.status === 'submitting';
 
   function openForm(next: AuthMode) {
     auth.reset();
+    setConfirmation(null);
     setMode(next);
     setEmail('');
     setPassword('');
@@ -43,9 +45,14 @@ export function WelcomeScreen() {
     setFormOpen(true);
   }
 
-  function goTo(result: { hasProfile: boolean } | null) {
+  function goTo(result: AuthResult | null) {
     if (!result) return;
     setFormOpen(false);
+    if (result.kind === 'confirmation') {
+      setConfirmation(result.email);
+      return;
+    }
+    setConfirmation(null);
     router.replace(destinationFor(result.hasProfile));
   }
 
@@ -198,6 +205,17 @@ export function WelcomeScreen() {
                 {submitting ? 'Entrando…' : 'Probar la cuenta demo'}
               </AppText>
             </Pressable>
+            {!formOpen && confirmation && (
+              <StatusBanner
+                tone="success"
+                title="Revisa tu correo"
+                message={
+                  'Hemos enviado un enlace de confirmación a ' +
+                  confirmation +
+                  '. Ábrelo y vuelve a iniciar sesión.'
+                }
+              />
+            )}
             {!formOpen && auth.status === 'error' && auth.error && (
               <StatusBanner
                 tone="error"
