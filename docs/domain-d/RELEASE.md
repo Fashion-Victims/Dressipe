@@ -5,8 +5,8 @@
 - [Abrir inspiración](https://dressipe-fashion-victims--demo.expo.app/inspiration): demo actualizada desde el artefacto de CI del commit c3bd802, con dev f4cd67b incorporado. [Despliegue identificado](https://dressipe-fashion-victims--gv6z3oaosy.expo.app/inspiration). HTML de inspiración/lookbook, los tres bundles de entrada y dos imágenes comprobados por coincidencia exacta con CI sobre HTTPS.
 - [CI del recorrido y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438): cuatro pruebas web aprobadas en móvil/escritorio; capturas revisadas. [CI del stack Supabase](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113): 106 aserciones pgTAP aprobadas y lint del esquema sin errores. Este stack es desechable y no despliega el proyecto alojado de Fabiana.
 - [Compilación Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9): finalizada con el perfil preview desde a2402f6. [Descargar APK](https://expo.dev/artifacts/eas/9zJGnCy76afc8QMwrOsGXe6Scqo0YnT45K_GR5Vk6kU.apk). La cuenta personal es fabileoruf, no la cuenta de empresa.
-- El APK todavía requiere instalación y prueba de galería/compartir en un dispositivo. La web y el APK son demos con fixtures, sin proveedor IA ni conexión al Supabase real.
-- Expo indica caducidad de esta build el 24 de diciembre. Conservar el APK cuando termine y generar una release definitiva para el evento.
+- El APK se instala en el emulador de CI; el recorrido de galería/compartir todavía está en validación en la PR #117. La web y el APK son demos con fixtures, sin proveedor IA ni conexión al Supabase real.
+- Expo indica caducidad de esta build el 24 de diciembre. El APK está conservado localmente; generar una release definitiva para el evento.
 
 ## Web
 
@@ -49,3 +49,9 @@ La validación --final exige medios reales y aprobados. Nunca renombrar un fixtu
 | APK/web y medios definitivos | Instalación, HTTPS, vídeo C, README B | Pendiente de entrega conjunta |
 
 Meta interna: 30-12-2026 20:00 Europe/Madrid. Confirmar la diferencia entre horas publicadas por el evento. #83 y sus historias de coordinación permanecen abiertas hasta aportar evidencia real.
+
+## Smoke del APK instalado
+
+La PR #117 añade el workflow Domain D Android preview con Android 35, Maestro 2.13.0 y un APK EAS cuyo hash se verifica antes de instalar. `scripts/release/android-preview.json` identifica la build ensayada; actualizarlo al generar una nueva preview. La prueba no crea otra build ni consume créditos IA. El enlace de Expo puede caducar; se conserva una copia fuera de Git y debe renovarse antes de la entrega.
+
+El recorrido equivale al smoke web: inspiración → cambiar prenda → guardar → reiniciar → lookbook → compartir → descargar. `tests/domain-d/native/run.sh` conserva el informe JUnit, capturas, jerarquía y logcat incluso cuando falla. Para reproducir con un emulador y APK ya instalados: `maestro test tests/domain-d/native/smoke.yaml`. No prueba un dispositivo físico ni iOS.

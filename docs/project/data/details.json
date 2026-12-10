@@ -43,7 +43,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QQQ",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-10T13:44:46Z",
+        "updatedAt": "2026-12-10T14:15:21Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -52,8 +52,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -78,10 +78,10 @@
           "number": 59,
           "title": "US-13.2 Edge Function analyze-pin: visión → prendas del look",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/59",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:47Z",
-          "updatedAt": "2026-12-10T13:44:44Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:15:19Z",
+          "closedAt": "2026-12-10T14:15:18Z",
           "parent": {
             "number": 57,
             "id": "I_kwDOWMzzXc8AAAABmvptCA",
@@ -116,7 +116,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QQY",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:15:25Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -125,8 +125,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -151,10 +151,10 @@
           "number": 60,
           "title": "US-13.3 Importación HTTPS segura de og:image y fallback de captura",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/60",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:48Z",
-          "updatedAt": "2026-12-09T16:43:54Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:15:23Z",
+          "closedAt": "2026-12-10T14:15:23Z",
           "parent": {
             "number": 57,
             "id": "I_kwDOWMzzXc8AAAABmvptCA",
@@ -179,7 +179,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QQ0",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T16:44:01Z",
+        "updatedAt": "2026-12-10T14:23:06Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -188,8 +188,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -201,10 +201,10 @@
           "number": 61,
           "title": "US-14 Pantalla 14 · Tu versión",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/61",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:50Z",
-          "updatedAt": "2026-12-09T15:38:37Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:23:04Z",
+          "closedAt": "2026-12-10T14:23:04Z",
           "parent": null,
           "subIssues": {
             "totalCount": 3,
@@ -214,21 +214,21 @@
                 "id": "I_kwDOWMzzXc8AAAABmvp1yQ",
                 "title": "US-14.1 Matching prendas del pin ↔ armario (LLM) → outfit propio",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/62",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 63,
                 "id": "I_kwDOWMzzXc8AAAABmvp3Xg",
                 "title": "US-14.2 UI comparación, cambiar prenda, Probar/Guardar",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/63",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 64,
                 "id": "I_kwDOWMzzXc8AAAABmvp49A",
                 "title": "US-14.3 Estado sin coincidencias",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/64",
-                "state": "OPEN"
+                "state": "CLOSED"
               }
             ]
           },
@@ -246,7 +246,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QRI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:40Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:15:55Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -255,8 +255,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -281,10 +281,10 @@
           "number": 62,
           "title": "US-14.1 Matching prendas del pin ↔ armario (LLM) → outfit propio",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/62",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:51Z",
-          "updatedAt": "2026-12-09T16:43:53Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:15:52Z",
+          "closedAt": "2026-12-10T14:15:52Z",
           "parent": {
             "number": 61,
             "id": "I_kwDOWMzzXc8AAAABmvp0RA",
@@ -309,7 +309,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QRo",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:23:01Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -318,8 +318,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -344,10 +344,10 @@
           "number": 63,
           "title": "US-14.2 UI comparación, cambiar prenda, Probar/Guardar",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/63",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:53Z",
-          "updatedAt": "2026-12-09T16:43:51Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:22:58Z",
+          "closedAt": "2026-12-10T14:22:58Z",
           "parent": {
             "number": 61,
             "id": "I_kwDOWMzzXc8AAAABmvp0RA",
@@ -372,7 +372,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QSI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:16:02Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -381,8 +381,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -407,10 +407,10 @@
           "number": 64,
           "title": "US-14.3 Estado sin coincidencias",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/64",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:54Z",
-          "updatedAt": "2026-12-09T16:43:50Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:15:59Z",
+          "closedAt": "2026-12-10T14:15:59Z",
           "parent": {
             "number": 61,
             "id": "I_kwDOWMzzXc8AAAABmvp0RA",
@@ -470,14 +470,14 @@
                 "id": "I_kwDOWMzzXc8AAAABmvp75g",
                 "title": "US-15.1 Ruta /lookbook/save y SaveLookSheet mediante contrato público",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/66",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 67,
                 "id": "I_kwDOWMzzXc8AAAABmvp9ag",
                 "title": "US-15.2 UI grid de looks, detalle y estado vacío",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/67",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 68,
@@ -491,7 +491,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvqBNA",
                 "title": "US-15.4 Tabla looks + imágenes en storage",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/69",
-                "state": "OPEN"
+                "state": "CLOSED"
               }
             ]
           },
@@ -509,7 +509,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QUI",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:16:08Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -518,8 +518,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -544,10 +544,10 @@
           "number": 66,
           "title": "US-15.1 Ruta /lookbook/save y SaveLookSheet mediante contrato público",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/66",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:57Z",
-          "updatedAt": "2026-12-09T16:43:49Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:16:04Z",
+          "closedAt": "2026-12-10T14:16:04Z",
           "parent": {
             "number": 65,
             "id": "I_kwDOWMzzXc8AAAABmvp6iw",
@@ -572,7 +572,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QUw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:41Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:16:13Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -581,8 +581,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -607,10 +607,10 @@
           "number": 67,
           "title": "US-15.2 UI grid de looks, detalle y estado vacío",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/67",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:16:58Z",
-          "updatedAt": "2026-12-09T16:43:48Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:16:11Z",
+          "closedAt": "2026-12-10T14:16:10Z",
           "parent": {
             "number": 65,
             "id": "I_kwDOWMzzXc8AAAABmvp6iw",
@@ -698,7 +698,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QVw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:42Z",
-        "updatedAt": "2026-12-10T13:25:47Z",
+        "updatedAt": "2026-12-10T14:16:21Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -707,8 +707,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -733,10 +733,10 @@
           "number": 69,
           "title": "US-15.4 Tabla looks + imágenes en storage",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/69",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:17:01Z",
-          "updatedAt": "2026-12-10T13:25:45Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:16:16Z",
+          "closedAt": "2026-12-10T14:16:16Z",
           "parent": {
             "number": 65,
             "id": "I_kwDOWMzzXc8AAAABmvp6iw",
@@ -1073,7 +1073,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvqRWA",
                 "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/78",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 90,
@@ -1318,7 +1318,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QZA",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:43Z",
-        "updatedAt": "2026-12-09T16:44:01Z",
+        "updatedAt": "2026-12-10T14:23:03Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1327,8 +1327,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -1353,10 +1353,10 @@
           "number": 78,
           "title": "US-17.4 Fixtures D, inspiración y looks demo, revisión y clip del dominio",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/78",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:17:15Z",
-          "updatedAt": "2026-12-09T16:43:44Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:23:01Z",
+          "closedAt": "2026-12-10T14:23:01Z",
           "parent": {
             "number": 74,
             "id": "I_kwDOWMzzXc8AAAABmvqLCg",
@@ -1416,7 +1416,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvqUyg",
                 "title": "US-18.1 Herramienta y manifiesto de capturas por dominio; montaje visual con fixtures",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/80",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 81,
@@ -1455,7 +1455,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP2QZw",
         "isArchived": false,
         "createdAt": "2026-12-09T12:19:44Z",
-        "updatedAt": "2026-12-09T16:44:01Z",
+        "updatedAt": "2026-12-10T14:16:41Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -1464,8 +1464,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -1490,10 +1490,10 @@
           "number": 80,
           "title": "US-18.1 Herramienta y manifiesto de capturas por dominio; montaje visual con fixtures",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/80",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:17:18Z",
-          "updatedAt": "2026-12-09T16:43:43Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:16:37Z",
+          "closedAt": "2026-12-10T14:16:36Z",
           "parent": {
             "number": 79,
             "id": "I_kwDOWMzzXc8AAAABmvqS3Q",
@@ -2007,7 +2007,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmvoXow",
                 "title": "US-00.7 Infraestructura Edge Functions, adaptador IA y modo mock; adopción sin bloquear dominios",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/8",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 84,
@@ -2035,7 +2035,7 @@
                 "id": "I_kwDOWMzzXc8AAAABmycGcg",
                 "title": "US-00.11 Kit D: contratos v1.1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/87",
-                "state": "OPEN"
+                "state": "CLOSED"
               }
             ]
           },
@@ -2409,7 +2409,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP3iQg",
         "isArchived": false,
         "createdAt": "2026-12-09T13:29:51Z",
-        "updatedAt": "2026-12-09T16:44:00Z",
+        "updatedAt": "2026-12-10T14:15:18Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -2418,8 +2418,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -2444,10 +2444,10 @@
           "number": 8,
           "title": "US-00.7 Infraestructura Edge Functions, adaptador IA y modo mock; adopción sin bloquear dominios",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/8",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T12:15:32Z",
-          "updatedAt": "2026-12-09T16:43:57Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:15:15Z",
+          "closedAt": "2026-12-10T14:15:15Z",
           "parent": {
             "number": 1,
             "id": "I_kwDOWMzzXc8AAAABmvoLAQ",
@@ -5589,14 +5589,14 @@
                 "id": "I_kwDOWMzzXc8AAAABmvpwow",
                 "title": "US-13.2 Edge Function analyze-pin: visión → prendas del look",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/59",
-                "state": "OPEN"
+                "state": "CLOSED"
               },
               {
                 "number": 60,
                 "id": "I_kwDOWMzzXc8AAAABmvpydg",
                 "title": "US-13.3 Importación HTTPS segura de og:image y fallback de captura",
                 "url": "https://github.com/Fashion-Victims/Dressipe/issues/60",
-                "state": "OPEN"
+                "state": "CLOSED"
               }
             ]
           },
@@ -5868,7 +5868,7 @@
         "id": "PVTI_lADOFd8st84BvNcUzhP49aQ",
         "isArchived": false,
         "createdAt": "2026-12-09T14:41:17Z",
-        "updatedAt": "2026-12-09T16:44:01Z",
+        "updatedAt": "2026-12-10T14:16:48Z",
         "fieldValues": {
           "nodes": [
             {},
@@ -5877,8 +5877,8 @@
             {},
             {},
             {
-              "name": "In Progress",
-              "optionId": "47fc9ee4",
+              "name": "Done",
+              "optionId": "98236657",
               "field": {
                 "name": "Status"
               }
@@ -5903,10 +5903,10 @@
           "number": 87,
           "title": "US-00.11 Kit D: contratos v1.1, fixtures y pruebas aisladas de inspiración, lookbook y empaquetado",
           "url": "https://github.com/Fashion-Victims/Dressipe/issues/87",
-          "state": "OPEN",
+          "state": "CLOSED",
           "createdAt": "2026-12-09T14:40:57Z",
-          "updatedAt": "2026-12-09T16:43:40Z",
-          "closedAt": null,
+          "updatedAt": "2026-12-10T14:16:45Z",
+          "closedAt": "2026-12-10T14:16:45Z",
           "parent": {
             "number": 1,
             "id": "I_kwDOWMzzXc8AAAABmvoLAQ",

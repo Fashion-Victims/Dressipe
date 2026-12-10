@@ -31,6 +31,21 @@ test('domain D: inspiration, matching, replacing, saving, refresh and web downlo
   await page.getByRole('button',{name:'Descargar imagen',exact:true}).click();
   await expect(page.getByText('Imagen descargada.',{exact:true})).toBeVisible();
   const file=await download;expect(file.suggestedFilename()).toMatch(/dressipe-look\.(png|jpg)/);
+  // Browsers without file sharing must still export an actual image.
+  await page.evaluate(() => Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false }));
+  const fallback = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Compartir imagen', exact: true }).click();
+  expect((await fallback).suggestedFilename()).toMatch(/dressipe-look\.(png|jpg)/);
+  // Cancelling the browser share sheet must not silently download the image.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { throw new DOMException('Cancelled', 'AbortError'); } });
+  });
+  const unexpectedDownloads = [];
+  page.on('download', (value) => unexpectedDownloads.push(value));
+  await page.getByRole('button', { name: 'Compartir imagen', exact: true }).click();
+  await expect(page.getByText('Has cancelado el envío.', { exact: true })).toBeVisible();
+  expect(unexpectedDownloads).toHaveLength(0);
   await page.goto('/lookbook');
   await expect(page.getByRole('button',{name:'Ver Un sábado sin planes'})).toBeVisible();
   await capture(15,'lookbook','Named looks persist after refresh; selected images can be downloaded.');

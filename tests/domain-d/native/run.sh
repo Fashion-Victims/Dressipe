@@ -9,5 +9,7 @@ collect() {
   if [ -d "$HOME/.maestro/tests" ]; then cp -R "$HOME/.maestro/tests" android-evidence/maestro; fi
 }
 trap collect EXIT
+mkdir -p tests/domain-d/native/media
+cp assets/domain-d/inspiration.png tests/domain-d/native/media/inspiration.png
 adb install /tmp/dressipe-preview.apk
 maestro test --format junit --output android-evidence/results.xml --test-output-dir android-evidence/flows tests/domain-d/native

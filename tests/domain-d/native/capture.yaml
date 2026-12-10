@@ -10,7 +10,7 @@ name: Domain D Android capture picker and honest demo fallback
 - openLink: dressipe://inspiration
 - assertVisible: Un look que te gusta. Un armario que ya tienes.
 - addMedia:
-    - ../../../assets/domain-d/inspiration.png
+    - media/inspiration.png
 - scrollUntilVisible:
     element: Subir una captura
 - tapOn: Subir una captura
