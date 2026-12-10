@@ -18,6 +18,7 @@ export type LookPiece = {
 
 export const MAX_LOOK_PIECES = 12;
 export const MAX_INSPIRATION_IMAGE_BYTES = 6 * 1024 * 1024;
+export const MAX_ANALYZE_PIN_BODY_BYTES = 8 * 1024 * 1024 + 64 * 1024;
 export const ALLOWED_INSPIRATION_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 
 export class AnalyzePinError extends Error {
@@ -77,9 +78,10 @@ export function parseLookPieces(value: unknown): LookPiece[] {
       if (!LOOK_CATEGORIES.includes(category as LookCategory)) {
         throw new AnalyzePinError('INVALID_AI_RESPONSE', 'Categoría desconocida en el look.', true);
       }
-      const colors = Array.isArray(item.colors)
-        ? [...new Set(item.colors.map((color) => text(color, 'color', 40)))]
-        : [];
+      if (!Array.isArray(item.colors)) {
+        throw new AnalyzePinError('INVALID_AI_RESPONSE', 'Los colores no son válidos.', true);
+      }
+      const colors = [...new Set(item.colors.map((color) => text(color, 'color', 40)))];
       if (colors.length > 8) {
         throw new AnalyzePinError('INVALID_AI_RESPONSE', 'Demasiados colores en una prenda.', true);
       }
@@ -122,7 +124,16 @@ export function parseAnalyzePinRequest(value: unknown): AnalyzePinRequest {
     if (!isRecord(value.image)) {
       throw new AnalyzePinError('INVALID_INPUT', 'La imagen no es válida.');
     }
-    const base64 = text(value.image.base64, 'imagen', 16 * 1024 * 1024);
+    if (typeof value.image.base64 !== 'string') {
+      throw new AnalyzePinError('INVALID_IMAGE', 'Selecciona una imagen válida.');
+    }
+    if (value.image.base64.length > 8 * 1024 * 1024) {
+      throw new AnalyzePinError('IMAGE_TOO_LARGE', 'La imagen supera el límite de 6 MB.');
+    }
+    const base64 = value.image.base64.trim();
+    if (!base64 || base64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
+      throw new AnalyzePinError('INVALID_IMAGE', 'Selecciona una imagen JPG, PNG o WebP válida.');
+    }
     const mimeType = text(value.image.mimeType, 'tipo de imagen', 60).toLowerCase();
     if (
       !ALLOWED_INSPIRATION_MIME_TYPES.includes(

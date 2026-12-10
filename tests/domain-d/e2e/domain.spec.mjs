@@ -1,0 +1,49 @@
+import { test, expect } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+test('domain D: inspiration, matching, replacing, saving, refresh and web download', async ({ page }, info) => {
+  const errors=[];page.on('pageerror', e=>errors.push(e.message));
+  const dir=info.outputPath('media');mkdirSync(dir,{recursive:true});const media=[];
+  async function capture(screenId, name, captionEn) {
+    const file=name+'.png';await page.screenshot({path:join(dir,file),fullPage:true});
+    media.push({domain:'D',screenId,file,mode:'fixture',contractVersion:'v1.1',captionEn,provenance:'Original geometric assets; automated browser capture of the isolated demo.',approved:false});
+  }
+  await page.goto('/inspiration');
+  await expect(page.getByRole('heading',{name:'Un look que te gusta. Un armario que ya tienes.'})).toBeVisible();
+  await expect(page.getByText('Demo · prendas e inspiración de ejemplo')).toBeVisible();
+  await expect(page.getByText('Imagen no disponible')).toHaveCount(0);
+  await expect(page.locator('img').first()).toHaveJSProperty('naturalWidth', 640);
+  await capture(13,'inspiration','Bring a reference outfit or explore an explicitly labelled fixture.');
+  await page.getByRole('button',{name:'Explorar el ejemplo',exact:true}).click();
+  await expect(page.getByText('3 de 4',{exact:true})).toBeVisible();
+  await expect(page.getByText('Te falta esta pieza. Puedes continuar con las que tienes.')).toBeVisible();
+  await page.getByRole('button',{name:/Cambiar camiseta/}).click();
+  await expect(page.getByText('Tu prenda · verde',{exact:true})).toBeVisible();
+  await capture(14,'your-version','Match owned clothing, replace a piece and identify missing categories without shopping.');
+  await page.getByRole('button',{name:'Guardar mi versión',exact:true}).click();
+  await page.getByRole('textbox',{name:'Nombre del look'}).fill('Un sábado sin planes');
+  await page.getByRole('button',{name:'Guardar en mi lookbook'}).click();
+  await expect(page.getByRole('heading',{name:'Un sábado sin planes'})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'Un sábado sin planes'})).toBeVisible();
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Descargar imagen',exact:true}).click();
+  await expect(page.getByText('Imagen descargada.',{exact:true})).toBeVisible();
+  const file=await download;expect(file.suggestedFilename()).toMatch(/dressipe-look\.(png|jpg)/);
+  await page.goto('/lookbook');
+  await expect(page.getByRole('button',{name:'Ver Un sábado sin planes'})).toBeVisible();
+  await capture(15,'lookbook','Named looks persist after refresh; selected images can be downloaded.');
+  writeFileSync(join(dir,'manifest.json'),JSON.stringify({media},null,2));
+  expect(errors).toEqual([]);
+});
+test('empty lookbook, malformed deep link and unavailable analysis have useful states', async ({ page }) => {
+  await page.goto('/lookbook');
+  await expect(page.getByText('Tu próximo favorito empieza aquí')).toBeVisible();
+  await page.goto('/lookbook/save?request=invalid');
+  await expect(page.getByRole('alert')).toContainText('Abre Guardar');
+  await page.goto('/inspiration');
+  await page.getByRole('textbox',{name:'Enlace de inspiración'}).fill('https://example.com/pin');
+  await page.getByRole('button',{name:'Crear mi versión'}).click();
+  await expect(page.getByRole('alert')).toContainText('La demo usa una inspiración de ejemplo');
+});

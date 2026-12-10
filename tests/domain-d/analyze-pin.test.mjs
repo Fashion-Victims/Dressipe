@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolvePinImage } from '../../supabase/functions/_shared/d-analyze-pin-image.mjs';
+const png = readFileSync(new URL('../../assets/domain-d/top.png', import.meta.url));
+const imageRequest = { image: { base64: png.toString('base64'), mimeType: 'image/png' } };
 import {
   FIXTURE_LOOK_PIECES,
   MAX_LOOK_PIECES,
   parseAnalyzePinRequest,
   parseLookPieces,
 } from '../../src/contracts/lookbook/analyzePin.ts';
-import { createAnalyzePinHandler } from '../../supabase/functions/_shared/b-analyze-pin-handler.mjs';
-import { createAnalyzePinProvider } from '../../supabase/functions/_shared/b-analyze-pin-ai.mjs';
+import { createAnalyzePinHandler } from '../../supabase/functions/_shared/d-analyze-pin-handler.mjs';
+import { createAnalyzePinProvider } from '../../supabase/functions/_shared/d-analyze-pin-ai.mjs';
 
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status });
 const request = (body, headers = {}) =>
@@ -30,6 +34,7 @@ const handler = (ai, fetcher = authBackend) =>
     publishableKey: 'public',
     ai,
     fetcher,
+    resolveImage: (input) => resolvePinImage(input, async () => ({ headers: {'content-type': 'image/png'}, bytes: png })),
   });
 
 test('fixture look pieces match the public inspiration shape', () => {
@@ -50,13 +55,13 @@ test('vision output is validated: categories, colours and descriptions', () => {
 
 test('an analyse request accepts one image or one safe HTTPS URL, never both', () => {
   const image = parseAnalyzePinRequest({
-    image: { base64: 'aGVsbG8=', mimeType: 'image/jpeg' },
+    image: { base64: png.toString('base64'), mimeType: 'image/png' },
   });
   assert.ok('image' in image);
   assert.throws(() => parseAnalyzePinRequest({}));
   assert.throws(() =>
     parseAnalyzePinRequest({
-      image: { base64: 'aGVsbG8=', mimeType: 'image/jpeg' },
+      image: { base64: png.toString('base64'), mimeType: 'image/png' },
       url: 'https://example.com/a.jpg',
     }),
   );
@@ -76,7 +81,7 @@ test('an analyse request accepts one image or one safe HTTPS URL, never both', (
 
 test('image type and size limits are enforced before any AI call', () => {
   assert.throws(
-    () => parseAnalyzePinRequest({ image: { base64: 'aGVsbG8=', mimeType: 'image/gif' } }),
+    () => parseAnalyzePinRequest({ image: { base64: png.toString('base64'), mimeType: 'image/gif' } }),
     (error) => {
       assert.equal(error.code, 'UNSUPPORTED_IMAGE');
       return true;
@@ -84,7 +89,7 @@ test('image type and size limits are enforced before any AI call', () => {
   );
   const huge = 'A'.repeat(9_000_000);
   assert.throws(
-    () => parseAnalyzePinRequest({ image: { base64: huge, mimeType: 'image/jpeg' } }),
+    () => parseAnalyzePinRequest({ image: { base64: huge, mimeType: 'image/png' } }),
     (error) => {
       assert.equal(error.code, 'IMAGE_TOO_LARGE');
       return true;
@@ -101,14 +106,14 @@ test('the edge handler authenticates and returns validated pieces', async () => 
     },
   });
   const result = await (
-    await respond(request({ image: { base64: 'aGVsbG8=', mimeType: 'image/jpeg' } }))
+    await respond(request({ image: { base64: png.toString('base64'), mimeType: 'image/png' } }))
   ).json();
   assert.equal(result.ok, true);
   assert.deepEqual(result.data, { pieces: FIXTURE_LOOK_PIECES, mode: 'real' });
   assert.ok('image' in received);
 });
 
-test('a safe HTTPS URL is forwarded to the injected provider', async () => {
+test('a HTTPS image is materialized before it reaches the injected provider', async () => {
   let received;
   const respond = handler({
     async analyze(input) {
@@ -118,7 +123,7 @@ test('a safe HTTPS URL is forwarded to the injected provider', async () => {
   });
   const result = await (await respond(request({ url: 'https://example.com/look.jpg' }))).json();
   assert.equal(result.ok, true);
-  assert.deepEqual(received, { url: 'https://example.com/look.jpg' });
+  assert.deepEqual(received, imageRequest);
 });
 
 test('malformed AI output never reaches the client as trusted data', async () => {
@@ -129,7 +134,7 @@ test('malformed AI output never reaches the client as trusted data', async () =>
   });
   const response = await respond(request({ url: 'https://example.com/look.jpg' }));
   const result = await response.json();
-  assert.equal(response.status, 400);
+  assert.equal(response.status, 502);
   assert.equal(result.ok, false);
   assert.equal(result.error.code, 'INVALID_AI_RESPONSE');
   assert.equal(result.error.retryable, true);
@@ -192,11 +197,11 @@ test('the vision provider parses fenced JSON and maps provider failures', async 
         ],
       }),
   });
-  assert.deepEqual(await ok.analyze({ url: 'https://example.com/look.jpg' }), FIXTURE_LOOK_PIECES);
+  assert.deepEqual(await ok.analyze(imageRequest), FIXTURE_LOOK_PIECES);
 
   const missingKey = createAnalyzePinProvider({ fetcher: async () => json({}) });
   await assert.rejects(
-    () => missingKey.analyze({ url: 'https://example.com/look.jpg' }),
+    () => missingKey.analyze(imageRequest),
     (error) => {
       assert.equal(error.code, 'AI_NOT_CONFIGURED');
       return true;
@@ -205,7 +210,7 @@ test('the vision provider parses fenced JSON and maps provider failures', async 
 
   const busy = createAnalyzePinProvider({ apiKey: 'secret', fetcher: async () => json({}, 429) });
   await assert.rejects(
-    () => busy.analyze({ url: 'https://example.com/look.jpg' }),
+    () => busy.analyze(imageRequest),
     (error) => {
       assert.equal(error.code, 'AI_BUSY');
       assert.equal(error.retryable, true);
@@ -215,7 +220,7 @@ test('the vision provider parses fenced JSON and maps provider failures', async 
 
   const down = createAnalyzePinProvider({ apiKey: 'secret', fetcher: async () => json({}, 503) });
   await assert.rejects(
-    () => down.analyze({ url: 'https://example.com/look.jpg' }),
+    () => down.analyze(imageRequest),
     (error) => {
       assert.equal(error.code, 'AI_UNAVAILABLE');
       assert.equal(error.retryable, true);
@@ -235,16 +240,16 @@ test('the provider sends image bytes as a data URL and rejects empty responses',
       });
     },
   });
-  await provider.analyze({ image: { base64: 'aGVsbG8=', mimeType: 'image/png' } });
+  await provider.analyze({ image: { base64: png.toString('base64'), mimeType: 'image/png' } });
   const imageUrl = body.messages[1].content[1].image_url.url;
-  assert.equal(imageUrl, 'data:image/png;base64,aGVsbG8=');
+  assert.equal(imageUrl, 'data:image/png;base64,' + png.toString('base64'));
 
   const empty = createAnalyzePinProvider({
     apiKey: 'secret',
     fetcher: async () => json({ choices: [{ message: { content: '' } }] }),
   });
   await assert.rejects(
-    () => empty.analyze({ url: 'https://example.com/look.jpg' }),
+    () => empty.analyze(imageRequest),
     (error) => {
       assert.equal(error.code, 'INVALID_AI_RESPONSE');
       return true;

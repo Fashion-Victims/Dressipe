@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fashionvictims.dressipe"
     },
     "web": {
       "output": "single",
@@ -36,14 +37,31 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Dressipe usa tus fotos para añadir prendas a tu armario.",
-          "cameraPermission": "Dressipe usa la cámara para fotografiar prendas de tu armario."
+          "photosPermission": "Dressipe usa tus fotos para añadir prendas y recrear looks.",
+          "cameraPermission": "Dressipe usa la cámara para fotografiar prendas de tu armario.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Accede a las imágenes que quieras guardar.",
+          "savePhotosPermission": "Guarda tus looks de Dressipe en la galería.",
+          "granularPermissions": [
+            "photo"
+          ]
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9730ffea-156a-43f3-bcee-416454243b23"
+      }
+    },
+    "owner": "fabileoruf"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "cli": {
+    "version": ">= 28.2.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_DOMAIN_D_MODE": "demo",
+        "EXPO_PUBLIC_WARDROBE_MODE": "fixture",
+        "EXPO_PUBLIC_ACCOUNT_MODE": "fixture"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_DOMAIN_D_MODE": "live"
+      }
+    }
+  }
+}

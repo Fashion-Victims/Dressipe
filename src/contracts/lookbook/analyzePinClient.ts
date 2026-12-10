@@ -12,11 +12,14 @@ export type AnalyzePinClientOptions = {
 };
 
 function ensureHttps(base: string): string {
-  const trimmed = base.replace(/\/$/, '');
-  if (!/^https:\/\//.test(trimmed) && !/^http:\/\/(127\.0\.0\.1|localhost):/.test(trimmed)) {
+  let url: URL;
+  try { url = new URL(base.trim()); }
+  catch { throw new AnalyzePinError('CONFIGURATION', 'La conexión requiere una URL válida.'); }
+  const local = url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname);
+  if ((url.protocol !== 'https:' && !local) || url.username || url.password || url.search || url.hash) {
     throw new AnalyzePinError('CONFIGURATION', 'La conexión requiere HTTPS.');
   }
-  return trimmed;
+  return url.href.replace(/\/$/, '');
 }
 
 function failureCode(status: number): AnalyzePinError {
@@ -72,9 +75,8 @@ export function createAnalyzePinClient(options: AnalyzePinClientOptions) {
           true,
         );
       }
-      if (!response.ok) throw failureCode(response.status);
       const body = await response.json().catch(() => null);
-      if (!body || body.ok !== true) {
+      if (!response.ok || !body || body.ok !== true) {
         const error = body && typeof body === 'object' ? body.error : null;
         if (error && typeof error.code === 'string') {
           throw new AnalyzePinError(
@@ -83,6 +85,7 @@ export function createAnalyzePinClient(options: AnalyzePinClientOptions) {
             error.retryable === true,
           );
         }
+        if (!response.ok) throw failureCode(response.status);
         throw new AnalyzePinError('AI_UNAVAILABLE', 'No hemos podido analizar la imagen.', true);
       }
       return parseLookPieces(body.data?.pieces);

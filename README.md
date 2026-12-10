@@ -28,6 +28,7 @@ npm run typecheck
 npm run test:contracts   # executable 1.1 reference contracts
 npm run test:ui          # design tokens, contrast, base components
 npm run test:domain-b    # wardrobe/garment contracts, adapters and states
+npm run test:domain-d    # inspiration, matching, lookbook and database isolation
 npm run test:kit         # pure wardrobe kit (fast subset)
 npm run check:project    # project snapshot consistency
 npm run build:web        # static web export smoke test
@@ -169,3 +170,14 @@ CI never call Clothsy and require no credits. Provider reference:
 
 - `main`: stable, release-ready code.
 - `dev`: integration branch. Open pull requests against `dev`.
+
+## Inspiration and Lookbook (domain D)
+
+[Domain D](docs/domain-d/README.md) implements Inspiration, Your version and Lookbook with a
+labelled offline demo, authenticated backend adapters and PostgreSQL/security tests. Open
+`/inspiration` to explore its isolated flow. [Preview and release instructions](docs/domain-d/RELEASE.md)
+cover Expo builds, backend integration and outstanding device checks. See the
+[validation evidence](docs/domain-d/VALIDATION.md) for verified scope and remaining work.
+
+The initial project plan allocates 52 estimated hours per participant across 70 subtasks; US-00.1 and
+US-00.2 remain outside that total. Each participant updates her own Projects cards and links evidence.

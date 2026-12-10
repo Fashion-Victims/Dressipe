@@ -1,0 +1,58 @@
+name: Domain D
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: domain-d-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  EXPO_NO_TELEMETRY: '1'
+  EXPO_PUBLIC_DOMAIN_D_MODE: demo
+jobs:
+  contracts-security:
+    name: Domain D contracts and database
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:domain-d
+      - uses: denoland/setup-deno@v2.0.5
+        with:
+          deno-version: v2.9.9
+      - run: node scripts/check-edge.mjs
+  preview:
+    name: Domain D web flow and media
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:web
+      - run: npm run test:web:d
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: node scripts/release/package-evidence.mjs
+      - name: Keep preview, screenshots and recorded demo
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: domain-d-preview-and-evidence
+          path: |
+            dist
+            test-results
+            playwright-report
+          retention-days: 60
