@@ -47,6 +47,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
+    "test:domain-b": "node --experimental-strip-types --test tests/domain-b/*.test.mjs",
     "check:project": "node scripts/check-project.mjs",
     "build:web": "expo export --platform web"
   },
