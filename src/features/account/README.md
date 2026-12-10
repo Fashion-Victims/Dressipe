@@ -75,7 +75,7 @@ try-on. Es aditivo: no cambia `AccountPort` ni el flujo de auth anterior.
 | `src/features/account/http.ts`           | Cliente HTTP de Supabase y mapeo de errores                                              |
 | `src/features/account/doubles.ts`        | Doble de `searchCities` de C                                                             |
 | `src/features/tryon/*`                   | Fixtures, dobles de B/C/D, proveedor falso, adaptador real (`Idempotency-Key`) y runtime |
-| `assets/account`, `assets/tryon`         | Siluetas sintéticas (sin personas reales)                                                |
+| `assets/account/welcome`, `assets/tryon` | Fotos del diseño: collage de bienvenida y resultado demo del try-on                      |
 
 La sesión llega desde `AccountPort.getSession()`:
 
@@ -98,3 +98,38 @@ falla el perfil. `/tryon/[id]` recibe un `outfitId`; un reintento conserva su `I
 Tras `deleteAccount` la pantalla llama a `account.signOut()`.
 
 Estas pruebas no demuestran RLS, Auth real ni una llamada real a Clothsy (#90, #83).
+
+## Enlaces de correo: confirmación y recuperación (US-01.3, #12)
+
+Rutas nuevas, sin tocar el layout de US-00.2 (Expo Router las descubre solo):
+
+| Ruta                   | Qué hace                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/auth/callback`       | Valida el enlace de confirmación y redirige a `/today` u `/onboarding/style`. Un enlace de recuperación sigue en `/auth/reset-password`.                     |
+| `/auth/reset-password` | Sin enlace: pide el email y envía el correo. Con enlace válido: nueva contraseña (dos veces). Al terminar cierra la sesión de recuperación y vuelve a login. |
+
+| Archivo                                    | Papel                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `src/contracts/account/authLinks.ts`       | `AuthLinkPort`, `parseAuthLink`, `linkParamsFromUrl`, `safeRedirect` y su allowlist.  |
+| `src/features/account/authLinksApi.ts`     | Adaptador Supabase: `/recover`, `/resend`, `/verify`, `/user` (GET y PUT), `/logout`. |
+| `src/features/account/authLinksDemo.ts`    | Adaptador fixture con bandeja de salida (`outbox`, `lastEmail`) para tests y demo.    |
+| `src/features/account/authLinkFlow.ts`     | Lógica pura de las dos pantallas (`resolveAuthCallback`, `resolveResetStage`).        |
+| `src/features/account/authLinksRuntime.ts` | Elige fixture o live con `EXPO_PUBLIC_ACCOUNT_MODE`, como `runtime.ts`.               |
+| `src/features/account/AuthLinkScreens.tsx` | UI de ambas rutas.                                                                    |
+
+Reglas:
+
+- Solo se redirige a rutas internas exactas de `AUTH_REDIRECT_ALLOWLIST`; un `next` externo o desconocido se ignora.
+- Errores visibles: `LINK_INVALID`, `LINK_EXPIRED`, `LINK_USED`, `RATE_LIMITED`, `SAME_PASSWORD`, `WEAK_PASSWORD`, `NETWORK`.
+- Un enlace se usa una vez: se guarda una huella (no el token) de los últimos 20 enlaces consumidos.
+- Pedir recuperación o reenvío responde igual exista o no la cuenta.
+- En web los tokens se borran de la barra de direcciones tras leerlos.
+- Los enlaces PKCE (`?code=`) no se aceptan: este cliente usa el flujo de enlaces con tokens.
+
+Modo demo: tras «Enviar enlace» aparece «Abrir enlace de prueba», que abre el enlace de la bandeja falsa.
+
+Modo real: en Supabase → Authentication → URL Configuration, añadir a _Redirect URLs_
+`dressipe://auth/callback`, `dressipe://auth/reset-password` y las mismas rutas del dominio web
+(por ejemplo `http://localhost:8081/auth/callback`). En Expo Go la URL lleva el prefijo `exp://…/--/`.
+
+Pruebas: `npm run test:domain-a` (archivo `tests/domain-a/authLinks.test.mjs`).

@@ -1,6 +1,36 @@
 import { Redirect } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { colors } from '@/ui';
+import { resolveStartRoute, type StartRoute } from '@/features/account/authLinkFlow';
+import { getAccountRuntime } from '@/features/account/runtime';
 
-// Entry point. US-01.3 replaces this with the auth/onboarding redirect logic.
+// Entry point (US-01.3): restores the session and sends the user to Today, onboarding or welcome.
 export default function Index() {
-  return <Redirect href="/welcome" />;
+  const [to, setTo] = useState<StartRoute | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void resolveStartRoute(getAccountRuntime().account).then((route) => {
+      if (active) setTo(route);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (to) return <Redirect href={to} />;
+  return (
+    <View
+      accessibilityLabel="Cargando"
+      style={{
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.surface,
+      }}
+    >
+      <ActivityIndicator color={colors.primary} />
+    </View>
+  );
 }
