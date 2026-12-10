@@ -1,7 +1,7 @@
 import { CONSENT_VERSION, DEMO_USER } from '../../contracts/account/index.ts';
 import type { CityRef, Failure, ProfileRef, Session } from '../../contracts/account/index.ts';
 
-/** Pure data: no React Native imports, safe for `node --test`. Images live in demoAssets.ts. */
+/** Pure data: no React Native imports, safe for `node --test`. */
 
 export { DEMO_USER };
 

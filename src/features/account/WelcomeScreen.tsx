@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -17,10 +18,83 @@ import { destinationFor, type AuthResult } from './authMachine.ts';
 import { useAuth, type AuthMode } from './useAuth.ts';
 
 const welcomeImages = {
-  dress: require('../../../assets/wardrobe/dress.png'),
-  shirt: require('../../../assets/wardrobe/shirt.png'),
-  jeans: require('../../../assets/wardrobe/jeans.png'),
+  hero: require('../../../assets/account/welcome/hero-outfit.jpeg'),
+  top: require('../../../assets/account/welcome/outfit-top.jpeg'),
+  bottom: require('../../../assets/account/welcome/outfit-bottom.jpeg'),
 };
+
+const softShadow = {
+  shadowColor: colors.ink,
+  shadowOpacity: 0.08,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: 8 },
+  elevation: 3,
+};
+
+const CUTOUT = 56;
+const CURVE = 24;
+
+/** Concave corner: a surface-coloured square with a quarter circle removed at its top-left. */
+function ConcaveCorner({ style }: { style: object }) {
+  const ring = CURVE * 2;
+  return (
+    <View
+      style={[{ position: 'absolute', width: CURVE, height: CURVE, overflow: 'hidden' }, style]}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          left: -(CURVE + ring),
+          top: -(CURVE + ring),
+          width: (CURVE + ring) * 2,
+          height: (CURVE + ring) * 2,
+          borderRadius: CURVE + ring,
+          borderWidth: ring,
+          borderColor: colors.surface,
+        }}
+      />
+    </View>
+  );
+}
+
+/** Soft inverted-corner cutout on the hero card holding the round hanger button. */
+function CornerCutout() {
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        position: 'absolute',
+        right: 0,
+        bottom: 0,
+        width: CUTOUT,
+        height: CUTOUT,
+        backgroundColor: colors.surface,
+        borderTopLeftRadius: radius.card,
+        alignItems: 'flex-end',
+        justifyContent: 'flex-end',
+      }}
+    >
+      <ConcaveCorner style={{ top: -CURVE, right: 0 }} />
+      <ConcaveCorner style={{ bottom: 0, left: -CURVE }} />
+      <View
+        style={{
+          display: 'flex',
+          width: 44,
+          height: 44,
+          flexShrink: 0,
+          borderRadius: 22,
+          backgroundColor: colors.ink,
+          alignItems: 'center',
+          justifyContent: 'center',
+          ...softShadow,
+        }}
+      >
+        <MaterialIcons name="checkroom" size={20} color={colors.card} />
+      </View>
+    </View>
+  );
+}
 
 export function WelcomeScreen() {
   const router = useRouter();
@@ -71,11 +145,14 @@ export function WelcomeScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1, backgroundColor: colors.surface }}>
         <View
           style={{
+            flexGrow: 1,
             width: '100%',
-            maxWidth: 720,
+            maxWidth: 448,
             alignSelf: 'center',
-            padding: spacing.page,
-            paddingVertical: spacing.lg,
+            paddingHorizontal: spacing.page,
+            paddingTop: spacing.xl,
+            paddingBottom: spacing.lg,
+            justifyContent: 'space-between',
             gap: spacing.lg,
           }}
         >
@@ -85,75 +162,25 @@ export function WelcomeScreen() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <View
                 style={{
-                  width: 44,
-                  height: 44,
+                  width: 40,
+                  height: 40,
                   borderRadius: radius.full,
                   backgroundColor: colors.primary,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Ionicons name="shirt-outline" size={24} color={colors.onPrimary} />
+                <MaterialIcons name="checkroom" size={22} color={colors.ink} />
               </View>
               <AppText variant="headlineMd">Dressipe</AppText>
             </View>
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
-                backgroundColor: colors.card,
-                borderRadius: radius.full,
-                paddingHorizontal: 12,
-                paddingVertical: 6,
-              }}
-            >
-              <View
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 4,
-                  backgroundColor: colors.jasmineGreen,
-                }}
-              />
-              <AppText variant="labelSm" tone="muted">
-                Tu armario
-              </AppText>
-            </View>
           </View>
 
-          <View style={{ flexDirection: 'row', gap: spacing.bento, height: 320 }}>
-            <View
-              style={{
-                flex: 7,
-                borderRadius: radius.card,
-                overflow: 'hidden',
-                backgroundColor: colors.tint,
-              }}
-            >
-              <Image
-                accessibilityLabel="Vestido de ejemplo"
-                source={welcomeImages.dress}
-                resizeMode="cover"
-                style={{ width: '100%', height: '100%' }}
-              />
-            </View>
-            <View style={{ flex: 5, gap: spacing.bento }}>
-              <View
-                style={{
-                  flex: 1,
-                  borderRadius: radius.card,
-                  overflow: 'hidden',
-                  backgroundColor: colors.card,
-                }}
-              >
-                <Image
-                  accessibilityLabel="Camisa de ejemplo"
-                  source={welcomeImages.shirt}
-                  resizeMode="cover"
-                  style={{ width: '100%', height: '100%' }}
-                />
-              </View>
+          <View
+            accessibilityLabel="Collage de outfits de inspiración"
+            style={{ flexDirection: 'row', gap: spacing.bento, minHeight: 300 }}
+          >
+            <View style={{ flex: 7 }}>
               <View
                 style={{
                   flex: 1,
@@ -163,8 +190,63 @@ export function WelcomeScreen() {
                 }}
               >
                 <Image
-                  accessibilityLabel="Vaquero de ejemplo"
-                  source={welcomeImages.jeans}
+                  accessibilityLabel="Camisa de lino salvia con pantalón ancho color avena"
+                  source={welcomeImages.hero}
+                  resizeMode="cover"
+                  style={{ width: '100%', height: '100%' }}
+                />
+                <View
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                  style={{
+                    position: 'absolute',
+                    top: '36%',
+                    left: '48%',
+                    width: 24,
+                    height: 24,
+                    borderRadius: 12,
+                    backgroundColor: 'rgba(255,255,255,0.8)',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    ...softShadow,
+                  }}
+                >
+                  <View
+                    style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.ink }}
+                  />
+                </View>
+              </View>
+              <CornerCutout />
+            </View>
+            <View style={{ flex: 5, gap: spacing.bento }}>
+              <View
+                style={{
+                  flex: 1,
+                  minHeight: 144,
+                  borderRadius: radius.card,
+                  overflow: 'hidden',
+                  backgroundColor: colors.card,
+                }}
+              >
+                <Image
+                  accessibilityLabel="Cárdigan de punto crema con vaqueros rectos claros"
+                  source={welcomeImages.top}
+                  resizeMode="cover"
+                  style={{ width: '100%', height: '100%' }}
+                />
+              </View>
+              <View
+                style={{
+                  flex: 1,
+                  minHeight: 144,
+                  borderRadius: radius.card,
+                  overflow: 'hidden',
+                  backgroundColor: colors.tint,
+                }}
+              >
+                <Image
+                  accessibilityLabel="Americana gris sobre camiseta blanca y chinos beige"
+                  source={welcomeImages.bottom}
                   resizeMode="cover"
                   style={{ width: '100%', height: '100%' }}
                 />
@@ -172,57 +254,58 @@ export function WelcomeScreen() {
             </View>
           </View>
 
-          <View style={{ gap: spacing.sm }}>
-            <AppText variant="bodyMd" tone="muted">
-              Estilo diario, sin prisa
-            </AppText>
-            <AppText variant="displayLgMobile" accessibilityRole="header">
-              Viste lo que ya tienes
-            </AppText>
-          </View>
-
-          <View style={{ gap: spacing.bento }}>
-            <Button label="Crear cuenta" onPress={() => openForm('signUp')} fullWidth />
-            <Button
-              label="Iniciar sesión"
-              variant="secondary"
-              onPress={() => openForm('signIn')}
-              fullWidth
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Probar la cuenta demo"
-              disabled={submitting}
-              onPress={() => void demo()}
-              style={{
-                alignSelf: 'center',
-                minHeight: touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: 12,
-              }}
-            >
-              <AppText variant="labelMd" tone="muted" style={{ textDecorationLine: 'underline' }}>
-                {submitting ? 'Entrando…' : 'Probar la cuenta demo'}
+          <View style={{ gap: spacing.lg }}>
+            <View style={{ gap: spacing.sm }}>
+              <AppText variant="bodyMd" tone="muted">
+                Estilo diario, tranquilo y sostenible
               </AppText>
-            </Pressable>
-            {!formOpen && confirmation && (
-              <StatusBanner
-                tone="success"
-                title="Revisa tu correo"
-                message={
-                  'Hemos enviado un enlace de confirmación a ' +
-                  confirmation +
-                  '. Ábrelo y vuelve a iniciar sesión.'
-                }
+              <AppText variant="displayLgMobile" accessibilityRole="header">
+                Viste con lo que ya tienes
+              </AppText>
+            </View>
+            <View style={{ gap: spacing.bento }}>
+              <Button label="Crear cuenta" onPress={() => openForm('signUp')} fullWidth />
+              <Button
+                label="Iniciar sesión"
+                variant="secondary"
+                onPress={() => openForm('signIn')}
+                fullWidth
               />
-            )}
-            {!formOpen && auth.status === 'error' && auth.error && (
-              <StatusBanner
-                tone="error"
-                title="No hemos podido entrar"
-                message={auth.error.message}
-              />
-            )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Probar la cuenta demo"
+                disabled={submitting}
+                onPress={() => void demo()}
+                style={{
+                  alignSelf: 'center',
+                  minHeight: touchTarget,
+                  justifyContent: 'center',
+                  paddingHorizontal: 12,
+                }}
+              >
+                <AppText variant="labelMd" tone="muted" style={{ textDecorationLine: 'underline' }}>
+                  {submitting ? 'Entrando…' : 'Probar la cuenta demo'}
+                </AppText>
+              </Pressable>
+              {!formOpen && confirmation && (
+                <StatusBanner
+                  tone="success"
+                  title="Revisa tu correo"
+                  message={
+                    'Hemos enviado un enlace de confirmación a ' +
+                    confirmation +
+                    '. Ábrelo y vuelve a iniciar sesión.'
+                  }
+                />
+              )}
+              {!formOpen && auth.status === 'error' && auth.error && (
+                <StatusBanner
+                  tone="error"
+                  title="No hemos podido entrar"
+                  message={auth.error.message}
+                />
+              )}
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -329,6 +412,22 @@ export function WelcomeScreen() {
               disabled={submitting}
               fullWidth
             />
+
+            {mode === 'signIn' && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="He olvidado mi contraseña"
+                onPress={() => {
+                  setFormOpen(false);
+                  router.push('/auth/reset-password');
+                }}
+                style={{ minHeight: touchTarget, justifyContent: 'center' }}
+              >
+                <AppText variant="labelMd" style={{ textDecorationLine: 'underline' }}>
+                  ¿Olvidaste tu contraseña?
+                </AppText>
+              </Pressable>
+            )}
 
             {mode === 'signIn' && (
               <Pressable

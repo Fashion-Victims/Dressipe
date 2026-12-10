@@ -163,7 +163,7 @@ test('A builds a SaveLookRequest for D with only ready images', () => {
   assert.deepEqual(toSaveLookRequest(readyTryons, 'demo-outfit-001'), {
     outfitId: 'demo-outfit-001',
     garmentIds: ['demo-garment-top-001'],
-    imagePaths: ['demo-user-001/tryon-demo.png'],
+    imagePaths: ['demo-user-001/tryon-demo.jpeg'],
   });
   assert.throws(() => toSaveLookRequest([readyTryons[1]]), code('INVALID_INPUT'));
 });

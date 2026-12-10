@@ -14,7 +14,7 @@ import type {
 } from '../../contracts/account/index.ts';
 import type { SessionStore } from './sessionStoreCore.ts';
 
-const SESSION_KEY = 'dressipe:account:session';
+export const SESSION_KEY = 'dressipe:account:session';
 
 export type SupabaseAccountOptions = {
   url: string;

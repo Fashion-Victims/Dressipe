@@ -51,7 +51,7 @@ export const fixtureOutfits: TryonOutfit[] = [
   },
 ];
 
-export const DEMO_TRYON_IMAGE = DEMO_USER + '/tryon-demo.png';
+export const DEMO_TRYON_IMAGE = DEMO_USER + '/tryon-demo.jpeg';
 
 export const readyTryons: TryonRef[] = [
   {

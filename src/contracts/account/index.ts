@@ -99,3 +99,4 @@ export interface AccountPort {
 // ---------- US-00.8 kit: additive v1.1 contract (profile, consent, body photo, Result<T>) ----------
 export * from './result.ts';
 export * from './profile.ts';
+export * from './authLinks.ts';
