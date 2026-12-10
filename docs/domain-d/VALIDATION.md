@@ -8,7 +8,7 @@ Las PR [#95](https://github.com/Fashion-Victims/Dressipe/pull/95) y [#117](https
 | --- | --- | --- |
 | Done | #5, #8, #58–#60, #62–#64, #66–#69, #78, #80, #87 | Preview, infraestructura/contratos D, inspiración, matching, lookbook, exportación y medios propios |
 | Done | #57, #61, #65 | Historias D con sus subtareas verificadas |
-| In Progress | #93 | Revisión visual contra Stitch y cierre de calidad; corrección adicional de objetivos táctiles/títulos nativos en curso |
+| In Progress | #93 | Revisión visual mediante export Stitch, adaptación D y cierre de calidad/adaptador real en curso |
 | In Progress | #83 | Backend alojado, proveedor/Clothsy, cruces reales A/B/C y entrega final |
 | In Progress | #74, #79 | Historias compartidas: dependen de criterios y entregas pendientes, no solo del paquete D |
 
@@ -27,9 +27,9 @@ APK verificado de CI: commit de integración `e7a0ffca7438bba7230b47081d28a54985
 
 Capturas D de pantallas 13–15 revisadas en móvil y escritorio; imágenes cargadas, comparación responsive y textos legibles. Las capturas/MP4/WebM llevan modo fixture, procedencia original y captions en inglés. El empaquetador rechaza fixtures como entrega final.
 
-Los colores D dan contrastes texto/papel 11,13:1; texto secundario/papel 5,86:1; texto secundario/blanco 6,28:1; botón blanco/verde 7,62:1; insignia 6,38:1; error/blanco 8,69:1. Campos/botones tienen etiquetas y mensajes con región viva.
+D consume ahora los tokens de `src/ui/theme.ts`, con contraste comprobado por `npm run test:ui`. Se contrastó la exportación oficial de Stitch de la PR #105: [hallazgos y diferencias](VISUAL_REVIEW.md). La PR #118 alinea la paleta, formas, espaciado y escala de texto; añade collage comparativo móvil y rejilla de looks adaptable. La fuente del sistema conserva la desviación de Lato documentada por el kit común.
 
-La inspección de la jerarquía Android detectó que el estilo callback de Pressable no conservaba los 50 dp declarados: algunos objetivos medían unos 21 dp. Se cambia a estilo de objeto con estado pressed explícito y se añade una comprobación de límites nativos de al menos 48 dp. También se sustituyen títulos de ruta internos por «Tu look» y «Guardar look». La comprobación de esa corrección y el cotejo con el [Stitch oficial](https://stitch.google.com/projects/7502021487195168571) pertenecen a #93; no se declara una auditoría completa de accesibilidad.
+La inspección de la jerarquía Android detectó que el estilo callback de Pressable no conservaba los 50 dp declarados: algunos objetivos medían unos 21 dp. Se cambia a estilo de objeto con estado pressed explícito y se añade una comprobación de límites nativos de al menos 48 dp. También se sustituyen títulos de ruta internos por «Tu look» y «Guardar look». Consultar los checks/artefactos de #118 para esa revisión exacta. #93 permanece abierta por la validación del adaptador alojado y los límites visuales descritos; no se declara una auditoría completa de accesibilidad.
 
 ## Accesos y límites
 

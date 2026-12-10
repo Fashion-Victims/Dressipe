@@ -35,17 +35,27 @@ export default function YourVersionScreen() {
     } catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
   const count = match?.matches.filter((m) => m.garmentId).length ?? 0;
+  const selectedGarments = match?.matches.flatMap((m) => {
+    const garment = garments.find((g) => g.id === m.garmentId);
+    return garment ? [garment] : [];
+  }) ?? [];
   return <Page eyebrow="02 / REINTERPRETA" title="Tu versión. Tu estilo.">
     <Text style={styles.body}>No necesitas copiarlo todo. Empieza por lo que ya tienes y cambia las piezas a tu manera.</Text>
     {busy && <Loading />}{error && <Notice message={error} retry={() => { setBusy(true); setError(''); setRevision((n) => n + 1); }} />}
     {inspiration?.id === id && match && <>
-      <View style={styles.grid}><View style={[styles.card, styles.tile]}><Text style={styles.heading}>La inspiración</Text><Art asset={inspiration.asset} label="Look de inspiración" height={280} /><Text style={styles.small}>{inspiration.mode === 'fixture' ? 'Descripción de ejemplo' : 'Hecho con IA · revisa la descripción'}</Text></View>
-      <View style={[styles.card, styles.tile]}><Text style={styles.heading}>En tu armario</Text><Text style={styles.title}>{count} de {match.matches.length}</Text><Text style={styles.body}>piezas para reinterpretar este look</Text><Text style={styles.small}>{match.explanation}</Text>
+      <View style={{ flexDirection: 'row', gap: 12, alignItems: 'stretch' }}>
+        <View style={[styles.card, { flex: 1, minWidth: 0, padding: 10 }]}><Text style={styles.small}>La inspiración</Text><Art asset={inspiration.asset} label="Look de inspiración" height={240} /><Text style={styles.small}>{inspiration.mode === 'fixture' ? 'Descripción de ejemplo' : 'Hecho con IA · revisa la descripción'}</Text></View>
+        <View style={[styles.card, { flex: 1, minWidth: 0, padding: 10 }]}><Text style={styles.small}>Tu versión</Text>
+          {selectedGarments.map((garment) => <Art key={garment.id} asset={garment.asset ?? { bucket: 'garment-images', path: garment.imagePath }} label={'Prenda de tu versión: ' + garment.category} height={Math.max(64, 240 / selectedGarments.length - 12)} />)}
+          {count === 0 && <Text style={styles.small}>Sin coincidencias todavía</Text>}
+        </View>
+      </View>
+      <View style={styles.card}><Text style={styles.heading}>En tu armario</Text><Text style={styles.title}>{count} de {match.matches.length}</Text><Text style={styles.body}>piezas para reinterpretar este look</Text><Text style={styles.small}>{match.explanation}</Text>
         {count === 0 && <><Text style={styles.body}>Todavía no encontramos coincidencias. Añade alguna prenda de estas categorías o prueba otra inspiración.</Text><Button label="Ir a mi armario" onPress={() => router.push('/wardrobe')} secondary /></>}
         <Button label="Guardar mi versión" onPress={() => void navigate('save')} disabled={busy || count === 0} />
         <Button label="Probar el outfit" onPress={() => void navigate('tryon')} disabled={busy || count === 0} secondary />
         {getDomainRuntime().domain.mode === 'fixture' && <Text style={styles.small}>La prueba virtual aún no está disponible en esta demo.</Text>}
-      </View></View>
+      </View>
       {match.matches.map((m, index) => {
         const garment = garments.find((g) => g.id === m.garmentId);
         const alternatives = garments.filter((g) => g.category === m.piece.category && !g.archived && g.status === 'ready' && !match.matches.some((x, i) => i !== index && x.garmentId === g.id));
