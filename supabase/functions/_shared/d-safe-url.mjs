@@ -2,6 +2,7 @@ import { lookup } from 'node:dns/promises';
 import { Buffer } from 'node:buffer';
 import { request } from 'node:https';
 import ipaddr from 'ipaddr.js';
+import { edgePinnedRequest } from './d-edge-https.mjs';
 
 export function publicAddress(address) {
   try { const parsed = ipaddr.process(address); return parsed.range() === 'unicast'; } catch { return false; }
@@ -21,7 +22,7 @@ export async function fetchPublicResource(value, { resolve = lookup, transport =
   for (let hop = 0; hop <= redirects; hop++) {
     const addresses = await resolve(url.hostname, { all: true, verbatim: true });
     if (!addresses.length || addresses.some((a) => !publicAddress(a.address))) throw new Error('UNSAFE_ADDRESS');
-    const response = await transport(url, addresses[0], maxBytes);
+    const response = await transport(url, addresses.find((a) => a.family === 4) ?? addresses[0], maxBytes);
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       if (!response.headers.location || hop === redirects) throw new Error('TOO_MANY_REDIRECTS');
       url = parsePublicUrl(new URL(response.headers.location, url).href); continue;
@@ -31,16 +32,16 @@ export async function fetchPublicResource(value, { resolve = lookup, transport =
   }
   throw new Error('TOO_MANY_REDIRECTS');
 }
-export function pinnedRequest(url, address, maxBytes) {
+export function pinnedRequest(url, address, maxBytes, requester = request) {
+  if (globalThis.Deno?.connect && requester === request) return edgePinnedRequest(url, address, maxBytes);
   return new Promise((resolve, reject) => {
     let timer;
-    const req = request(url, {
+    const req = requester(url, {
+      // Edge's Node compatibility does not implement a custom lookup callback.
+      // Connect directly to the checked IP, preserving SNI/certificate and Host.
+      hostname: address.address,
       method: 'GET', agent: false, servername: url.hostname, rejectUnauthorized: true,
-      headers: { Accept: 'text/html,image/jpeg,image/png', 'Accept-Encoding': 'identity', 'User-Agent': 'Dressipe/1.0 image-import' },
-      lookup: (_host, options, callback) => {
-        if (options?.all) callback(null, [address]);
-        else callback(null, address.address, address.family);
-      },
+      headers: { Host: url.host, Accept: 'text/html,image/jpeg,image/png', 'Accept-Encoding': 'identity', 'User-Agent': 'Dressipe/1.0 image-import' },
     }, (res) => {
       const chunks = []; let size = 0;
       if (Number(res.headers['content-length'] || 0) > maxBytes || (res.headers['content-encoding'] && res.headers['content-encoding'] !== 'identity')) { res.destroy(); req.destroy(new Error('RESOURCE_TOO_LARGE')); return; }
