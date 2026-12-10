@@ -21,6 +21,12 @@ Probar guarda OutfitDraft por el puerto de C antes de navegar a /tryon/[id] con 
 
 publishLookbookPort(domain, newRequestId) acepta solicitudes v1 sin idempotencyKey y conserva una clave por objeto durante sus reintentos; los consumidores nuevos deben mantener una clave explícita por acción para sobrevivir a recargas. createLookExportPort(domain, exportLookImage) publica downloadLook/shareLook con Result<T>, imagen seleccionable y consentimiento explícito para exportar fotos corporales.
 
+## Análisis de inspiración · #59
+
+La función pública [analyze-pin](../../supabase/functions/analyze-pin/README.md) devuelve las prendas validadas del look. El cliente tipado conserva los errores de configuración, límites y disponibilidad. La función domain-d reutiliza el mismo proveedor al persistir la inspiración: una sola implementación de visión, con prompt y validación comunes.
+
+Las pruebas de #59 viven en tests/domain-d/analyze-pin*.test.mjs y cubren el recorrido cliente → handler autenticado → proveedor, límites del cuerpo real, firmas/MIME, URLs públicas verificadas, CORS y fallos de IA. Los puertos permiten probar todo sin cuentas ni cuotas de otras participantes. La implementación inicial de Elena se conserva; Fabiana recupera la responsabilidad y las 4 h de la tarea.
+
 ## Backend y datos
 
 Migración: supabase/migrations/20261210124000_d_inspiration_lookbook.sql. La migración 20261210140000_d_demo_readonly.sql impide escrituras de la cuenta demo, incluso mediante el RPC con privilegios. Es propiedad de D: inspirations, looks, RPC d_save_look y buckets privados inspiration-images/look-images. Requiere el bootstrap de Supabase de C; las tablas de B/C solo se consultan al guardar un look real.

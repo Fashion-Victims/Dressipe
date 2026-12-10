@@ -4,11 +4,17 @@ Implementación: [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95), 
 
 ## Cuenta personal y preview HTTPS
 
-Expo autenticado como fabileoruf con es.fabileo@gmail.com. Proyecto real 9730ffea-156a-43f3-bcee-416454243b23. [Preview web](https://dressipe-fashion-victims--demo.expo.app/inspiration) actualizada con el artefacto de CI de c3bd802. Las rutas, bundles de entrada e imágenes muestreadas coinciden exactamente con CI. [Build Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada desde a2402f6: compilación en curso al registrar esta actualización; instalación y recorrido nativo pendientes. Véase RELEASE.md para reproducir y consultar el estado.
+Expo autenticado como fabileoruf con es.fabileo@gmail.com. Proyecto real 9730ffea-156a-43f3-bcee-416454243b23. [Preview web](https://dressipe-fashion-victims--demo.expo.app/inspiration) actualizada con el artefacto de CI de c3bd802. Las rutas, bundles de entrada e imágenes muestreadas coinciden exactamente con CI. [Build Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada desde a2402f6: compilación finalizada el 10 de diciembre de 2026 a las 13:38 UTC; instalación y recorrido nativo pendientes. Véase RELEASE.md para reproducir y consultar el estado.
 
 Todos los checks de c3bd802 aprobaron: [recorridos web y D](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438), [contratos, exportación y Supabase](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113) y [lint, tipos y dominios A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969078). El stack completo pasó 106 aserciones pgTAP (incluidas las 11 nuevas de D), con esquema sin errores de lint. Las cuatro pruebas web cubren móvil/escritorio y conservan capturas y vídeo.
 
-La última lectura de Projects detectó #59 reasignada a Elena: 56 h para B y 48 h para D. Se mantiene la instantánea anterior fechada en docs/project y se ha conservado la nueva captura fuera del repo, pendiente de confirmar si la reasignación fue acordada. No se modifican responsabilidades para ocultar la diferencia.
+Por indicación de Fabiana, #59 vuelve a su responsabilidad (4 h). El reparto vuelve a 52 h por participante y 208 h totales; la instantánea de docs/project se actualiza con el tablero. Se conserva la contribución inicial de Elena y se completa el análisis dentro de D, con revisión en la PR #95.
+
+## Revisión de #59
+
+Reutilizado el trabajo inicial de Elena y trasladada la implementación de analyze-pin a D, manteniendo reexportaciones de compatibilidad. Se comparten proveedor, prompt y validación con domain-d. Corregidos la pérdida de errores HTTP en el cliente, la aceptación de firmas/MIME falsos, los límites que dependían de Content-Length y la delegación de URLs al proveedor sin comprobar su destino. Los entrypoints usan los secrets propios D_*.
+
+Las 60 pruebas D pasan, incluidas las 11 regresiones nuevas de #59; también se verificaron los módulos A/B/C, lint, TypeScript y ambos entrypoints Deno. La tarea aislada tiene pruebas sin cuotas ni red real de IA; el despliegue y la prueba con proveedor autorizado se mantienen en #83. No se presenta la llamada simulada como resultado de visión real. #59 permanece In Progress hasta que se incorpore su código revisado en dev.
 
 ## Sincronización de la base compartida
 
@@ -47,7 +53,7 @@ La primera ejecución detectó una incompatibilidad de Image.resolveAssetSource 
 | #69 datos/privacidad | Migración y pruebas de PostgreSQL/RLS | Verificación en proyecto Supabase real |
 | #68 exportación | Web verificada y adaptador nativo implementado | Compartir/guardar/permisos en APK instalado |
 | #78, #80 medios | PNG, MP4/WebM, manifiesto y galería; validación final rechaza fixtures | Revisión visual y medios definitivos para #83 |
-| #5 preview | Cuenta Expo vinculada, preview HTTPS publicada y build APK solicitada | Compilación finalizada y prueba del APK instalado |
+| #5 preview | Cuenta Expo vinculada, preview HTTPS publicada y APK generado | Instalación y prueba del APK en un dispositivo |
 | #93 calidad | Pruebas y evidencias propias ejecutadas | Stitch, accesibilidad completa, nativo y servicio real |
 | #83 entrega final | Guía, hitos y borrador Devpost en inglés | Integración, Clothsy, demo, medios y publicación |
 

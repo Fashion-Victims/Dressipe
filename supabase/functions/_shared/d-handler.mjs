@@ -3,6 +3,7 @@ import { DomainError, parseAsset, parseSaveLook, object, text } from '../../../s
 import { matchByAttributes } from '../../../src/features/inspiration/matching.ts';
 import { imageType, importImage } from './d-safe-url.mjs';
 import { createAIProvider } from './d-ai.mjs';
+import { AnalyzePinError, parseLookPieces } from '../../../src/contracts/lookbook/analyzePin.ts';
 
 const lookRef = (row) => ({ id: row.id, userId: row.user_id, name: row.name, outfitId: row.outfit_id ?? undefined, garmentIds: row.garment_ids, assets: row.assets, imagePaths: row.assets.map((a) => a.path), idempotencyKey: row.idempotency_key, createdAt: row.created_at });
 const inspirationRef = (row) => ({ id: row.id, userId: row.user_id, asset: row.asset, pieces: row.pieces, createdAt: row.created_at, mode: 'real' });
@@ -67,7 +68,7 @@ export function createDomainHandler({ url, publishableKey, allowedOrigins = /** 
           try { image = await imageImporter(text(input.url, 'enlace', 2048)); }
           catch { throw new DomainError('IMPORT_FAILED', 'No podemos obtener una imagen segura de ese enlace. Sube una captura del look.'); }
         }
-        const pieces = await ai.analyze(image);
+        const pieces = parseLookPieces(await ai.analyze(image));
         const path = userId + '/' + randomUUID() + (image.mimeType === 'image/png' ? '.png' : '.jpg');
         await backend('/storage/v1/object/inspiration-images/' + path, { method: 'POST', headers: { 'Content-Type': image.mimeType, 'x-upsert': 'false' }, body: image.bytes });
         try {
@@ -99,9 +100,9 @@ export function createDomainHandler({ url, publishableKey, allowedOrigins = /** 
       } else throw new DomainError('UNKNOWN_ACTION', 'Acción desconocida.');
       return reply({ ok: true, data });
     } catch (error) {
-      const known = error instanceof DomainError;
+      const known = error instanceof DomainError || error instanceof AnalyzePinError;
       const code = known ? error.code : 'UNAVAILABLE';
-      return reply({ ok: false, error: { code, message: known ? error.message : 'El servicio no está disponible. Inténtalo más tarde.', retryable: known ? error.retryable : true } }, code === 'AUTH_REQUIRED' ? 401 : code === 'NOT_FOUND' ? 404 : code === 'UNAVAILABLE' ? 503 : 400);
+      return reply({ ok: false, error: { code, message: known ? error.message : 'El servicio no está disponible. Inténtalo más tarde.', retryable: known ? error.retryable : true } }, ({ AUTH_REQUIRED: 401, NOT_FOUND: 404, UNAVAILABLE: 503, AI_NOT_CONFIGURED: 503, AI_UNAVAILABLE: 502, INVALID_AI_RESPONSE: 502, AI_BUSY: 429 }[code] ?? 400));
     }
   };
 }

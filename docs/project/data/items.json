@@ -28,7 +28,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iOk",
@@ -115,7 +115,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 6,
       "execution": "Autónoma"
     },
@@ -123,7 +123,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP3iP0",
       "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
       "content": {
-        "body": "Subtarea de #1. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nCrear configuración EAS y despliegue web con una fixture app mínima desde la base inicial; documentar variables y comandos. Verificar APK/web de preview con datos simulados sin necesitar pantallas reales de A/B/C. El pipeline debe ser reutilizable por #83; no esperar la app integrada.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-00-4-d` → PR a `dev`.\n\nFase: F0 Base · Prioridad: P0 · Bloque: D · Estimación: 2 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] El pipeline de calidad ejecuta contratos y validación de la planificación desde esta PR. Al incorporar la base, añadir los tests de adaptadores/PR y build web; no limitarse a lint/typecheck.\n- [ ] Comprobar el preview con fixtures y ejecutar el mismo smoke test en APK/web antes de release.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] eas.json, exportación web, pruebas web en móvil/escritorio y exportación Android compilada.\n- [ ] Generar e instalar APK con Expo/EAS y publicar una URL de preview HTTPS.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n",
+        "body": "Subtarea de #1. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nCrear configuración EAS y despliegue web con una fixture app mínima desde la base inicial; documentar variables y comandos. Verificar APK/web de preview con datos simulados sin necesitar pantallas reales de A/B/C. El pipeline debe ser reutilizable por #83; no esperar la app integrada.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-00-4-d` → PR a `dev`.\n\nFase: F0 Base · Prioridad: P0 · Bloque: D · Estimación: 2 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] El pipeline de calidad ejecuta contratos y validación de la planificación desde esta PR. Al incorporar la base, añadir los tests de adaptadores/PR y build web; no limitarse a lint/typecheck.\n- [ ] Comprobar el preview con fixtures y ejecutar el mismo smoke test en APK/web antes de release.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] eas.json, exportación web, pruebas web en móvil/escritorio y exportación Android compilada.\n- [x] Publicar la preview HTTPS y solicitar el APK en Expo/EAS.\n- [x] Completar la compilación del APK de preview.\n- [ ] Instalar/verificar el APK en un dispositivo.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, con preview HTTPS publicada; APK instalado e integración conjunta pendientes. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n\n## Actualización Expo e integración · 10 de diciembre\n\n- [x] Expo autenticado en la cuenta personal fabileoruf; proyecto real vinculado y firma Android creada por EAS.\n- [x] [Preview HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration) actualizada desde el artefacto CI de c3bd802. HTML de las rutas, bundles e imágenes comprobados contra el artefacto por HTTPS.\n- [x] [Build APK de preview](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada a EAS desde a2402f6.\n- [x] Finalizar la compilación y verificar el archivo APK descargado.\n- [ ] Instalar el APK y comprobar cámara/galería, guardado y compartir.\n\nLa preview usa fixtures. La build tiene caducidad anunciada para el 24 de diciembre; conservar el artefacto cuando esté disponible y generar una release definitiva para el evento.\n\n## Evidencia CI y web publicada · c3bd802\n\nTodos los checks de código aprobados: [dominio D, cuatro recorridos web y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438), [stack Supabase y exportación](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113), [lint/tipos/A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969078). El stack desechable pasó 106 aserciones pgTAP (11 de Lookbook) y lint SQL sin errores.\n\n[Web publicada](https://dressipe-fashion-victims--demo.expo.app/inspiration), despliegue gv6z3oaosy: se publica exactamente el artefacto aprobado en CI y se comprueba HTML, bundles e imágenes por HTTPS. El proyecto Supabase alojado todavía requiere acceso autenticado y despliegue; el APK sigue pendiente de instalación y prueba en dispositivo.\n\n## APK generado y conservado\n\nBuild 6d21df33-1728-4e0b-9ede-b29b485484b9 finalizada el 10 de diciembre de 2026 a las 13:38 UTC, commit a2402f6 (primera demo aislada).\n\n[Descargar APK](https://expo.dev/artifacts/eas/9zJGnCy76afc8QMwrOsGXe6Scqo0YnT45K_GR5Vk6kU.apk). Copia local conservada en github-project-1/domain-d-evidence/android-preview-6d21df33/Dressipe-preview.apk, fuera del repositorio. Verificados CRC del ZIP y archivos Android obligatorios; tamaño 101446450 bytes. SHA-256: 2e4e39c4a7c8c867947f883f8842edc520fc36e3a2fb01aabfe9479d61ee45b3.\n\nLa compilación no sustituye la instalación y las pruebas nativas: estas siguen pendientes. La web y la PR contienen cambios posteriores a este primer APK.\n",
         "number": 5,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-00.4 Pipeline reproducible de preview APK/web con fixture app (sin esperar módulos)",
@@ -177,7 +177,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 5,
       "execution": "Autónoma"
     },
@@ -208,7 +208,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -269,7 +269,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iRc",
@@ -298,7 +298,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -329,7 +329,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -360,7 +360,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -601,7 +601,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "In Progress"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iVg",
@@ -815,7 +815,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iuc",
@@ -844,7 +844,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -875,7 +875,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -906,7 +906,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
@@ -914,7 +914,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP3ivY",
       "title": "US-06 Pantalla 6 · Añadir prenda",
       "content": {
-        "body": "Como usuaria quiero fotografiar una prenda para añadirla a mi armario.\n\nCriterios de aceptación:\n- [ ] Cámara o galería, recorte básico\n- [ ] Imagen comprimida ≤4 MB en storage\n- [ ] Se crea la prenda y pasa a 'analizando'\n- [ ] Error de subida con reintentar\n\n\n## Organización y autonomía\n\nResponsable del flujo completo: @elenaalmansacampos (bloque B). Incluye UI, lógica, persistencia, funciones propias y pruebas. Kit: US-00.9.\n\nLas subtareas se implementan en ramas separadas y se verifican con contratos/fixtures v1. No esperar servicios ni componentes internos ajenos. El alcance real de cada módulo debe estar implementado; la validación cruzada se ejecuta progresivamente durante F1 y se registra en #83. Los únicos cierres que requieren entregas ajenas son el montaje audiovisual definitivo #82 y la publicación/integración final #83.\n\n## Subtareas y carga\n\n- #32 — @elenaalmansacampos — 5 h\n- #33 — @elenaalmansacampos — 3 h\n- #34 — @elenaalmansacampos — 1 h\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: B · Estimación agregada: 9 h (suma de subtareas; no volver a contabilizar)\n",
+        "body": "Como usuaria quiero fotografiar una prenda para añadirla a mi armario.\n\nCriterios de aceptación:\n- [x] Cámara o galería, recorte básico\n- [x] Imagen comprimida ≤4 MB en storage\n- [x] Se crea la prenda y pasa a 'analizando'\n- [x] Error de subida con reintentar\n\n\n## Organización y autonomía\n\nResponsable del flujo completo: @elenaalmansacampos (bloque B). Incluye UI, lógica, persistencia, funciones propias y pruebas. Kit: US-00.9.\n\nLas subtareas se implementan en ramas separadas y se verifican con contratos/fixtures v1. No esperar servicios ni componentes internos ajenos. El alcance real de cada módulo debe estar implementado; la validación cruzada se ejecuta progresivamente durante F1 y se registra en #83. Los únicos cierres que requieren entregas ajenas son el montaje audiovisual definitivo #82 y la publicación/integración final #83.\n\n## Subtareas y carga\n\n- #32 — @elenaalmansacampos — 5 h\n- #33 — @elenaalmansacampos — 3 h\n- #34 — @elenaalmansacampos — 1 h\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: B · Estimación agregada: 9 h (suma de subtareas; no volver a contabilizar)\n",
         "number": 31,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-06 Pantalla 6 · Añadir prenda",
@@ -936,7 +936,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3ivg",
@@ -965,7 +965,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 5,
       "execution": "Autónoma"
     },
@@ -996,7 +996,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -1027,7 +1027,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
@@ -1035,7 +1035,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP3iwY",
       "title": "US-07 Pantalla 7 · Etiquetas IA",
       "content": {
-        "body": "Como usuaria quiero que la IA etiquete la prenda y poder corregirla para no rellenar nada a mano.\n\nCriterios de aceptación:\n- [ ] La IA propone categoría, color, temporada, estilo y tryonable\n- [ ] La usuaria edita y guarda\n- [ ] Si la IA falla, formulario manual\n- [ ] Badge 'Hecho con IA'\n\n\n## Organización y autonomía\n\nResponsable del flujo completo: @elenaalmansacampos (bloque B). Incluye UI, lógica, persistencia, funciones propias y pruebas. Kit: US-00.9.\n\nLas subtareas se implementan en ramas separadas y se verifican con contratos/fixtures v1. No esperar servicios ni componentes internos ajenos. El alcance real de cada módulo debe estar implementado; la validación cruzada se ejecuta progresivamente durante F1 y se registra en #83. Los únicos cierres que requieren entregas ajenas son el montaje audiovisual definitivo #82 y la publicación/integración final #83.\n\n## Subtareas y carga\n\n- #36 — @elenaalmansacampos — 4 h\n- #37 — @elenaalmansacampos — 2 h\n- #38 — @elenaalmansacampos — 3 h\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: B · Estimación agregada: 9 h (suma de subtareas; no volver a contabilizar)\n",
+        "body": "Como usuaria quiero que la IA etiquete la prenda y poder corregirla para no rellenar nada a mano.\n\nCriterios de aceptación:\n- [x] La IA propone categoría, color, temporada, estilo y tryonable\n- [x] La usuaria edita y guarda\n- [x] Si la IA falla, formulario manual\n- [ ] Badge 'Hecho con IA'\n\n\n## Organización y autonomía\n\nResponsable del flujo completo: @elenaalmansacampos (bloque B). Incluye UI, lógica, persistencia, funciones propias y pruebas. Kit: US-00.9.\n\nLas subtareas se implementan en ramas separadas y se verifican con contratos/fixtures v1. No esperar servicios ni componentes internos ajenos. El alcance real de cada módulo debe estar implementado; la validación cruzada se ejecuta progresivamente durante F1 y se registra en #83. Los únicos cierres que requieren entregas ajenas son el montaje audiovisual definitivo #82 y la publicación/integración final #83.\n\n## Subtareas y carga\n\n- #36 — @elenaalmansacampos — 4 h\n- #37 — @elenaalmansacampos — 2 h\n- #38 — @elenaalmansacampos — 3 h\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: B · Estimación agregada: 9 h (suma de subtareas; no volver a contabilizar)\n",
         "number": 35,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-07 Pantalla 7 · Etiquetas IA",
@@ -1086,7 +1086,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -1148,7 +1148,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -1178,7 +1178,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3ix8",
@@ -1207,7 +1207,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -1238,7 +1238,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -1758,7 +1758,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP2QQQ",
       "title": "US-13.2 Edge Function analyze-pin: visión → prendas del look",
       "content": {
-        "body": "Subtarea de #57. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nImplementar Edge Function analyze-pin: visión → prendas del look. La responsable entrega la interfaz, lógica y pruebas de este alcance dentro de su dominio. Usar los fixtures y adaptadores del kit US-00.11 para sustituir servicios ajenos; no importar implementaciones internas de otras participantes.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-13-2-d` → PR a `dev`.\n\nFase: F1 Pantallas · Prioridad: P1 · Bloque: D · Estimación: 4 h\n\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Análisis de imagen con proveedor de servidor, validación de prendas, persistencia privada y limpieza si falla el guardado.\n- [ ] Prueba con el proveedor autorizado en Supabase; no se han consumido créditos IA.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n",
+        "body": "Subtarea de #57. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nImplementar Edge Function analyze-pin: visión → prendas del look. La responsable entrega la interfaz, lógica y pruebas de este alcance dentro de su dominio. Usar los fixtures y adaptadores del kit US-00.11 para sustituir servicios ajenos; no importar implementaciones internas de otras participantes.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [x] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [x] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [x] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [x] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-13-2-d` → PR a `dev`.\n\nFase: F1 Pantallas · Prioridad: P1 · Bloque: D · Estimación: 4 h\n\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\n## Entrega de #59 · Fabiana\n\nFabiana recupera esta tarea de 4 h por petición expresa: 52 h por participante y 208 h totales. Se conserva y reconoce la implementación inicial de Elena en las PR #107 y #108; la revisión y las correcciones se entregan en la [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95).\n\n- [x] Edge Function analyze-pin con sesión verificada, contrato de prendas y límites de imagen/cuerpo comprobados en servidor.\n- [x] URLs HTTPS descargadas con DNS/IP y redirecciones comprobados; solo bytes verificados llegan al proveedor de visión.\n- [x] Cliente tipado que conserva los errores útiles en respuestas HTTP fallidas, sin confundir configuración IA con sesión de la usuaria.\n- [x] Un mismo proveedor/prompt/validador para analyze-pin y la persistencia de inspiración en domain-d; configuración propia D_* y reexportaciones de compatibilidad.\n- [x] Pruebas independientes de cliente → handler → proveedor, firmas/MIME falsos, cuerpo en streaming, Auth, CORS, SSRF, timeout y errores de IA. No consumen créditos ni requieren cuentas de otra participante.\n- [x] Entrypoints analyze-pin y domain-d comprobados con Deno; lint y TypeScript aprobados.\n\nEvidencia reproducible: `npm run test:domain-d` (60 pruebas), `node scripts/check-edge.mjs`, `npm run lint`, `npm run typecheck`. Contrato público: src/contracts/lookbook/analyzePin.ts y analyzePinClient.ts. Guía: supabase/functions/analyze-pin/README.md. Consultar los checks vigentes de la PR para su última versión.\n\nEstado: implementación del alcance aislado terminada, In Progress durante la revisión de la PR. No cerrar hasta incorporar el código revisado en dev. El despliegue en el Supabase alojado y una llamada con el proveedor autorizado se comprueban aparte en #83; no se han consumido créditos ni se afirma que exista un despliegue real.\n",
         "number": 59,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-13.2 Edge Function analyze-pin: visión → prendas del look",
@@ -2062,7 +2062,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP2QVw",
       "title": "US-15.4 Tabla looks + imágenes en storage",
       "content": {
-        "body": "Subtarea de #65. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nD mantiene las migraciones y RLS de looks y sus imágenes. Esta implementación no pertenece al bootstrap de C; probarla con imágenes y usuario de fixture.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-15-4-d` → PR a `dev`.\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: D · Estimación: 1 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] Guardar repetido no duplica looks; usar rutas privadas AssetRef y tolerar prendas/outfits archivados.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Migración D, buckets privados, aislamiento RLS, RPC con validación de prendas y guardado idempotente probados en PostgreSQL/PGlite.\n- [ ] Aplicar y verificar en Supabase con dos usuarias; no desplegar el bootstrap desechable de tests.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n",
+        "body": "Subtarea de #65. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nD mantiene las migraciones y RLS de looks y sus imágenes. Esta implementación no pertenece al bootstrap de C; probarla con imágenes y usuario de fixture.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-15-4-d` → PR a `dev`.\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: D · Estimación: 1 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] Guardar repetido no duplica looks; usar rutas privadas AssetRef y tolerar prendas/outfits archivados.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Migración D, buckets privados, aislamiento RLS, RPC con validación de prendas y guardado idempotente probados en PostgreSQL/PGlite.\n- [ ] Aplicar y verificar en Supabase con dos usuarias; no desplegar el bootstrap desechable de tests.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n\n## Actualización Expo e integración · 10 de diciembre\n\n- [x] PR #95 sincronizada con el esquema Supabase de dev: eliminada la copia D anterior no desplegada y conservada la migración compartida.\n- [x] Añadida migración D de demo de solo lectura y prueba PostgreSQL: la cuenta demo no puede crear/borrar inspiraciones ni escribir mediante d_save_look; la lectura anónima queda limitada al demo.\n- [x] Pruebas PGlite aprobadas. Añadido pgTAP para validar D en el stack completo de CI.\n- [ ] Desplegar y comprobar RLS en el proyecto Supabase real; su creación no equivale a despliegue.\n\n## Evidencia CI y web publicada · c3bd802\n\nTodos los checks de código aprobados: [dominio D, cuatro recorridos web y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438), [stack Supabase y exportación](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113), [lint/tipos/A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969078). El stack desechable pasó 106 aserciones pgTAP (11 de Lookbook) y lint SQL sin errores.\n\n[Web publicada](https://dressipe-fashion-victims--demo.expo.app/inspiration), despliegue gv6z3oaosy: se publica exactamente el artefacto aprobado en CI y se comprueba HTML, bundles e imágenes por HTTPS. El proyecto Supabase alojado todavía requiere acceso autenticado y despliegue; el APK sigue pendiente de instalación y prueba en dispositivo.\n",
         "number": 69,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-15.4 Tabla looks + imágenes en storage",
@@ -2446,7 +2446,7 @@
         "title": "F3 Entrega"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2485,7 +2485,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP2Qa4",
       "title": "US-18.4 Coordinación de integración temprana, validación y publicación final",
       "content": {
-        "body": "Subtarea de #79. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nCoordinación de integración desde F1 y puerta de publicación conjunta: preparar desde el inicio texto Devpost en inglés, checklist y comandos de release con fixtures. Para cerrarla, ejecutar los recorridos reales entre dominios, verificar consentimiento/RLS/borrado, cambiar a datos demo coherentes, comprobar capturas y vídeo reales, generar APK/web y verificar acceso demo. Las dependencias se aplican al cierre/publicación, no al inicio de su preparación. Cada autora corrige defectos de su dominio dentro de sus pruebas; D coordina la integración y registra el resultado. No publicar credenciales ni presentar mocks como integración real.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- Excepción: el cierre/publicación necesita la integración real y las entregas señaladas en blockedBy.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] Smoke tests cruzados reales, medios definitivos y APK/web verificados antes de publicar.\n\n## Organización\n\nRama propia: `docs/us-18-4-d` → PR a `dev`.\n\nFase: F3 Entrega · Prioridad: P0 · Bloque: D · Estimación: 5 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] Coordinar hitos reales durante F1 (objetivos internos 16 y 23 de diciembre), registrar evidencias/fallos y evitar que el primer recorrido integrado ocurra al publicar.\n- [ ] Las cuatro tareas de calidad aportan pruebas propias y 1 h de corrección/reserva por dominio; #83 coordina cruces y dedica tiempo al empaquetado final.\n- [ ] Comprobar recorrido real, datos demo aislados, borrado/privacidad, APK/web, medios en inglés y acceso durante evaluación; conservar meta interna anterior al plazo oficial.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\nEstimación revisada: 3 → 5 h por el alcance adicional descrito; las 4 h de calidad del dominio se contabilizan aparte una sola vez.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Borrador Devpost en inglés, comandos de release, comprobaciones de publicación y hitos de integración 16/23 de diciembre.\n- [ ] Cruces A/B/C/D reales, acceso demo, APK instalado, proveedor Clothsy, medios definitivos y publicación. Proyecto Supabase creado: lfzcvixuyobcpdpwbbem; acceso autenticado y despliegue pendientes.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n",
+        "body": "Subtarea de #79. Responsable única: @fabileoruf. Bloque D: Inspiración, Lookbook y empaquetado.\n\n## Entrega\n\nCoordinación de integración desde F1 y puerta de publicación conjunta: preparar desde el inicio texto Devpost en inglés, checklist y comandos de release con fixtures. Para cerrarla, ejecutar los recorridos reales entre dominios, verificar consentimiento/RLS/borrado, cambiar a datos demo coherentes, comprobar capturas y vídeo reales, generar APK/web y verificar acceso demo. Las dependencias se aplican al cierre/publicación, no al inicio de su preparación. Cada autora corrige defectos de su dominio dentro de sus pruebas; D coordina la integración y registra el resultado. No publicar credenciales ni presentar mocks como integración real.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.11.\n- Entradas simulables del dominio: GarmentRef, OutfitRef y resultados TryonRef de ejemplo; visión/LLM simulado; medios demo propios.\n- Archivos propios: src/features/inspiration, src/features/lookbook, src/contracts/lookbook, scripts/release. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- Excepción: el cierre/publicación necesita la integración real y las entregas señaladas en blockedBy.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] Smoke tests cruzados reales, medios definitivos y APK/web verificados antes de publicar.\n\n## Organización\n\nRama propia: `docs/us-18-4-d` → PR a `dev`.\n\nFase: F3 Entrega · Prioridad: P0 · Bloque: D · Estimación: 5 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] Coordinar hitos reales durante F1 (objetivos internos 16 y 23 de diciembre), registrar evidencias/fallos y evitar que el primer recorrido integrado ocurra al publicar.\n- [ ] Las cuatro tareas de calidad aportan pruebas propias y 1 h de corrección/reserva por dominio; #83 coordina cruces y dedica tiempo al empaquetado final.\n- [ ] Comprobar recorrido real, datos demo aislados, borrado/privacidad, APK/web, medios en inglés y acceso durante evaluación; conservar meta interna anterior al plazo oficial.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio D (#93) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\nEstimación revisada: 3 → 5 h por el alcance adicional descrito; las 4 h de calidad del dominio se contabilizan aparte una sola vez.\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Borrador Devpost en inglés, comandos de release, comprobaciones de publicación y hitos de integración 16/23 de diciembre.\n- [ ] Cruces A/B/C/D reales, acceso demo, APK instalado, proveedor Clothsy, medios definitivos y publicación. Proyecto Supabase creado: lfzcvixuyobcpdpwbbem; acceso autenticado y despliegue pendientes.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n\n## Actualización Expo e integración · 10 de diciembre\n\n- [x] Cuenta personal Expo conectada y [preview HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration) publicada; [build Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada.\n- [x] PR #95 incorpora dev 366b0dd y concilia los archivos compartidos. 252 pruebas locales de A/B/C/D, UI y contratos aprobadas, junto con lint y TypeScript.\n- [ ] Integración real con sesión, Supabase, visión y Clothsy; instalación del APK, revisión Stitch, medios finales y publicación del evento.\n\nLa preview web corresponde a c3bd802, con dev incorporado; el APK corresponde a la demo aislada de a2402f6. No acredita los cruces reales de F1/F2 ni la entrega final.\n\n## Evidencia CI y web publicada · c3bd802\n\nTodos los checks de código aprobados: [dominio D, cuatro recorridos web y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438), [stack Supabase y exportación](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113), [lint/tipos/A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969078). El stack desechable pasó 106 aserciones pgTAP (11 de Lookbook) y lint SQL sin errores.\n\n[Web publicada](https://dressipe-fashion-victims--demo.expo.app/inspiration), despliegue gv6z3oaosy: se publica exactamente el artefacto aprobado en CI y se comprueba HTML, bundles e imágenes por HTTPS. El proyecto Supabase alojado todavía requiere acceso autenticado y despliegue; el APK sigue pendiente de instalación y prueba en dispositivo.\n",
         "number": 83,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-18.4 Coordinación de integración temprana, validación y publicación final",
@@ -2539,7 +2539,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2570,7 +2570,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2601,7 +2601,7 @@
         "title": "F0 Base"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2692,7 +2692,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress",
+      "status": "Done",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -2730,7 +2730,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP6K2Q",
       "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
       "content": {
-        "body": "Subtarea de #74. Responsable única: @fabileoruf. Bloque D.\n\n## Alcance verificable\n\nURL/redirect inseguro, matching, guardado idempotente, privacidad de assets y compartir/descargar en web/nativo. Evidencia accesible de pantallas 13–15 y del paquete de entrega.\n\n## Criterios de aceptación\n\n- [ ] Tests del dominio ejecutables en CI contra sus adaptadores y entorno local; servicios ajenos simulados con contratos 1.1.\n- [ ] Éxito, vacío, error y red lenta; aislamiento de dos usuarias y permisos aplicables.\n- [ ] Comparación con Stitch, foco/etiquetas, contraste y objetivos táctiles; adjuntar evidencia real.\n- [ ] Prueba del adaptador propio real y un ejemplo productor/consumidor de contrato. No declarar integración cruzada real basándose solo en mocks.\n- [ ] Entregar resultados y defectos para los hitos F1 de #83; una contraparte pendiente se registra allí sin bloquear las pruebas propias.\n\n## Esfuerzo\n\n2 h de preparación/ejecución + 1 h de revisión/evidencia + 1 h de corrección/reserva. Si aparecen defectos mayores, reestimar y priorizar el circuito principal antes del spike opcional.\n\nReferencias: https://stitch.google.com/projects/7502021487195168571 y docs/project/quality/ACCEPTANCE.md.\n\nRama propia: feat/us-17-8-d → PR a dev.\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: D · Estimación: 4 h\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Pruebas de contratos, SSRF, proveedor, persistencia/RLS/idempotencia, errores, timeout y recorrido web con evidencias.\n- [ ] Revisión Stitch/accesibilidad completa, APK y adaptador contra Supabase real; no confundir dobles con integración real.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n",
+        "body": "Subtarea de #74. Responsable única: @fabileoruf. Bloque D.\n\n## Alcance verificable\n\nURL/redirect inseguro, matching, guardado idempotente, privacidad de assets y compartir/descargar en web/nativo. Evidencia accesible de pantallas 13–15 y del paquete de entrega.\n\n## Criterios de aceptación\n\n- [ ] Tests del dominio ejecutables en CI contra sus adaptadores y entorno local; servicios ajenos simulados con contratos 1.1.\n- [ ] Éxito, vacío, error y red lenta; aislamiento de dos usuarias y permisos aplicables.\n- [ ] Comparación con Stitch, foco/etiquetas, contraste y objetivos táctiles; adjuntar evidencia real.\n- [ ] Prueba del adaptador propio real y un ejemplo productor/consumidor de contrato. No declarar integración cruzada real basándose solo en mocks.\n- [ ] Entregar resultados y defectos para los hitos F1 de #83; una contraparte pendiente se registra allí sin bloquear las pruebas propias.\n\n## Esfuerzo\n\n2 h de preparación/ejecución + 1 h de revisión/evidencia + 1 h de corrección/reserva. Si aparecen defectos mayores, reestimar y priorizar el circuito principal antes del spike opcional.\n\nReferencias: https://stitch.google.com/projects/7502021487195168571 y docs/project/quality/ACCEPTANCE.md.\n\nRama propia: feat/us-17-8-d → PR a dev.\n\nFase: F1 Pantallas · Prioridad: P0 · Bloque: D · Estimación: 4 h\n\n## Avance de implementación · PR #95\n\nImplementación y revisión: https://github.com/Fashion-Victims/Dressipe/pull/95 (rama feat/domain-d-delivery).\n\n- [x] Pruebas de contratos, SSRF, proveedor, persistencia/RLS/idempotencia, errores, timeout y recorrido web con evidencias.\n- [ ] Revisión Stitch/accesibilidad completa, APK y adaptador contra Supabase real; no confundir dobles con integración real.\n\nEvidencia reproducible: docs/domain-d/README.md, tests/domain-d y workflow Domain D. El recorrido web con fixtures pasó en móvil y escritorio: https://github.com/Fashion-Victims/Dressipe/actions/runs/48350871379. La PR añade verificaciones adicionales; consultar sus checks vigentes.\n\nEstado: en revisión/validación, sin declarar despliegue, APK instalado ni integración conjunta completos. Se conservan responsable y estimación; no cambia el reparto de 52 h por participante.\n\n## Actualización Expo e integración · 10 de diciembre\n\n- [x] Tras incorporar dev 366b0dd: 252 pruebas locales de contratos, UI y dominios A/B/C/D aprobadas; lint y TypeScript correctos.\n- [x] [Preview web HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration) actualizada desde c3bd802 y archivos servidos comprobados contra el artefacto aprobado en CI.\n- [ ] Recorrido en APK instalado, revisión visual contra Stitch y comprobación con Supabase/proveedor real.\n\nNo se modifica el estado de tareas ajenas ni se declara Done sin sus criterios y la incorporación de la PR.\n\n## Evidencia CI y web publicada · c3bd802\n\nTodos los checks de código aprobados: [dominio D, cuatro recorridos web y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438), [stack Supabase y exportación](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113), [lint/tipos/A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969078). El stack desechable pasó 106 aserciones pgTAP (11 de Lookbook) y lint SQL sin errores.\n\n[Web publicada](https://dressipe-fashion-victims--demo.expo.app/inspiration), despliegue gv6z3oaosy: se publica exactamente el artefacto aprobado en CI y se comprueba HTML, bundles e imágenes por HTTPS. El proyecto Supabase alojado todavía requiere acceso autenticado y despliegue; el APK sigue pendiente de instalación y prueba en dispositivo.\n",
         "number": 93,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-17.8 Calidad D: contratos, seguridad, accesibilidad y evidencia temprana",
