@@ -45,9 +45,7 @@ export function useGarmentDetail(id: string) {
     try {
       const runtime = getWardrobeRuntime();
       const garment = await runtime.wardrobe.archiveGarment(id);
-      setState((current) =>
-        current.status === 'ready' ? { ...current, garment } : current,
-      );
+      setState((current) => (current.status === 'ready' ? { ...current, garment } : current));
       setAction({});
     } catch (error) {
       setAction({ error: errorMessage(error) });

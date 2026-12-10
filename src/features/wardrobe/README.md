@@ -98,6 +98,27 @@ El detalle lee la prenda y su historial con un adaptador propio de B sobre el co
   sin dejar URL accesible). B no escribe tablas de C.
 - La comparación con la BD real (relación `wear_events`/`wear_event_items` y RLS) se valida en #83.
 
+## Kit B (US-00.9)
+
+El kit vive en `src/features/wardrobe/kit.ts` y `fixturesData.ts`/`usage.ts`, sin imports de React,
+Expo ni red. Expone `createFixtureWardrobe({ scenario })` como doble local que implementa todo el
+puerto `WardrobePort` (lectura, alta, edición, etiquetas, archivo, borrado e historial):
+
+- `success`: armario de ejemplo completo; `empty`: armario vacío; `error`: todas las operaciones
+  fallan con `KIT_ERROR` reintentable; `loading`: respuestas diferidas para probar la UI de carga.
+- Fixtures alineados con el acuerdo v1.1: `demo-user-001`, `demo-garment-top-001`,
+  `demo-garment-bottom-001`, `demo-outfit-001`, bucket `garment-images` y rutas `/garments/[id]`.
+- `usage.ts` aporta el fixture de historial: outfit vestido 5 veces, sustitución de pieza y 0 usos
+  heredados.
+- El productor/consumidor público (`publishWardrobePort` + `consumePublicWardrobe`) mantiene el
+  sobre `Result<T>`, de modo que una pantalla puede cambiar el mock por el adaptador real sin
+  cambiar su código. `tests/domain-b/kit.test.mjs` lo demuestra con ambos.
+- Sin credenciales, IA ni funciones de otras participantes:
+
+  ```sh
+  npm run test:kit
+  ```
+
 ## Verificación
 
 ```sh

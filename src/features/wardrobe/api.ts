@@ -7,6 +7,7 @@ import {
   parseCreateGarment,
   parseGarment,
   parseGarmentTags,
+  parseUpdateGarment,
   parseUpdateGarmentTags,
 } from '../../contracts/wardrobe/index.ts';
 import type {
@@ -18,6 +19,7 @@ import type {
   GarmentUsage,
   OutfitRef,
   Session,
+  UpdateGarmentInput,
   UpdateGarmentTagsInput,
 } from '../../contracts/wardrobe/index.ts';
 import type { UploadGarmentImageInput, WardrobePort } from '../../contracts/wardrobe/ports.ts';
@@ -346,6 +348,35 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
         );
       }
       return parseGarmentTags(body.data) as GarmentTags;
+    },
+
+    async updateGarment(input: UpdateGarmentInput) {
+      const parsed = parseUpdateGarment(input, session.userId);
+      const patch: Record<string, unknown> = {};
+      if (parsed.name !== undefined) patch.name = parsed.name;
+      if (parsed.category !== undefined) patch.category = parsed.category;
+      if (parsed.colors !== undefined) patch.colors = parsed.colors;
+      if (parsed.seasons !== undefined) patch.seasons = parsed.seasons;
+      if (parsed.styleTags !== undefined) patch.style_tags = parsed.styleTags;
+      if (parsed.tryonable !== undefined) patch.tryonable = parsed.tryonable;
+      if (parsed.status !== undefined) patch.status = parsed.status;
+      if (parsed.archived !== undefined) patch.archived = parsed.archived;
+      const response = await send(
+        '/rest/v1/garments?id=eq.' +
+          encodeURIComponent(parsed.id) +
+          '&user_id=eq.' +
+          encodeURIComponent(parsed.userId),
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify(patch),
+        },
+      );
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      const row = Array.isArray(body) ? body[0] : body;
+      if (!row) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+      return mapGarmentRow(row, session.userId);
     },
 
     async updateGarmentTags(input: UpdateGarmentTagsInput) {
