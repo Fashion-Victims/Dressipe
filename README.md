@@ -179,5 +179,5 @@ labelled offline demo, authenticated backend adapters and PostgreSQL/security te
 cover Expo builds, backend integration and outstanding device checks. See the
 [validation evidence](docs/domain-d/VALIDATION.md) for verified scope and remaining work.
 
-The project plan allocates 52 estimated hours per participant across 70 subtasks; US-00.1 and
+The initial project plan allocates 52 estimated hours per participant across 70 subtasks; US-00.1 and
 US-00.2 remain outside that total. Each participant updates her own Projects cards and links evidence.

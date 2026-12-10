@@ -2,7 +2,8 @@
 
 ## Preview publicada · 10 de diciembre
 
-- [Abrir inspiración](https://dressipe-fashion-victims--demo.expo.app/inspiration): demo del commit a2402f6, publicada en EAS Hosting. HTML y bundle JavaScript servidos por HTTPS comprobados contra la exportación local. La UI de esa versión ya pasó los recorridos automatizados de móvil/escritorio; la integración más reciente de dev se valida aparte en la PR.
+- [Abrir inspiración](https://dressipe-fashion-victims--demo.expo.app/inspiration): demo actualizada desde el artefacto de CI del commit c3bd802, con dev f4cd67b incorporado. [Despliegue identificado](https://dressipe-fashion-victims--gv6z3oaosy.expo.app/inspiration). HTML de inspiración/lookbook, los tres bundles de entrada y dos imágenes comprobados por coincidencia exacta con CI sobre HTTPS.
+- [CI del recorrido y medios](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438): cuatro pruebas web aprobadas en móvil/escritorio; capturas revisadas. [CI del stack Supabase](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113): 106 aserciones pgTAP aprobadas y lint del esquema sin errores. Este stack es desechable y no despliega el proyecto alojado de Fabiana.
 - [Compilación Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9): solicitada con el perfil preview desde a2402f6; consultar su estado en Expo. La cuenta personal es fabileoruf, no la cuenta de empresa.
 - El APK todavía requiere instalación y prueba de galería/compartir en un dispositivo. La web y el APK son demos con fixtures, sin proveedor IA ni conexión al Supabase real.
 - Expo indica caducidad de esta build el 24 de diciembre. Conservar el APK cuando termine y generar una release definitiva para el evento.

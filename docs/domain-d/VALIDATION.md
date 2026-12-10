@@ -4,13 +4,17 @@ Implementación: [PR #95](https://github.com/Fashion-Victims/Dressipe/pull/95), 
 
 ## Cuenta personal y preview HTTPS
 
-Expo autenticado como fabileoruf con es.fabileo@gmail.com. Proyecto real 9730ffea-156a-43f3-bcee-416454243b23. [Preview web](https://dressipe-fashion-victims--demo.expo.app/inspiration) publicada desde a2402f6; respuestas HTTPS 200 y coincidencia exacta del HTML/bundle JavaScript con el export local verificadas. [Build Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada a EAS; instalación y recorrido nativo pendientes. Véase RELEASE.md para reproducir y consultar el estado.
+Expo autenticado como fabileoruf con es.fabileo@gmail.com. Proyecto real 9730ffea-156a-43f3-bcee-416454243b23. [Preview web](https://dressipe-fashion-victims--demo.expo.app/inspiration) actualizada con el artefacto de CI de c3bd802. Las rutas, bundles de entrada e imágenes muestreadas coinciden exactamente con CI. [Build Android](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/6d21df33-1728-4e0b-9ede-b29b485484b9) enviada desde a2402f6: compilación en curso al registrar esta actualización; instalación y recorrido nativo pendientes. Véase RELEASE.md para reproducir y consultar el estado.
+
+Todos los checks de c3bd802 aprobaron: [recorridos web y D](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969438), [contratos, exportación y Supabase](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969113) y [lint, tipos y dominios A/B/C](https://github.com/Fashion-Victims/Dressipe/actions/runs/48554969078). El stack completo pasó 106 aserciones pgTAP (incluidas las 11 nuevas de D), con esquema sin errores de lint. Las cuatro pruebas web cubren móvil/escritorio y conservan capturas y vídeo.
+
+La última lectura de Projects detectó #59 reasignada a Elena: 56 h para B y 48 h para D. Se mantiene la instantánea anterior fechada en docs/project y se ha conservado la nueva captura fuera del repo, pendiente de confirmar si la reasignación fue acordada. No se modifican responsabilidades para ocultar la diferencia.
 
 ## Sincronización de la base compartida
 
-252 pruebas de contratos/UI y dominios A/B/C/D aprobadas localmente tras la integración, junto con lint, TypeScript, exportación web, deno check y validación de migraciones/plan. Las 30 pruebas D incluyen el esquema compartido y la protección de la cuenta demo. El workflow de Supabase ejecutará también el nuevo pgTAP de D contra el stack completo.
+252 pruebas de contratos/UI y dominios A/B/C/D aprobadas localmente tras la integración, junto con lint, TypeScript, exportación web, deno check y validación de migraciones/plan. Las 30 pruebas D incluyen el esquema compartido y la protección de la cuenta demo. El workflow de Supabase también aprobó el nuevo pgTAP de D contra el stack completo.
 
-Incorporada dev 366b0dd: contratos A/B/C, cuenta, armario y stack Supabase local. Los conflictos de configuración se concilian conservando ambos conjuntos de dependencias, scripts, permisos de cámara B, galería D y la cuenta Expo personal. Se elimina la copia anterior no desplegada de la migración D y se usa la incluida en el stack compartido. Una migración adicional impide modificar los datos demo de D, incluso mediante el RPC con privilegios; la prueba PostgreSQL cubre lectura anónima limitada al demo y rechazo de escrituras.
+Incorporada dev hasta f4cd67b, incluida la corrección de sesión demo y redirects de A: contratos A/B/C, cuenta, armario y stack Supabase local. Los conflictos de configuración se concilian conservando ambos conjuntos de dependencias, scripts, permisos de cámara B, galería D y la cuenta Expo personal. Se elimina la copia anterior no desplegada de la migración D y se usa la incluida en el stack compartido. Una migración adicional impide modificar los datos demo de D, incluso mediante el RPC con privilegios; la prueba PostgreSQL cubre lectura anónima limitada al demo y rechazo de escrituras.
 
 ## Actualización del 10 de diciembre por la mañana
 
