@@ -3,6 +3,10 @@ name: Domain D installed preview - fixture journey
 ---
 - launchApp:
     clearState: true
+- extendedWaitUntil:
+    visible: Entrar con cuenta demo
+    timeout: 60000
+- tapOn: Entrar con cuenta demo
 - openLink: dressipe://lookbook
 - assertVisible: Tu próximo favorito empieza aquí
 - openLink: dressipe://inspiration
@@ -31,6 +35,10 @@ name: Domain D installed preview - fixture journey
 - stopApp
 - launchApp:
     clearState: false
+- extendedWaitUntil:
+    visible: Entrar con cuenta demo
+    timeout: 60000
+- tapOn: Entrar con cuenta demo
 - openLink: dressipe://lookbook
 - scrollUntilVisible:
     element: Ver Sabado Android
