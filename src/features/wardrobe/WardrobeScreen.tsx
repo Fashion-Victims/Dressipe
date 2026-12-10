@@ -1,4 +1,6 @@
-import { ScrollView, Text, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useState } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import {
   Button,
   CategoryChips,
@@ -11,6 +13,7 @@ import {
   NoResults,
   SearchField,
   ValueChips,
+  colors,
   styles,
 } from './ui.tsx';
 import { useGarments } from './useGarments.ts';
@@ -19,8 +22,44 @@ function pluralItems(total: number): string {
   return total + (total === 1 ? ' prenda' : ' prendas');
 }
 
+function FiltersButton({
+  expanded,
+  count,
+  onPress,
+}: {
+  expanded: boolean;
+  count: number;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded }}
+      accessibilityLabel={expanded ? 'Ocultar filtros' : 'Mostrar filtros'}
+      onPress={onPress}
+      style={{
+        minHeight: 48,
+        paddingHorizontal: 14,
+        borderRadius: 999,
+        borderWidth: 1,
+        borderColor: count > 0 ? colors.primary : colors.outlineVariant,
+        backgroundColor: count > 0 ? colors.tint : colors.card,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+      }}
+    >
+      <Ionicons name="options-outline" size={18} color={colors.onPrimary} />
+      <Text style={{ color: colors.onPrimary, fontSize: 13, fontWeight: '600' }}>
+        Filtros{count > 0 ? ' · ' + count : ''}
+      </Text>
+    </Pressable>
+  );
+}
+
 export function WardrobeScreen() {
   const wardrobe = useGarments();
+  const [showFilters, setShowFilters] = useState(false);
   const isLoading = wardrobe.status === 'loading' && wardrobe.total === 0;
   const tools = wardrobe.total > 0;
   const showError = wardrobe.status === 'error' && wardrobe.error;
@@ -55,7 +94,21 @@ export function WardrobeScreen() {
 
         {tools && (
           <>
-            <SearchField value={wardrobe.filters.query ?? ''} onChangeText={wardrobe.setSearch} />
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View style={{ flex: 1 }}>
+                <SearchField
+                  value={wardrobe.filters.query ?? ''}
+                  onChangeText={wardrobe.setSearch}
+                />
+              </View>
+              {hasFilterOptions && (
+                <FiltersButton
+                  expanded={showFilters}
+                  count={wardrobe.filterCount}
+                  onPress={() => setShowFilters((value) => !value)}
+                />
+              )}
+            </View>
 
             <CategoryChips
               categories={wardrobe.facets.categories}
@@ -63,7 +116,7 @@ export function WardrobeScreen() {
               onSelect={wardrobe.setCategory}
             />
 
-            {hasFilterOptions && (
+            {hasFilterOptions && showFilters && (
               <View style={styles.card}>
                 <View
                   style={{
@@ -73,7 +126,7 @@ export function WardrobeScreen() {
                     gap: 12,
                   }}
                 >
-                  <Text style={styles.filterLabel}>Filtros</Text>
+                  <Text style={styles.filterLabel}>Color y temporada</Text>
                   {wardrobe.hasFilters && (
                     <Button label="Limpiar" onPress={wardrobe.clearFilters} secondary />
                   )}

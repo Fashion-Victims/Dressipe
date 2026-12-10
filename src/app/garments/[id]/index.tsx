@@ -1,5 +1,7 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { useLocalSearchParams } from 'expo-router';
+import { GarmentDetailScreen } from '@/features/wardrobe/GarmentDetailScreen';
 
-export default function GarmentDetailScreen() {
-  return <PlaceholderScreen number={8} title="Detalle de prenda" story="US-08" />;
+export default function GarmentDetailRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <GarmentDetailScreen id={typeof id === 'string' ? id : ''} />;
 }
