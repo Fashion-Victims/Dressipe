@@ -174,3 +174,161 @@ test('configuration and session requirements are checked before any request', ()
     },
   );
 });
+
+test('uploadGarmentImage sends an owned binary and returns the storage asset', async () => {
+  const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'image/jpeg' });
+  let captured;
+  const port = createSupabaseWardrobe({
+    url: 'https://project.supabase.co',
+    publishableKey: 'public-key',
+    session,
+    readImage: async (uri) => {
+      assert.equal(uri, 'file://prepared.jpg');
+      return blob;
+    },
+    fetcher: async (url, init) => {
+      captured = { url, init };
+      return json({ Key: 'garment-images/demo-user-001/g-1.jpg' });
+    },
+  });
+  const asset = await port.uploadGarmentImage({
+    id: 'g-1',
+    uri: 'file://prepared.jpg',
+    mimeType: 'image/jpeg',
+    size: 1024,
+  });
+  assert.deepEqual(asset, { bucket: 'garment-images', path: 'demo-user-001/g-1.jpg' });
+  assert.match(captured.url, /\/storage\/v1\/object\/garment-images\/demo-user-001\/g-1\.jpg$/);
+  assert.equal(captured.init.method, 'POST');
+  assert.equal(captured.init.headers['Content-Type'], 'image/jpeg');
+  assert.equal(captured.init.headers['x-upsert'], 'true');
+  assert.equal(captured.init.body, blob);
+});
+
+test('uploadGarmentImage rejects oversized or foreign payloads before storing', async () => {
+  let read = false;
+  const port = createSupabaseWardrobe({
+    url: 'https://project.supabase.co',
+    publishableKey: 'public-key',
+    session,
+    readImage: async () => {
+      read = true;
+      return new Blob([]);
+    },
+    fetcher: async () => json({}),
+  });
+  await assert.rejects(
+    () =>
+      port.uploadGarmentImage({
+        id: 'g-1',
+        uri: 'file://big.jpg',
+        mimeType: 'image/jpeg',
+        size: 5 * 1024 * 1024,
+      }),
+    (error) => {
+      assert.equal(error.code, 'IMAGE_TOO_LARGE');
+      return true;
+    },
+  );
+  assert.equal(read, false);
+  await assert.rejects(
+    () =>
+      port.uploadGarmentImage({
+        id: 'g-1',
+        uri: 'file://a.jpg',
+        mimeType: 'application/pdf',
+        size: 1024,
+      }),
+    (error) => {
+      assert.equal(error.code, 'INVALID_IMAGE');
+      return true;
+    },
+  );
+});
+
+test('storage rejections map to typed image failures', async () => {
+  const port = createSupabaseWardrobe({
+    url: 'https://project.supabase.co',
+    publishableKey: 'public-key',
+    session,
+    readImage: async () => new Blob([new Uint8Array([1])], { type: 'image/jpeg' }),
+    fetcher: async () => json({ message: 'too large' }, 413),
+  });
+  await assert.rejects(
+    () =>
+      port.uploadGarmentImage({
+        id: 'g-1',
+        uri: 'file://a.jpg',
+        mimeType: 'image/jpeg',
+        size: 1024,
+      }),
+    (error) => {
+      assert.equal(error.code, 'IMAGE_TOO_LARGE');
+      return true;
+    },
+  );
+});
+
+test('createGarment inserts a pending row and maps it back', async () => {
+  let body;
+  const port = wardrobe(async (url, init) => {
+    if (url.endsWith('/rest/v1/garments')) {
+      body = JSON.parse(init.body);
+      assert.equal(init.headers.Prefer, 'return=representation');
+      return json([row({ status: 'pending', colors: ['blanco'] })]);
+    }
+    return json([row()]);
+  });
+  const garment = await port.createGarment({
+    id: 'g-1',
+    userId: user,
+    asset: { bucket: 'garment-images', path: user + '/tee.png' },
+    category: 'top',
+    status: 'pending',
+    colors: ['blanco'],
+  });
+  assert.equal(garment.status, 'pending');
+  assert.equal(body.user_id, user);
+  assert.equal(body.status, 'pending');
+  assert.equal(body.image_path, user + '/tee.png');
+});
+
+test('retrying an interrupted creation resolves the existing garment instead of duplicating', async () => {
+  const port = wardrobe(async (url, init) => {
+    if (init.method === 'POST') return json({ code: '23505', message: 'duplicate' }, 409);
+    assert.match(url, /\/rest\/v1\/garments\?select=/);
+    assert.match(url, /id=eq\.g-1/);
+    return json([row({ status: 'pending' })]);
+  });
+  const garment = await port.createGarment({
+    id: 'g-1',
+    userId: user,
+    asset: { bucket: 'garment-images', path: user + '/tee.png' },
+    category: 'top',
+    status: 'pending',
+  });
+  assert.equal(garment.id, 'g-1');
+});
+
+test('a garment draft cannot be created for another user', async () => {
+  let called = false;
+  const port = wardrobe(async () => {
+    called = true;
+    return json([]);
+  });
+  await assert.rejects(
+    () =>
+      port.createGarment({
+        id: 'g-1',
+        userId: 'bob',
+        asset: { bucket: 'garment-images', path: 'bob/tee.png' },
+        category: 'top',
+        status: 'pending',
+      }),
+    (error) => {
+      assert.equal(error.code, 'FORBIDDEN_ASSET');
+      return true;
+    },
+  );
+  assert.equal(called, false);
+});

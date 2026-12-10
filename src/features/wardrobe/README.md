@@ -1,18 +1,23 @@
 # Bloque B · Armario y prendas
 
 Pantalla 5 **Mi armario** (US-05) con grid de prendas, búsqueda y filtros por categoría, color y
-temporada. También cubre los estados de carga, error, armario vacío y «sin resultados».
+temporada, con estados de carga, error, armario vacío y «sin resultados». Incluye además la pantalla
+6 **Añadir prenda** (US-06): cámara/galería, recorte básico, compresión ≤4 MB, subida y alta en
+estado `pending`, pantalla «analizando» y manejo de errores con reintento.
 
 ## Estructura
 
 - `src/contracts/wardrobe/index.ts`: contrato `GarmentRef` v1.1, validación y errores tipados.
-- `src/contracts/wardrobe/ports.ts`: puerto público `Result<T>` para consumidores de otros dominios.
+- `src/contracts/wardrobe/ports.ts`: puertos de lectura/escritura y `Result<T>` para otros dominios.
 - `src/features/wardrobe/filter.ts`: filtrado, facetas y contadores (lógica pura).
 - `src/features/wardrobe/machine.ts`: máquina de estados carga/vacío/error (lógica pura).
 - `src/features/wardrobe/api.ts`: adaptador real de Supabase (PostgREST + Storage) sobre `fetch`.
 - `src/features/wardrobe/runtime.ts`: selección demo/live y resolución de imágenes.
-- `src/features/wardrobe/useGarments.ts`: hook de la pantalla.
+- `src/features/wardrobe/useGarments.ts`: hook de la pantalla de armario.
 - `src/features/wardrobe/ui.tsx` y `WardrobeScreen.tsx`: interfaz según el design system de Stitch.
+- `src/features/wardrobe/picker.ts`, `imageProcessing.ts`, `imagePlan.ts`: captura/recorte,
+  compresión y plan de redimensionado (la parte pura es testeable sin Expo).
+- `src/features/wardrobe/useAddGarment.ts`, `intakeMachine.ts`, `AddGarmentScreen.tsx`: alta guiada.
 
 ## Modo demo (por defecto)
 
@@ -38,8 +43,20 @@ y la refresca o limpia al cerrar sesión. El adaptador:
 - Firma imágenes privadas del bucket `garment-images` al leerlas (URL efímera, nunca guardada).
 - Distingue sesión caducada, límite de peticiones, red y errores del servidor.
 
-Las escrituras de prendas (`createGarment`, `tagGarment`, …) pertenecen a las subtareas US-06/07.
-Este alcance es solo lectura y no escribe tablas de otros dominios.
+## Añadir prenda (US-06)
+
+Flujo: elegir cámara o galería → recorte básico (`allowsEditing`) → compresión a JPEG ≤4 MB y lado
+mayor ≤1600 px → subida a `garment-images/<userId>/<uuid>.jpg` → alta de `garments` en estado
+`pending` → pantalla «Analizando tu prenda…» con opción de revisar etiquetas (US-07) o cancelar.
+
+- El `id` de la prenda es un UUID generado una sola vez por captura; reintentar reutiliza la misma
+  ruta e id (upsert + resolución ante 409), por lo que no se duplican prendas ni imágenes.
+- Se validan tipo MIME y tamaño antes y después de comprimir. Un archivo no válido, sin permisos o
+  demasiado grande muestra un mensaje claro con reintento o elección de otra imagen.
+- En demo la subida es local (sin red) y la pantalla de análisis es persistente. En web la cámara
+  abre el selector de archivos; el recorte nativo funciona en Android/iOS.
+- La validación de bytes/MIME en servidor queda para la Edge Function/RLS de US-07; este cliente no
+  sustituye esa comprobación.
 
 ## Verificación
 
@@ -52,7 +69,9 @@ npm run build:web
 
 Las pruebas cubren: validación y rutas seguras de imagen, filtrado por categoría/color/temporada y
 búsqueda sin acentos, prendas archivadas/pendientes ocultas, estados de la pantalla, mapeo de filas,
-error de sesión/red/servidor y firma de assets de otras usuarias rechazada.
+error de sesión/red/servidor y firma de assets de otras usuarias rechazada. Para US-06 cubren el
+plan de redimensionado, tamaño base64, validación de puntuaciones/estados, máquina de alta,
+generación de UUID y subida/alta con `fetch` simulado (incluido 409 idempotente y 413).
 
 ## Integración
 

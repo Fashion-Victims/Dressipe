@@ -1,11 +1,20 @@
-import { DomainError, parseAsset, parseGarment } from '../../contracts/wardrobe/index.ts';
+import {
+  ALLOWED_IMAGE_MIME_TYPES,
+  DomainError,
+  MAX_GARMENT_IMAGE_BYTES,
+  assertImageWithinLimit,
+  parseAsset,
+  parseCreateGarment,
+  parseGarment,
+} from '../../contracts/wardrobe/index.ts';
 import type {
   AssetRef,
+  CreateGarmentInput,
   GarmentFilter,
   GarmentRef,
   Session,
 } from '../../contracts/wardrobe/index.ts';
-import type { WardrobeReadPort } from '../../contracts/wardrobe/ports.ts';
+import type { UploadGarmentImageInput, WardrobePort } from '../../contracts/wardrobe/ports.ts';
 import { filterGarments } from './filter.ts';
 
 const COLUMNS =
@@ -16,7 +25,9 @@ export type SupabaseWardrobeOptions = {
   publishableKey: string;
   session: Session;
   fetcher?: typeof fetch;
+  readImage?: (uri: string) => Promise<Blob>;
   timeoutMs?: number;
+  uploadTimeoutMs?: number;
 };
 
 function ensureHttps(base: string): string {
@@ -54,8 +65,36 @@ export function mapGarmentRow(row: unknown, userId: string): GarmentRef {
   );
 }
 
-export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): WardrobeReadPort {
-  const { session, fetcher = fetch, timeoutMs = 15000 } = options;
+function statusError(status: number): DomainError {
+  if (status === 401 || status === 403) {
+    return new DomainError('SESSION_EXPIRED', 'Tu sesión ha caducado. Vuelve a iniciar sesión.');
+  }
+  if (status === 404) {
+    return new DomainError('NOT_FOUND', 'No se ha encontrado este recurso.');
+  }
+  if (status === 413) {
+    return new DomainError('IMAGE_TOO_LARGE', 'La imagen supera el límite de 4 MB.');
+  }
+  if (status === 415) {
+    return new DomainError('INVALID_IMAGE', 'El formato de la imagen no es válido.');
+  }
+  if (status === 429) {
+    return new DomainError(
+      'RATE_LIMITED',
+      'Hay demasiadas solicitudes. Espera un momento e inténtalo de nuevo.',
+      true,
+    );
+  }
+  return new DomainError(
+    'UNAVAILABLE',
+    'No se ha podido completar la operación. Inténtalo de nuevo.',
+    status >= 500,
+  );
+}
+
+export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): WardrobePort {
+  const { session, fetcher = fetch, timeoutMs = 15000, uploadTimeoutMs = 60000 } = options;
+  const readImage = options.readImage ?? (async (uri: string) => (await fetch(uri)).blob());
   const base = ensureHttps(options.url);
   if (!options.publishableKey.trim()) {
     throw new DomainError('CONFIGURATION', 'Falta la clave pública de Supabase.');
@@ -70,13 +109,16 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
     Accept: 'application/json',
   };
 
-  async function request(path: string, init: RequestInit = {}): Promise<unknown> {
-    let response: Response;
+  async function send(
+    path: string,
+    init: RequestInit = {},
+    timeout: number = timeoutMs,
+  ): Promise<Response> {
     try {
-      response = await fetcher(base + path, {
+      return await fetcher(base + path, {
         ...init,
         headers: { ...headers, ...(init.headers as Record<string, string> | undefined) },
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(timeout),
       });
     } catch {
       throw new DomainError(
@@ -85,26 +127,11 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
         true,
       );
     }
-    if (!response.ok) {
-      if (response.status === 401 || response.status === 403) {
-        throw new DomainError('SESSION_EXPIRED', 'Tu sesión ha caducado. Vuelve a iniciar sesión.');
-      }
-      if (response.status === 404) {
-        throw new DomainError('NOT_FOUND', 'No se ha encontrado este recurso.');
-      }
-      if (response.status === 429) {
-        throw new DomainError(
-          'RATE_LIMITED',
-          'Hay demasiadas solicitudes. Espera un momento e inténtalo de nuevo.',
-          true,
-        );
-      }
-      throw new DomainError(
-        'UNAVAILABLE',
-        'No se ha podido cargar tu armario. Inténtalo de nuevo.',
-        response.status >= 500,
-      );
-    }
+  }
+
+  async function request(path: string, init: RequestInit = {}): Promise<unknown> {
+    const response = await send(path, init);
+    if (!response.ok) throw statusError(response.status);
     return response.json().catch(() => null);
   }
 
@@ -123,6 +150,23 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
     return garments;
   }
 
+  async function getGarmentById(id: string): Promise<GarmentRef> {
+    if (!id.trim()) throw new DomainError('INVALID_INPUT', 'Falta el identificador de la prenda.');
+    const query =
+      '/rest/v1/garments?select=' +
+      COLUMNS +
+      '&id=eq.' +
+      encodeURIComponent(id) +
+      '&user_id=eq.' +
+      encodeURIComponent(session.userId) +
+      '&limit=1';
+    const rows = toGarments(await request(query, { method: 'GET' }));
+    if (rows.length === 0) {
+      throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
+    }
+    return rows[0];
+  }
+
   return {
     async listGarments(filter?: GarmentFilter) {
       const query =
@@ -135,23 +179,7 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
       return filterGarments(rows, filter ?? {});
     },
 
-    async getGarment(id: string) {
-      if (!id.trim())
-        throw new DomainError('INVALID_INPUT', 'Falta el identificador de la prenda.');
-      const query =
-        '/rest/v1/garments?select=' +
-        COLUMNS +
-        '&id=eq.' +
-        encodeURIComponent(id) +
-        '&user_id=eq.' +
-        encodeURIComponent(session.userId) +
-        '&limit=1';
-      const rows = toGarments(await request(query, { method: 'GET' }));
-      if (rows.length === 0) {
-        throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prenda.');
-      }
-      return rows[0];
-    },
+    getGarment: getGarmentById,
 
     async resolveAsset(asset: AssetRef) {
       const safe = parseAsset(asset, session.userId);
@@ -165,6 +193,67 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
         throw new DomainError('INVALID_DATA', 'No se ha podido preparar la imagen.', true);
       }
       return /^https?:\/\//.test(signed) ? signed : base + '/storage/v1' + signed;
+    },
+
+    async uploadGarmentImage(input: UploadGarmentImageInput) {
+      if (!input.id.trim()) throw new DomainError('INVALID_INPUT', 'Falta la prenda a subir.');
+      assertImageWithinLimit(input.size);
+      if (
+        !ALLOWED_IMAGE_MIME_TYPES.includes(
+          input.mimeType.toLowerCase() as (typeof ALLOWED_IMAGE_MIME_TYPES)[number],
+        )
+      ) {
+        throw new DomainError('INVALID_IMAGE', 'El formato de la imagen no es válido.');
+      }
+      let blob: Blob;
+      try {
+        blob = await readImage(input.uri);
+      } catch {
+        throw new DomainError('INVALID_IMAGE', 'No hemos podido leer la imagen. Prueba con otra.');
+      }
+      if (blob.size > MAX_GARMENT_IMAGE_BYTES) {
+        throw new DomainError('IMAGE_TOO_LARGE', 'La imagen supera el límite de 4 MB.');
+      }
+      const path = session.userId + '/' + input.id + '.jpg';
+      const response = await send(
+        '/storage/v1/object/garment-images/' + path,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+          body: blob,
+        },
+        uploadTimeoutMs,
+      );
+      if (!response.ok) throw statusError(response.status);
+      return { bucket: 'garment-images', path };
+    },
+
+    async createGarment(input: CreateGarmentInput) {
+      const parsed = parseCreateGarment(input, session.userId);
+      const row = {
+        id: parsed.id,
+        user_id: parsed.userId,
+        name: parsed.name ?? null,
+        image_path: parsed.asset.path,
+        category: parsed.category,
+        colors: parsed.colors ?? [],
+        seasons: parsed.seasons ?? [],
+        style_tags: parsed.styleTags ?? [],
+        tryonable: parsed.tryonable ?? false,
+        status: 'pending',
+      };
+      const response = await send('/rest/v1/garments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify(row),
+      });
+      if (response.status === 409) {
+        return getGarmentById(parsed.id);
+      }
+      if (!response.ok) throw statusError(response.status);
+      const body = await response.json().catch(() => null);
+      const created = Array.isArray(body) ? body[0] : body;
+      return mapGarmentRow(created, session.userId);
     },
   };
 }
