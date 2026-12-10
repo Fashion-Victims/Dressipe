@@ -57,8 +57,10 @@
     }
   ],
   "clip": {
-    "file": null,
-    "mode": "pending",
-    "reason": "A real device recording and the consenting comprehension test are still pending; not fabricated."
+    "file": "walkthrough-b.mp4",
+    "mode": "fixture",
+    "durationSeconds": 17.6,
+    "resolution": "540x960",
+    "note": "Short walkthrough assembled from real web screen captures (headless). A real device recording and the consenting comprehension test remain pending."
   }
 }

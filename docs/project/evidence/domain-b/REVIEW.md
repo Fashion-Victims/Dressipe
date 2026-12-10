@@ -29,8 +29,10 @@ Referencia visual: [Stitch oficial](https://stitch.google.com/projects/750202148
   Las columnas `id` de tipo UUID necesitan un mapeo estable al importar (documentado en el propio JSON).
 - **Manifiesto de medios** con las capturas de las pantallas 5–8:
   [`media-manifest.json`](./media-manifest.json) (`mode: fixture`, `contractVersion: v1.1`).
-- **Pendiente real, no fabricado:** clip MP4 de una sesión en dispositivo y prueba de comprensión con
-  una persona consentida. Sin evidencia de participantes reales no se declara aprobado.
+- **Clip demo:** [`walkthrough-b.mp4`](./walkthrough-b.mp4) (540×960, ~18 s), montado a partir de las
+  capturas reales de la app web; `mode: fixture` en el manifiesto.
+- **Pendiente real, no fabricado:** grabación en dispositivo y prueba de comprensión con una persona
+  consentida. Sin evidencia de participantes reales no se declara aprobado.
 
 ## Comparación con Stitch y desviaciones
 
