@@ -1,6 +1,6 @@
 {
   "environment": "lfzcvixuyobcpdpwbbem",
-  "recordedAt": "2026-12-10T15:52:18.159Z",
+  "recordedAt": "2026-12-10T16:05:06.127Z",
   "temporaryData": true,
   "aiProvider": "not configured; no credits used",
   "checks": [
@@ -29,6 +29,10 @@
       "status": "passed"
     },
     {
+      "name": "Deployed HTTPS import validates DNS and TLS before the explicit AI fallback",
+      "status": "passed"
+    },
+    {
       "name": "Invalid credentials remain an authentication failure at the public boundary",
       "status": "passed"
     },
@@ -40,9 +44,10 @@
   "sourceSha256": {
     "src/features/lookbook/api.ts": "4062ecf38ebfef37bdfbe8b2d4a60ee726b1019acbc62d9a48fd55758a040499",
     "supabase/functions/_shared/d-handler.mjs": "e97ee005c61aaac13ee8f69788a55080c7e59548cd5346c68fc78a25c0a61474",
-    "supabase/functions/_shared/d-safe-url.mjs": "e4142d4ac5bbdbc0733d6b006097a5947d4e14f9c1716a9b550419d37ff7a48a",
+    "supabase/functions/_shared/d-safe-url.mjs": "78165af8700af039b7083360df8898163ac6811c66fe311305b93743e4839f98",
+    "supabase/functions/_shared/d-edge-https.mjs": "bbbe0a1d475fba9d9d1c5ac5971f145179490c17db3b3141fe4446c48d705b87",
     "supabase/functions/domain-d/deno.json": "eeb75c25d8362ca98bbde3a41e21e2c0ac42d28bf16da3cc4b127b4593c9e30f",
     "supabase/functions/analyze-pin/deno.json": "eeb75c25d8362ca98bbde3a41e21e2c0ac42d28bf16da3cc4b127b4593c9e30f",
-    "tests/domain-d/runtime/check.mjs": "a350d0e16a17bd32122eaab6843f3c89a587c342cb1483d9039e3eb468f11844"
+    "tests/domain-d/runtime/check.mjs": "2ac9fafb1909c10472d399fba5537db9ac62474e8e3165fa1d996d65bbbb5835"
   }
 }

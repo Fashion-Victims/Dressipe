@@ -1,0 +1,40 @@
+{
+  "project": "lfzcvixuyobcpdpwbbem",
+  "verifiedAt": "2026-12-10T16:07:17.411Z",
+  "migrationVersions": [
+    "20261210120000",
+    "20261210121000",
+    "20261210122000",
+    "20261210123000",
+    "20261210124000",
+    "20261210130000",
+    "20261210130500",
+    "20261210131000",
+    "20261210132000",
+    "20261210140000",
+    "20261211100000"
+  ],
+  "dryRunUpToDate": true,
+  "functions": [
+    {
+      "name": "domain-d",
+      "status": "ACTIVE",
+      "version": 4,
+      "verify_jwt": true,
+      "ezbr_sha256": "ff872198a2567a1c8c8e8f9692fb7e6040ceaff24a91c38e762c5330cc89a5a0"
+    },
+    {
+      "name": "analyze-pin",
+      "status": "ACTIVE",
+      "version": 4,
+      "verify_jwt": true,
+      "ezbr_sha256": "09cdb168409c7a46e93cf097d4473efa6d3f36fe1155cc2a798c21874b8fde52"
+    }
+  ],
+  "temporaryProbeRemoved": true,
+  "runtime": {
+    "deno": "supabase-edge-runtime-1.79.1 (compatible with Deno v2.1.4)",
+    "v8": "11.6.189.12",
+    "typescript": "5.1.6"
+  }
+}

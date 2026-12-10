@@ -105,6 +105,14 @@ try {
     const analyzePin = createAnalyzePinClient({ url: base, publishableKey: key, session: a });
     await assert.rejects(() => analyzePin.analyze({ image: { base64: png.toString('base64'), mimeType: 'image/png' } }), e => e.code === 'AI_NOT_CONFIGURED');
   });
+  await check('Deployed HTTPS import validates DNS and TLS before the explicit AI fallback', async () => {
+    const publicFixture = 'https://dressipe-fashion-victims--demo.expo.app/assets/assets/domain-d/inspiration.4006ca1e8568aca3d71d86a8bfc4e61d.png';
+    await assert.rejects(() => da.analyzeInspiration({ url: publicFixture }), e => e.code === 'AI_NOT_CONFIGURED');
+    const analyzePin = createAnalyzePinClient({ url: base, publishableKey: key, session: a });
+    await assert.rejects(() => analyzePin.analyze({ url: publicFixture }), e => e.code === 'AI_NOT_CONFIGURED');
+    const signed = await da.resolveAsset(aAsset);
+    await assert.rejects(() => da.analyzeInspiration({ url: signed }), e => e.code === 'AI_NOT_CONFIGURED');
+  });
   await check('Invalid credentials remain an authentication failure at the public boundary', async () => {
     const invalid = createRemoteDomainD({ url: base, publishableKey: key, session: { ...a, accessToken: 'invalid' } });
     const result = await publishLookbookPort(invalid).listLooks(); assert.equal(result.error?.code, 'AUTH_REQUIRED');

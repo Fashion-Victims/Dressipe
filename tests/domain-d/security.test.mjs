@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fetchPublicResource, publicAddress, parsePublicUrl, ogImage, imageType, importImage } from '../../supabase/functions/_shared/d-safe-url.mjs';
+import { EventEmitter } from 'node:events';
+import { fetchPublicResource, publicAddress, parsePublicUrl, ogImage, imageType, importImage, pinnedRequest } from '../../supabase/functions/_shared/d-safe-url.mjs';
 import { createAIProvider } from '../../supabase/functions/_shared/d-ai.mjs';
 import { createDomainHandler } from '../../supabase/functions/_shared/d-handler.mjs';
 const png=readFileSync(new URL('../../assets/domain-d/top.png',import.meta.url));
@@ -25,6 +26,27 @@ test('redirect loops are bounded and HTML extraction handles either attribute or
   await assert.rejects(fetchPublicResource('https://example.com',{resolve:async()=>[{address:'8.8.8.8',family:4}],transport:async()=>({status:302,headers:{location:'/loop'},bytes:Buffer.alloc(0)})}),/TOO_MANY_REDIRECTS/);
   assert.equal(ogImage("<meta content='/img?a=1&amp;b=2' property='og:image'>",'https://example.com'),'https://example.com/img?a=1&b=2');
   assert.throws(()=>ogImage('<p>No photo</p>','https://example.com'),/NO_IMAGE/);
+});
+test('HTTPS connects to the checked IP while retaining certificate validation, SNI and Host', async () => {
+  for (const address of [{ address: '8.8.8.8', family: 4 }, { address: '2606:4700:4700::1111', family: 6 }]) {
+    const url = new URL('https://images.example.com/photo.png?size=small');
+    const downloaded = await pinnedRequest(url, address, 4194304, (target, options, callback) => {
+      assert.equal(target.href, url.href);
+      assert.equal(options.hostname, address.address);
+      assert.equal(options.servername, url.hostname);
+      assert.equal(options.headers.Host, url.host);
+      assert.equal(options.rejectUnauthorized, true);
+      assert.equal(options.agent, false);
+      assert.equal(options.lookup, undefined); // Not implemented in hosted Edge.
+      const request = new EventEmitter();
+      request.end = () => {
+        const response = Object.assign(new EventEmitter(), { statusCode: 200, headers: { 'content-type': 'image/png' } });
+        callback(response); response.emit('data', png); response.emit('end');
+      };
+      return request;
+    });
+    assert.deepEqual(downloaded.bytes, png);
+  }
 });
 test('image import checks bytes and MIME, not a filename',async()=>{
   assert.equal(imageType(png),'image/png');assert.throws(()=>imageType(Buffer.from('<html>bad</html>')));
