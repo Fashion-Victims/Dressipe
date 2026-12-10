@@ -3,9 +3,17 @@ name: Domain D installed preview - fixture journey
 ---
 - launchApp:
     clearState: true
+# CI's Pixel Launcher can show its own ANR dialog during emulator startup.
+# Dismiss only that system dialog; an ANR/crash of Dressipe must still fail.
 - extendedWaitUntil:
-    visible: Dressipe
+    visible: "Dressipe|Pixel Launcher isn't responding"
     timeout: 60000
+- runFlow:
+    when:
+      visible: "Pixel Launcher isn't responding"
+    commands:
+      - tapOn: Close app
+- assertVisible: Dressipe
 - scrollUntilVisible:
     element: Probar la cuenta demo
 - tapOn: Probar la cuenta demo
@@ -40,9 +48,17 @@ name: Domain D installed preview - fixture journey
 - stopApp
 - launchApp:
     clearState: false
+# CI's Pixel Launcher can show its own ANR dialog during emulator startup.
+# Dismiss only that system dialog; an ANR/crash of Dressipe must still fail.
 - extendedWaitUntil:
-    visible: Dressipe
+    visible: "Dressipe|Pixel Launcher isn't responding"
     timeout: 60000
+- runFlow:
+    when:
+      visible: "Pixel Launcher isn't responding"
+    commands:
+      - tapOn: Close app
+- assertVisible: Dressipe
 - scrollUntilVisible:
     element: Probar la cuenta demo
 - tapOn: Probar la cuenta demo
