@@ -1,0 +1,110 @@
+/**
+ * Real adapter for TryonPort: POST /functions/v1/tryon (#21) and reads from `tryons` (#22).
+ * Consent, body photo, ownership and credits are verified server-side; the client
+ * only sends {outfitId?, garmentIds} plus an Idempotency-Key.
+ */
+import { DomainError } from '../../contracts/account/index.ts';
+import type { Session } from '../../contracts/account/index.ts';
+import { parseTryon, parseTryonRequest } from '../../contracts/tryon/index.ts';
+import type { TryonRef } from '../../contracts/tryon/index.ts';
+import type { TryonPort } from '../../contracts/tryon/ports.ts';
+import { createSupabaseHttp, isRecord } from '../account/http.ts';
+import type { SupabaseConfig } from '../account/http.ts';
+
+const TRYON_COLUMNS = 'id,user_id,garment_id,outfit_id,status,image_path,error_code,created_at';
+
+export type SupabaseTryonOptions = SupabaseConfig & {
+  session: () => Session | null;
+  newKey?: () => string;
+};
+
+export function mapTryonRow(row: unknown, userId: string): TryonRef {
+  if (!isRecord(row))
+    throw new DomainError('INVALID_DATA', 'La respuesta de la prueba no es válida.');
+  return parseTryon(
+    {
+      id: row.id,
+      userId: row.user_id,
+      garmentId: row.garment_id,
+      outfitId: row.outfit_id ?? undefined,
+      status: row.status,
+      imagePath: row.image_path ?? undefined,
+      errorCode: row.error_code ?? undefined,
+      createdAt: row.created_at ?? undefined,
+    },
+    userId,
+  );
+}
+
+function randomKey(): string {
+  return (
+    globalThis.crypto?.randomUUID?.() ??
+    'k-' + Date.now() + '-' + Math.random().toString(36).slice(2)
+  );
+}
+
+export function createSupabaseTryon(options: SupabaseTryonOptions): TryonPort {
+  const http = createSupabaseHttp(options);
+  const newKey = options.newKey ?? randomKey;
+  /** Same action → same key across network retries; a new key only after a definitive answer. */
+  const pendingKeys = new Map<string, string>();
+
+  function requireSession(): Session {
+    const session = options.session();
+    if (!session?.accessToken) {
+      throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para continuar.');
+    }
+    return session;
+  }
+
+  return {
+    async createTryon(input) {
+      const session = requireSession();
+      const request = parseTryonRequest(input);
+      const fingerprint = JSON.stringify([
+        request.outfitId ?? null,
+        [...request.garmentIds].sort(),
+      ]);
+      const key = pendingKeys.get(fingerprint) ?? newKey();
+      pendingKeys.set(fingerprint, key);
+      try {
+        const { body } = await http.request('/functions/v1/tryon', {
+          method: 'POST',
+          token: session.accessToken,
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+          body: JSON.stringify(request),
+        });
+        pendingKeys.delete(fingerprint);
+        const rows = isRecord(body) && Array.isArray(body.tryons) ? body.tryons : body;
+        if (!Array.isArray(rows)) {
+          throw new DomainError('INVALID_DATA', 'La respuesta de la prueba no es válida.');
+        }
+        return rows.map((row) => mapTryonRow(row, session.userId));
+      } catch (error) {
+        // Keep the key only when the same action can safely be retried.
+        if (!(error instanceof DomainError) || !error.retryable) pendingKeys.delete(fingerprint);
+        throw error;
+      }
+    },
+
+    async getTryon(id) {
+      const session = requireSession();
+      if (!id.trim())
+        throw new DomainError('INVALID_INPUT', 'Falta el identificador de la prueba.');
+      const { body } = await http.request(
+        '/rest/v1/tryons?select=' +
+          TRYON_COLUMNS +
+          '&id=eq.' +
+          encodeURIComponent(id) +
+          '&user_id=eq.' +
+          encodeURIComponent(session.userId) +
+          '&limit=1',
+        { method: 'GET', token: session.accessToken },
+      );
+      if (!Array.isArray(body) || body.length === 0) {
+        throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prueba.');
+      }
+      return mapTryonRow(body[0], session.userId);
+    },
+  };
+}
