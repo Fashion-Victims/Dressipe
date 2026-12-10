@@ -216,5 +216,5 @@ test('the demo shortcut uses the isolated demo credentials', async () => {
   );
   const session = await account.signInDemo();
   assert.equal(session.isDemo, true);
-  assert.deepEqual(body, { email: 'demo@dressipe.app', password: 'demo1234' });
+  assert.deepEqual(body, { email: 'demo@dressipe.local', password: 'dressipe-demo' });
 });

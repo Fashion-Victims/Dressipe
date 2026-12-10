@@ -37,8 +37,19 @@ EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<clave-publica>
 El adaptador `createSupabaseAccount` usa Auth por REST (`/auth/v1/token`, `/auth/v1/signup`,
 `/auth/v1/logout`), guarda la sesión en AsyncStorage (también en web), renueva el token caducado con
 `refresh_token` y mapea `profiles` desde PostgREST. Con confirmación de email activa, el alta devuelve
-«Revisa tu correo» en vez de una sesión. La cuenta demo usa las credenciales
-`demo@dressipe.app` / `demo1234`; créala en Auth si quieres el botón demo en live.
+«Revisa tu correo» en vez de una sesión. En live, el botón demo entra
+con la cuenta del seed `demo@dressipe.local` / `dressipe-demo` (en fixture sigue siendo
+`demo@dressipe.app` / `demo1234`). En un proyecto alojado, crea una cuenta demo y define
+`EXPO_PUBLIC_DEMO_EMAIL` y `EXPO_PUBLIC_DEMO_PASSWORD`; su UUID debe ser el de
+`public.demo_user_id()` para que sea de solo lectura.
+
+Demo de solo lectura: `20261211100000_a_profiles_demo_readonly.sql` impide que la cuenta demo
+cree, edite o borre su perfil (storage ya lo cubre `20261210131000_shared_demo_storage.sql`).
+Prueba SQL: `supabase/tests/a_profiles_rls.test.sql` (`npm run test:rls`, con Docker).
+
+Redirects: `supabase/config.jsonc` permite `/auth/callback` y `/auth/reset-password` en
+`localhost:8081`, `127.0.0.1:8081`, Expo Go (`exp://…/--/`) y `dressipe://`. En el proyecto alojado
+hay que añadir las mismas rutas del dominio real en Authentication → URL Configuration.
 
 Migraciones y buckets: [`supabase/README.md`](../../../supabase/README.md).
 
