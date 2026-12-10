@@ -82,7 +82,7 @@ export function createDemoAccountStore(): AccountPort {
       };
       accounts.set(valid.email, account);
       current = { ...account.session };
-      return current;
+      return { status: 'session', session: current };
     },
     async signInDemo() {
       const demo = accounts.get(DEMO_EMAIL);

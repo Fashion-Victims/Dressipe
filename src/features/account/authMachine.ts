@@ -1,7 +1,9 @@
 import type { Session } from '../../contracts/account/index.ts';
 
 export type AuthFailure = { code: string; message: string; retryable: boolean };
-export type AuthResult = { session: Session; hasProfile: boolean };
+export type AuthResult =
+  | { kind: 'session'; session: Session; hasProfile: boolean }
+  | { kind: 'confirmation'; email: string };
 
 export type AuthStatus = 'idle' | 'submitting' | 'success' | 'error';
 

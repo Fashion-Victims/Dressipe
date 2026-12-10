@@ -30,6 +30,8 @@ Referencia: [Stitch oficial](https://stitch.google.com/projects/7502021487195168
 
 ## Pendiente real (no declarado terminado)
 
-- #11: Supabase Auth real, persistencia de sesión, confirmación de email y recuperación.
+- #11: adaptador Supabase y persistencia implementados; falta validarlos contra el proyecto real
+  (dos usuarias, confirmación de email y RLS). Ver `supabase/README.md`.
 - #12: `/auth/callback`, `/auth/reset-password`, redirects y enlaces caducados.
+- Looks/outfits: las migraciones de C/D aún deben añadirse para persistir ese circuito.
 - Prueba manual de teclado/autofill en Expo Go y auditoría con lector de pantalla.

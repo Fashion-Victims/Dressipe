@@ -24,10 +24,28 @@ persistencia real, recuperación de contraseña y redirects de auth son #11/#12.
 - Una cuenta nueva queda sin perfil y va al onboarding.
 - Sin credenciales reales ni red: todo el flujo funciona en modo fixture.
 
+## Modo real (Supabase)
+
+Define en `.env.local`:
+
+```sh
+EXPO_PUBLIC_ACCOUNT_MODE=live
+EXPO_PUBLIC_SUPABASE_URL=https://<proyecto>.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<clave-publica>
+```
+
+El adaptador `createSupabaseAccount` usa Auth por REST (`/auth/v1/token`, `/auth/v1/signup`,
+`/auth/v1/logout`), guarda la sesión en AsyncStorage (también en web), renueva el token caducado con
+`refresh_token` y mapea `profiles` desde PostgREST. Con confirmación de email activa, el alta devuelve
+«Revisa tu correo» en vez de una sesión. La cuenta demo usa las credenciales
+`demo@dressipe.app` / `demo1234`; créala en Auth si quieres el botón demo en live.
+
+Migraciones y buckets: [`supabase/README.md`](../../../supabase/README.md).
+
 ## Pendiente (no simulado como terminado)
 
-- `#11`: Supabase Auth real, persistencia de sesión, confirmación de email, recuperación, demo aislada.
 - `#12`: rutas `/auth/callback` y `/auth/reset-password`, redirects y enlaces caducados.
+- Validación real de Auth/RLS con dos usuarias en los hitos de #83.
 - Las imágenes del hero son ilustraciones propias de `assets/wardrobe/`; no fotos reales.
 
 ## Verificación

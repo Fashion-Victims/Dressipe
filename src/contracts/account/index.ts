@@ -24,8 +24,14 @@ export type Session = {
   userId: string;
   email: string;
   accessToken: string;
+  refreshToken?: string;
+  expiresAt?: number;
   isDemo: boolean;
 };
+
+export type SignUpOutcome =
+  | { status: 'session'; session: Session }
+  | { status: 'confirmation_required'; email: string };
 
 export type Credentials = {
   email: string;
@@ -81,7 +87,7 @@ export function validateCredentials(value: { email?: unknown; password?: unknown
 
 export interface AccountPort {
   signIn(credentials: Credentials): Promise<Session>;
-  signUp(credentials: Credentials): Promise<Session>;
+  signUp(credentials: Credentials): Promise<SignUpOutcome>;
   signInDemo(): Promise<Session>;
   signOut(): Promise<void>;
   getSession(): Promise<Session | null>;
