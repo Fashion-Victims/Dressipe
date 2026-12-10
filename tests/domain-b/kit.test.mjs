@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import manifest from '../../contracts/manifest.json' with { type: 'json' };
 import { DomainError, parseGarment, parseGarmentTags } from '../../src/contracts/wardrobe/index.ts';
 import { consumePublicWardrobe, publishWardrobePort } from '../../src/contracts/wardrobe/ports.ts';
 import { createSupabaseWardrobe } from '../../src/features/wardrobe/api.ts';
-import { garmentFixtures } from '../../src/features/wardrobe/fixturesData.ts';
+import { GARMENT_SEEDS, garmentFixtures } from '../../src/features/wardrobe/fixturesData.ts';
 import {
   createFixtureWardrobe,
   emptyFixtureWardrobe,
@@ -31,6 +32,20 @@ test('the kit follows the published 1.1 contract and shared ids', () => {
     assert.equal(parsed.userId, 'demo-user-001');
     assert.equal(parsed.asset?.bucket, 'garment-images');
     assert.ok(parsed.asset?.path.startsWith('demo-user-001/'));
+  }
+});
+
+test('the demo closet ships 25 stable fixtures with their own images', () => {
+  assert.equal(garmentFixtures.length, 25);
+  assert.equal(new Set(garmentFixtures.map((garment) => garment.id)).size, 25);
+  const visible = garmentFixtures.filter(
+    (garment) => garment.status === 'ready' && !garment.archived,
+  );
+  assert.equal(visible.length, 24);
+  for (const seed of GARMENT_SEEDS) {
+    assert.doesNotThrow(() =>
+      readFileSync(new URL('../../assets/wardrobe/' + seed.file + '.png', import.meta.url)),
+    );
   }
 });
 
@@ -153,7 +168,7 @@ test('a screen can swap the fixture mock for the real adapter without changing c
   };
 
   const mock = await consume(createFixtureWardrobe());
-  assert.deepEqual(mock, { tops: 2, wornCount: 5, outfits: 1 });
+  assert.deepEqual(mock, { tops: 5, wornCount: 5, outfits: 1 });
 
   const real = createSupabaseWardrobe({
     url: 'https://project.supabase.co',
