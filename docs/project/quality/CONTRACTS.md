@@ -2,6 +2,57 @@
 
 La versión 1.1 corrige rutas, preserva el historial de uso y hace explícitas las referencias de imágenes. [Manifest verificable](../../../contracts/manifest.json). El adaptador de compatibilidad mantiene los campos v1 mientras cada consumidor migra; no imponer cambios silenciosos que bloqueen a otra participante.
 
+## Índice del manifest 1.1
+
+El índice legible por máquina es [manifest.json](../../../contracts/manifest.json). El validador [index.mjs](../../../contracts/index.mjs) comprueba versión, rutas, propiedad, tipos, operaciones, firmas, referencias, fixtures y calendario; se ejecuta con:
+
+```sh
+node --test tests/contracts/index.test.mjs
+```
+
+Tipos acordados:
+
+```text
+CityRef = { name: string, latitude: number, longitude: number, countryCode?: string }
+ProfileRef = { id: string, userId: string, styleTags: string[], city: CityRef | null, bodyPhotoPath: string | null, consent: { acceptedAt: string, version: string, adultConfirmed: boolean } | null }
+GarmentRef = { id: string, userId: string, imagePath: string, category: string, colors: string[], seasons: string[], styleTags: string[], tryonable: boolean, status: 'pending' | 'ready' | 'error' }
+WeatherRef = { city: CityRef, observedAt: string, temperatureC: number, precipitationMm: number, weatherCode: string }
+OutfitRef = { id: string, userId: string, garmentIds: string[], occasion: string, explanation: string, wornCount: number }
+OutfitDraft = OutfitRef sin id; el userId se toma de la sesión
+TryonRequest = { outfitId?: string, garmentIds: string[] }
+TryonRef = { id: string, userId: string, garmentId: string, outfitId?: string, status: 'pending' | 'processing' | 'ready' | 'rejected' | 'error', imagePath?: string, errorCode?: string }
+SaveLookRequest = { outfitId?: string, garmentIds: string[], imagePaths: string[], suggestedName?: string }
+LookRef = { id: string, userId: string, name: string, outfitId?: string, garmentIds: string[], imagePaths: string[] }
+AssetRef = { bucket: string, path: string }
+Result = { ok: true, data: T } | { ok: false, error: { code: string, message: string, retryable: boolean } }
+```
+
+Operaciones publicadas por dominio:
+
+- **A**: `signIn`, `signUp`, `signOut`, `getProfile`, `updateProfile`, `uploadBodyPhoto`, `deleteBodyPhoto`, `createTryon`, `getTryon`, `deleteAccount`.
+- **B**: `listGarments`, `getGarment`, `createGarment`, `updateGarment`, `deleteGarment`, `tagGarment`, `listOutfitsByGarment`.
+- **C**: `searchCities`, `getWeather`, `suggestOutfits`, `getOutfit`, `saveOutfit`, `replaceGarment`, `listOutfitsByGarment`, `markOutfitWorn`.
+- **D**: `analyzeInspiration`, `matchInspiration`, `saveLook`, `listLooks`, `getLook`, `downloadLook`, `shareLook`.
+
+Firmas mínimas acordadas; todas devuelven `Promise<Result<T>>`:
+
+```text
+searchCities(query: string) → CityRef[]
+getWeather(city: CityRef) → WeatherRef
+listGarments(filter?: { category?, colors?, seasons?, query? }) → GarmentRef[]
+getGarment(id: string) → GarmentRef
+getOutfit(id: string) → OutfitRef
+saveOutfit(draft: OutfitDraft) → OutfitRef
+listOutfitsByGarment(garmentId: string) → OutfitRef[]
+markOutfitWorn(request: { outfitId: string, idempotencyKey: string }) → { outfit: OutfitRef, event: WearEvent, replayed: boolean }
+createTryon(request: TryonRequest) → TryonRef[]
+getTryon(id: string) → TryonRef
+saveLook(request: SaveLookRequest & { name: string }) → LookRef
+listLooks() → LookRef[]
+```
+
+Fixtures compartidos: `demo-user-001`, `demo-garment-top-001`, `demo-garment-bottom-001` y `demo-outfit-001`. Cada participante crea sus propias imágenes de prueba válidas; los fixtures sintéticos no consumen créditos de IA. Los tipos, hooks y mocks de cada dominio se implementan en sus propias rutas (`src/contracts/<dominio>` y `src/features/<dominio>`); este índice no sustituye esas implementaciones.
+
 ## Rutas y navegación
 
 | Flujo | Ruta | Responsable | Identificador |
@@ -43,3 +94,14 @@ Las pruebas de referencia reproducen el caso: vestir top-1/bottom-1, cambiar el 
 Cada PR que cambia contratos incluye un ejemplo productor y consumidor, un caso de error y una prueba de compatibilidad con los fixtures canónicos. Los endpoints reales de cada dominio se verifican en F1; los mocks son dobles de servicios ajenos, no sustitutos de la lógica que cada responsable debe implementar.
 
 Para un consumidor antiguo de markOutfitWorn(outfitId), el adaptador conserva la clave durante los reintentos de esa acción y devuelve response.outfit. No generar una clave nueva por cada intento de red.
+
+## Calendario y referencias oficiales
+
+- Meta interna: `2026-12-30T20:00:00+01:00` (30 de diciembre de 2026, 20:00 Europe/Madrid; `2026-12-30T19:00:00Z`). **No es el plazo oficial.**
+- Reglamento oficial: `2026-12-31T23:45:00Z` (31 de diciembre, 23:45 UTC).
+- Cabecera de Devpost: `2027-01-01T03:30:00+05:30`, equivalente a `2026-12-31T22:00:00Z`; no coincide con el reglamento. Confirmar la discrepancia con la organización.
+- Elegibilidad: el resumen y el reglamento difieren en premios/elegibilidad; prevalece el reglamento y los requisitos se confirman con la organización.
+- Diseño: [Stitch del equipo](https://stitch.google.com/projects/7502021487195168571), referencia visual de las pantallas. Cada dominio registra sus desviaciones y evidencias propias.
+- Referencias: [evento](https://hackthefashion-global-26.devpost.com/), [reglamento](https://hackthefashion-global-26.devpost.com/rules) y [Clothsy](https://clothsyai.fabricvton.com/docs/api/). Detalle y estado en [REFERENCES.md](REFERENCES.md).
+
+Los cruces reales se registran en los hitos de [#83](https://github.com/Fashion-Victims/Dressipe/issues/83); los mocks y fixtures de cada dominio no demuestran por sí solos autenticación, RLS, transacciones ni una llamada real de IA.
