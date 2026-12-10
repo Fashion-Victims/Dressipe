@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import * as Sharing from 'expo-sharing';
 import * as MediaLibrary from 'expo-media-library';
 import { File, Paths } from 'expo-file-system';
+import { copyAsync } from 'expo-file-system/legacy';
 import * as Crypto from 'expo-crypto';
 import { DomainError } from '../../contracts/lookbook/index.ts';
 
@@ -10,6 +11,14 @@ async function localImage(uri: string): Promise<{ uri: string; mimeType: string;
   const jpeg = /\.jpe?g(?:\?|$)/i.test(uri);
   const mimeType = jpeg ? 'image/jpeg' : 'image/png';
   if (uri.startsWith('file://')) return { uri, mimeType, cleanup: () => undefined };
+  // Android release bundles resolve images to drawable resource names, not files.
+  // Sharing/MediaLibrary need an actual file; the legacy copier supports resources.
+  if (Platform.OS === 'android' && /^[a-z][a-z0-9_]*$/.test(uri)) {
+    const file = new File(Paths.cache, 'dressipe-' + Crypto.randomUUID() + '.png');
+    try { await copyAsync({ from: uri, to: file.uri }); }
+    catch (error) { if (file.exists) file.delete(); throw error; }
+    return { uri: file.uri, mimeType: 'image/png', cleanup: () => { if (file.exists) file.delete(); } };
+  }
   if (!/^https?:\/\//.test(uri)) throw new DomainError('INVALID_ASSET', 'No se puede descargar esta imagen.');
   const file = await File.downloadFileAsync(uri, new File(Paths.cache, 'dressipe-' + Crypto.randomUUID() + (jpeg ? '.jpg' : '.png')));
   return { uri: file.uri, mimeType, cleanup: () => { if (file.exists) file.delete(); } };
