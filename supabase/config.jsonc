@@ -189,10 +189,18 @@
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
     // Expo web uses :8081; the custom scheme is used by Expo Go deep links.
+    // Auth e-mails send users to /auth/callback and /auth/reset-password (US-01.3), so each
+    // origin lists both exact routes. Expo Go adds the /--/ prefix to deep link paths.
     "additional_redirect_urls": [
       "http://localhost:8081",
       "http://127.0.0.1:8081",
       "exp://127.0.0.1:8081",
+      "http://localhost:8081/auth/callback",
+      "http://localhost:8081/auth/reset-password",
+      "http://127.0.0.1:8081/auth/callback",
+      "http://127.0.0.1:8081/auth/reset-password",
+      "exp://127.0.0.1:8081/--/auth/callback",
+      "exp://127.0.0.1:8081/--/auth/reset-password",
       "dressipe://auth/callback",
       "dressipe://auth/reset-password"
     ],
