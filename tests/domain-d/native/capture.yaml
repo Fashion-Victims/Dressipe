@@ -21,6 +21,8 @@ name: Domain D Android capture picker and honest demo fallback
 - scrollUntilVisible:
     element: Cambiar captura seleccionada
 - assertVisible: Cambiar captura seleccionada
+- scrollUntilVisible:
+    element: Crear mi versión
 - tapOn: Crear mi versión
 - scrollUntilVisible:
     element: La demo usa una inspiración de ejemplo.*
