@@ -107,6 +107,22 @@ test('city search uses searchCities: short queries skip it, accents are ignored'
   });
 });
 
+test('the offline demo finds cities on every continent', async () => {
+  const geocoding = createFakeGeocoding();
+  for (const [query, expected] of [
+    ['cop', 'Copenhagen, DK'],
+    ['new y', 'New York, US'],
+    ['sao', 'São Paulo, BR'],
+    ['bogota', 'Bogotá, CO'],
+    ['nair', 'Nairobi, KE'],
+    ['tok', 'Tokyo, JP'],
+    ['syd', 'Sydney, AU'],
+  ]) {
+    const found = await searchCityOptions(geocoding, query);
+    assert.deepEqual(found.cities.map(cityLabel), [expected], query);
+  }
+});
+
 test('city search works through C public weather contract and reports its failures', async () => {
   const many = Array.from({ length: 9 }, (_, i) => ({ ...madrid, name: 'Madrid ' + i }));
   const fromC = publishGeocodingPort({ searchCities: async () => many });
