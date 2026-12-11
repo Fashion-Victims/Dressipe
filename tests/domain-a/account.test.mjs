@@ -13,6 +13,7 @@ import {
 import {
   authReducer,
   destinationFor,
+  isOnboarded,
   initialAuthState,
   toAuthFailure,
 } from '../../src/features/account/authMachine.ts';
@@ -111,7 +112,7 @@ test('the auth state machine exposes loading, success and recoverable errors', (
         accessToken: 'token',
         isDemo: false,
       },
-      hasProfile: false,
+      onboarded: false,
     },
   });
   assert.equal(success.status, 'success');
@@ -139,4 +140,16 @@ test('failures are normalised and routing depends on having a profile', () => {
   assert.equal(toAuthFailure(new Error('boom')).retryable, true);
   assert.equal(destinationFor(true), '/today');
   assert.equal(destinationFor(false), '/onboarding/style');
+});
+
+test('an empty profile from the sign-up trigger still goes to onboarding', () => {
+  const consent = { acceptedAt: '2026-12-11T10:00:00.000Z', version: '1.0', adultConfirmed: true };
+  assert.equal(isOnboarded({ consent: null }, { isDemo: false }), false);
+  assert.equal(isOnboarded(null, { isDemo: false }), false);
+  assert.equal(
+    isOnboarded({ consent: { ...consent, adultConfirmed: false } }, { isDemo: false }),
+    false,
+  );
+  assert.equal(isOnboarded({ consent }, { isDemo: false }), true);
+  assert.equal(isOnboarded({ consent: null }, { isDemo: true }), true, 'read-only demo skips it');
 });

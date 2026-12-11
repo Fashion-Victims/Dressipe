@@ -128,7 +128,7 @@ export function WelcomeScreen() {
       return;
     }
     setConfirmation(null);
-    router.replace(destinationFor(result.hasProfile));
+    router.replace(destinationFor(result.onboarded));
   }
 
   async function submit() {
@@ -138,7 +138,7 @@ export function WelcomeScreen() {
 
   async function demo() {
     const result = await auth.demoLogin();
-    if (result) router.replace(destinationFor(result.hasProfile));
+    if (result) router.replace(destinationFor(result.onboarded));
   }
 
   return (

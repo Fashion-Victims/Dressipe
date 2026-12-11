@@ -1,6 +1,12 @@
 import { useCallback, useReducer } from 'react';
 import type { Credentials } from '../../contracts/account/index.ts';
-import { authReducer, initialAuthState, toAuthFailure, type AuthResult } from './authMachine.ts';
+import {
+  authReducer,
+  initialAuthState,
+  isOnboarded,
+  toAuthFailure,
+  type AuthResult,
+} from './authMachine.ts';
 import { getAccountRuntime } from './runtime.ts';
 
 export type AuthMode = 'signIn' | 'signUp';
@@ -16,14 +22,18 @@ export function useAuth() {
       if (mode === 'signIn') {
         const session = await runtime.account.signIn(credentials);
         const profile = await runtime.account.getProfile();
-        result = { kind: 'session', session, hasProfile: Boolean(profile) };
+        result = { kind: 'session', session, onboarded: isOnboarded(profile, session) };
       } else {
         const outcome = await runtime.account.signUp(credentials);
         if (outcome.status === 'confirmation_required') {
           result = { kind: 'confirmation', email: outcome.email };
         } else {
           const profile = await runtime.account.getProfile();
-          result = { kind: 'session', session: outcome.session, hasProfile: Boolean(profile) };
+          result = {
+            kind: 'session',
+            session: outcome.session,
+            onboarded: isOnboarded(profile, outcome.session),
+          };
         }
       }
       dispatch({ type: 'success', result });
@@ -40,7 +50,11 @@ export function useAuth() {
       const runtime = getAccountRuntime();
       const session = await runtime.account.signInDemo();
       const profile = await runtime.account.getProfile();
-      const result: AuthResult = { kind: 'session', session, hasProfile: Boolean(profile) };
+      const result: AuthResult = {
+        kind: 'session',
+        session,
+        onboarded: isOnboarded(profile, session),
+      };
       dispatch({ type: 'success', result });
       return result;
     } catch (error) {
