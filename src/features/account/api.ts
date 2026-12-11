@@ -96,6 +96,7 @@ function mapProfile(row: unknown): ProfileRef | null {
     id: row.id,
     userId: row.user_id,
     styleTags: textList(row.style_tags),
+    favoriteColors: textList(row.favorite_colors),
     city: mapCity(row.city),
     bodyPhotoPath: typeof row.body_photo_path === 'string' ? row.body_photo_path : null,
     consent: mapConsent(row.consent),
@@ -322,7 +323,7 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
       const response = await send(
         '/rest/v1/profiles?id=eq.' +
           encodeURIComponent(session.userId) +
-          '&select=id,user_id,style_tags,city,body_photo_path,consent',
+          '&select=id,user_id,style_tags,favorite_colors,city,body_photo_path,consent',
         { method: 'GET' },
         session.accessToken,
       );

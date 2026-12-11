@@ -36,9 +36,15 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
   const latency = options.latencyMs ?? 0;
   const session = options.session ?? (async () => demoSession);
 
-  let profile: ProfileRef | null = clone(scenario === 'success' ? completeProfile : emptyProfile);
-  const storedPhotos = new Set<string>(profile.bodyPhotoPath ? [profile.bodyPhotoPath] : []);
+  const seed = clone(scenario === 'success' ? completeProfile : emptyProfile);
+  // One profile per user, like profiles.user_id. A new user gets an empty profile on first
+  // access, as the on_auth_user_created trigger does in Supabase.
+  const profiles = new Map<string, ProfileRef>([[seed.userId, seed]]);
+  let activeUserId = seed.userId;
+  let profile: ProfileRef | null = seed;
+  const storedPhotos = new Set<string>(seed.bodyPhotoPath ? [seed.bodyPhotoPath] : []);
   let deleted = false;
+  let counter = 0;
 
   async function current(): Promise<ProfileRef> {
     if (latency > 0) await new Promise((resolve) => setTimeout(resolve, latency));
@@ -53,10 +59,23 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
     if (!active || deleted) {
       throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para continuar.');
     }
-    if (!profile || profile.userId !== active.userId) {
-      throw new DomainError('NOT_FOUND', 'No se ha encontrado tu perfil.');
+    if (!profiles.has(active.userId)) {
+      counter += 1;
+      profiles.set(active.userId, {
+        ...clone(emptyProfile),
+        id: 'profile-' + counter,
+        userId: active.userId,
+      });
     }
+    activeUserId = active.userId;
+    profile = profiles.get(active.userId) as ProfileRef;
     return profile;
+  }
+
+  function store(next: ProfileRef): ProfileRef {
+    profiles.set(activeUserId, next);
+    profile = next;
+    return next;
   }
 
   return {
@@ -70,8 +89,7 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
       if (safe.consent && !safe.consent.adultConfirmed) {
         throw new DomainError('CONSENT_REQUIRED', 'Debes confirmar que eres mayor de edad.');
       }
-      profile = parseProfile({ ...before, ...safe }, before.userId);
-      return clone(profile);
+      return clone(store(parseProfile({ ...before, ...safe }, before.userId)));
     },
 
     async uploadBodyPhoto(photo) {
@@ -86,23 +104,26 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
       const path = bodyPhotoPathFor(before.userId, safe.mimeType, now().toISOString());
       storedPhotos.add(path);
       if (before.bodyPhotoPath) storedPhotos.delete(before.bodyPhotoPath);
-      profile = parseProfile(
-        { ...before, bodyPhotoPath: path, bodyPhotoAsset: undefined },
-        before.userId,
+      return clone(
+        store(
+          parseProfile(
+            { ...before, bodyPhotoPath: path, bodyPhotoAsset: undefined },
+            before.userId,
+          ),
+        ),
       );
-      return clone(profile);
     },
 
     async deleteBodyPhoto() {
       const before = await current();
       if (before.bodyPhotoPath) storedPhotos.delete(before.bodyPhotoPath);
-      profile = { ...before, bodyPhotoPath: null, bodyPhotoAsset: null };
-      return clone(profile);
+      return clone(store({ ...before, bodyPhotoPath: null, bodyPhotoAsset: null }));
     },
 
     async deleteAccount() {
       await current();
       storedPhotos.clear();
+      profiles.delete(activeUserId);
       profile = null;
       deleted = true;
     },

@@ -144,3 +144,30 @@ Modo real: en Supabase → Authentication → URL Configuration, añadir a _Redi
 (por ejemplo `http://localhost:8081/auth/callback`). En Expo Go la URL lleva el prefijo `exp://…/--/`.
 
 Pruebas: `npm run test:domain-a` (archivo `tests/domain-a/authLinks.test.mjs`).
+
+## Pantalla 2 · Tu estilo y ciudad (US-02, #13)
+
+Ruta `/onboarding/style` (paso 2 de 3). La usuaria elige uno o varios estilos, sus colores favoritos
+y su ciudad. «Continuar» guarda en `profiles` y va a `/onboarding/body-photo`; «Saltar» va allí sin
+guardar.
+
+| Archivo                                     | Papel                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `src/contracts/account/style.ts`            | Catálogo: 5 estilos (`casual`, `classic`, `sporty`, `boho`, `minimal`) y 5 colores. |
+| `src/features/account/styleOnboarding.ts`   | Lógica pura: borrador, búsqueda de ciudad, validación y guardado.                   |
+| `src/features/account/onboardingRuntime.ts` | Perfil (mock o Supabase) y geocoding (doble del kit o contrato weather de C).       |
+| `src/features/account/StyleScreen.tsx`      | UI fiel a la maqueta de Stitch `your_style`.                                        |
+| `assets/account/onboarding-style/`          | Fotos de cada estilo.                                                               |
+
+Reglas:
+
+- Hace falta al menos un estilo para continuar (`STYLE_REQUIRED`); si no, se puede saltar.
+- La ciudad solo vale si se elige de los resultados de `searchCities` (contrato weather de C). Texto
+  escrito sin elegir resultado → `CITY_NOT_SELECTED`. En fixture se usa `createFakeGeocoding`; en live,
+  `publishGeocodingPort(createOpenMeteoGeocoding())` desde `src/lib/weather/index.ts`.
+- Campo nuevo aditivo `favoriteColors?: string[]` en `ProfileRef` (columna `favorite_colors`,
+  migración `20261211110000_a_profiles_favorite_colors.sql`). Los consumidores v1 lo ignoran.
+- En fixture, una usuaria nueva recibe un perfil vacío al primer acceso, como el trigger
+  `on_auth_user_created` de Supabase.
+
+Pruebas: `tests/domain-a/styleOnboarding.test.mjs`.

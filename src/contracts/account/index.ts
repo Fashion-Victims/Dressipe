@@ -20,6 +20,8 @@ export type ProfileRef = {
   consent: ConsentRef | null;
   /** v1.1 additive field (US-00.8); bodyPhotoPath stays for v1 consumers. */
   bodyPhotoAsset?: { bucket: string; path: string } | null;
+  /** v1.1 additive field (US-02): favourite colour ids from FAVORITE_COLOR_OPTIONS. */
+  favoriteColors?: string[];
 };
 
 export type Session = {
@@ -100,3 +102,4 @@ export interface AccountPort {
 export * from './result.ts';
 export * from './profile.ts';
 export * from './authLinks.ts';
+export * from './style.ts';
