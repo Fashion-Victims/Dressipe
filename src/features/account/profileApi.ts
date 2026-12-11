@@ -17,7 +17,7 @@ import type { ProfilePort, SessionSource } from '../../contracts/account/ports.t
 import { createSupabaseHttp, isRecord } from './http.ts';
 import type { SupabaseConfig } from './http.ts';
 
-const PROFILE_COLUMNS = 'id,user_id,style_tags,city,body_photo_path,consent';
+const PROFILE_COLUMNS = 'id,user_id,style_tags,favorite_colors,city,body_photo_path,consent';
 
 export type SupabaseProfileOptions = SupabaseConfig & {
   session: SessionSource;
@@ -33,6 +33,7 @@ export function mapProfileRow(row: unknown, userId: string): ProfileRef {
       id: row.id,
       userId: row.user_id,
       styleTags: row.style_tags ?? [],
+      favoriteColors: row.favorite_colors ?? [],
       city: row.city ?? null,
       bodyPhotoPath: row.body_photo_path ?? null,
       consent: row.consent ?? null,
@@ -44,6 +45,7 @@ export function mapProfileRow(row: unknown, userId: string): ProfileRef {
 export function toProfileRow(update: ProfileUpdate): Record<string, unknown> {
   const row: Record<string, unknown> = {};
   if (update.styleTags !== undefined) row.style_tags = update.styleTags;
+  if (update.favoriteColors !== undefined) row.favorite_colors = update.favoriteColors;
   if (update.city !== undefined) row.city = update.city;
   if (update.consent !== undefined) row.consent = update.consent;
   return row;

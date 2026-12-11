@@ -1,12 +1,11 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { Stack } from 'expo-router';
+import { StyleScreen } from '@/features/account/StyleScreen';
 
-export default function StyleScreen() {
+export default function StyleRoute() {
   return (
-    <PlaceholderScreen
-      number={2}
-      title="Tu estilo y ciudad"
-      story="US-02"
-      links={[{ label: 'Continuar', href: '/onboarding/body-photo' }]}
-    />
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <StyleScreen />
+    </>
   );
 }

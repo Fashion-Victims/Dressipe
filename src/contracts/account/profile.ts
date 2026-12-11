@@ -23,6 +23,7 @@ export type AssetRef = { bucket: string; path: string };
 
 export type ProfileUpdate = {
   styleTags?: string[];
+  favoriteColors?: string[];
   city?: CityRef | null;
   consent?: ConsentRef | null;
 };
@@ -145,6 +146,7 @@ export function parseProfile(value: unknown, expectedUserId?: string): ProfileRe
     id: text(raw.id, 'id', 100),
     userId,
     styleTags: tagList(raw.styleTags ?? [], 'estilo'),
+    favoriteColors: tagList(raw.favoriteColors ?? [], 'color'),
     city: raw.city === null || raw.city === undefined ? null : parseCity(raw.city),
     bodyPhotoPath,
     consent: raw.consent === null || raw.consent === undefined ? null : parseConsent(raw.consent),
@@ -160,7 +162,7 @@ export function parseProfile(value: unknown, expectedUserId?: string): ProfileRe
 
 export function parseProfileUpdate(value: unknown): ProfileUpdate {
   const raw = object(value, 'el perfil');
-  const allowed = ['styleTags', 'city', 'consent'];
+  const allowed = ['styleTags', 'favoriteColors', 'city', 'consent'];
   for (const key of Object.keys(raw)) {
     if (!allowed.includes(key)) {
       // userId, bodyPhotoPath, id… are never accepted from the client.
@@ -169,6 +171,9 @@ export function parseProfileUpdate(value: unknown): ProfileUpdate {
   }
   const update: ProfileUpdate = {};
   if (raw.styleTags !== undefined) update.styleTags = tagList(raw.styleTags, 'estilo');
+  if (raw.favoriteColors !== undefined) {
+    update.favoriteColors = tagList(raw.favoriteColors, 'color');
+  }
   if (raw.city !== undefined) update.city = raw.city === null ? null : parseCity(raw.city);
   if (raw.consent !== undefined) {
     update.consent = raw.consent === null ? null : parseConsent(raw.consent);
