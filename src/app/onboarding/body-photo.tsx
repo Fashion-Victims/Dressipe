@@ -1,12 +1,11 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { Stack } from 'expo-router';
+import { BodyPhotoScreen } from '@/features/account/BodyPhotoScreen';
 
-export default function BodyPhotoScreen() {
+export default function BodyPhotoRoute() {
   return (
-    <PlaceholderScreen
-      number={3}
-      title="Foto de cuerpo y consentimiento"
-      story="US-03"
-      links={[{ label: 'Terminar', href: '/today' }]}
-    />
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <BodyPhotoScreen />
+    </>
   );
 }

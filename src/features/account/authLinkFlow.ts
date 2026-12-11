@@ -1,7 +1,7 @@
 // US-01.3 (#12): pure orchestration for /auth/callback and /auth/reset-password (testable in Node).
 import { RESET_PASSWORD_PATH, parseAuthLink } from '../../contracts/account/index.ts';
 import type { AccountPort, AuthLinkPort, AuthRedirect } from '../../contracts/account/index.ts';
-import { destinationFor, toAuthFailure, type AuthFailure } from './authMachine.ts';
+import { destinationFor, isOnboarded, toAuthFailure, type AuthFailure } from './authMachine.ts';
 
 export type CallbackOutcome =
   { kind: 'redirect'; to: AuthRedirect } | { kind: 'error'; failure: AuthFailure };
@@ -23,8 +23,9 @@ export async function resolveAuthCallback(
     const completed = await deps.links.completeAuthLink(link);
     if (completed.type === 'recovery') return { kind: 'redirect', to: RESET_PASSWORD_PATH };
     if (link.kind !== 'error' && link.next) return { kind: 'redirect', to: link.next };
+    const session = await deps.account.getSession().catch(() => null);
     const profile = await deps.account.getProfile().catch(() => null);
-    return { kind: 'redirect', to: destinationFor(Boolean(profile)) };
+    return { kind: 'redirect', to: destinationFor(isOnboarded(profile, session)) };
   } catch (error) {
     return { kind: 'error', failure: toAuthFailure(error) };
   }
@@ -82,7 +83,7 @@ export async function resolveStartRoute(account: AccountPort): Promise<StartRout
     const session = await account.getSession();
     if (!session) return '/welcome';
     const profile = await account.getProfile();
-    return destinationFor(Boolean(profile));
+    return destinationFor(isOnboarded(profile, session));
   } catch {
     return '/welcome';
   }

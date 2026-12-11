@@ -1,8 +1,9 @@
-import type { Session } from '../../contracts/account/index.ts';
+import { hasValidConsent } from '../../contracts/account/index.ts';
+import type { ProfileRef, Session } from '../../contracts/account/index.ts';
 
 export type AuthFailure = { code: string; message: string; retryable: boolean };
 export type AuthResult =
-  | { kind: 'session'; session: Session; hasProfile: boolean }
+  | { kind: 'session'; session: Session; onboarded: boolean }
   | { kind: 'confirmation'; email: string };
 
 export type AuthStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -36,8 +37,20 @@ export function authReducer(state: AuthState, action: AuthAction): AuthState {
   }
 }
 
-export function destinationFor(hasProfile: boolean): '/today' | '/onboarding/style' {
-  return hasProfile ? '/today' : '/onboarding/style';
+/**
+ * Onboarding is finished once step 3 saved a valid 18+ consent. Having a profile row is not
+ * enough: in Supabase the on_auth_user_created trigger creates an empty one at sign-up.
+ * The demo account is read-only, so it always goes straight to the app.
+ */
+export function isOnboarded(
+  profile: Pick<ProfileRef, 'consent'> | null | undefined,
+  session?: Pick<Session, 'isDemo'> | null,
+): boolean {
+  return Boolean(session?.isDemo) || hasValidConsent(profile?.consent);
+}
+
+export function destinationFor(onboarded: boolean): '/today' | '/onboarding/style' {
+  return onboarded ? '/today' : '/onboarding/style';
 }
 
 export function toAuthFailure(error: unknown): AuthFailure {
