@@ -103,3 +103,4 @@ export * from './result.ts';
 export * from './profile.ts';
 export * from './authLinks.ts';
 export * from './style.ts';
+export * from './bodyPhotoCheck.ts';

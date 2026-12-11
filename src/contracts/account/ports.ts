@@ -1,6 +1,8 @@
 import { result, unwrap } from './index.ts';
 import type {
   AccountPort,
+  BodyCheckRequest,
+  BodyCheckResult,
   BodyPhotoUpload,
   CityRef,
   ProfileRef,
@@ -78,6 +80,11 @@ export function consumePublicProfile(port: PublicProfilePort): ProfilePort {
 /** C · searchCities(query) → CityRef[] (used by the style & city screen, #14). */
 export interface GeocodingPort {
   searchCities(query: string): Promise<Result<CityRef[]>>;
+}
+
+/** US-03 (#19): asks the `check-body-photo` Edge Function whether one full body is visible. */
+export interface BodyPhotoCheckPort {
+  check(request: BodyCheckRequest): Promise<BodyCheckResult>;
 }
 
 /** Gives profile/try-on adapters the current verified session (from AccountPort.getSession). */

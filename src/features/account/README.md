@@ -10,7 +10,7 @@ persistencia real, recuperación de contraseña y redirects de auth son #11/#12.
 - `src/features/account/demoAccount.ts`: store puro en memoria con la cuenta demo (`demo@dressipe.app` /
   `demo1234`), alta de cuentas sin perfil y login/logo.
 - `src/features/account/authMachine.ts`: estados `idle/submitting/success/error`, normalización de
-  fallos y `destinationFor(hasProfile)`.
+  fallos y `destinationFor(isOnboarded(profile, session))`.
 - `src/features/account/runtime.ts`: runtime fixture (inyectable para el adaptador real de #11).
 - `src/features/account/useAuth.ts`: hook de envío y demo.
 - `src/features/account/WelcomeScreen.tsx`: UI con collage, modal de login/registro y navegación a
@@ -171,3 +171,46 @@ Reglas:
   `on_auth_user_created` de Supabase.
 
 Pruebas: `tests/domain-a/styleOnboarding.test.mjs`.
+
+## Pantalla 3 · Foto de cuerpo y consentimiento (US-03, #16)
+
+Ruta `/onboarding/body-photo` (paso 3 de 3), fiel a la maqueta de Stitch `your_try_on_photo`. La
+usuaria hace una foto o la elige de la galería con una guía de pose, confirma que tiene 18 años o más y
+acepta el uso de la foto para el probador. «Terminar» guarda y va a `/today` sin dejar volver atrás.
+
+| Archivo                                       | Papel                                                                      |
+| --------------------------------------------- | -------------------------------------------------------------------------- |
+| `src/features/account/bodyPhotoOnboarding.ts` | Lógica pura: casillas, validación de la foto, plan de compresión, guardar. |
+| `src/features/account/bodyPhotoImage.ts`      | Cámara o galería (`expo-image-picker`) y compresión JPEG (manipulator).    |
+| `src/features/account/bodyPhotoCheckApi.ts`   | Cliente de `check-body-photo` (live) y doble para la demo.                 |
+| `src/features/account/BodyPhotoScreen.tsx`    | UI: guía de pose, consejos, casillas, privacidad y estados.                |
+
+Reglas:
+
+- «Terminar» solo se activa con las dos casillas marcadas. Primero guarda `consent` (versión
+  `CONSENT_VERSION`, `adultConfirmed: true`) y después sube la foto, porque la subida exige consentimiento.
+- La foto es opcional en este paso: sin foto se guarda solo el consentimiento.
+- Foto no válida (`INVALID_PHOTO`): no es una imagen, mide menos de 320 × 480 px o es horizontal.
+- Comprobación de cuerpo entero (#19): al elegir la foto se envía una copia de 768 px a la Edge Function
+  `check-body-photo` (`supabase/functions/_shared/a-body-check-*.mjs`), que pregunta a un modelo de
+  visión cuántas personas hay y si se ven cabeza y pies. Rechaza selfies (`NOT_FULL_BODY`), fotos sin
+  persona (`NO_PERSON`) y con varias (`MULTIPLE_PEOPLE`). La función exige sesión, no guarda la foto ni
+  describe el cuerpo. Si el servicio falla, «Reintentar» repite la comprobación; «Terminar» no sube
+  fotos sin comprobar (`PHOTO_NOT_CHECKED`). Reglas compartidas en `src/contracts/account/bodyPhotoCheck.ts`.
+- Secretos de la función: `A_AI_API_KEY` (obligatorio), `A_AI_MODEL` (por defecto `gpt-4o-mini`),
+  `A_AI_BASE_URL` y `A_ALLOWED_ORIGINS` (orígenes web separados por comas, p. ej.
+  `http://localhost:8081,http://localhost:8082`). Sin clave responde `AI_NOT_CONFIGURED`. Con la
+  API gratuita de Gemini: `A_AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai` y
+  `A_AI_MODEL=gemini-3.5-flash-lite` (`gemini-2.5-flash` ya no está disponible para cuentas nuevas).
+- Prueba local: `npm run db:start`, `npx supabase functions serve check-body-photo --env-file
+supabase/functions/.env` y la app en modo `live` contra `http://127.0.0.1:54321`.
+- En la demo sin conexión no hay modelo de visión: el doble `createFakeBodyCheck` acepta la foto. La
+  comprobación real solo funciona en modo `live`.
+- Compresión (#18): lado largo máximo 2048 px y JPEG con calidad decreciente hasta quedar en ≤4 MB
+  (`PHOTO_TOO_LARGE` si no lo consigue). Se guarda en el bucket privado `body-photos`, carpeta
+  `<userId>/`, y la ruta en `profiles.body_photo_path`.
+- Si la subida falla, el consentimiento queda guardado y «Reintentar» solo repite la subida.
+- «Borrar foto» borra el archivo y la ruta; «Descartar foto» olvida una foto aún no subida.
+- Al volver, las casillas aparecen marcadas si ya hay consentimiento y se indica si hay foto guardada.
+
+Pruebas: `tests/domain-a/bodyPhotoOnboarding.test.mjs` y `bodyCheckFunction.test.mjs`. La cámara real solo se prueba en el móvil.
