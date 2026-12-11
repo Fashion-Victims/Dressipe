@@ -98,6 +98,9 @@ export function Button({
   fullWidth?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
+  // Plain style object: NativeWind's Pressable wrapper ignores style callbacks on native,
+  // so the pressed state is tracked here instead of with style={({ pressed }) => ...}.
+  const [pressed, setPressed] = useState(false);
   const inactive = disabled || loading;
   const palette =
     variant === 'primary'
@@ -115,7 +118,9 @@ export function Button({
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={({ pressed }) => ({
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{
         minHeight: Math.max(48, touchTarget),
         paddingHorizontal: spacing.lg,
         paddingVertical: spacing.bento,
@@ -129,7 +134,7 @@ export function Button({
         borderWidth: variant === 'ghost' ? 0 : 1.5,
         borderColor: focused ? colors.ink : palette.border,
         opacity: inactive ? 0.55 : pressed ? 0.85 : 1,
-      })}
+      }}
     >
       {loading ? (
         <ActivityIndicator color={palette.text} />
