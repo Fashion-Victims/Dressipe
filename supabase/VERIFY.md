@@ -15,7 +15,8 @@ Create two email/password users in Supabase Auth (for example `qa-a@example.com`
 `qa-b@example.com`). The profile trigger should create their `profiles` rows automatically.
 
 Add the public project settings (if not already there) and the test credentials to `.env.local`
-(git-ignored):
+(git-ignored; the script loads `.env` first and `.env.local` second). Do **not** put
+`SUPABASE_SECRET_KEY`/service_role here.
 
 ```sh
 EXPO_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
