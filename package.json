@@ -77,7 +77,7 @@
     "db:reset": "supabase db reset",
     "db:lint": "supabase db lint --level warning --fail-on error",
     "check:migrations": "node scripts/check-migrations.mjs",
-    "verify:supabase": "node --env-file-if-exists=.env.local scripts/verify-supabase.mjs"
+    "verify:supabase": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/verify-supabase.mjs"
   },
   "private": true
 }
