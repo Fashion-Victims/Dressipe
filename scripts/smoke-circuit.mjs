@@ -39,9 +39,10 @@ async function step(name, fn) {
 
 function headers(token, admin = false, extra = {}) {
   const key = admin ? SERVICE : ANON;
+  const bearer = token || (admin ? SERVICE : '');
   return {
     apikey: key,
-    ...(token ? { Authorization: 'Bearer ' + token } : {}),
+    ...(bearer ? { Authorization: 'Bearer ' + bearer } : {}),
     'Content-Type': 'application/json',
     ...extra,
   };
