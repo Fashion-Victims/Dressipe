@@ -1,0 +1,323 @@
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { ActivityIndicator, Modal, Pressable, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import {
+  PRIVACY_POINTS,
+  bodyPhotoLabel,
+  displayNameFromEmail,
+  initialsFromEmail,
+  preferenceSummary,
+} from './profileView.ts';
+import { useProfileScreen } from './useProfileScreen.ts';
+
+function IconCircle({ icon }: { icon: 'style' | 'language' | 'accessibility-new' | 'person' }) {
+  return (
+    <View
+      style={{
+        width: 40,
+        height: 40,
+        borderRadius: radius.full,
+        backgroundColor: colors.surface,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <MaterialIcons name={icon} size={20} color={colors.onPrimary} />
+    </View>
+  );
+}
+
+function RowCard({
+  icon,
+  title,
+  subtitle,
+  onPress,
+}: {
+  icon: 'style' | 'language';
+  title: string;
+  subtitle: string;
+  onPress?: () => void;
+}) {
+  const content = (
+    <>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.bento, flex: 1 }}>
+        <IconCircle icon={icon} />
+        <View style={{ flex: 1, gap: 1 }}>
+          <AppText variant="titleMd">{title}</AppText>
+          <AppText variant="bodySm" tone="muted">
+            {subtitle}
+          </AppText>
+        </View>
+      </View>
+      {onPress && <MaterialIcons name="chevron-right" size={22} color={colors.muted} />}
+    </>
+  );
+  if (!onPress) {
+    return (
+      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>{content}</Card>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title + '. ' + subtitle}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: touchTarget,
+        borderRadius: radius.card,
+        backgroundColor: colors.card,
+        padding: spacing.md,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.sm,
+        opacity: pressed ? 0.9 : 1,
+      })}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+export function ProfileScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const screen = useProfileScreen();
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  return (
+    <>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: colors.surface }}
+        contentContainerStyle={{
+          padding: spacing.page,
+          paddingTop: insets.top + spacing.bento,
+          paddingBottom: spacing.section,
+        }}
+      >
+        <View
+          style={{
+            width: '100%',
+            maxWidth: 720,
+            alignSelf: 'center',
+            gap: spacing.md,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Volver"
+              onPress={() => router.back()}
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: radius.full,
+                backgroundColor: colors.card,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <MaterialIcons name="arrow-back" size={22} color={colors.onPrimary} />
+            </Pressable>
+            <AppText variant="labelMd" tone="muted" style={{ flex: 1, textAlign: 'center' }}>
+              Cuenta y ajustes
+            </AppText>
+            <View style={{ width: 44 }} />
+          </View>
+
+          {screen.status === 'loading' && (
+            <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <ActivityIndicator color={colors.primary} />
+              <AppText variant="bodyMd" tone="muted">
+                Cargando tu perfil…
+              </AppText>
+            </Card>
+          )}
+
+          {screen.status === 'error' && (
+            <>
+              <StatusBanner
+                tone="error"
+                title="No hemos podido cargar tu perfil"
+                message={screen.error.message}
+              />
+              <Button label="Reintentar" onPress={() => void screen.retry()} variant="secondary" />
+              {screen.error.code === 'AUTH_REQUIRED' && (
+                <Button
+                  label="Iniciar sesión"
+                  onPress={() => router.replace('/welcome')}
+                  fullWidth
+                />
+              )}
+            </>
+          )}
+
+          {screen.status === 'ready' && (
+            <>
+              <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <View
+                  style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: radius.full,
+                    backgroundColor: colors.tint,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <AppText variant="headlineMd">{initialsFromEmail(screen.session.email)}</AppText>
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="headlineLgMobile" accessibilityRole="header">
+                    {displayNameFromEmail(screen.session.email)}
+                  </AppText>
+                  <AppText variant="bodySm" tone="muted">
+                    {screen.session.email}
+                  </AppText>
+                </View>
+              </Card>
+
+              <Card
+                tone="tint"
+                style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+              >
+                <View
+                  style={{
+                    width: 52,
+                    height: 64,
+                    borderRadius: radius.md,
+                    backgroundColor: colors.card,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <MaterialIcons name="accessibility-new" size={26} color={colors.onPrimary} />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="titleMd">Tu foto de cuerpo</AppText>
+                  <AppText variant="bodySm" tone="muted">
+                    {bodyPhotoLabel(screen.profile)}
+                  </AppText>
+                </View>
+                <Button
+                  label={screen.profile.bodyPhotoPath ? 'Cambiar' : 'Añadir'}
+                  variant="secondary"
+                  onPress={() => router.push('/onboarding/body-photo')}
+                />
+              </Card>
+
+              <RowCard
+                icon="style"
+                title="Estilo y ciudad"
+                subtitle={preferenceSummary(screen.profile)}
+                onPress={() => router.push('/onboarding/style')}
+              />
+              <RowCard icon="language" title="Idioma" subtitle="Español" />
+
+              <Card style={{ gap: spacing.sm }}>
+                <AppText variant="titleMd">Privacidad</AppText>
+                {PRIVACY_POINTS.map((point) => (
+                  <AppText key={point} variant="bodySm" tone="muted">
+                    {point}
+                  </AppText>
+                ))}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Eliminar mi cuenta y mis datos"
+                  disabled={screen.busy === 'delete'}
+                  onPress={() => setConfirmDelete(true)}
+                  style={{
+                    minHeight: touchTarget,
+                    borderRadius: radius.full,
+                    backgroundColor: colors.errorBg,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexDirection: 'row',
+                    gap: spacing.sm,
+                    opacity: screen.busy === 'delete' ? 0.55 : 1,
+                  }}
+                >
+                  <MaterialIcons name="delete-outline" size={20} color={colors.error} />
+                  <AppText variant="labelMd" style={{ color: colors.error }}>
+                    Eliminar mi cuenta y mis datos
+                  </AppText>
+                </Pressable>
+              </Card>
+
+              {screen.actionError && (
+                <StatusBanner
+                  tone="error"
+                  title="No se ha podido completar"
+                  message={screen.actionError}
+                />
+              )}
+
+              <Button
+                label="Cerrar sesión"
+                variant="secondary"
+                onPress={() => void screen.logout()}
+                loading={screen.busy === 'logout'}
+                disabled={screen.busy !== null}
+                fullWidth
+              />
+            </>
+          )}
+        </View>
+      </ScrollView>
+
+      <Modal
+        visible={confirmDelete}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setConfirmDelete(false)}
+      >
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: 'rgba(30,42,43,0.35)',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: spacing.page,
+          }}
+        >
+          <Card style={{ width: '100%', maxWidth: 420, gap: spacing.md }}>
+            <AppText variant="headlineMd" accessibilityRole="header">
+              ¿Eliminar tu cuenta?
+            </AppText>
+            <AppText variant="bodyMd" tone="muted">
+              Se borrarán tu cuenta, tu foto de cuerpo, tus prendas, outfits y looks. Esta acción no
+              se puede deshacer.
+            </AppText>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Eliminar definitivamente"
+              onPress={() => {
+                setConfirmDelete(false);
+                void screen.remove();
+              }}
+              style={{
+                minHeight: Math.max(48, touchTarget),
+                borderRadius: radius.full,
+                backgroundColor: colors.error,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <AppText variant="labelLg" style={{ color: colors.card }}>
+                Eliminar definitivamente
+              </AppText>
+            </Pressable>
+            <Button
+              label="Cancelar"
+              variant="secondary"
+              onPress={() => setConfirmDelete(false)}
+              fullWidth
+            />
+          </Card>
+        </View>
+      </Modal>
+    </>
+  );
+}

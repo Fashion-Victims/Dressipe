@@ -24,6 +24,17 @@ persistencia real, recuperación de contraseña y redirects de auth son #11/#12.
 - Una cuenta nueva queda sin perfil y va al onboarding.
 - Sin credenciales reales ni red: todo el flujo funciona en modo fixture.
 
+## Perfil (US-16.1)
+
+- `ProfileScreen.tsx` + `useProfileScreen.ts`: carga sesión/perfil, estados de carga/error, tarjeta
+  de cuenta, foto de cuerpo (enlace a onboarding), estilo/ciudad, idioma, privacidad y cierre de sesión.
+- `profileView.ts`: nombre/iniciales desde el email, resumen de estilo/ciudad, estado de foto y texto
+  de privacidad (18+, IA, Clothsy 24 h, almacenamiento privado) — US-16.3.
+- El borrado de cuenta usa `ProfilePort.deleteAccount()`: funciona en el mock (demo) y en live llama a
+  la Edge Function `delete-account`, que **aún debe implementarse/desplegarse** en #72. El cierre de
+  sesión sí es real (Auth local + Supabase).
+- La miniatura de la foto de cuerpo es un placeholder; el onboarding ya sube/borra la foto real.
+
 ## Modo real (Supabase)
 
 Define en `.env.local`:
