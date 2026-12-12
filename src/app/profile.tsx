@@ -1,12 +1,11 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { Stack } from 'expo-router';
+import { ProfileScreen } from '@/features/account/ProfileScreen';
 
-export default function ProfileScreen() {
+export default function ProfileRoute() {
   return (
-    <PlaceholderScreen
-      number={16}
-      title="Perfil y privacidad"
-      story="US-16"
-      links={[{ label: 'Cerrar sesión', href: '/welcome' }]}
-    />
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ProfileScreen />
+    </>
   );
 }

@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  PRIVACY_POINTS,
+  bodyPhotoLabel,
+  citySummary,
+  displayNameFromEmail,
+  hasBodyPhoto,
+  initialsFromEmail,
+  preferenceSummary,
+  styleSummary,
+} from '../../src/features/account/profileView.ts';
+import { createMockProfile } from '../../src/features/account/mock.ts';
+import { completeProfile, demoSession, emptyProfile } from '../../src/features/account/fixtures.ts';
+
+test('the profile name and initials come from the email safely', () => {
+  assert.equal(displayNameFromEmail('elena.almansa@example.com'), 'Elena Almansa');
+  assert.equal(displayNameFromEmail('demo@dressipe.app'), 'Demo');
+  assert.equal(displayNameFromEmail('x_y-z@example.com'), 'X Y Z');
+  assert.equal(displayNameFromEmail('@example.com'), 'Tu cuenta');
+  assert.equal(initialsFromEmail('elena.almansa@example.com'), 'EA');
+  assert.equal(initialsFromEmail('@example.com'), 'TC');
+});
+
+test('style, city and body photo summaries handle complete and empty profiles', () => {
+  assert.equal(styleSummary(completeProfile), 'casual · minimal');
+  assert.equal(citySummary(completeProfile), 'Barcelona');
+  assert.equal(preferenceSummary(completeProfile), 'casual · minimal · Barcelona');
+  assert.equal(hasBodyPhoto(completeProfile), true);
+  assert.equal(bodyPhotoLabel(completeProfile), 'Foto añadida');
+
+  assert.equal(styleSummary(emptyProfile), 'Sin estilo todavía');
+  assert.equal(citySummary(emptyProfile), 'Sin ciudad todavía');
+  assert.equal(hasBodyPhoto(emptyProfile), false);
+  assert.equal(bodyPhotoLabel(emptyProfile), 'Añade una foto de cuerpo entero');
+});
+
+test('privacy copy covers consent, AI, Clothsy and 24-hour expiry', () => {
+  const text = PRIVACY_POINTS.join(' ');
+  assert.match(text, /18/);
+  assert.match(text, /IA/);
+  assert.match(text, /Clothsy/);
+  assert.match(text, /24 h/);
+  assert.match(text, /privados/);
+});
+
+test('the fixture profile supports the account-delete flow used by the screen', async () => {
+  const profile = createMockProfile({ session: async () => demoSession });
+  assert.equal((await profile.getProfile()).id, completeProfile.id);
+  await profile.deleteAccount();
+  assert.equal(profile.inspect().deleted, true);
+  await assert.rejects(
+    () => profile.getProfile(),
+    (error) => {
+      assert.equal(error.code, 'SESSION_REQUIRED');
+      return true;
+    },
+  );
+});

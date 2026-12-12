@@ -20,6 +20,8 @@ Referencia: [Stitch oficial](https://stitch.google.com/projects/7502021487195168
 - «Probar la cuenta demo» → `/today` con el perfil aislado `demo-user-001`.
 - Contraseña incorrecta → error «Email o contraseña incorrectos» sin cerrar el formulario.
 - Alta nueva (tests) → sin perfil y destino `/onboarding/style`.
+- Perfil demo → `Cuenta y ajustes`, resumen `casual · minimal · Barcelona`, privacidad y confirmación
+  de borrado. En demo el borrado funciona; en live falta desplegar la función `delete-account` (#72).
 - `npm run test:domain-a`: 7 tests (validación, store demo, máquina de auth y destino).
 
 ## Desviaciones con Stitch
@@ -33,4 +35,5 @@ Referencia: [Stitch oficial](https://stitch.google.com/projects/7502021487195168
 - #11: adaptador Supabase y persistencia implementados; falta validarlos contra el proyecto real
   (dos usuarias, confirmación de email y RLS). Ver `supabase/README.md`.
 - #12: `/auth/callback`, `/auth/reset-password`, redirects y enlaces caducados.
+- #72: Edge Function `delete-account` (Auth + BD + storage) y validación real del borrado.
 - Prueba manual de teclado/autofill en Expo Go y auditoría con lector de pantalla.
