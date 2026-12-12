@@ -47,6 +47,10 @@ jobs:
         run: npm run db:start
       - name: Reset database and run pgTAP isolation tests
         run: npm run test:rls
+      - name: Export local Supabase settings
+        run: supabase status -o env >> "$GITHUB_ENV"
+      - name: Cross-domain smoke circuit
+        run: npm run test:circuit
       - name: Lint database schema
         run: npm run db:lint
   web-build:
