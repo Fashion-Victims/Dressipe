@@ -25,12 +25,12 @@ npm run db:stop       # stop without deleting data
 npx supabase status -o env
 ```
 
-| Service | Local URL |
-| --- | --- |
-| API / PostgREST | `http://127.0.0.1:54321` |
-| Studio | `http://127.0.0.1:54323` |
-| Mailpit (test email) | `http://127.0.0.1:54324` |
-| Postgres | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
+| Service              | Local URL                                                 |
+| -------------------- | --------------------------------------------------------- |
+| API / PostgREST      | `http://127.0.0.1:54321`                                  |
+| Studio               | `http://127.0.0.1:54323`                                  |
+| Mailpit (test email) | `http://127.0.0.1:54324`                                  |
+| Postgres             | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
 
 Copy the public values into `.env.local` (git-ignored):
 
@@ -47,11 +47,11 @@ grants for A/B live in `20261210130500_shared_api_grants.sql`.
 
 `supabase/seed.sql` creates a local, read-only demo account:
 
-| Field | Value |
-| --- | --- |
-| User id | `00000000-0000-4000-8000-000000000001` |
-| Email | `demo@dressipe.local` |
-| Password | `dressipe-demo` |
+| Field    | Value                                  |
+| -------- | -------------------------------------- |
+| User id  | `00000000-0000-4000-8000-000000000001` |
+| Email    | `demo@dressipe.local`                  |
+| Password | `dressipe-demo`                        |
 
 - `anon` can only **read** demo outfits, items, wear history and storage objects.
 - The authenticated demo account can read the same rows, but cannot create, edit or delete
@@ -67,17 +67,17 @@ This account and password are local fixtures only. Never reuse them in a hosted 
 Migrations run in filename order and are owned by one block each. Do not edit an applied
 migration; add a new one.
 
-| Migration | Owner | Contents |
-| --- | --- | --- |
-| `20261210120000_a_profiles.sql` | A | `profiles`, own-row RLS, `handle_new_user` trigger |
-| `20261210121000_b_garments.sql` | B | `garments` and own-row RLS |
-| `20261210122000_a_b_storage.sql` | A/B | `garment-images`, `body-photos`, `tryon-images` |
-| `20261210123000_c_outfits_history.sql` | C | `outfits`, `outfit_items`, immutable `wear_events`/`wear_event_items`, `c_mark_outfit_worn` |
-| `20261210124000_d_inspiration_lookbook.sql` | D | `inspirations`, `looks`, `d_save_look`, inspiration/look buckets |
-| `20261210130000_shared_demo_helpers.sql` | shared | `demo_user_id()`, `is_demo_user()`, `is_demo_path()` |
-| `20261210130500_shared_api_grants.sql` | shared | Explicit grants for A/B tables and `service_role` |
-| `20261210131000_shared_demo_storage.sql` | shared | Demo read policy and read-only guard for all buckets |
-| `20261210132000_c_demo_readonly.sql` | C | Anonymous demo read and read-only guard for C + RPC |
+| Migration                                   | Owner  | Contents                                                                                    |
+| ------------------------------------------- | ------ | ------------------------------------------------------------------------------------------- |
+| `20261210120000_a_profiles.sql`             | A      | `profiles`, own-row RLS, `handle_new_user` trigger                                          |
+| `20261210121000_b_garments.sql`             | B      | `garments` and own-row RLS                                                                  |
+| `20261210122000_a_b_storage.sql`            | A/B    | `garment-images`, `body-photos`, `tryon-images`                                             |
+| `20261210123000_c_outfits_history.sql`      | C      | `outfits`, `outfit_items`, immutable `wear_events`/`wear_event_items`, `c_mark_outfit_worn` |
+| `20261210124000_d_inspiration_lookbook.sql` | D      | `inspirations`, `looks`, `d_save_look`, inspiration/look buckets                            |
+| `20261210130000_shared_demo_helpers.sql`    | shared | `demo_user_id()`, `is_demo_user()`, `is_demo_path()`                                        |
+| `20261210130500_shared_api_grants.sql`      | shared | Explicit grants for A/B tables and `service_role`                                           |
+| `20261210131000_shared_demo_storage.sql`    | shared | Demo read policy and read-only guard for all buckets                                        |
+| `20261210132000_c_demo_readonly.sql`        | C      | Anonymous demo read and read-only guard for C + RPC                                         |
 
 Convention:
 
@@ -109,22 +109,22 @@ buckets, seed consistency and config.
 
 ## Ownership and storage
 
-| Block | Tables | Buckets |
-| --- | --- | --- |
-| A | `profiles`, `tryons` | `body-photos`, `tryon-images` |
-| B | `garments` | `garment-images` |
-| C | `outfits`, `outfit_items`, `wear_events`, `wear_event_items` | — |
-| D | `inspirations`, `looks` | `inspiration-images`, `look-images` |
+| Block | Tables                                                       | Buckets                             |
+| ----- | ------------------------------------------------------------ | ----------------------------------- |
+| A     | `profiles`, `tryons`                                         | `body-photos`, `tryon-images`       |
+| B     | `garments`                                                   | `garment-images`                    |
+| C     | `outfits`, `outfit_items`, `wear_events`, `wear_event_items` | —                                   |
+| D     | `inspirations`, `looks`                                      | `inspiration-images`, `look-images` |
 
 All five buckets are private with JPEG/PNG/WebP only:
 
-| Bucket | Limit |
-| --- | --- |
-| `body-photos` | 4 MiB |
-| `tryon-images` | 5 MiB |
-| `garment-images` | 4 MiB |
+| Bucket               | Limit |
+| -------------------- | ----- |
+| `body-photos`        | 4 MiB |
+| `tryon-images`       | 5 MiB |
+| `garment-images`     | 4 MiB |
 | `inspiration-images` | 4 MiB |
-| `look-images` | 4 MiB |
+| `look-images`        | 4 MiB |
 
 Base policy: each user writes only under `<auth.uid()>/...`. Anonymous visitors read only
 the demo folder `<demo-user-id>/...`. The demo account cannot write to any bucket.
@@ -179,6 +179,7 @@ Hosted settings:
 supabase secrets set B_AI_API_KEY=<provider-key> B_AI_MODEL=gpt-4o-mini B_ALLOWED_ORIGINS=https://your-app
 supabase functions deploy tag-garment
 supabase functions deploy analyze-pin
+supabase functions deploy delete-account
 ```
 
 `B_AI_API_KEY` is optional: without it the functions return `AI_NOT_CONFIGURED` and the UI
