@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    /* Soft inverted-corner cutout on bottom-right of tall bento card */
+    .bento-cutout-br {
+      position: relative;
+    }
+    .bento-cutout-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      background-color: #F6F7F5;
+      border-top-left-radius: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+    .bento-cutout-corner::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 0 0, transparent 24px, #F6F7F5 24.5px);
+    }
+    .bento-cutout-corner::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -24px;
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 0 0, transparent 24px, #F6F7F5 24.5px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-xl pb-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand Header -->
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4.5C12 3.67157 12.6716 3 13.5 3C14.3284 3 15 3.67157 15 4.5C15 5.15 14.58 5.7 14 5.91V7.2L20.4 11.75C20.9 12.1 21 12.78 20.65 13.28C20.38 13.66 19.95 13.85 19.52 13.85H4.48C3.86 13.85 3.35 13.35 3.35 12.73C3.35 12.34 3.55 11.98 3.88 11.77L12 6.8V4.5Z" stroke="#1E2A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M7.5 14V18.5C7.5 19.6 8.4 20.5 9.5 20.5H14.5C15.6 20.5 16.5 19.6 16.5 18.5V14" stroke="#1E2A2B" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Dressipe</span>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-3 py-1.5 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        <span class="w-2 h-2 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+        Your closet
+      </span>
+    </header>
+
+    <!-- Bento Collage of 3 Outfit Photos -->
+    <section aria-label="Outfit inspiration collage" class="grid grid-cols-12 gap-gutter-bento items-stretch">
+      <!-- Tall Left Hero Card with Soft Inverted-Corner Cutout -->
+      <div class="col-span-7 bento-cutout-br rounded-card overflow-hidden bg-surface-container-tint min-h-[300px] relative">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGG760urgBrL3caG-ZMeFlb1Rv6ccZo7WQZSlx7S8rzp8ftqxsVTHgHrVt6caPrEBI3n-eY0hXtNNUF-OD26pc4VGDfh9Elupb6E0r6usvsabW15dI8Hz8DpFvKk8wy_5T2bI-3rkMTP4bOrGTGagc8oeamih8KitZQ3c1rusMytLBcAlPUAgpUucN6iMquRFe23so0wCqFq8GPiXsD4O275f-4g3VWmTDY13XxCQrY8Y9-k6K2GU6xmoOx4g" alt="Relaxed sage linen shirt paired with wide-leg oat trousers" class="w-full h-full object-cover object-top">
+        <!-- Subtle Try-On Dot Indicator -->
+        <div class="absolute top-[36%] left-[48%] w-6 h-6 rounded-full bg-surface-container/80 flex items-center justify-center shadow-[0_8px_24px_rgba(30,42,43,0.08)]" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+        </div>
+        <!-- Soft Inverted-Corner Cutout Holding Circular Action Button -->
+        <div class="bento-cutout-corner">
+          <div class="w-11 h-11 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-[0_8px_24px_rgba(30,42,43,0.08)]" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">checkroom</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 2 Stacked Outfit Cards -->
+      <div class="col-span-5 grid grid-rows-2 gap-gutter-bento">
+        <div class="rounded-card overflow-hidden bg-surface-container min-h-[144px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt="Cream ribbed knit cardigan with light-wash straight-leg jeans" class="w-full h-full object-cover object-center">
+        </div>
+        <div class="rounded-card overflow-hidden bg-surface-container-tint min-h-[144px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdsHfVhT2uOsCzRHjUiXNM5oIz3wDLdEg3IiLnKZq72CudUhRocbXHnCmVwq35EbwUft3x8n0b0qEzJX1iwPJfOlkWWvanS5b2YAzIxidp1K42zACzN3osJLOvuUy4ECs-_3Yr3hVAGR5FDxq97U4xMF55YAiOc-YgimVCQvPyaFH1LO_zYzI7dKfyiaH6aXSxd87BU0LIknJCHpht-BWdSxCPhzyD1YVfiLj21gsaYNcjCLZCkzpmZ7RFFnDg_Q" alt="Charcoal wool blazer over a crisp white tee and beige chinos" class="w-full h-full object-cover object-center">
+        </div>
+      </div>
+    </section>
+
+    <!-- Tagline & Primary Actions -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Calm, sustainable daily styling
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Dress with what you already own
+        </h1>
+      </div>
+
+      <div class="flex flex-col gap-gutter-bento">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Create account</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,background-color] duration-state-change ease-state-change hover:bg-surface-container-low active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Log in</span>
+        </button>
+
+        <div class="flex justify-center pt-gutter-xs">
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md underline underline-offset-4 decoration-outline transition-colors duration-state-change ease-state-change hover:text-on-surface hover:decoration-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Try the demo account</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.querySelectorAll('button').forEach(function (btn) {
+      var label = btn.textContent.trim();
+      if (label === 'Create account') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../onboarding-style/YourStyle.html';
+        });
+      } else if (label === 'Log in' || label === 'Try the demo account') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../today/Today.html';
+        });
+      }
+    });
+  </script>
+
+</body></html>

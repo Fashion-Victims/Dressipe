@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lookbook — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-0.5">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Your saved outfits
+      </p>
+      <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+        Lookbook
+      </h1>
+    </header>
+
+    <!-- Wide Aqua Splash Highlight Card -->
+    <section aria-label="Monthly highlight">
+      <article class="rounded-card bg-primary text-on-primary p-gutter-md flex items-center gap-gutter-bento">
+        <span class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px] text-jasmine-green">eco</span>
+        </span>
+        <div class="flex flex-col gap-0.5">
+          <p class="font-title text-title-md text-on-primary" data-design-text-token="title-md">
+            You rediscovered 12 items this month
+          </p>
+          <p class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">
+            Every look styled from your own closet
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pill Tabs: "Looks" & "Try-ons" -->
+    <section aria-label="Lookbook views">
+      <div class="flex items-center gap-gutter-sm" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-lookbook-tab="looks" class="rounded-full bg-primary text-on-primary px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Looks</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-lookbook-tab="tryons" class="rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-md">Try-ons</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bento Grid: 1 Tall Try-On Card + Smaller Outfit Collage Cards -->
+    <section aria-label="Saved looks bento grid" class="grid grid-cols-12 gap-gutter-bento items-stretch">
+
+      <!-- Tall Left Try-On Photo Card: "Sunday brunch" -->
+      <article class="col-span-6 row-span-2 rounded-card bg-surface-container p-2.5 flex flex-col justify-between gap-gutter-sm">
+        <div class="relative w-full flex-1 min-h-[248px] rounded-lg overflow-hidden bg-surface-container-tint">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt="Sunday brunch try-on look" class="absolute inset-0 w-full h-full object-cover object-top">
+          <!-- Try-On Dot -->
+          <span class="absolute top-[30%] left-[48%] w-6 h-6 rounded-full bg-surface-container/85 flex items-center justify-center shadow-[0_8px_24px_rgba(30,42,43,0.12)]" aria-hidden="true">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between gap-1 px-1 pb-0.5">
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sunday brunch</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dec 4 · Try-on</p>
+          </div>
+          <button type="button" aria-label="Share Sunday brunch" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 hover:opacity-90">
+            <span class="material-symbols-outlined text-[16px]">share</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Top Right Outfit Collage Card: "Office Monday" -->
+      <article class="col-span-6 rounded-card bg-surface-container p-2.5 flex flex-col justify-between gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-1.5">
+          <div class="rounded-sm bg-surface-container-low p-1.5 h-16 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5YpJRFU9szQ2hmJVoabnAfwNYJVK1qNaTHP0ODfdR8ft2ShHpMor6v7HCShCYDsUsk0m0o0DFPju2_s9-pzEpajuUbbheZeKrP6V6dy5UZ4bb6rvfSE3IN01KjPVpamHrPXfuJhGrIEflpgWOW9pEx7TkZAke82nm1buf1GHvMSrZsiFT3tErqsnw5sap2mrJVMTzijD5uoMFTGdzoETg-JLPaBBujLMBTr6wCXFwe3rebl9ahQyxvdcYC0w" alt="Linen shirt" class="w-full h-full object-contain">
+          </div>
+          <div class="rounded-sm bg-surface-container-low p-1.5 h-16 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Denim skirt" class="w-full h-full object-contain">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-1 px-1">
+          <div class="min-w-0">
+            <h2 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Office Monday</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dec 1</p>
+          </div>
+          <button type="button" aria-label="Share Office Monday" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 hover:opacity-90">
+            <span class="material-symbols-outlined text-[16px]">share</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Bottom Right Outfit Collage Card: "Coffee walk" -->
+      <article class="col-span-6 rounded-card bg-surface-container p-2.5 flex flex-col justify-between gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-1.5">
+          <div class="rounded-sm bg-surface-container-low p-1.5 h-16 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA83X-GnRPeMOezIgsuzopM5O26oo5k3XUOe1aztVC7eyao0ZEh3Uqb-3Rs6V2u9gfTDM10pXDGcb9TvMrj2e5kBiGhqyW0IJvKO7X7Eo3pqT31u3EtLa_a7byH3qKv5NOfLCt1Ycyc_v0dbJHqgiOshVG1-jHxJJMEbYNRv5Dqn3gUFFuEmX9ptBbWaidzzbbHzaUlTZ8cfR2xq5ou-LvrYc1lI9MVvxUg0POSgZb7Iva9LaYDdlOHYSeHz0k" alt="Cotton trench" class="w-full h-full object-contain">
+          </div>
+          <div class="rounded-sm bg-surface-container-low p-1.5 h-16 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Penny loafers" class="w-full h-full object-contain">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-1 px-1">
+          <div class="min-w-0">
+            <h2 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Coffee walk</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nov 28</p>
+          </div>
+          <button type="button" aria-label="Share Coffee walk" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 hover:opacity-90">
+            <span class="material-symbols-outlined text-[16px]">share</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Full-Width Bottom Bento Card: "Gallery afternoon" -->
+      <article class="col-span-12 rounded-card bg-surface-container p-3 flex items-center justify-between gap-gutter-bento">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-14 h-14 rounded-lg bg-surface-container-low p-1.5 flex items-center justify-center shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-vVqhajNqFaPQbWSu4Z2rqRAEPxA-EsHlvZRGGf34Ax5bNlilf88e5T6fqASilC6nrICO5axGUHzOC-pQ_ul-htg-9H1LRC-dhZ13KGSIsw2UH1CQhZlJF49ThU9I5W32xfD2o8nZKNjuVF7A3eLGnadYsZ0-Wd2kL0jqVFkzgQDpG0i8Xt6z6saurkrO9Y8Pu_D7K7VLrWdjrYOqhFo5DI_GUStSsHi1Xv2xVbJJzWhwsDageeMNYB77WUdO" alt="Ribbed cardigan" class="w-full h-full object-contain">
+          </div>
+          <div class="w-14 h-14 rounded-lg bg-surface-container-low p-1.5 flex items-center justify-center shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Canvas tote" class="w-full h-full object-contain">
+          </div>
+          <div class="pl-1">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gallery afternoon</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nov 24 · 4 pieces</p>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Share Gallery afternoon" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 hover:opacity-90">
+          <span class="material-symbols-outlined text-[16px]">share</span>
+        </button>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- White Bottom Tab Bar with Rounded Top & Raised Central "+" Button -->
+  <nav aria-label="Primary navigation" class="relative w-full max-w-md mx-auto bg-surface-container rounded-t-card shadow-[0_-4px_24px_rgba(30,42,43,0.06)] px-3 pt-2.5 pb-4 mt-gutter-sm">
+    <div class="grid grid-cols-5 items-end">
+      <!-- Today -->
+      <a href="../today/Today.html" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">wb_sunny</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Today</span>
+      </a>
+
+      <!-- Closet -->
+      <a href="../closet/Closet.html" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">checkroom</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Closet</span>
+      </a>
+
+      <!-- Central Raised "+" Button in Charcoal -->
+      <div class="flex flex-col items-center justify-end">
+        <button type="button" data-add-item-btn aria-label="Add garment or outfit" class="w-14 h-14 -mt-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-[0_8px_24px_rgba(30,42,43,0.18)] transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[26px]">add</span>
+        </button>
+      </div>
+
+      <!-- Inspiration -->
+      <a href="../inspiration/Inspiration.html" class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inspiration</span>
+      </a>
+
+      <!-- Lookbook (Active) -->
+      <a href="../lookbook/Lookbook.html" aria-current="page" class="flex flex-col items-center gap-1 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+        <span class="w-12 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">style</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Lookbook</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    var tabs = document.querySelectorAll('[data-lookbook-tab]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('bg-primary', active);
+          t.classList.toggle('text-on-primary', active);
+          t.classList.toggle('bg-surface-container', !active);
+          t.classList.toggle('text-on-surface', !active);
+          t.classList.toggle('border', !active);
+          t.classList.toggle('border-outline-variant', !active);
+        });
+      });
+    });
+
+    var addBtn = document.querySelector('[data-add-item-btn]');
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        window.location.href = '../add-item/AddItem.html';
+      });
+    }
+
+    document.querySelectorAll('section[aria-label="Saved looks bento grid"] article').forEach(function (card) {
+      card.classList.add('cursor-pointer');
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button')) return;
+        window.location.href = '../outfit-detail/OutfitDetail.html';
+      });
+    });
+  </script>
+
+</body></html>

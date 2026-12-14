@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Style — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Top Bar & Progress -->
+      <header class="flex flex-col gap-gutter-bento">
+        <div class="flex items-center justify-between">
+          <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
+
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            Step 2 of 3
+          </span>
+
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center rounded-full px-gutter-sm py-1.5 text-on-surface-variant font-label text-label-md underline underline-offset-4 decoration-outline transition-colors duration-state-change ease-state-change hover:text-on-surface hover:decoration-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Skip</span>
+          </button>
+        </div>
+
+        <!-- Progress Bar (2 of 3) -->
+        <div class="w-full h-1.5 rounded-full bg-outline-variant overflow-hidden" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="Onboarding step 2 of 3">
+          <div class="h-full w-2/3 rounded-full bg-primary"></div>
+        </div>
+      </header>
+
+      <!-- Greeting & Title -->
+      <section class="flex flex-col gap-gutter-xs">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Tell us what feels like you
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+          Your style
+        </h1>
+      </section>
+
+      <!-- Bento Grid of Selectable Style Cards -->
+      <section aria-label="Select your preferred styles" class="grid grid-cols-2 gap-gutter-bento">
+        <!-- Casual (Selected) -->
+        <button type="button" data-style-card aria-pressed="true" class="group relative rounded-card bg-surface-container-tint ring-2 ring-primary p-2.5 flex flex-col gap-gutter-sm text-left transition-transform duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="relative w-full h-28 rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgPgbpgxSrXCov4tMmfcjV5vngFuf4b7k--vbaXt-aemnp33FXpKgQST0eKhdxQLZV3IiVPXuL2DFSVHMRpcOwJGDxCexBqQgBHbqrXIG2Osa0a3I5fdyHmjTzABL9V3N5cmQKXtvk9zSf8dfmFfFEL5KIUiFHUtoOhA-XT8p1hXzoLt3uywMVvMi44Cet4qNZbkvqlvYAt8DUfppN3RTduzNmPhiO1_a8ASS1rGfGA8IoL9l6" alt="Casual style outfit" class="w-full h-full object-cover object-top">
+            <span data-check-badge class="absolute top-2 right-2 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+          </div>
+          <span class="px-1.5 pb-1 font-title text-title-md text-on-surface" data-design-text-token="title-md">Casual</span>
+        </button>
+
+        <!-- Classic -->
+        <button type="button" data-style-card aria-pressed="false" class="group relative rounded-card bg-surface-container p-2.5 flex flex-col gap-gutter-sm text-left transition-transform duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="relative w-full h-28 rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdYtoNyrVlB9PEIL--hBeQ5fYFegnrUHvDKKWFoQFHit5MeKZd702GNpeZ392VUOqx4qxPgZIvYEKVjYfMEqPne184bLG5ltPJZrYhnzEag04DJ1n273QgA_bMfppj9uXSw93Fp0Cu8L9w_exy7HlvEOfeVA9rpvUafrmwwWjrd3E966omJVxm9aEZ7_Ee8sEhY7Ew9UNYBpGxk9BJ5LZ6KcaTIoIj9GeSZZO7ek_ksPc8dZ8U" alt="Classic style outfit" class="w-full h-full object-cover object-top">
+            <span data-check-badge class="hidden absolute top-2 right-2 w-6 h-6 rounded-full bg-primary text-on-primary items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+          </div>
+          <span class="px-1.5 pb-1 font-title text-title-md text-on-surface" data-design-text-token="title-md">Classic</span>
+        </button>
+
+        <!-- Sporty -->
+        <button type="button" data-style-card aria-pressed="false" class="group relative rounded-card bg-surface-container p-2.5 flex flex-col gap-gutter-sm text-left transition-transform duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="relative w-full h-28 rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFxxPgwS9nyV589zVjRl6OyOuwwlHrw8PUD2QqQ57duwNjC41MiO673EjkwEM4KLGO-DGQdp8eYJlpxNU54jmypNRQacNDaOoWTqFnCOqTBeXzBjVCJLowNIfzXGyI1cNG9qmL6IuhlIOcWNVwJ8uOZwW9t5WlWH_D0U1UE_1i95VtK8o8gBhqCytluIynxhZkM-4Qwfsp0kX2eBWvWT2QX8XJYrWJdgju_dTRTugObeHS5rvw" alt="Sporty style outfit" class="w-full h-full object-cover object-top">
+            <span data-check-badge class="hidden absolute top-2 right-2 w-6 h-6 rounded-full bg-primary text-on-primary items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+          </div>
+          <span class="px-1.5 pb-1 font-title text-title-md text-on-surface" data-design-text-token="title-md">Sporty</span>
+        </button>
+
+        <!-- Boho -->
+        <button type="button" data-style-card aria-pressed="false" class="group relative rounded-card bg-surface-container p-2.5 flex flex-col gap-gutter-sm text-left transition-transform duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="relative w-full h-28 rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2M8A18apMSBDpbGSegJNhVPgJsDaX-zTIDKt_oISj6pKU9ZUxLpg1LBxVlHb0Fj7wGrb6yJ1RkpTdlkpELaMtvs2g8w29wT5edFvOK8UlEZN4lNP7FK21Q-a-rb_Q75igc2BAZp04Apl8yeOPKxQ4QPFvqPOF-IWsAW-yXp0CPfizE7OLysPxl_ZMQF0INlxkJr9dVGw3zFULTf9BsiAXBn3J7faJW3tXsa-iDufiaxbt" alt="Boho style outfit" class="w-full h-full object-cover object-top">
+            <span data-check-badge class="hidden absolute top-2 right-2 w-6 h-6 rounded-full bg-primary text-on-primary items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+          </div>
+          <span class="px-1.5 pb-1 font-title text-title-md text-on-surface" data-design-text-token="title-md">Boho</span>
+        </button>
+
+        <!-- Minimal (Wide Bento Card, Selected) -->
+        <button type="button" data-style-card aria-pressed="true" class="col-span-2 group relative rounded-card bg-surface-container-tint ring-2 ring-primary p-2.5 flex items-center gap-gutter-md text-left transition-transform duration-state-change ease-state-change active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="w-28 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyZWxz_Jhn-xmL0q0D64jqX4xvvfLeaL6YQcogFgEzlwK1u5M_sngSnyXXKUYzrlxvn1zsYLxvLeHKw6SpyyN9kY06PguP-sPApnzzRaZMg8GvrQrQ1zgB4vrFBtlQviDSf27BZVgd4XT2rN-Ifvul08ZW0qnrtFPPq1Yjlszz3lglQ_WF5_tULWPzxW8rlgF0KUn0MXTlEuvwaz476xR7v16aMt8Zvt3UR24GYXVf1hGokNR6" alt="Minimal style outfit" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5 pr-gutter-sm">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Minimal</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Clean lines &amp; neutral tones</span>
+          </div>
+          <span data-check-badge class="mr-2 w-6 h-6 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]">check</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- Favourite Colour Chips -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Favourite colours
+        </h2>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-filter-selected -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-colour-chip aria-pressed="true" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="w-2.5 h-2.5 rounded-full bg-charcoal" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">Charcoal</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-colour-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="w-2.5 h-2.5 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">Sage</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-colour-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="w-2.5 h-2.5 rounded-full bg-baja-blue" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">Indigo</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-colour-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="w-2.5 h-2.5 rounded-full bg-fruit-dove" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">Rose</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-colour-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="w-2.5 h-2.5 rounded-full bg-summer-sun" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">Sun</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- City Input with Location Icon -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between">
+          <label for="city-input" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Your city
+          </label>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            For daily weather outfits
+          </span>
+        </div>
+        <div class="rounded-full bg-surface-container border border-outline-variant px-gutter-md py-2.5 flex items-center gap-gutter-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+          <input id="city-input" type="text" value="Copenhagen" placeholder="Enter your city" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Continue CTA -->
+    <footer class="pt-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Continue</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-style-card]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var pressed = card.getAttribute('aria-pressed') === 'true';
+        var next = !pressed;
+        card.setAttribute('aria-pressed', String(next));
+        card.classList.toggle('bg-surface-container-tint', next);
+        card.classList.toggle('bg-surface-container', !next);
+        card.classList.toggle('ring-2', next);
+        card.classList.toggle('ring-primary', next);
+        var badge = card.querySelector('[data-check-badge]');
+        if (badge) {
+          badge.classList.toggle('hidden', !next);
+          badge.classList.toggle('flex', next);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-colour-chip]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var pressed = chip.getAttribute('aria-pressed') === 'true';
+        var next = !pressed;
+        chip.setAttribute('aria-pressed', String(next));
+        chip.classList.toggle('bg-primary', next);
+        chip.classList.toggle('text-on-primary', next);
+        chip.classList.toggle('bg-surface-container', !next);
+        chip.classList.toggle('text-on-surface', !next);
+        chip.classList.toggle('border', !next);
+        chip.classList.toggle('border-outline-variant', !next);
+      });
+    });
+
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../welcome/Welcome.html';
+      });
+    }
+    document.querySelectorAll('button').forEach(function (btn) {
+      var label = btn.textContent.trim();
+      if (label === 'Skip' || label === 'Continue') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../onboarding-tryon/YourTryOnPhoto.html';
+        });
+      }
+    });
+  </script>
+
+</body></html>

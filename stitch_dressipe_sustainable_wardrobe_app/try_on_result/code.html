@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try-On — Result — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-bento" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar with Before / After Toggle -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+
+      <!-- Before / After Toggle -->
+      <div class="inline-flex items-center rounded-full bg-surface-container p-1 border border-outline-variant" role="group" aria-label="Before and after comparison">
+        <button type="button" data-compare-btn="before" class="rounded-full px-3.5 py-1 font-label text-label-sm text-on-surface-variant">
+          <span data-design-text-token="label-sm">Before</span>
+        </button>
+        <button type="button" data-compare-btn="after" class="rounded-full bg-primary text-on-primary px-3.5 py-1 font-label text-label-sm">
+          <span data-design-text-token="label-sm">After</span>
+        </button>
+      </div>
+
+      <div class="w-10" aria-hidden="true"></div>
+    </header>
+
+    <!-- Horizontal Pill Selector with Thumbnails & Statuses -->
+    <section aria-label="Outfit garments selector">
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar -mx-page-margin px-page-margin py-0.5">
+        <!-- Ready (Check) & Selected -->
+        <button type="button" aria-pressed="true" class="shrink-0 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary pl-1.5 pr-3 py-1.5 font-label text-label-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8STqHBgpKAiFtJjNl72ERLftNZpOK3Kzuo0c24hh979Ka2CR2AXRCv38oZX5JUFNlc3AJWzdUblaHIZg3veadcTELIolGVYC-e_Roz3-TjnB4aH9Af1YBOW5iKlvkSYkPEQUWrspwPjxN19UtTleTfvn6dQQydDvHFpVuAF7yZee58kJIby7rx5gCWYqOrrtF1ZrftiWftnMOsMkMYq5SvsGXs2QwtHMkaf8ZaaQ4bnFPM_9jqUn5w-ZW561O" alt class="w-6 h-6 rounded-full object-cover bg-surface-container">
+          <span data-design-text-token="label-md">Knit sweater</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Not tried yet ("Try") -->
+        <button type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-2 rounded-full bg-surface-container text-on-surface border border-outline-variant pl-1.5 pr-3 py-1.5 font-label text-label-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt class="w-6 h-6 rounded-full object-cover bg-surface-container-low">
+          <span data-design-text-token="label-md">Jeans</span>
+          <span class="rounded-full bg-surface-container-tint px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Try</span>
+        </button>
+
+        <!-- Not available (Greyed) -->
+        <button type="button" disabled class="shrink-0 inline-flex items-center gap-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant pl-1.5 pr-3 py-1.5 font-label text-label-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt class="w-6 h-6 rounded-full object-cover bg-surface-container grayscale">
+          <span data-design-text-token="label-md">Sneakers</span>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Can&#39;t try this item</span>
+        </button>
+
+        <!-- Optional Whole Outfit -->
+        <button type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-3 py-1.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md">Whole outfit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- State 2: Full-Body Try-On Result with Hotspot, Floating Card & Action Buttons -->
+    <section aria-label="Try-on result" class="flex-1 relative rounded-card overflow-hidden bg-surface-container min-h-[500px]">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt="Full-body try-on wearing cream knit sweater" class="absolute inset-0 w-full h-full object-cover object-top">
+
+      <!-- Made with AI Badge -->
+      <span class="absolute top-3.5 left-3.5 rounded-full bg-surface-container/90 px-3 py-1 font-label text-label-sm text-on-surface shadow-[0_8px_24px_rgba(30,42,43,0.08)]" data-design-text-token="label-sm">
+        Made with AI
+      </span>
+
+      <!-- Subtle Garment Outline Highlight (Visible when hotspot is tapped) -->
+      <div id="garment-outline" class="absolute top-[18%] left-[36%] w-[28%] h-[22%] rounded-card border-2 border-primary/80 bg-primary/10 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Translucent Hotspot Circle with Dark Centre Dot -->
+      <button id="tryon-hotspot" type="button" aria-label="Inspect Knit sweater" aria-expanded="true" class="absolute top-[28%] left-[48%] w-8 h-8 rounded-full bg-surface-container/85 flex items-center justify-center shadow-[0_8px_24px_rgba(30,42,43,0.14)] ring-2 ring-surface-container transition-transform duration-state-change hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+      </button>
+
+      <!-- Small Floating White Garment Card -->
+      <div id="hotspot-card" class="absolute bottom-4 left-3.5 w-60 rounded-lg bg-surface-container p-2.5 shadow-[0_8px_24px_rgba(30,42,43,0.14)] flex items-center gap-2.5">
+        <div class="w-12 h-12 rounded-sm bg-surface-container-low p-1 shrink-0 flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8STqHBgpKAiFtJjNl72ERLftNZpOK3Kzuo0c24hh979Ka2CR2AXRCv38oZX5JUFNlc3AJWzdUblaHIZg3veadcTELIolGVYC-e_Roz3-TjnB4aH9Af1YBOW5iKlvkSYkPEQUWrspwPjxN19UtTleTfvn6dQQydDvHFpVuAF7yZee58kJIby7rx5gCWYqOrrtF1ZrftiWftnMOsMkMYq5SvsGXs2QwtHMkaf8ZaaQ4bnFPM_9jqUn5w-ZW561O" alt="Knit sweater" class="w-full h-full object-contain">
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-title text-label-md text-on-surface" data-design-text-token="label-md">Knit sweater</p>
+          <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tops</p>
+        </div>
+        <button type="button" aria-label="View Knit sweater details" class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Floating Circular Charcoal Buttons on the Right: Download, Share, Heart -->
+      <div class="absolute right-3.5 bottom-4 flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Download try-on image" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-on-secondary shadow-[0_8px_24px_rgba(30,42,43,0.14)] transition-[transform,opacity] duration-state-change hover:opacity-90 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">download</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Share try-on image" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-on-secondary shadow-[0_8px_24px_rgba(30,42,43,0.14)] transition-[transform,opacity] duration-state-change hover:opacity-90 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">share</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Favorite try-on" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-on-secondary shadow-[0_8px_24px_rgba(30,42,43,0.14)] transition-[transform,opacity] duration-state-change hover:opacity-90 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">favorite</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Pill Actions: Save to lookbook & Try another item -->
+    <footer class="flex flex-col gap-gutter-sm pt-1">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,opacity] duration-state-change hover:opacity-90 active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Save to lookbook</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,background-color] duration-state-change hover:bg-surface-container-low active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Try another item</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script data-stitch-original-script="d6ef8847c94bd42a===../../images/welcome_outfit_tall.jpg|||c918c484734bf8bd===../../images/welcome_outfit_top.jpg">
+    var hotspot = document.getElementById('tryon-hotspot');
+    var card = document.getElementById('hotspot-card');
+    var outline = document.getElementById('garment-outline');
+    if (hotspot && card && outline) {
+      hotspot.addEventListener('click', function () {
+        var expanded = hotspot.getAttribute('aria-expanded') === 'true';
+        var next = !expanded;
+        hotspot.setAttribute('aria-expanded', String(next));
+        card.classList.toggle('hidden', !next);
+        outline.classList.toggle('hidden', !next);
+      });
+    }
+
+    if (card) {
+      card.classList.add('cursor-pointer');
+      card.addEventListener('click', function () {
+        window.location.href = '../garment-detail/GarmentDetail.html';
+      });
+    }
+
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../outfit-detail/OutfitDetail.html';
+      });
+    }
+
+    var compareBtns = document.querySelectorAll('[data-compare-btn]');
+    var resultImg = document.querySelector('section[aria-label="Try-on result"] > img');
+    compareBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-compare-btn');
+        compareBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('text-on-surface-variant', !active);
+        });
+        if (resultImg) {
+          resultImg.src = mode === 'before' ? 'https://lh3.googleusercontent.com/aida/ALJJyrCGG760urgBrL3caG-ZMeFlb1Rv6ccZo7WQZSlx7S8rzp8ftqxsVTHgHrVt6caPrEBI3n-eY0hXtNNUF-OD26pc4VGDfh9Elupb6E0r6usvsabW15dI8Hz8DpFvKk8wy_5T2bI-3rkMTP4bOrGTGagc8oeamih8KitZQ3c1rusMytLBcAlPUAgpUucN6iMquRFe23so0wCqFq8GPiXsD4O275f-4g3VWmTDY13XxCQrY8Y9-k6K2GU6xmoOx4g' : 'https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA';
+        }
+      });
+    });
+
+    document.querySelectorAll('footer button').forEach(function (btn) {
+      var text = btn.textContent.trim();
+      if (text === 'Save to lookbook') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../tryon-save/TryOnSaveSheet.html';
+        });
+      } else if (text === 'Try another item') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../outfit-detail/OutfitDetail.html';
+        });
+      }
+    });
+  </script>
+
+</body></html>

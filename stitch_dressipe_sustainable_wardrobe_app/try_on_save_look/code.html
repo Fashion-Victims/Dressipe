@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try-On — Save Look — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto relative flex flex-col justify-end overflow-hidden bg-surface-container-low" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Background Try-On Result -->
+    <div class="absolute inset-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt="Try-on preview" class="w-full h-full object-cover object-top">
+      <div class="absolute inset-0 bg-secondary/45" aria-hidden="true"></div>
+    </div>
+
+    <!-- State 3: Bottom Sheet "Save this look" -->
+    <section aria-label="Save this look" class="relative z-10 w-full rounded-t-card bg-surface-container px-page-margin pt-3 pb-gutter-lg shadow-[0_-8px_32px_rgba(30,42,43,0.16)] flex flex-col gap-gutter-md">
+      <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">
+          Save this look
+        </h1>
+        <button type="button" aria-label="Close save sheet" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center hover:bg-surface-container-tint">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </header>
+
+      <!-- Name Your Look Input -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="look-name" class="font-title text-label-md text-on-surface" data-design-text-token="label-md">
+          Name your look
+        </label>
+        <input id="look-name" type="text" placeholder="Sunday brunch" class="w-full rounded-full bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/30">
+      </div>
+
+      <!-- Checkboxes to Include One or Several Try-On Images -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-title text-label-md text-on-surface" data-design-text-token="label-md">
+          Include try-on images
+        </span>
+
+        <label class="rounded-lg bg-surface-container-low p-2.5 flex items-center gap-gutter-bento cursor-pointer">
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt class="w-10 h-10 rounded-sm object-cover object-top">
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-label-md text-on-surface" data-design-text-token="label-md">Knit sweater try-on</p>
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ready · AI try-on</p>
+          </div>
+        </label>
+
+        <label class="rounded-lg bg-surface-container-low p-2.5 flex items-center gap-gutter-bento cursor-pointer">
+          <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt class="w-10 h-10 rounded-sm object-contain bg-surface-container p-1">
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-label-md text-on-surface" data-design-text-token="label-md">Flat-lay outfit collage</p>
+            <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">All 3 pieces</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Save Button -->
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,opacity] duration-state-change hover:opacity-90 active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Save</span>
+      </button>
+
+      <!-- Share To Row + Download Image -->
+      <div class="flex flex-col gap-gutter-sm pt-1 border-t border-outline-variant">
+        <span class="font-title text-label-md text-on-surface" data-design-text-token="label-md">
+          Share to
+        </span>
+
+        <div class="grid grid-cols-5 gap-gutter-sm">
+          <button type="button" class="flex flex-col items-center gap-1">
+            <span class="w-11 h-11 rounded-full bg-jasmine-green/20 text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">chat</span>
+            </span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">WhatsApp</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center gap-1">
+            <span class="w-11 h-11 rounded-full bg-fruit-dove/20 text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            </span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Instagram</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center gap-1">
+            <span class="w-11 h-11 rounded-full bg-error/15 text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">push_pin</span>
+            </span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pinterest</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center gap-1">
+            <span class="w-11 h-11 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">music_note</span>
+            </span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TikTok</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center gap-1">
+            <span class="w-11 h-11 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">more_horiz</span>
+            </span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">More</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="mt-1 w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container text-on-surface border border-outline px-gutter-lg py-3 font-label text-label-md hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Download image</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    var closeBtn = document.querySelector('button[aria-label="Close save sheet"]');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        window.location.href = '../tryon-result/TryOnResult.html';
+      });
+    }
+    document.querySelectorAll('button').forEach(function (btn) {
+      if (btn.textContent.trim() === 'Save') {
+        btn.addEventListener('click', function () {
+          window.location.href = '../lookbook/Lookbook.html';
+        });
+      }
+    });
+  </script>
+
+
+
+</body></html>

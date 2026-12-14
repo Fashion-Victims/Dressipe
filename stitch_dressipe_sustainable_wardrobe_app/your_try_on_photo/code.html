@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Try-On Photo — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Top Bar & Progress (3 of 3) -->
+      <header class="flex flex-col gap-gutter-bento">
+        <div class="flex items-center justify-between">
+          <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
+
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            Step 3 of 3
+          </span>
+
+          <div class="w-10" aria-hidden="true"></div>
+        </div>
+
+        <!-- Progress Bar (3 of 3) -->
+        <div class="w-full h-1.5 rounded-full bg-outline-variant overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Onboarding step 3 of 3">
+          <div class="h-full w-full rounded-full bg-primary"></div>
+        </div>
+      </header>
+
+      <!-- Greeting & Title -->
+      <section class="flex flex-col gap-gutter-xs">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Set up virtual try-on
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+          Your try-on photo
+        </h1>
+      </section>
+
+      <!-- Camera Frame with Full-Body Silhouette Guide -->
+      <section aria-label="Camera viewfinder with full-body silhouette guide" class="rounded-card bg-surface-container-tint p-gutter-md flex flex-col items-center justify-center relative min-h-[212px]">
+        <!-- Subtle Viewfinder Corner Brackets -->
+        <div class="w-full h-full min-h-[180px] rounded-lg border-2 border-dashed border-primary flex flex-col items-center justify-center gap-gutter-xs px-gutter-md py-3 relative">
+          <!-- Full-Body Silhouette Guide SVG -->
+          <svg width="74" height="134" viewBox="0 0 86 156" fill="none" aria-hidden="true">
+            <circle cx="43" cy="18" r="11" stroke="#1E2A2B" stroke-width="1.75" stroke-dasharray="4 3" opacity="0.65"></circle>
+            <path d="M25 46C25 38.268 31.268 32 39 32H47C54.732 32 61 38.268 61 46L65 82C65.4 85.5 62.6 88.5 59.1 88.5H57L55 144C55 147.314 52.314 150 49 150H46C44.343 150 43 148.657 43 147V102H43V147C43 148.657 41.657 150 40 150H37C33.686 150 31 147.314 31 144L29 88.5H26.9C23.4 88.5 20.6 85.5 21 82L25 46Z" stroke="#1E2A2B" stroke-width="1.75" stroke-dasharray="5 4" stroke-linejoin="round" opacity="0.65"></path>
+            <!-- Subtle Try-On Dot on Torso -->
+            <circle cx="43" cy="58" r="7" fill="#FFFFFF" fill-opacity="0.85"></circle>
+            <circle cx="43" cy="58" r="2.5" fill="#1E2A2B"></circle>
+          </svg>
+          <span class="font-body text-body-sm text-on-surface-variant text-center" data-design-text-token="body-sm">
+            Stand straight inside the frame
+          </span>
+        </div>
+      </section>
+
+      <!-- 3 Short Tips Bento Row -->
+      <section aria-label="Photo tips" class="grid grid-cols-3 gap-gutter-bento">
+        <div class="rounded-lg bg-surface-container p-3 flex flex-col items-center text-center gap-1.5">
+          <span class="w-8 h-8 rounded-full bg-surface-container-tint flex items-center justify-center text-on-surface" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">wb_sunny</span>
+          </span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Good light</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container p-3 flex flex-col items-center text-center gap-1.5">
+          <span class="w-8 h-8 rounded-full bg-surface-container-tint flex items-center justify-center text-on-surface" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">crop_portrait</span>
+          </span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Plain wall</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container p-3 flex flex-col items-center text-center gap-1.5">
+          <span class="w-8 h-8 rounded-full bg-surface-container-tint flex items-center justify-center text-on-surface" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">accessibility_new</span>
+          </span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Full body</span>
+        </div>
+      </section>
+
+      <!-- Take Photo & Upload from Gallery Buttons -->
+      <section class="flex flex-col gap-gutter-bento">
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary text-on-secondary px-gutter-lg py-3 font-label text-label-lg transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Take photo</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container text-on-surface border border-outline px-gutter-lg py-3 font-label text-label-lg transition-[transform,background-color] duration-state-change ease-state-change hover:bg-surface-container-low active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg">Upload from gallery</span>
+        </button>
+      </section>
+
+      <!-- Required Checkboxes & Privacy Link -->
+      <section class="flex flex-col gap-gutter-sm pt-1">
+        <label class="flex items-start gap-gutter-sm cursor-pointer">
+          <input type="checkbox" data-required-check class="mt-0.5 w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            I am 18 or older
+          </span>
+        </label>
+
+        <label class="flex items-start gap-gutter-sm cursor-pointer">
+          <input type="checkbox" data-required-check class="mt-0.5 w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+          <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            I agree my photo is used for virtual try-on
+          </span>
+        </label>
+
+        <div class="pt-1">
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-1 rounded-full text-on-surface-variant font-label text-label-md underline underline-offset-4 decoration-outline transition-colors duration-state-change ease-state-change hover:text-on-surface hover:decoration-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Privacy policy</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Finish CTA -->
+    <footer class="pt-gutter-xs">
+      <button id="finish-btn" type="button" aria-disabled="true" class="w-full inline-flex items-center justify-center rounded-full bg-outline-variant text-on-surface px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,background-color] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Finish</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    var checks = document.querySelectorAll('[data-required-check]');
+    var finishBtn = document.getElementById('finish-btn');
+
+    function updateFinishState() {
+      var allChecked = Array.prototype.every.call(checks, function (el) {
+        return el.checked;
+      });
+      finishBtn.setAttribute('aria-disabled', String(!allChecked));
+      finishBtn.classList.toggle('bg-primary', allChecked);
+      finishBtn.classList.toggle('text-on-primary', allChecked);
+      finishBtn.classList.toggle('bg-outline-variant', !allChecked);
+      finishBtn.classList.toggle('text-on-surface', !allChecked);
+    }
+
+    checks.forEach(function (el) {
+      el.addEventListener('change', updateFinishState);
+    });
+
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../onboarding-style/YourStyle.html';
+      });
+    }
+
+    if (finishBtn) {
+      finishBtn.addEventListener('click', function () {
+        window.location.href = '../today/Today.html';
+      });
+    }
+  </script>
+
+
+
+</body></html>

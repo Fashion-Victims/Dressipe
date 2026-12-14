@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit Results — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+          Look 1 of 3
+        </span>
+
+        <div class="w-10" aria-hidden="true"></div>
+      </header>
+
+      <!-- Header: "3 outfits for a cloudy workday" -->
+      <section class="flex flex-col gap-gutter-xs">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          18°C Madrid · From your closet
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          3 outfits for a cloudy workday
+        </h1>
+      </section>
+
+      <!-- Swipeable Carousel of 3 Outfit Flat-Lay Cards -->
+      <section aria-label="Generated outfit options" class="flex flex-col gap-gutter-bento">
+        <div id="outfit-carousel" class="flex gap-gutter-bento overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-page-margin px-page-margin pb-1">
+
+          <!-- Outfit Card 1 -->
+          <article class="w-[88%] shrink-0 snap-center rounded-card bg-surface-container p-gutter-md flex flex-col gap-gutter-bento">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Look 1 · Sage &amp; Denim</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-tint px-2.5 py-1 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-jasmine-green" aria-hidden="true"></span>
+                Workday
+              </span>
+            </div>
+
+            <!-- 2x2 Bento Flat-Lay Collage: Top, Bottom, Shoes, Accessory -->
+            <div class="grid grid-cols-2 gap-gutter-bento">
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5YpJRFU9szQ2hmJVoabnAfwNYJVK1qNaTHP0ODfdR8ft2ShHpMor6v7HCShCYDsUsk0m0o0DFPju2_s9-pzEpajuUbbheZeKrP6V6dy5UZ4bb6rvfSE3IN01KjPVpamHrPXfuJhGrIEflpgWOW9pEx7TkZAke82nm1buf1GHvMSrZsiFT3tErqsnw5sap2mrJVMTzijD5uoMFTGdzoETg-JLPaBBujLMBTr6wCXFwe3rebl9ahQyxvdcYC0w" alt="Sage linen shirt" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Top · Linen shirt</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Denim midi skirt" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Bottom · Denim skirt</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Espresso penny loafers" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Shoes · Loafers</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Natural canvas tote" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Accessory · Tote</span>
+              </div>
+            </div>
+
+            <!-- Stylist Note: Why it works -->
+            <div class="rounded-lg bg-surface-container-tint px-3.5 py-2.5 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Why it works</span>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Breathable linen handles mild clouds while loafers polish it for work.
+              </p>
+            </div>
+          </article>
+
+          <!-- Outfit Card 2 -->
+          <article class="w-[88%] shrink-0 snap-center rounded-card bg-surface-container p-gutter-md flex flex-col gap-gutter-bento">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Look 2 · Layered Trench</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-tint px-2.5 py-1 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-baja-blue" aria-hidden="true"></span>
+                Classic
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-bento">
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8STqHBgpKAiFtJjNl72ERLftNZpOK3Kzuo0c24hh979Ka2CR2AXRCv38oZX5JUFNlc3AJWzdUblaHIZg3veadcTELIolGVYC-e_Roz3-TjnB4aH9Af1YBOW5iKlvkSYkPEQUWrspwPjxN19UtTleTfvn6dQQydDvHFpVuAF7yZee58kJIby7rx5gCWYqOrrtF1ZrftiWftnMOsMkMYq5SvsGXs2QwtHMkaf8ZaaQ4bnFPM_9jqUn5w-ZW561O" alt="Oat ribbed cardigan" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Top · Cardigan</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA83X-GnRPeMOezIgsuzopM5O26oo5k3XUOe1aztVC7eyao0ZEh3Uqb-3Rs6V2u9gfTDM10pXDGcb9TvMrj2e5kBiGhqyW0IJvKO7X7Eo3pqT31u3EtLa_a7byH3qKv5NOfLCt1Ycyc_v0dbJHqgiOshVG1-jHxJJMEbYNRv5Dqn3gUFFuEmX9ptBbWaidzzbbHzaUlTZ8cfR2xq5ou-LvrYc1lI9MVvxUg0POSgZb7Iva9LaYDdlOHYSeHz0k" alt="Sage cotton trench" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Layer · Trench</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Espresso penny loafers" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Shoes · Loafers</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Natural canvas tote" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Accessory · Tote</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-tint px-3.5 py-2.5 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Why it works</span>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Light cotton trench over soft oat knitwear keeps you ready for breeze.
+              </p>
+            </div>
+          </article>
+
+          <!-- Outfit Card 3 -->
+          <article class="w-[88%] shrink-0 snap-center rounded-card bg-surface-container p-gutter-md flex flex-col gap-gutter-bento">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Look 3 · Soft Neutrals</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-tint px-2.5 py-1 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-summer-sun" aria-hidden="true"></span>
+                Comfy
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-bento">
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8STqHBgpKAiFtJjNl72ERLftNZpOK3Kzuo0c24hh979Ka2CR2AXRCv38oZX5JUFNlc3AJWzdUblaHIZg3veadcTELIolGVYC-e_Roz3-TjnB4aH9Af1YBOW5iKlvkSYkPEQUWrspwPjxN19UtTleTfvn6dQQydDvHFpVuAF7yZee58kJIby7rx5gCWYqOrrtF1ZrftiWftnMOsMkMYq5SvsGXs2QwtHMkaf8ZaaQ4bnFPM_9jqUn5w-ZW561O" alt="Oat ribbed cardigan" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Top · Cardigan</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt="Denim midi skirt" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Bottom · Denim skirt</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt="Espresso penny loafers" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Shoes · Loafers</span>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low p-2.5 flex flex-col gap-1.5">
+                <div class="w-full h-24 flex items-center justify-center overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQdg9qrsW0vP-ZE4iJFIZ72oueNHfgrXexa_3JLFkthw1cyecpxlEygwQusg8VcMk5J577uy4Bwf_jf9bBjE6XMyEsxU12fdmatcaggkppVOmrO-OPT68-i1HV8IF1jaX6aiO_DEwXGpVEBwBBLXGi_tGTytfXTd-9a5c6PE6DfWOV1iudp9XF3iX0DD_iKQg7u_jTmxeJV9pEfxkei-9YUahM_RksiC1vtawDy7M8bdXE1kFiX_OIm1GI4is" alt="Natural canvas tote" class="w-full h-full object-contain">
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Accessory · Tote</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-tint px-3.5 py-2.5 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Why it works</span>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Warm oat knit and structured denim balance comfort with office polish.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Carousel Dots Indicator -->
+        <div class="flex items-center justify-center gap-1.5" aria-label="Outfit carousel indicator">
+          <span class="w-5 h-1.5 rounded-full bg-secondary"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Actions: See outfit & Regenerate -->
+    <footer class="grid grid-cols-2 gap-gutter-bento pt-gutter-xs">
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline px-gutter-md py-3.5 font-label text-label-lg transition-[transform,background-color] duration-state-change ease-state-change hover:bg-surface-container-low active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+        <span data-design-text-token="label-lg">Regenerate</span>
+      </button>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-3.5 font-label text-label-lg transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">See outfit</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../outfit-generator/OutfitGenerator.html';
+      });
+    }
+    var carousel = document.getElementById('outfit-carousel');
+    var lookIndex = 0;
+    document.querySelectorAll('button').forEach(function (btn) {
+      var text = btn.textContent.trim();
+      if (text.indexOf('See outfit') !== -1) {
+        btn.addEventListener('click', function () {
+          window.location.href = '../outfit-detail/OutfitDetail.html';
+        });
+      } else if (text.indexOf('Regenerate') !== -1 && carousel) {
+        btn.addEventListener('click', function () {
+          lookIndex = (lookIndex + 1) % 3;
+          var cards = carousel.children;
+          if (cards[lookIndex]) {
+            cards[lookIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        });
+      }
+    });
+  </script>
+
+</body></html>
