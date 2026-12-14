@@ -344,7 +344,9 @@ function MessageStage({
         </AppText>
       )}
       {actionLabel && onAction && (
-        <Button label={actionLabel} onPress={onAction} loading={busy} disabled={busy} />
+        <View style={{ alignSelf: 'center' }}>
+          <Button label={actionLabel} onPress={onAction} loading={busy} disabled={busy} />
+        </View>
       )}
     </View>
   );
@@ -659,8 +661,18 @@ export function TryonScreen() {
             selected.state === 'rejected' ? 'Esta prenda no ha funcionado' : 'No ha funcionado'
           }
           message={selected.message}
-          actionLabel={selected.canRetry ? 'Reintentar' : undefined}
-          onAction={() => void session.tryGarment(selected.garmentId)}
+          actionLabel={
+            selected.canRetry
+              ? 'Reintentar'
+              : selected.tryon?.errorCode === 'PERSON_PHOTO_REJECTED'
+                ? 'Cambiar mi foto'
+                : undefined
+          }
+          onAction={() =>
+            selected.canRetry
+              ? void session.tryGarment(selected.garmentId)
+              : router.push('/onboarding/body-photo')
+          }
           busy={session.busy}
         />
       );

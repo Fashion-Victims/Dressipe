@@ -9,6 +9,7 @@ const demoGarmentImages: Record<string, number> = {
   'tee.png': require('../../../assets/dressipe_images/garments/oat-cardigan.jpeg'),
   'jeans.png': require('../../../assets/wardrobe/jeans.png'),
   'sneakers.png': require('../../../assets/wardrobe/sneakers.png'),
+  'blusa-verde.png': require('../../../assets/wardrobe/blusa-verde.png'),
 };
 
 export function localTryonImage(asset?: AssetRef): number | undefined {

@@ -152,3 +152,34 @@ test('signed URLs only for the user own A/B images', async () => {
     code: 'FORBIDDEN_ASSET',
   });
 });
+
+test('#24 demo: the blouse is rejected once, «Reintentar» then gives a ready try-on', async () => {
+  const { createMockTryon } = await import('../../src/features/tryon/mock.ts');
+  const { createFakeGarments, createFakeOutfits } =
+    await import('../../src/features/tryon/doubles.ts');
+  const { completeProfile } = await import('../../src/features/account/fixtures.ts');
+  const { DEMO_OUTFIT_ID, DEMO_REJECTED_ID, fixtureGarments } =
+    await import('../../src/features/tryon/fixtures.ts');
+  const { buildPills } = await import('../../src/features/tryon/tryonPills.ts');
+  const port = createMockTryon({
+    profile: async () => completeProfile,
+    garments: createFakeGarments(),
+    outfits: createFakeOutfits(),
+    rejectOnceGarmentIds: [DEMO_REJECTED_ID],
+    pollsToFinish: 1,
+  });
+  const blouse = fixtureGarments.filter((g) => g.id === DEMO_REJECTED_ID);
+  const request = { outfitId: DEMO_OUTFIT_ID, garmentIds: [DEMO_REJECTED_ID] };
+
+  const [first] = await port.createTryon(request);
+  const rejected = await port.getTryon(first.id);
+  let [pill] = buildPills(blouse, [rejected], completeProfile.userId);
+  assert.deepEqual([pill.state, pill.canRetry], ['rejected', true]);
+  assert.match(pill.message, /No hemos podido probar esta prenda/);
+
+  const [second] = await port.createTryon(request);
+  const ready = await port.getTryon(second.id);
+  [pill] = buildPills(blouse, [rejected, ready], completeProfile.userId);
+  assert.equal(pill.state, 'ready');
+  assert.notEqual(second.id, first.id, 'a retry is a new try-on');
+});

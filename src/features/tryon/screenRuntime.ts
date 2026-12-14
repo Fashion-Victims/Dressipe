@@ -12,7 +12,7 @@ import { getAccountRuntime } from '../account/runtime.ts';
 import { createSupabaseTryon } from './api.ts';
 import { localGarmentImage, localTryonImage } from './demoAssets.ts';
 import { createFakeGarments, createFakeOutfits } from './doubles.ts';
-import { DEMO_OUTFIT_ID, fixtureGarments, fixtureOutfits } from './fixtures.ts';
+import { DEMO_OUTFIT_ID, DEMO_REJECTED_ID, fixtureGarments, fixtureOutfits } from './fixtures.ts';
 import { createSupabaseLookups, type OutfitWithGarments } from './lookups.ts';
 import { createMockTryon } from './mock.ts';
 
@@ -37,6 +37,7 @@ function createFixtureRuntime(): TryonScreenRuntime {
       profile: async () => profile,
       garments: createFakeGarments(),
       outfits: createFakeOutfits(),
+      rejectOnceGarmentIds: [DEMO_REJECTED_ID],
     }),
     userId: async () => profile.userId,
     async loadOutfit(outfitId) {

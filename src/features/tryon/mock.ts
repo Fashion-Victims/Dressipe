@@ -19,6 +19,8 @@ export type MockTryonOptions = {
   outfits: OutfitLookupPort;
   /** Garments the fake provider rejects (GARMENT_REJECTED). */
   rejectGarmentIds?: string[];
+  /** Garments rejected only on their first try, so «Reintentar» can be shown working. */
+  rejectOnceGarmentIds?: string[];
   /** Simulate provider outage: every job ends in status 'error'. */
   providerDown?: boolean;
   /** Remaining credits (default 90, the project cap). */
@@ -30,6 +32,7 @@ export type MockTryonOptions = {
 export function createMockTryon(options: MockTryonOptions): TryonPort & { creditsLeft(): number } {
   const jobs = new Map<string, { tryon: TryonRef; polls: number }>();
   const reject = new Set(options.rejectGarmentIds ?? []);
+  const rejectOnce = new Set(options.rejectOnceGarmentIds ?? []);
   const pollsToFinish = options.pollsToFinish ?? 2;
   let credits = options.credits ?? 90;
   let counter = 0;
@@ -99,7 +102,7 @@ export function createMockTryon(options: MockTryonOptions): TryonPort & { credit
         if (job.polls >= pollsToFinish) {
           if (options.providerDown) {
             job.tryon = { ...job.tryon, status: 'error', errorCode: 'PROVIDER_ERROR' };
-          } else if (reject.has(job.tryon.garmentId)) {
+          } else if (reject.has(job.tryon.garmentId) || rejectOnce.delete(job.tryon.garmentId)) {
             job.tryon = { ...job.tryon, status: 'rejected', errorCode: 'GARMENT_REJECTED' };
           } else {
             const path = job.tryon.userId + '/tryon-' + job.tryon.id + '.png';
