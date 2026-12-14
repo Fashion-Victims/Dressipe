@@ -1,4 +1,4 @@
-# Bloque C — Outfits, tiempo y registro de uso
+﻿# Bloque C — Outfits, tiempo y registro de uso
 
 Contrato v1.1 de C (US-00.10 / #86): propuestas de outfits, detalle, guardado, sustitución de
 prendas, outfits por prenda, registro de uso inmutable e idempotente, geocoding y tiempo. Este kit
@@ -21,6 +21,8 @@ prepara los puertos y las pruebas; las pantallas 4 y 9–11 llegan en F1.
 - `src/features/outfits/api.ts` y `http.ts`: adaptador real (PostgREST + RPC) con sesión inyectada.
 - `src/features/outfits/runtime.ts`: selección `fixture`/`live` sin cambiar las pantallas.
 - `src/lib/weather/mock.ts`, `openMeteo.ts` y `fixtures.ts`: mock, adaptador HTTP real y datos demo.
+- `src/lib/weather/service.ts`: servicio de geocoding/tiempo con caché por ubicación redondeada,
+  reutilización de dato reciente y fallback al último dato válido con fecha visible.
 - `assets/outfits/outfit-demo.png`: imagen sintética propia (sin personas reales).
 
 ## Datos demo
@@ -33,7 +35,7 @@ IA ni credenciales.
 ## Comandos reproducibles
 
 ```sh
-npm run test:domain-c     # contrato, escenarios, hand-off y adaptadores reales con HTTP simulado
+npm run test:domain-c     # contrato, escenarios, hand-off, adaptadores reales y servicio de tiempo
 npm run test:contracts    # manifest 1.1, documentación y referencia de historial
 npm run typecheck
 npm run lint
@@ -42,9 +44,10 @@ npm run check:migrations
 ```
 
 Los tests de `tests/domain-c/` no necesitan Supabase, claves ni funciones de otras participantes.
-`adapters.test.mjs` sustituye `fetch` por un doble: comprueba serialización, cabeceras, mapeo de
-errores y compensación, pero **no demuestra RLS, Auth ni transacciones reales**. Eso se verifica en
-F1/#83 y en la tarea de calidad #92.
+`adapters.test.mjs` y `weather.service.test.mjs` sustituyen `fetch`/proveedores por dobles:
+comprueban serialización, cabeceras, sin resultados, red lenta/fallo, repetición, caché por
+ubicación redondeada y fallback al último dato con fecha. **No demuestran RLS, Auth ni
+transacciones reales**. Eso se verifica en F1/#83 y en la tarea de calidad #92.
 
 ## Contrato y comportamiento
 
@@ -70,7 +73,7 @@ EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<clave-publica>
 
 El dominio A inyecta `session()` con `{ userId, accessToken }`. Opcionalmente B puede inyectar
 `garments`; si no, C lee `garments` por PostgREST bajo RLS. El tiempo usa Open-Meteo (sin clave) y
-solo se llama desde `runtime.ts` en modo live.
+solo se llama desde `runtime.ts`/servicio en modo live.
 
 Limitaciones conocidas del adaptador real: las escrituras de varias filas (`outfits` +
 `outfit_items`) no son una transacción; se compensan y pueden dejar una fila huérfana si falla la

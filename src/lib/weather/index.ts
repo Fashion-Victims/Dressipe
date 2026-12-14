@@ -1,4 +1,4 @@
-export {
+﻿export {
   CONTRACT_VERSION,
   DomainError,
   describeWeather,
@@ -37,3 +37,10 @@ export type { OpenMeteoConfig } from './openMeteo.ts';
 export { createFixtureWeather } from './mock.ts';
 export type { FixtureWeather, FixtureWeatherOptions, WeatherScenario } from './mock.ts';
 export { fixtureCities, fixtureWeather, rainyWeather, warmWeather, weatherFailure } from './fixtures.ts';
+export {
+  createMemoryWeatherCache,
+  createWeatherService,
+  isWeatherUnavailable,
+  weatherCacheKey,
+} from './service.ts';
+export type { WeatherCacheStore, WeatherService, WeatherServiceOptions, WeatherSnapshot } from './service.ts';
