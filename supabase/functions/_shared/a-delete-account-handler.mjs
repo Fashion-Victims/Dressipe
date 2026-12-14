@@ -23,6 +23,8 @@ export const DELETE_ACCOUNT_TABLES = [
 
 const LIST_LIMIT = 100;
 const DELETE_CHUNK = 100;
+// Matches public.demo_user_id(); service_role must not bypass the demo's read-only policy.
+const DEMO_USER_ID = '00000000-0000-4000-8000-000000000001';
 
 const STATUS = { AUTH_REQUIRED: 401, ORIGIN_DENIED: 403, CONFIGURATION: 503 };
 
@@ -77,6 +79,9 @@ export function createDeleteAccountHandler({
       const user = await userResponse.json().catch(() => null);
       const userId = typeof user?.id === 'string' ? user.id : '';
       if (!userId) throw new DomainError('AUTH_REQUIRED', 'La sesión no es válida.');
+      if (userId === DEMO_USER_ID) {
+        return fail('DEMO_READ_ONLY', 'La cuenta demo es de solo lectura.', false, 403);
+      }
 
       const adminHeaders = {
         apikey: serviceRoleKey,
@@ -87,31 +92,45 @@ export function createDeleteAccountHandler({
 
       async function listObjects(bucket) {
         const names = [];
-        for (let offset = 0; ; offset += LIST_LIMIT) {
-          const response = await fetcher(base + '/storage/v1/object/list/' + bucket, {
-            method: 'POST',
-            headers: adminHeaders,
-            body: JSON.stringify({ prefix, limit: LIST_LIMIT, offset }),
-            signal: AbortSignal.timeout(20000),
-          });
-          if (response.status === 404) return [];
-          if (!response.ok) {
-            throw new DomainError(
-              'SERVICE_UNAVAILABLE',
-              'No se han podido borrar tus imágenes. Inténtalo de nuevo.',
-              true,
-            );
-          }
-          const items = await response.json().catch(() => null);
-          if (!Array.isArray(items)) {
-            throw new DomainError('SERVICE_UNAVAILABLE', 'Respuesta de storage no válida.', true);
-          }
-          for (const item of items) {
-            if (typeof item?.name === 'string' && item.name.length > 0) {
-              names.push(prefix + item.name);
+        const folders = [prefix];
+        for (const folder of folders) {
+          for (let offset = 0; ; offset += LIST_LIMIT) {
+            const response = await fetcher(base + '/storage/v1/object/list/' + bucket, {
+              method: 'POST',
+              headers: adminHeaders,
+              body: JSON.stringify({
+                prefix: folder,
+                limit: LIST_LIMIT,
+                offset,
+                sortBy: { column: 'name', order: 'asc' },
+              }),
+              signal: AbortSignal.timeout(20000),
+            });
+            if (response.status === 404) return [];
+            if (!response.ok) {
+              throw new DomainError(
+                'SERVICE_UNAVAILABLE',
+                'No se han podido borrar tus imágenes. Inténtalo de nuevo.',
+                true,
+              );
             }
+            const items = await response.json().catch(() => null);
+            if (!Array.isArray(items)) {
+              throw new DomainError('SERVICE_UNAVAILABLE', 'Respuesta de storage no válida.', true);
+            }
+            for (const item of items) {
+              if (typeof item?.name === 'string' && item.name.length > 0) {
+                if (item.name === '.' || item.name === '..' || item.name.includes('/')) {
+                  throw new DomainError('SERVICE_UNAVAILABLE', 'Ruta de storage no válida.', true);
+                }
+                const path = folder + item.name;
+                // Supabase represents virtual directories with null id/metadata.
+                if (item.id === null && item.metadata === null) folders.push(path + '/');
+                else names.push(path);
+              }
+            }
+            if (items.length < LIST_LIMIT) break;
           }
-          if (items.length < LIST_LIMIT) break;
         }
         return names;
       }

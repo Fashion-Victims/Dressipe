@@ -170,3 +170,40 @@ test('authentication and server configuration are required', async () => {
   assert.equal(response.status, 503);
   assert.equal(result.error.code, 'CONFIGURATION');
 });
+
+test('the shared demo cannot be deleted through the privileged endpoint', async () => {
+  const calls = [];
+  const response = await handler({
+    fetcher: async (url) => {
+      calls.push(url);
+      if (url.endsWith('/auth/v1/user'))
+        return json({ id: '00000000-0000-4000-8000-000000000001' });
+      throw new Error('Demo must never reach an administrative operation');
+    },
+  })(request());
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).error.code, 'DEMO_READ_ONLY');
+  assert.equal(calls.length, 1);
+});
+
+test('deletion recursively removes nested images without deleting folder placeholders', async () => {
+  const result = backend();
+  const original = result.fetcher;
+  const deleted = [];
+  result.fetcher = async (url, init) => {
+    if (url.includes('/object/list/look-images')) {
+      const { prefix } = JSON.parse(init.body);
+      if (prefix === 'user-a/') return json([{ name: 'nested', id: null, metadata: null }]);
+      if (prefix === 'user-a/nested/')
+        return json([{ name: 'look.png', id: 'file', metadata: {} }]);
+      throw new Error('Unexpected folder ' + prefix);
+    }
+    if (url.endsWith('/object/look-images') && init.method === 'DELETE') {
+      deleted.push(...JSON.parse(init.body).prefixes);
+    }
+    return original(url, init);
+  };
+  const response = await handler(result)(request());
+  assert.equal(response.status, 200);
+  assert.deepEqual(deleted, ['user-a/nested/look.png']);
+});

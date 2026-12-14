@@ -29,16 +29,20 @@ Private buckets, prefix `<userId>/`:
 - `garment-images` (B)
 - `inspiration-images`, `look-images` (D)
 
-The function lists and deletes every object in the user's folder before deleting rows/Auth. Each
+The function paginates and recursively lists virtual folders, then deletes every owned object before deleting rows/Auth. Each
 bucket is private and its policies only allow the owner's prefix; `service_role` performs the cleanup.
 
 ## Auth
 
-The Admin API deletes the Auth user. A repeated call after success returns `404`, treated as success.
+The Admin API deletes the Auth user. An Admin API `404` is treated as success. After deletion,
+the old user token is rejected with `401` on a new request to the Edge Function.
 The client then calls `signOut()` and returns to `/welcome`.
 
 ## Not included
 
-- Demo read-only restrictions still apply to the demo account; use a real test user for live deletion.
+- The endpoint rejects the shared demo identity before any privileged storage/database operation.
 - Deleting a user does not reset global provider quotas or credits already consumed.
-- Live validation with two real users is tracked in #83.
+- Hosted validation on 14 December used two temporary users: nested objects in all five buckets,
+  A/B/C/D rows and Auth were deleted for the caller while the other account and its images remained.
+  Reproduce with `node scripts/verify-hosted-integration.mjs --hosted-dressipe`; credentials remain
+  in the authenticated personal Supabase CLI and all temporary data is cleaned up.
