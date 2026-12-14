@@ -4,11 +4,17 @@ Las PR [#95](https://github.com/Fashion-Victims/Dressipe/pull/95), [#117](https:
 
 ## Estado vigente
 
+Actualización del 14 de diciembre: [integración alojada A/B/C/D](../project/quality/INTEGRATION.md)
+y [evidencia de publicación web](../project/evidence/integration/web-2026-12-14.json).
+Las 12 migraciones y cinco funciones están desplegadas; el borrado aislado de Auth/BD/Storage
+ya se verificó con dos cuentas temporales. Las referencias del 10 de diciembre se conservan
+como evidencia histórica del bloque D.
+
 | Estado | Tarjetas | Alcance |
 | --- | --- | --- |
 | Done | #5, #8, #58–#60, #62–#64, #66–#69, #78, #80, #87, #93 | Preview, infraestructura/contratos D, inspiración, matching, lookbook, exportación, medios y calidad propia |
 | Done | #57, #61, #65 | Historias D con sus subtareas verificadas |
-| In Progress | #83 | Proveedor/Clothsy, cruces reales A/B/C, borrado y entrega final; backend D ya verificado |
+| In Progress | #83 | Proveedor/Clothsy, recorrido UI completo y entrega final; circuito API/BD y borrado ya verificados |
 | In Progress | #74, #79 | Historias compartidas: dependen de criterios y entregas pendientes, no solo del paquete D |
 
 ## Pruebas ejecutadas

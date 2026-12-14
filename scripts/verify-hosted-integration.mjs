@@ -341,9 +341,9 @@ try {
       ]),
     ),
   );
-  await mkdir('test-results/integration', { recursive: true });
+  await mkdir('integration-evidence', { recursive: true });
   await writeFile(
-    'test-results/integration/hosted.json',
+    'integration-evidence/hosted.json',
     JSON.stringify(
       {
         project,

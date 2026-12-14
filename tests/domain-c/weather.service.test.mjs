@@ -46,24 +46,29 @@ test('weather service caches live weather by rounded location and reuses fresh c
 
 test('weather service falls back to last cached weather on provider failure', async () => {
   let fail = false;
+  let calls = 0;
+  let now = new Date('2026-12-14T10:35:00Z');
   const service = createWeatherService({
     geocoding: createFixtureWeather(),
     weather: {
       async getWeather(city) {
+        calls += 1;
         if (fail) throw new DomainError('WEATHER_UNAVAILABLE', 'sin tiempo', true);
         return { ...fixtureWeather, city, observedAt: '2026-12-14T09:00:00Z' };
       },
     },
-    now: () => new Date('2026-12-14T10:35:00Z'),
+    now: () => now,
     maxAgeMs: 10 * 60 * 1000,
   });
 
   const live = await service.getWeather(barcelona);
   fail = true;
+  now = new Date('2026-12-14T11:06:00Z');
   const fallback = await service.getWeather(barcelona);
 
   assert.equal(live.source, 'live');
   assert.equal(fallback.source, 'cache');
+  assert.equal(calls, 2, 'The expired cache must attempt the provider before falling back');
   assert.equal(fallback.fetchedAt, live.fetchedAt);
   assert.equal(fallback.weather.observedAt, '2026-12-14T09:00:00.000Z');
 });

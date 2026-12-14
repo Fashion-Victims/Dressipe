@@ -390,7 +390,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iS4",
@@ -419,7 +419,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -450,7 +450,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
@@ -480,7 +480,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "In Progress"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP3iUQ",
@@ -509,7 +509,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -540,7 +540,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -571,7 +571,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
@@ -1305,7 +1305,7 @@
       "id": "PVTI_lADOFd8st84BvNcUzhP3izM",
       "title": "US-04.2 src/lib/weather: geocoding + tiempo Open-Meteo (lo usa también A)",
       "content": {
-        "body": "Subtarea de #42. Responsable única: @cdecaprio. Bloque C: Tiempo y outfits.\n\n## Entrega\n\nPublicar searchCities/getWeather con CityRef/WeatherRef v1.1, HTTP simulado y casos sin resultados/red. A ya dispone del mismo contrato y de fixtures propios, por lo que su onboarding no espera esta implementación.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.10.\n- Entradas simulables del dominio: armario y perfil de ejemplo; adaptadores falsos de TryonRequest y SaveLookRequest; HTTP/LLM simulado.\n- Archivos propios: src/features/outfits, src/lib/weather, src/contracts/outfits, src/contracts/weather. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [ ] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [ ] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [ ] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [ ] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-04-2-c` → PR a `dev`.\n\nFase: F1 Pantallas · Prioridad: P1 · Bloque: C · Estimación: 4 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [ ] Timeout y fallo de proveedor: ciudad/ocasión manual o último dato con fecha visible; no presentar clima simulado como actual.\n- [ ] Probar búsqueda sin resultados, red lenta, repetición y caché por ubicación sin exponer ubicación precisa en logs.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio C (#92) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\nEstimación revisada: 3 → 4 h por el alcance adicional descrito; las 4 h de calidad del dominio se contabilizan aparte una sola vez.\n",
+        "body": "Subtarea de #42. Responsable única: @cdecaprio. Bloque C: Tiempo y outfits.\n\n## Entrega\n\nPublicar searchCities/getWeather con CityRef/WeatherRef v1.1, HTTP simulado y casos sin resultados/red. A ya dispone del mismo contrato y de fixtures propios, por lo que su onboarding no espera esta implementación.\n\n## Ejecución independiente\n\n- Contrato de referencia: [acuerdo v1.1 y propiedad de datos](https://github.com/Fashion-Victims/Dressipe/issues/1). Kit propio: US-00.10.\n- Entradas simulables del dominio: armario y perfil de ejemplo; adaptadores falsos de TryonRequest y SaveLookRequest; HTTP/LLM simulado.\n- Archivos propios: src/features/outfits, src/lib/weather, src/contracts/outfits, src/contracts/weather. No modificar módulos ajenos para completar esta tarea.\n- Se puede preparar y desarrollar con la base US-00.1/US-00.2 y dependencias locales; los kits y tareas del mismo dominio se ordenan por su propia responsable.\n- No requiere que otra participante termine su módulo para desarrollar, probar y cerrar el alcance aislado.\n\n## Criterios de aceptación\n\n- [x] Entrega indicada implementada; conservar los requisitos funcionales de la historia madre y sus restricciones de seguridad.\n- [x] Verificación propia reproducible; cubrir éxito y fallos relevantes. Para código, implementar la lógica/adaptador real y probar con proveedores simulados; para documentos/medios/pipeline, comprobar el artefacto con ejemplos propios.\n- [x] Contratos, datos de prueba y comandos necesarios documentados; sin credenciales de otra participante ni créditos IA obligatorios para las pruebas automáticas.\n- [x] PR acotada al dominio; indicar la evidencia de compatibilidad por PR y el siguiente cruce real en los hitos de #83.\n\n## Organización\n\nRama propia: `feat/us-04-2-c` → PR a `dev`.\n\nFase: F1 Pantallas · Prioridad: P1 · Bloque: C · Estimación: 4 h\n\n\n## Criterios adicionales de calidad 1.1\n\n- [x] Timeout y fallo de proveedor: ciudad/ocasión manual o último dato con fecha visible; no presentar clima simulado como actual.\n- [x] Probar búsqueda sin resultados, red lenta, repetición y caché por ubicación sin exponer ubicación precisa en logs.\n\n## Evidencia y autonomía\n\nContrato canónico: contracts/manifest.json y docs/project/quality/CONTRACTS.md. Referencia visual: https://stitch.google.com/projects/7502021487195168571.\n\nLa tarea de calidad del dominio C (#92) prepara pruebas y evidencia con adaptadores propios/dobles ajenos. Los cruces reales se verifican durante F1, no solo el día de entrega. No se bloquea el desarrollo aislado esperando otra implementación.\n\nEstimación revisada: 3 → 4 h por el alcance adicional descrito; las 4 h de calidad del dominio se contabilizan aparte una sola vez.\n\n## Cierre verificado · 14 de diciembre de 2026\n\nImplementación de @cdecaprio integrada en [PR #125](https://github.com/Fashion-Victims/Dressipe/pull/125): servicio CityRef/WeatherRef, adaptadores Open-Meteo, caché por ubicación redondeada y último dato con fecha ante fallo. 35 pruebas C aprobadas, seis controles de CI aprobados. Se verificó además que la prueba de fallback agota la caché y alcanza realmente el proveedor fallido (PR #126).\n\nDone para el alcance autónomo de #44. La pantalla Hoy y el recorrido UI completo siguen en sus tareas/#83. No se declara una llamada meteorológica real basándose en proveedores simulados. Responsable y estimación de 4 h sin cambios.\n",
         "number": 44,
         "repository": "Fashion-Victims/Dressipe",
         "title": "US-04.2 src/lib/weather: geocoding + tiempo Open-Meteo (lo usa también A)",
@@ -1328,7 +1328,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 4,
       "execution": "Autónoma"
     },
@@ -2115,7 +2115,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo"
+      "status": "Done"
     },
     {
       "id": "PVTI_lADOFd8st84BvNcUzhP2QWk",
@@ -2144,7 +2144,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 2,
       "execution": "Autónoma"
     },
@@ -2175,7 +2175,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 3,
       "execution": "Autónoma"
     },
@@ -2206,7 +2206,7 @@
         "title": "F1 Pantallas"
       },
       "repository": "https://github.com/Fashion-Victims/Dressipe",
-      "status": "Todo",
+      "status": "Done",
       "estimateHours": 1,
       "execution": "Autónoma"
     },
