@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Should I Wear Today? — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+          Outfit generator
+        </span>
+
+        <div class="w-10" aria-hidden="true"></div>
+      </header>
+
+      <!-- Greeting & Title -->
+      <section class="flex flex-col gap-gutter-xs">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Styled from your 42 pieces
+        </p>
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          What should I wear today?
+        </h1>
+      </section>
+
+      <!-- Weather Summary Card with Edit Icon -->
+      <section aria-label="Weather summary">
+        <article class="rounded-card bg-surface-container-tint p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-bento">
+            <span class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[24px]">cloud</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">18°C</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cloudy</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Madrid · Light layers recommended
+              </span>
+            </div>
+          </div>
+
+          <button type="button" aria-label="Edit weather and location" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0 transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px]">edit</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Occasion Chips with Icons -->
+      <section aria-label="Select occasion" class="flex flex-col gap-gutter-bento">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          Occasion
+        </h2>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Work -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" data-occasion-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Work</span>
+          </button>
+
+          <!-- Date -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" data-occasion-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-md">Date</span>
+          </button>
+
+          <!-- Casual (Selected) -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-occasion-chip aria-pressed="true" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">weekend</span>
+            <span data-design-text-token="label-md">Casual</span>
+          </button>
+
+          <!-- Event -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" data-occasion-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">celebration</span>
+            <span data-design-text-token="label-md">Event</span>
+          </button>
+
+          <!-- Sport -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" data-occasion-chip aria-pressed="false" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_run</span>
+            <span data-design-text-token="label-md">Sport</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Optional Mood Chips -->
+      <section aria-label="Select mood" class="flex flex-col gap-gutter-bento">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Mood
+          </h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Optional
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Comfy (Selected) -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-mood-chip aria-pressed="true" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Comfy</span>
+          </button>
+
+          <!-- Bold -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-mood-chip aria-pressed="false" type="button" class="inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Bold</span>
+          </button>
+
+          <!-- Elegant -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-mood-chip aria-pressed="false" type="button" class="inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-gutter-md py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-md">Elegant</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Primary CTA -->
+    <footer class="pt-gutter-sm">
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-4 font-label text-label-lg transition-[transform,opacity] duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">Generate 3 outfits</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    function bindSingleSelect(selector) {
+      var chips = document.querySelectorAll(selector);
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            c.classList.toggle('bg-primary', active);
+            c.classList.toggle('text-on-primary', active);
+            c.classList.toggle('bg-surface-container', !active);
+            c.classList.toggle('text-on-surface', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-outline-variant', !active);
+          });
+        });
+      });
+    }
+
+    bindSingleSelect('[data-occasion-chip]');
+
+    document.querySelectorAll('[data-mood-chip]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var pressed = chip.getAttribute('aria-pressed') === 'true';
+        var next = !pressed;
+        chip.setAttribute('aria-pressed', String(next));
+        chip.classList.toggle('bg-primary', next);
+        chip.classList.toggle('text-on-primary', next);
+        chip.classList.toggle('bg-surface-container', !next);
+        chip.classList.toggle('text-on-surface', !next);
+        chip.classList.toggle('border', !next);
+        chip.classList.toggle('border-outline-variant', !next);
+      });
+    });
+
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../today/Today.html';
+      });
+    }
+    document.querySelectorAll('button').forEach(function (btn) {
+      if (btn.textContent.indexOf('Generate 3 outfits') !== -1) {
+        btn.addEventListener('click', function () {
+          window.location.href = '../outfit-results/OutfitResults.html';
+        });
+      }
+    });
+  </script>
+
+
+
+</body></html>

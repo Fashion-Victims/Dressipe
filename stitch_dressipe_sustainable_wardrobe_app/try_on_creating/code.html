@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try-On — Creating — Dressipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96CDD0',
+        'on-primary': '#1E2A2B',
+        'aqua-splash': '#96CDD0',
+        'secondary': '#1E2A2B',
+        'on-secondary': '#FFFFFF',
+        'charcoal': '#1E2A2B',
+        'surface': '#F6F7F5',
+        'on-surface': '#1E2A2B',
+        'on-surface-variant': '#546162',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F6F7F5',
+        'surface-container-tint': '#EBF5F5',
+        'outline': '#BCC9CA',
+        'outline-variant': '#E2E8E8',
+        'summer-sun': '#EDE35B',
+        'jasmine-green': '#8FC658',
+        'fruit-dove': '#C06378',
+        'baja-blue': '#626EA9',
+        'racing-red': '#AE2B33',
+        'error': '#AE2B33',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-bento': '12px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-state-change hover:bg-surface-container-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary shrink-0">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+
+      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+        Virtual try-on
+      </span>
+
+      <div class="w-10" aria-hidden="true"></div>
+    </header>
+
+    <!-- Horizontal Pill Selector with Thumbnails & Statuses -->
+    <section aria-label="Outfit garments selector">
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar -mx-page-margin px-page-margin py-0.5">
+        <!-- Creating (Spinner) -->
+        <button type="button" aria-pressed="true" class="shrink-0 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary pl-1.5 pr-3 py-1.5 font-label text-label-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8STqHBgpKAiFtJjNl72ERLftNZpOK3Kzuo0c24hh979Ka2CR2AXRCv38oZX5JUFNlc3AJWzdUblaHIZg3veadcTELIolGVYC-e_Roz3-TjnB4aH9Af1YBOW5iKlvkSYkPEQUWrspwPjxN19UtTleTfvn6dQQydDvHFpVuAF7yZee58kJIby7rx5gCWYqOrrtF1ZrftiWftnMOsMkMYq5SvsGXs2QwtHMkaf8ZaaQ4bnFPM_9jqUn5w-ZW561O" alt class="w-6 h-6 rounded-full object-cover bg-surface-container">
+          <span data-design-text-token="label-md">Knit sweater</span>
+          <span class="w-4 h-4 rounded-full border-2 border-secondary border-t-transparent animate-spin" aria-hidden="true"></span>
+        </button>
+
+        <!-- Not tried yet ("Try") -->
+        <button type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-2 rounded-full bg-surface-container text-on-surface border border-outline-variant pl-1.5 pr-3 py-1.5 font-label text-label-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7IMNSox2KbnHusHfKoCrMU5BMEkAiFcIB5rer4w5jyiPUrxBIEKJipJv-_ZXuItPyxumd6O8ZUjsYbZtq7JKh3aH9yC5bgOdhJV8G1BpWGpNJKKPVSxz0wgYQQSx1sFmL3MFWAeSJcEwHN6SBUCLlWdzrwH5VsPUHwZSNkzhkLWGbqycTfZs-ubPAxFhsBF12ebKgJu2pXtA-e0rMkE7azxmhnkRHTERknurFWbByzj7oJpG16Az9eE7E_Q" alt class="w-6 h-6 rounded-full object-cover bg-surface-container-low">
+          <span data-design-text-token="label-md">Jeans</span>
+          <span class="rounded-full bg-surface-container-tint px-2 py-0.5 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Try</span>
+        </button>
+
+        <!-- Not available (Greyed, "Can't try this item") -->
+        <button type="button" disabled class="shrink-0 inline-flex items-center gap-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant pl-1.5 pr-3 py-1.5 font-label text-label-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9lyCqtkzPobHJMOD5TiY-7ux2RQpALYlAgSMPEtH62YkM2iyMt2E2ii5D3GnXQGCSqnuSit9KKmFEJ4EWNnKUx0JLSENhz7hS7f7sIEEZTq8JNI4HPR9SWUfTqCWvSvguJmLoQu79UtaoPyrptYvvwtvJs8NxrgcJsXQbJjFgYrhGyckxyD9nlx-O0H7J9CxTWf0pOUXcGHhWKWsUpg6MVOaml9_V_-lH6LPbWPUDy0zgrohj9K9b-oYAXC-hjMlk" alt class="w-6 h-6 rounded-full object-cover bg-surface-container grayscale">
+          <span data-design-text-token="label-md">Sneakers</span>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Can&#39;t try this item</span>
+        </button>
+
+        <!-- Optional Whole Outfit -->
+        <button type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-3 py-1.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md">Whole outfit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- State 1: Creating Your Try-On (Blurred User Photo + Aqua Splash Progress Ring) -->
+    <section aria-live="polite" class="flex-1 relative rounded-card overflow-hidden bg-surface-container min-h-[540px] flex items-center justify-center">
+      <!-- Blurred User Photo -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TnAqqv-nQ151K8h503J1NEG91kI3Z3OX7j1wpp_RaHDXgmH4WDItak7naEm4sipy6SRAEB3MfHlVeRD0PlUfZOx0cPPoCDY2VieZLMybM3vq8TmTdw_hTB5-NpdQK3K3vEsM76NUQDLtOIq96utWqjUU5TeMPi-FTpd1ZuGqKlweF_vs4tAzDSpoJZiUl8fehfEJbsjmfU_C6lk3SWP5MBiXZFMpAwPdFf8Scbi6sJvSZ5kiVxhZQZPlXA" alt="Preparing your virtual try-on" class="absolute inset-0 w-full h-full object-cover object-top blur-md scale-105">
+      <div class="absolute inset-0 bg-surface/75" aria-hidden="true"></div>
+
+      <!-- Made with AI Badge -->
+      <span class="absolute top-3.5 left-3.5 rounded-full bg-surface-container px-3 py-1 font-label text-label-sm text-on-surface shadow-[0_8px_24px_rgba(30,42,43,0.08)]" data-design-text-token="label-sm">
+        Made with AI
+      </span>
+
+      <!-- Progress Ring & Message -->
+      <div class="relative z-10 flex flex-col items-center text-center gap-gutter-md px-gutter-lg max-w-[280px]">
+        <div class="relative w-24 h-24 flex items-center justify-center">
+          <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="40" stroke="#E2E8E8" stroke-width="6" fill="none"></circle>
+            <circle cx="48" cy="48" r="40" stroke="#96CDD0" stroke-width="6" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="72" fill="none"></circle>
+          </svg>
+          <span class="absolute font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">72%</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">
+            Creating your try-on
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            About 30 seconds per item, you can keep browsing
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action -->
+    <footer>
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline px-gutter-lg py-3.5 font-label text-label-lg transition-[transform,background-color] duration-state-change ease-state-change hover:bg-surface-container-low active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Keep browsing closet</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    var backBtn = document.querySelector('button[aria-label="Go back"]');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        window.location.href = '../outfit-detail/OutfitDetail.html';
+      });
+    }
+    document.querySelectorAll('button').forEach(function (btn) {
+      if (btn.textContent.indexOf('Keep browsing closet') !== -1) {
+        btn.addEventListener('click', function () {
+          window.location.href = '../closet/Closet.html';
+        });
+      }
+    });
+    var creatingSection = document.querySelector('section[aria-live="polite"]');
+    if (creatingSection) {
+      creatingSection.classList.add('cursor-pointer');
+      creatingSection.addEventListener('click', function () {
+        window.location.href = '../tryon-result/TryOnResult.html';
+      });
+    }
+    if (!navigator.webdriver) {
+      setTimeout(function () {
+        window.location.href = '../tryon-result/TryOnResult.html';
+      }, 2200);
+    }
+  </script>
+
+</body></html>
