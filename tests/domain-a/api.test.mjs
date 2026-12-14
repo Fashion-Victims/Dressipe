@@ -228,32 +228,86 @@ test('server domain errors (consent, quota) pass through with their code', async
   });
 });
 
-test('getTryon is scoped to the user and rejects foreign images', async () => {
+test('getTryon polls the Edge Function and rejects foreign images', async () => {
   const { calls, fetcher } = recorder(() =>
-    json([
-      {
+    json({
+      ok: true,
+      tryon: {
         id: 't',
         user_id: user,
         garment_id: 'g',
         status: 'ready',
         image_path: user + '/tryon-t.png',
       },
-    ]),
+    }),
   );
   const tryon = await tryonAdapter(fetcher).getTryon('t');
   assert.deepEqual(tryon.asset, { bucket: 'tryon-images', path: user + '/tryon-t.png' });
-  assert.match(calls[0].url, /\/rest\/v1\/tryons\?select=.*&id=eq\.t&user_id=eq\.demo-user-001/);
+  assert.equal(calls[0].url, base + '/functions/v1/tryon?id=t');
+  assert.equal(calls[0].method, 'GET');
+
+  const preview = recorder(() =>
+    json({
+      ok: true,
+      tryon: {
+        id: 't',
+        user_id: user,
+        garment_id: 'g',
+        status: 'ready',
+        image_path: null,
+        preview_url: 'https://cdn.clothsy.example/r.png',
+        expires_at: '2026-12-15T10:00:00Z',
+      },
+    }),
+  );
+  const notSaved = await tryonAdapter(preview.fetcher).getTryon('t');
+  assert.equal(notSaved.previewUrl, 'https://cdn.clothsy.example/r.png');
+  assert.equal(notSaved.expiresAt, '2026-12-15T10:00:00Z');
 
   const foreign = recorder(() =>
-    json([
-      { id: 't', user_id: user, garment_id: 'g', status: 'ready', image_path: 'other/tryon.png' },
-    ]),
+    json({
+      ok: true,
+      tryon: {
+        id: 't',
+        user_id: user,
+        garment_id: 'g',
+        status: 'ready',
+        image_path: 'other/tryon.png',
+      },
+    }),
   );
   await assert.rejects(() => tryonAdapter(foreign.fetcher).getTryon('t'), {
     code: 'FORBIDDEN_ASSET',
   });
-  const empty = recorder(() => json([]));
-  await assert.rejects(() => tryonAdapter(empty.fetcher).getTryon('t'), { code: 'NOT_FOUND' });
+  const missing = recorder(() =>
+    json({ ok: false, error: { code: 'NOT_FOUND', message: 'No está.', retryable: false } }, 404),
+  );
+  await assert.rejects(() => tryonAdapter(missing.fetcher).getTryon('t'), { code: 'NOT_FOUND' });
+});
+
+test('Edge Function envelopes {ok:false, error} keep their code and message', async () => {
+  const quota = recorder(() =>
+    json(
+      { ok: false, error: { code: 'QUOTA_EXCEEDED', message: 'Límite.', retryable: false } },
+      429,
+    ),
+  );
+  await assert.rejects(() => tryonAdapter(quota.fetcher).createTryon({ garmentIds: ['g'] }), {
+    code: 'QUOTA_EXCEEDED',
+    message: 'Límite.',
+  });
+  const photo = recorder(() =>
+    json(
+      {
+        ok: false,
+        error: { code: 'BODY_PHOTO_REQUIRED', message: 'Sube tu foto.', retryable: false },
+      },
+      409,
+    ),
+  );
+  await assert.rejects(() => tryonAdapter(photo.fetcher).createTryon({ garmentIds: ['g'] }), {
+    code: 'BODY_PHOTO_REQUIRED',
+  });
 });
 
 test('the runtimes swap mock and real adapters behind the same ports', () => {

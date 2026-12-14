@@ -181,6 +181,7 @@ supabase secrets set B_AI_API_KEY=<provider-key> B_AI_MODEL=gpt-4o-mini B_ALLOWE
 supabase functions deploy tag-garment
 supabase functions deploy analyze-pin
 supabase functions deploy delete-account
+supabase functions deploy tryon   # mock until A_TRYON_PROVIDER=clothsy (see functions/tryon/README.md)
 ```
 
 `B_AI_API_KEY` is optional: without it the functions return `AI_NOT_CONFIGURED` and the UI
