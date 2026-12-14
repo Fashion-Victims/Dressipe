@@ -12,6 +12,7 @@ export const fixtureGarments: TryonGarment[] = [
   {
     id: DEMO_TOP_ID,
     userId: DEMO_USER,
+    name: 'Cárdigan de punto',
     imagePath: DEMO_USER + '/tee.png',
     category: 'top',
     tryonable: true,
@@ -20,6 +21,7 @@ export const fixtureGarments: TryonGarment[] = [
   {
     id: DEMO_BOTTOM_ID,
     userId: DEMO_USER,
+    name: 'Vaqueros rectos',
     imagePath: DEMO_USER + '/jeans.png',
     category: 'bottom',
     tryonable: true,
@@ -28,6 +30,7 @@ export const fixtureGarments: TryonGarment[] = [
   {
     id: DEMO_SHOES_ID,
     userId: DEMO_USER,
+    name: 'Zapatillas blancas',
     imagePath: DEMO_USER + '/sneakers.png',
     category: 'shoes',
     tryonable: false,

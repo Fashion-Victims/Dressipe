@@ -166,3 +166,38 @@ export function expiryNotice(tryon: TryonRef, now: number): ExpiryNotice | undef
       (hoursLeft === 1 ? 'caduca en menos de 1 hora.' : 'caduca en ' + hoursLeft + ' horas.'),
   };
 }
+
+// ---------- Labels and hotspots ----------
+
+const CATEGORY_NAMES: Record<string, string> = {
+  top: 'Parte de arriba',
+  bottom: 'Parte de abajo',
+  dress: 'Vestido',
+  outerwear: 'Abrigo',
+  shoes: 'Calzado',
+  bag: 'Bolso',
+  accessory: 'Accesorio',
+};
+
+export function categoryLabel(category: string): string {
+  return CATEGORY_NAMES[category] ?? 'Prenda';
+}
+
+export function garmentLabel(garment: { name?: string; category: string }): string {
+  return garment.name?.trim() || categoryLabel(garment.category);
+}
+
+/**
+ * Approximate hotspot position (% of the image) per category. Clothsy does not say where
+ * the garment is, so the dot sits where that kind of garment usually is on a full-body photo.
+ */
+const HOTSPOTS: Record<string, { top: number; left: number }> = {
+  top: { top: 32, left: 50 },
+  outerwear: { top: 30, left: 42 },
+  dress: { top: 42, left: 50 },
+  bottom: { top: 64, left: 48 },
+};
+
+export function hotspotFor(category: string): { top: number; left: number } {
+  return HOTSPOTS[category] ?? { top: 45, left: 50 };
+}

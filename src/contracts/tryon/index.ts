@@ -62,6 +62,8 @@ export const TRYON_PROVIDER_TTL_MS = 24 * 60 * 60 * 1000;
 export type TryonGarment = {
   id: string;
   userId: string;
+  /** Optional display name (GarmentRef.name); the UI falls back to the category label. */
+  name?: string;
   imagePath: string;
   category: string;
   tryonable: boolean;
