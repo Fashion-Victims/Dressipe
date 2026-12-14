@@ -1,0 +1,66 @@
+{
+  "domain": "B",
+  "contractVersion": "v1.1",
+  "screenRange": [
+    5,
+    8
+  ],
+  "mode": "fixture",
+  "screenshots": [
+    {
+      "screenId": "5",
+      "file": "screen-5-wardrobe.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "5",
+      "file": "screen-5-no-results.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "5",
+      "file": "screen-5-filters.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "6",
+      "file": "screen-6-add.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "6",
+      "file": "screen-6-analyzing.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "7",
+      "file": "screen-7-tags.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "8",
+      "file": "screen-8-detail.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    },
+    {
+      "screenId": "8",
+      "file": "screen-8-manage.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1"
+    }
+  ],
+  "clip": {
+    "file": "walkthrough-b.mp4",
+    "mode": "fixture",
+    "durationSeconds": 17.6,
+    "resolution": "540x960",
+    "note": "Short walkthrough assembled from real web screen captures (headless). A real device recording and the consenting comprehension test remain pending."
+  }
+}

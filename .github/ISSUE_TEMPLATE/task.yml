@@ -1,0 +1,49 @@
+name: Task
+description: A technical sub-task of a user story.
+title: 'US-XX.Y '
+labels: ['task']
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent user story
+      placeholder: '#1'
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [front, back, ia, infra, docs]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      placeholder: |
+        - [ ] ...
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: dropdown
+    id: block
+    attributes:
+      label: Block
+      options: [A, B, C, D]
+    validations:
+      required: true
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (hours)

@@ -48,3 +48,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Generated browser evidence (published by CI artifacts)
+test-results/
+playwright-report/
+android-build/
+android-evidence/
+tests/domain-d/native/media/

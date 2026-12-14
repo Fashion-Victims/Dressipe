@@ -1,0 +1,79 @@
+name: Project quality
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+
+concurrency:
+  group: project-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  project-quality:
+    name: Contracts and project consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test contract regressions
+        run: node --test tests/contracts/*.test.mjs
+      - name: Validate Supabase migrations
+        run: npm run check:migrations
+      - name: Validate planning snapshot and links
+        run: node scripts/check-project.mjs
+  database:
+    name: Supabase RLS and demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase
+        run: npm run db:start
+      - name: Reset database and run pgTAP isolation tests
+        run: npm run test:rls
+      - name: Export local Supabase settings
+        run: |
+          npx supabase status -o json > /tmp/supabase-status.json
+          node --input-type=module <<'JS' >> "$GITHUB_ENV"
+          import { readFileSync } from 'node:fs';
+          const status = JSON.parse(readFileSync('/tmp/supabase-status.json', 'utf8'));
+          const pick = (...keys) => keys.map((key) => status[key]).find((value) => typeof value === 'string') ?? '';
+          console.log('API_URL=' + pick('API_URL', 'api_url'));
+          console.log('ANON_KEY=' + pick('ANON_KEY', 'anon_key'));
+          console.log('SERVICE_ROLE_KEY=' + pick('SERVICE_ROLE_KEY', 'service_role_key'));
+          JS
+      - name: Cross-domain smoke circuit
+        run: npm run test:circuit
+      - name: Lint database schema
+        run: npm run db:lint
+  web-build:
+    name: Web export
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Export Expo web app
+        run: npm run build:web
+        env:
+          CI: '1'

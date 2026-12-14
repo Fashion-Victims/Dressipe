@@ -1,0 +1,25 @@
+{
+  "commit": "b377284",
+  "mode": "fixture",
+  "focused": {
+    "focused": true,
+    "border": "rgb(30, 42, 43)",
+    "height": 52,
+    "width": 318
+  },
+  "lookbookButtons": [
+    {
+      "x": 217,
+      "y": 634,
+      "width": 137,
+      "height": 72
+    },
+    {
+      "x": 36,
+      "y": 634,
+      "width": 137,
+      "height": 72
+    }
+  ],
+  "errors": []
+}
