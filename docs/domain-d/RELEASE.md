@@ -6,9 +6,9 @@
   artefacto CI del commit `e233ac6`, ocho recorridos web aprobados y siete rutas/archivos comparados
   byte a byte con la publicación HTTPS. Incluye los cambios de las PR #120–#125. Continúa en modo fixture.
 - [Compilación Android actual de CI](https://github.com/Fashion-Victims/Dressipe/actions/runs/49260828396):
-  fuente `6b0fdd5` (misma implementación de la app); se comprueba compilación e instalación con Maestro.
+  fuente `6b0fdd5` (misma implementación de la app); compilación e instalación aprobadas, dos recorridos Maestro y controles táctiles de al menos 48 dp. [Evidencia Android](../project/evidence/integration/android-2026-12-14.json).
 - [Nueva build firmada por Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/73e9fb92-6bdf-4c37-af9f-bf22fe39dfd7):
-  fuente `e233ac6`. La build anterior `6f37a2d5` terminó, pero no contiene las últimas pantallas A.
+  fuente `e233ac6`, terminada. La build anterior `6f37a2d5` terminó, pero no contiene las últimas pantallas A.
 - Supabase: 12 migraciones sincronizadas y cinco funciones activas con JWT (`domain-d`, `analyze-pin`,
   `check-body-photo`, `tag-garment`, `delete-account`). CORS permite el origen de la web publicada.
   [Informe alojado](../project/evidence/integration/hosted-2026-12-14.json): dos identidades,

@@ -1,5 +1,19 @@
 # Live verification
 
+## Team integration check (14 December)
+
+`node scripts/verify-hosted-integration.mjs --hosted-dressipe` provides the verified team workflow:
+it checks the personal CLI identity, creates two disposable accounts in the fixed Dressipe project,
+exercises the A/B/C/D circuit and deployed functions, and removes its own users/images afterwards.
+It also verifies nested-image account deletion and preserves the other account's data. No email,
+personal photo or AI credit is used. Privileged credentials stay in memory, outside `.env.local`.
+The report is saved to `integration-evidence/hosted.json` (ignored by Git).
+
+See [the recorded result](../docs/project/evidence/integration/hosted-2026-12-14.json).
+The complete UI journey and real AI/Clothsy remain separate integration work in #83.
+
+## Verification with existing disposable accounts
+
 `scripts/verify-supabase.mjs` checks the real project once the migrations are applied. It is
 **read-only by default**; writes need an explicit opt-in and it cleans up the rows/objects it creates.
 
