@@ -47,6 +47,19 @@ jobs:
         run: npm run db:start
       - name: Reset database and run pgTAP isolation tests
         run: npm run test:rls
+      - name: Export local Supabase settings
+        run: |
+          npx supabase status -o json > /tmp/supabase-status.json
+          node --input-type=module <<'JS' >> "$GITHUB_ENV"
+          import { readFileSync } from 'node:fs';
+          const status = JSON.parse(readFileSync('/tmp/supabase-status.json', 'utf8'));
+          const pick = (...keys) => keys.map((key) => status[key]).find((value) => typeof value === 'string') ?? '';
+          console.log('API_URL=' + pick('API_URL', 'api_url'));
+          console.log('ANON_KEY=' + pick('ANON_KEY', 'anon_key'));
+          console.log('SERVICE_ROLE_KEY=' + pick('SERVICE_ROLE_KEY', 'service_role_key'));
+          JS
+      - name: Cross-domain smoke circuit
+        run: npm run test:circuit
       - name: Lint database schema
         run: npm run db:lint
   web-build:
