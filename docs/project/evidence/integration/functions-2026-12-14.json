@@ -1,0 +1,40 @@
+{
+  "project": "lfzcvixuyobcpdpwbbem",
+  "functions": [
+    {
+      "slug": "delete-account",
+      "status": "ACTIVE",
+      "version": 2,
+      "verify_jwt": true,
+      "updated_at": 1797242501549
+    },
+    {
+      "slug": "analyze-pin",
+      "status": "ACTIVE",
+      "version": 5,
+      "verify_jwt": true,
+      "updated_at": 1796918654549
+    },
+    {
+      "slug": "tag-garment",
+      "status": "ACTIVE",
+      "version": 2,
+      "verify_jwt": true,
+      "updated_at": 1797242501549
+    },
+    {
+      "slug": "domain-d",
+      "status": "ACTIVE",
+      "version": 5,
+      "verify_jwt": true,
+      "updated_at": 1796918654549
+    },
+    {
+      "slug": "check-body-photo",
+      "status": "ACTIVE",
+      "version": 2,
+      "verify_jwt": true,
+      "updated_at": 1797242501549
+    }
+  ]
+}

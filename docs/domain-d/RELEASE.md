@@ -1,6 +1,21 @@
 # Preview y coordinación de entrega
 
-## Preview verificada · 10 de diciembre
+## Actualización · 14 de diciembre
+
+- [Web publicada](https://dressipe-fashion-victims--demo.expo.app/inspiration): despliegue `6jkjln16i8`,
+  artefacto CI del commit `e233ac6`, ocho recorridos web aprobados y siete rutas/archivos comparados
+  byte a byte con la publicación HTTPS. Incluye los cambios de las PR #120–#125. Continúa en modo fixture.
+- [Compilación Android actual de CI](https://github.com/Fashion-Victims/Dressipe/actions/runs/49260828396):
+  fuente `6b0fdd5` (misma implementación de la app); compilación e instalación aprobadas, dos recorridos Maestro y controles táctiles de al menos 48 dp. [Evidencia Android](../project/evidence/integration/android-2026-12-14.json).
+- [Nueva build firmada por Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/73e9fb92-6bdf-4c37-af9f-bf22fe39dfd7):
+  fuente `e233ac6`, terminada. La build anterior `6f37a2d5` terminó, pero no contiene las últimas pantallas A.
+- Supabase: 12 migraciones sincronizadas y cinco funciones activas con JWT (`domain-d`, `analyze-pin`,
+  `check-body-photo`, `tag-garment`, `delete-account`). CORS permite el origen de la web publicada.
+  [Informe alojado](../project/evidence/integration/hosted-2026-12-14.json): dos identidades,
+  circuito A/B/C/D, borrado aislado e imágenes anidadas en cinco buckets, con limpieza al terminar.
+- IA/Clothsy, recorrido UI completo, medios finales y candidatura continúan pendientes en #83.
+
+## Historial de preview · 10 de diciembre
 
 - [Preview web HTTPS](https://dressipe-fashion-victims--demo.expo.app/inspiration): fixtures, sin proveedor IA ni conexión al proyecto Supabase alojado. Versión publicada c93c6ac; despliegue noorhpcapi. La validación CI posterior tiene ocho recorridos aprobados.
 - [APK actual de CI y prueba instalada](https://github.com/Fashion-Victims/Dressipe/actions/runs/48586231171): artefactos `domain-d-current-android-apk` y `domain-d-android-evidence`, con APK ARM64/x86_64, SHA-256, commit, JUnit y capturas. Dos recorridos Android 35 aprobados; botones medidos en 52 dp y PNG exportado confirmado en MediaStore. Retención 60 días.
@@ -26,7 +41,7 @@ La cuenta y el projectId están configurados y EAS creó la firma de Android. No
 
 ## Supabase
 
-Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. Acceso personal verificado. Las 11 migraciones de dev y las funciones `domain-d`/`analyze-pin` están desplegadas y se ha probado el adaptador D contra el proyecto real. El proveedor IA sigue sin configurar; véase [VALIDATION.md](VALIDATION.md).
+Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. Acceso personal verificado. Las 12 migraciones de dev y cinco funciones están desplegadas; los adaptadores y el circuito API/BD se comprobaron contra el proyecto real. Los proveedores IA siguen sin configurar; véase [VALIDATION.md](VALIDATION.md).
 
 Para cambios futuros, inspeccionar las migraciones remotas y el dry-run antes de aplicar solo cambios revisados. Los dos entrypoints D incluyen su `deno.json`, que el CLI descubre al desplegar; no dependen de un mapa de importación pasado manualmente.
 
@@ -42,9 +57,9 @@ La validación --final exige medios reales y aprobados. Nunca renombrar un fixtu
 
 | Comprobación | Evidencia necesaria | Estado |
 | --- | --- | --- |
-| Cuenta → armario → outfit, objetivo 16 dic | Sesión real A, garments B y saveOutfit C | Pendiente de adaptadores reales |
+| Cuenta → armario → outfit, objetivo 16 dic | Sesión real A, garments B y saveOutfit C | API/BD alojada verificada; recorrido UI pendiente |
 | Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | Backend D verificado; cruce real C/A pendiente |
-| Borrado de cuenta | Auth + todas las tablas/buckets, dos usuarias | Pendiente de integración A |
+| Borrado de cuenta | Auth + tablas/buckets desplegados, dos usuarias | Verificado; ampliar cuando exista tryons |
 | APK/web y medios definitivos | Instalación, HTTPS, vídeo C, README B | Pendiente de entrega conjunta |
 
 Meta interna: 30-12-2026 20:00 Europe/Madrid. Confirmar la diferencia entre horas publicadas por el evento. #83 y sus historias de coordinación permanecen abiertas hasta aportar evidencia real.

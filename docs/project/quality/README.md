@@ -14,4 +14,4 @@ El reparto pasa de 42 a **52 h estimadas por participante**: 6 h adicionales de 
 
 Cada responsable desarrolla y verifica su dominio con contratos y dobles locales desde el primer día. Las validaciones reales entre dominios comienzan durante F1, a medida que se publican adaptadores. La coordinación de #83 registra cada cruce; no deja el primer recorrido integrado para el día de entrega. Una contraparte pendiente se registra como integración pendiente, sin bloquear el trabajo aislado.
 
-La interfaz visual de referencia es [Stitch](https://stitch.google.com/projects/7502021487195168571). El enlace fue proporcionado por la responsable del proyecto; las pantallas no pudieron inspeccionarse desde el entorno de esta revisión. La aprobación visual se obtiene comparando cada módulo con esa referencia, no se presume realizada.
+La interfaz visual de referencia es [Stitch](https://stitch.google.com/projects/7502021487195168571). Su [exportación oficial](../../../stitch_dressipe_sustainable_wardrobe_app/README.md) está incorporada en `dev` mediante la PR #105. Cada módulo conserva su propia revisión visual; disponer del export no equivale a aprobar todas las pantallas.

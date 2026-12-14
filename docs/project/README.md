@@ -1,8 +1,8 @@
 # Plan de trabajo y seguimiento
 
-Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projects/1) verificada el 2026-12-10T16:26:06.908488+00:00.
+Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projects/1) verificada el 2026-12-14T10:23:57.681699+00:00.
 
-**52 h estimadas por participante, 70 subtareas y 208 h**. US-00.1 (#2) y US-00.2 (#3) quedan fuera de ese total; su contenido se conservó. El equipo las completó al integrar la base Expo. La historia #1 sigue en curso mientras haya subtareas pendientes.
+**52 h estimadas por participante, 70 subtareas y 208 h**. US-00.1 (#2) y US-00.2 (#3) quedan fuera de ese total; su contenido se conservó. El equipo las completó al integrar la base Expo. La historia #1 de base compartida está terminada.
 
 - [Reparto y autonomía](PLAN.md).
 - [Calidad, contratos, demo y referencias](quality/README.md).

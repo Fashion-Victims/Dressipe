@@ -35,10 +35,12 @@ El workflow `project-quality` arranca Supabase local, ejecuta pgTAP y después
 
 ## Pendiente de servicios reales
 
-1. **Edge Functions**: `tag-garment`, `analyze-pin`, `tryon` y `delete-account` con proveedores reales
-   (Al generarse credenciales, `npm run verify:supabase` y el recorrido UI).
+1. **Proveedores IA**: configurar y validar visión A/B/D con credenciales personales/del equipo.
+   `check-body-photo`, `tag-garment`, `analyze-pin`, `domain-d` y `delete-account` ya están desplegadas;
+   la ausencia de IA devuelve un error explícito y no se presenta como un resultado real.
 2. **Clothsy/try-on**: consentimiento, cupo y polling con saldo real (bloque A, #21–#26).
-3. **Supabase remoto**: RLS/storage reales con dos personas y borrado de cuenta verificado (#72/#83).
+3. **Prueba de usuarias**: el circuito remoto y el borrado ya están verificados con dos identidades
+   temporales; falta el recorrido completo desde la interfaz con las participantes (#83).
 4. **Medios y publicación**: capturas/clip definitivos, APK/web, cuenta demo y Devpost (D, #82/#83).
 5. **UI end-to-end**: Playwright web + Maestro Android existen para D; falta el recorrido completo
    armario → outfit → guardar → uso y el smoke de una cuenta nueva.
@@ -48,6 +50,29 @@ El workflow `project-quality` arranca Supabase local, ejecuta pgTAP y después
 - **Hito 1 (cuenta → armario → outfit)**: contratos, dominios, RLS y circuito DB en CI.
 - **Hito 2 (try-on → guardar → borrado)**: requiere Edge Functions/proveedores y validación real; se
   registra aquí y en la PR de release.
+
+## Verificación alojada · 14 de diciembre de 2026
+
+El proyecto `lfzcvixuyobcpdpwbbem` tiene las 12 migraciones de `dev`, incluidos colores favoritos.
+Cinco funciones activas conservan verificación JWT. CORS permite el origen de la preview publicada
+y rechaza orígenes ajenos. Las PR #124 y #125 están incorporadas, junto con la referencia Stitch #105.
+
+`node scripts/verify-hosted-integration.mjs --hosted-dressipe` usa exclusivamente la sesión personal
+del CLI, guarda credenciales en memoria y crea/elimina dos cuentas e imágenes originales temporales.
+No usa fotos personales ni créditos IA. El informe local queda en `integration-evidence/hosted.json`,
+fuera de la carpeta que Playwright limpia al iniciar.
+
+- [Ocho comprobaciones alojadas](../evidence/integration/hosted-2026-12-14.json): perfiles,
+  armario → outfit → look → uso/historial, idempotencia, aislamiento, CORS y fallbacks explícitos.
+- [Migraciones sincronizadas](../evidence/integration/migrations-2026-12-14.json).
+- Borrado real de Auth, filas de A/B/C/D e imágenes anidadas en los cinco buckets; la segunda
+  cuenta y sus imágenes permanecen accesibles. `tryons` aún no está implementado/desplegado;
+  su futura integración debe ampliar esta prueba. La cuenta demo está protegida en servidor.
+- Lint/tipos, 123 pruebas A y 35 C aprobadas. La regresión de caché C fuerza expiración y un fallo
+  efectivo del proveedor antes de aceptar el último dato válido.
+
+La web y el APK siguen identificados como previews con fixtures. Esta evidencia de API/BD no
+certifica el recorrido UI completo ni sustituye Clothsy, los medios definitivos o la candidatura.
 
 Cada defecto encontrado se corrige en su dominio; una contraparte pendiente se anota aquí sin
 bloquear las pruebas propias. No se declara una integración real basándose solo en mocks.

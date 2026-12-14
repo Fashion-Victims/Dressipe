@@ -54,4 +54,5 @@ test-results/
 playwright-report/
 android-build/
 android-evidence/
+integration-evidence/
 tests/domain-d/native/media/
