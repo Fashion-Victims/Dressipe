@@ -6,6 +6,7 @@ import { CONSENT_VERSION } from '../../src/contracts/account/index.ts';
 import {
   TRYON_TIMEOUT_MS,
   createTryonHandler,
+  garmentTitle,
   publicTryon,
 } from '../../supabase/functions/_shared/a-tryon-handler.mjs';
 import {
@@ -50,6 +51,7 @@ function world(overrides = {}) {
       {
         id: TOP,
         user_id: ALICE,
+        name: 'Cárdigan de punto',
         image_path: ALICE + '/top.jpg',
         category: 'top',
         tryonable: true,
@@ -273,6 +275,8 @@ test('POST checks everything, reserves credits and starts one Clothsy job per ga
   assert.equal(w.state.clothsy.starts.length, 2);
   const [first] = w.state.clothsy.starts;
   assert.equal(first.body.consent, true);
+  assert.equal(first.body.title, 'Cárdigan de punto', 'the garment name tells Clothsy what it is');
+  assert.equal(w.state.clothsy.starts[1].body.title, 'Trousers');
   assert.equal(first.body.personImageId, 'img_1');
   assert.equal(first.key, body.tryons[0].id, 'Clothsy Idempotency-Key = our row id');
   // The Clothsy key travels only to Clothsy.
@@ -527,6 +531,16 @@ test('CORS: allowed origins get headers, others are refused; only GET/POST/OPTIO
   assert.equal(denied.status, 403);
   const del = await handler(new Request('https://edge.example/tryon', { method: 'DELETE' }));
   assert.equal(del.status, 405);
+});
+
+test('Clothsy title: garment name, else a garment type word, max 120 chars', () => {
+  assert.equal(
+    garmentTitle({ name: '  Linen summer dress ', category: 'dress' }),
+    'Linen summer dress',
+  );
+  assert.equal(garmentTitle({ name: '', category: 'outerwear' }), 'Jacket');
+  assert.equal(garmentTitle({ category: 'unknown' }), 'Garment');
+  assert.equal(garmentTitle({ name: 'x'.repeat(200), category: 'top' }).length, 120);
 });
 
 test('publicTryon hides provider data once the image is ours', () => {

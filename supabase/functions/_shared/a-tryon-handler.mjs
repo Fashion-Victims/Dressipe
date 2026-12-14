@@ -38,6 +38,23 @@ const PROVIDER_TTL_MS = 24 * 60 * 60 * 1000;
 /** A job not started or not finished after this is shown as a retryable timeout. */
 export const TRYON_TIMEOUT_MS = 3 * 60 * 1000;
 const MAX_RESULT_BYTES = 5 * 1024 * 1024;
+/** Generic garment words for Clothsy when the garment has no name. */
+const CATEGORY_TITLES = {
+  top: 'Top',
+  bottom: 'Trousers',
+  dress: 'Dress',
+  outerwear: 'Jacket',
+};
+
+/**
+ * Clothsy: the product title "tells the engine what kind of garment it is placing, which
+ * improves the fit and placement" (max 120 chars). Use the garment name, else its type.
+ */
+export function garmentTitle(garment) {
+  const name = typeof garment?.name === 'string' ? garment.name.trim() : '';
+  return (name || CATEGORY_TITLES[garment?.category] || 'Garment').slice(0, 120);
+}
+
 /** Log-safe error label: our own CODE-like messages, otherwise just the error class. */
 function safeLabel(error) {
   const message = String(error?.message ?? '');
@@ -145,7 +162,7 @@ export function createTryonHandler({
         personImageId: person,
         garmentImageId,
         idempotencyKey: row.id,
-        title: 'Dressipe ' + garment.category,
+        title: garmentTitle(garment),
       });
       return await patchRow(row.id, {
         status: 'processing',
@@ -249,7 +266,7 @@ export function createTryonHandler({
 
   async function loadGarments(userId, ids) {
     const { response, body } = await rest(
-      '/rest/v1/garments?select=id,user_id,image_path,category,tryonable,status,archived' +
+      '/rest/v1/garments?select=id,user_id,name,image_path,category,tryonable,status,archived' +
         '&user_id=eq.' +
         encodeURIComponent(userId) +
         '&id=in.(' +
