@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSupabaseLookups } from '../../src/features/tryon/lookups.ts';
+import { parseSaveLook } from '../../src/contracts/lookbook/index.ts';
+import { createFakeLookSaver } from '../../src/features/tryon/doubles.ts';
 import { saveLookParams, saveLookRoute } from '../../src/features/tryon/saveLook.ts';
 import { categoryLabel, garmentLabel, hotspotFor } from '../../src/features/tryon/tryonPills.ts';
 import { mergeTryons } from '../../src/features/tryon/useTryonSession.ts';
@@ -50,6 +52,34 @@ test('Guardar sends only copied images, the latest per garment, as tryon-images 
     undefined,
   );
   assert.equal(saveLookParams([]), undefined);
+});
+
+test('#20 isolated receiver: D accepts the route payload and keeps the images in tryon-images', async () => {
+  const route = saveLookRoute([ready('top'), ready('jeans')], 'outfit-1');
+  const request = JSON.parse(route.params.request);
+
+  // What D's SaveLookSheet does with ?request=: adds the name and an idempotency key.
+  const look = parseSaveLook(
+    { ...request, name: request.suggestedName, idempotencyKey: 'save-1' },
+    user,
+  );
+  assert.equal(look.name, 'Mi prueba virtual');
+  assert.equal(look.outfitId, 'outfit-1');
+  assert.deepEqual(look.garmentIds, ['top', 'jeans']);
+  assert.deepEqual(
+    look.assets.map((a) => a.bucket),
+    ['tryon-images', 'tryon-images'],
+  );
+
+  // Another account cannot save our images.
+  assert.throws(
+    () => parseSaveLook({ ...request, name: 'x', idempotencyKey: 'save-2' }, 'user-2'),
+    { code: 'FORBIDDEN_ASSET' },
+  );
+
+  const saver = createFakeLookSaver();
+  assert.equal((await saver.openSaveLook(request)).ok, true);
+  assert.deepEqual(saver.received[0].imagePaths, [user + '/t-top.png', user + '/t-jeans.png']);
 });
 
 test('labels and approximate hotspots per category', () => {
