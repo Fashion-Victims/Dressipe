@@ -190,16 +190,18 @@ const demo: WardrobeRuntime = {
 };
 
 let session: Session | undefined;
+let sessionFetcher: typeof fetch | undefined;
 let live: WardrobeRuntime | undefined;
 
 /** A injects the verified session; call again on refresh or logout. */
-export function configureWardrobeSession(next?: Session) {
+export function configureWardrobeSession(next?: Session, fetcher?: typeof fetch) {
   session = next;
+  sessionFetcher = fetcher;
   live = undefined;
 }
 
 export function getWardrobeRuntime(): WardrobeRuntime {
-  if (process.env.EXPO_PUBLIC_WARDROBE_MODE !== 'live') return demo;
+  if (process.env.EXPO_PUBLIC_WARDROBE_MODE !== 'live' && process.env.EXPO_PUBLIC_ACCOUNT_MODE !== 'live') return demo;
   if (!session) {
     throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para abrir tu armario.');
   }
@@ -211,6 +213,7 @@ export function getWardrobeRuntime(): WardrobeRuntime {
         url: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
         publishableKey: process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '',
         session,
+        fetcher: sessionFetcher,
       }),
     };
   }

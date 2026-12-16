@@ -3,6 +3,22 @@
 Coordinación de los recorridos reales entre dominios. Este documento registra qué se valida de
 forma automática y qué sigue pendiente de servicios reales o de revisión humana.
 
+## Sesión compartida A → B/C/D
+
+Con `EXPO_PUBLIC_ACCOUNT_MODE=live`, `DomainSessionProvider` restaura la sesión de A antes
+de montar las rutas y la entrega a `configureWardrobeSession` y `configureDomainD`.
+También sincroniza los enlaces de confirmación, las renovaciones, el cambio de cuenta y el cierre.
+B/D renuevan el token mediante A antes de cada petición y rechazan llamadas de una identidad anterior.
+El guardado D → C adapta el borrador al contrato público de C, cuya RPC deriva la identidad.
+
+Configurar URL y clave pública de Supabase, y `EXPO_PUBLIC_TRYON_MODE=live` para el probador.
+La clave Clothsy solo existe en Secrets: `A_CLOTHSY_API_KEY` y `A_TRYON_PROVIDER=clothsy`.
+Las previews públicas siguen usando fixtures. Las pantallas C pendientes conservan su alcance aislado.
+
+`tests/domain-a/liveDomains.test.mjs` cubre el paso de imágenes propias de A a D, cambio de token,
+cierre/cambio de cuenta, borradores D → C y renovación concurrente. La prueba alojada añade
+`tryons`, aislamiento y borrado en dos cuentas temporales, sin iniciar trabajos de Clothsy.
+
 ## Circuito principal
 
 `armario (B) → outfit (C) → guardar look (D) → registrar uso (C) → historial por prenda (B)`,
