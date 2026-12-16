@@ -14,6 +14,31 @@ env:
   EXPO_NO_TELEMETRY: '1'
   EXPO_PUBLIC_DOMAIN_D_MODE: demo
 jobs:
+  live-session:
+    name: Live session handoff in browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EXPO_PUBLIC_ACCOUNT_MODE: live
+      EXPO_PUBLIC_WARDROBE_MODE: live
+      EXPO_PUBLIC_DOMAIN_D_MODE: live
+      EXPO_PUBLIC_SUPABASE_URL: https://session-test.supabase.co
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: test-public
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx expo export --platform web --output-dir /tmp/dressipe-live-session
+      - run: node scripts/verify-live-session-web.mjs --export-dir /tmp/dressipe-live-session
+      - uses: actions/upload-artifact@v6
+        with:
+          name: live-session-browser-evidence
+          path: integration-evidence/live-session-web.json
+          retention-days: 60
   contracts-security:
     name: Domain D contracts and database
     runs-on: ubuntu-latest

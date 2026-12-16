@@ -16,7 +16,7 @@ them. The function deletes them explicitly first (service_role bypasses RLS) in 
 |     4 | `outfits`      | C; `outfit_items` cascade                                        |
 |     5 | `garments`     | B                                                                |
 |     6 | `profiles`     | A                                                                |
-|     7 | `tryons`       | A; if the table is not deployed yet the function tolerates `404` |
+|     7 | `tryons`       | A; deployed and included in the hosted deletion check             |
 
 `outfit_items` and `wear_event_items` are removed through their parent rows. Historical
 `wear_event_items.garment_id` has no FK and disappears with its event.
@@ -42,7 +42,8 @@ The client then calls `signOut()` and returns to `/welcome`.
 
 - The endpoint rejects the shared demo identity before any privileged storage/database operation.
 - Deleting a user does not reset global provider quotas or credits already consumed.
-- Hosted validation on 14 December used two temporary users: nested objects in all five buckets,
-  A/B/C/D rows and Auth were deleted for the caller while the other account and its images remained.
+- Hosted validation on 16 December used two temporary users: nested objects in all five buckets,
+  A/B/C/D rows, including `tryons`, and Auth were deleted for the caller while the other account,
+  its try-on rows and images remained. Try-on fixtures used `live=false`; no provider jobs started.
   Reproduce with `node scripts/verify-hosted-integration.mjs --hosted-dressipe`; credentials remain
   in the authenticated personal Supabase CLI and all temporary data is cleaned up.
