@@ -150,6 +150,31 @@ function supabaseFetch(overrides = {}) {
         garment_ids: ['demo-garment-top-001', 'demo-garment-bottom-001'],
       });
     }
+    if (key === 'POST https://demo.supabase.co/rest/v1/rpc/c_save_outfit') {
+      const request = JSON.parse(init.body);
+      return json({
+        id: request.p_id,
+        userId: 'demo-user-001',
+        garmentIds: request.p_garment_ids,
+        occasion: request.p_occasion,
+        explanation: request.p_explanation,
+        wornCount: 0,
+      });
+    }
+    if (key === 'POST https://demo.supabase.co/rest/v1/rpc/c_replace_garment') {
+      const request = JSON.parse(init.body);
+      return json({
+        id: request.p_outfit_id,
+        userId: 'demo-user-001',
+        garmentIds: [
+          'demo-garment-top-002',
+          'demo-garment-bottom-002',
+        ],
+        occasion: 'Casual',
+        explanation: 'Camiseta y vaquero.',
+        wornCount: 5,
+      });
+    }
     if (key === 'GET https://demo.supabase.co/rest/v1/garments') {
       return json([
         {
@@ -218,10 +243,32 @@ test('supabase adapter reads outfits through RLS and sends the session token', a
   assert.equal(fake.calls[0].init.headers.apikey, 'pk-demo');
 });
 
-test('supabase saveOutfit verifies garments and compensates the parent row', async () => {
+test('supabase saveOutfit uses one atomic RPC with the owned garment ids', async () => {
+  const fake = supabaseFetch();
+  const outfits = createLiveOutfits(fake);
+  const saved = await outfits.saveOutfit({
+    garmentIds: ['demo-garment-top-001', 'demo-garment-bottom-001'],
+    occasion: 'Trabajo',
+    explanation: 'Camisa.',
+  });
+  assert.equal(saved.id, 'new-outfit');
+  assert.deepEqual(saved.garmentIds, ['demo-garment-top-001', 'demo-garment-bottom-001']);
+  assert.equal(saved.wornCount, 0);
+  const rpc = fake.calls.find((call) => call.url.includes('/rpc/c_save_outfit'));
+  assert.ok(rpc, 'the atomic save RPC is used');
+  assert.deepEqual(JSON.parse(rpc.init.body), {
+    p_id: 'new-outfit',
+    p_occasion: 'Trabajo',
+    p_explanation: 'Camisa.',
+    p_garment_ids: ['demo-garment-top-001', 'demo-garment-bottom-001'],
+  });
+  assert.ok(!fake.calls.some((call) => call.method === 'DELETE'));
+});
+
+test('supabase saveOutfit maps an RPC domain failure without compensating writes', async () => {
   const fake = supabaseFetch({
-    'POST https://demo.supabase.co/rest/v1/outfit_items': () =>
-      json({ message: 'write failed' }, 500),
+    'POST https://demo.supabase.co/rest/v1/rpc/c_save_outfit': () =>
+      json({ message: 'INVALID_GARMENTS' }, 400),
   });
   const outfits = createLiveOutfits(fake);
   await assert.rejects(
@@ -230,15 +277,28 @@ test('supabase saveOutfit verifies garments and compensates the parent row', asy
         garmentIds: ['demo-garment-top-001', 'demo-garment-bottom-001'],
         occasion: 'Trabajo',
       }),
-    /write failed/,
+    (error) => error instanceof DomainError && error.code === 'INVALID_GARMENTS',
   );
-  assert.ok(
-    fake.calls.some(
-      (call) =>
-        call.method === 'DELETE' && call.url.startsWith('https://demo.supabase.co/rest/v1/outfits'),
-    ),
-    'the parent outfit is removed after a failed item insert',
-  );
+  assert.ok(!fake.calls.some((call) => call.method === 'DELETE'));
+});
+
+test('supabase replaceGarment uses one atomic RPC and preserves the immutable history', async () => {
+  const fake = supabaseFetch();
+  const outfits = createLiveOutfits(fake);
+  const replaced = await outfits.replaceGarment({
+    outfitId: 'demo-outfit-001',
+    fromGarmentId: 'demo-garment-top-001',
+    toGarmentId: 'demo-garment-top-002',
+  });
+  assert.ok(replaced.garmentIds.includes('demo-garment-top-002'));
+  assert.equal(replaced.wornCount, 5);
+  const rpc = fake.calls.find((call) => call.url.includes('/rpc/c_replace_garment'));
+  assert.deepEqual(JSON.parse(rpc.init.body), {
+    p_outfit_id: 'demo-outfit-001',
+    p_from_garment_id: 'demo-garment-top-001',
+    p_to_garment_id: 'demo-garment-top-002',
+  });
+  assert.ok(!fake.calls.some((call) => call.method === 'DELETE'));
 });
 
 test('supabase markOutfitWorn uses the idempotent RPC and maps the event', async () => {

@@ -18,7 +18,9 @@ prepara los puertos y las pruebas; las pantallas 4 y 9 usan dobles locales, y 10
   importan sus módulos.
 - `src/features/outfits/handoff.ts`: escenario productor/consumidor C → A (try-on) y C → D (look).
 - `src/features/outfits/harness.ts`: arnés aislado con todos los dobles y el mock.
-- `src/features/outfits/api.ts` y `http.ts`: adaptador real (PostgREST + RPC) con sesión inyectada.
+- `src/features/outfits/api.ts` y `http.ts`: adaptador real (PostgREST + RPC atómicas) con sesión inyectada.
+- `supabase/migrations/20261216120000_c_atomic_outfit_writes.sql`: RPC `c_save_outfit` y
+  `c_replace_garment` (#51); escribe outfit + piezas en una sola transacción.
 - `src/features/outfits/runtime.ts`: selección `fixture`/`live` sin cambiar las pantallas.
 - `src/lib/weather/mock.ts`, `openMeteo.ts` y `fixtures.ts`: mock, adaptador HTTP real y datos demo.
 - `src/lib/weather/service.ts`: servicio de geocoding/tiempo con caché por ubicación redondeada,
@@ -76,6 +78,30 @@ npx eslint "src/features/outfits/WhatToWearScreen.tsx" "src/features/outfits/use
 `expo-sharing`, `expo-media-library`). La comprobación cruzada real (perfil/armario de A/B y
 Open-Meteo) queda pendiente de #83 y #92.
 
+### US-10.2: persistencia atómica e historial inmutable (#51)
+
+Las migraciones de C crean `outfits`, `outfit_items`, `wear_events` y `wear_event_items` con RLS, y
+tres RPC `SECURITY DEFINER`: `c_save_outfit`, `c_replace_garment` y `c_mark_outfit_worn`. Las tres
+resuelven la usuaria desde el JWT, comprueban propiedad/estado de las prendas y escriben todas las
+filas en una sola transacción. El historial de uso guarda una instantánea de `garmentIds` y `occurred_at`;
+`(user_id, idempotency_key)` es único, el reintento idéntico devuelve `replayed: true` y un payload
+distinto con la misma clave produce `IDEMPOTENCY_CONFLICT`. Editar o borrar el outfit no altera el
+pasado. La cuenta demo es de solo lectura también en las RPC.
+
+`tests/domain-c/database.test.mjs` ejecuta las migraciones reales sobre PostgreSQL embebido
+(PGlite, ya declarado como dependencia de desarrollo) con roles y claims simulados: cubre RLS,
+atomicidad, rollback, idempotencia, inmutabilidad y demo. `tests/domain-c/adapters.test.mjs`
+comprueba que el adaptador live usa una sola RPC por escritura. Sin Supabase externo, red ni
+credenciales.
+
+```sh
+npm install             # instala PGlite si el entorno está limpio
+npm run test:domain-c   # incluye database.test.mjs y adapters.test.mjs
+npm run test:contracts
+npm run check:migrations
+npm run check:project
+```
+
 ## Contrato y comportamiento
 
 - `suggestOutfits`: máximo 5 propuestas, solo prendas `ready` y no archivadas. Sin clima, el texto
@@ -102,9 +128,9 @@ El dominio A inyecta `session()` con `{ userId, accessToken }`. Opcionalmente B 
 `garments`; si no, C lee `garments` por PostgREST bajo RLS. El tiempo usa Open-Meteo (sin clave) y
 solo se llama desde `runtime.ts`/servicio en modo live.
 
-Limitaciones conocidas del adaptador real: las escrituras de varias filas (`outfits` +
-`outfit_items`) no son una transacción; se compensan y pueden dejar una fila huérfana si falla la
-compensación. RLS, Auth, cuotas y la prueba con proveedor real quedan para F1/#83.
+Las escrituras de varias filas (`outfits` + `outfit_items`) usan las RPC atómicas de C; ya no hay
+compensación client-side. `markOutfitWorn` también es atómico, inmutable e idempotente. RLS, Auth,
+cuotas y la prueba con proveedor real quedan para F1/#83.
 
 ## Sustitución mock → real
 

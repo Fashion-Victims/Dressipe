@@ -91,9 +91,8 @@ function mapOutfitRow(row: unknown, userId: string, garmentIds: string[]): Outfi
 }
 
 /**
- * Adaptador real de C: PostgREST para outfits/outfit_items y RPC idempotente para
- * el uso. Las operaciones de varias filas no son transaccionales; se compensan y
- * se documenta la limitación. RLS y Auth se verifican en el servidor (#83).
+ * Adaptador real de C: PostgREST para lecturas y RPC atómicas para guardar,
+ * sustituir prendas y registrar uso. RLS y Auth se verifican en el servidor (#83).
  */
 export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsPort {
   const http = createOutfitsHttp(options);
@@ -186,43 +185,6 @@ export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsP
     return body.map((row) => mapGarmentRow(row, userId));
   }
 
-  async function verifyGarments(ids: string[], userId: string, token: string): Promise<void> {
-    if (options.garments) {
-      for (const id of ids) {
-        const garment = unwrap(await options.garments.getGarment(id));
-        if (garment.userId !== userId) {
-          throw new DomainError('FORBIDDEN', 'Esta prenda no es tuya.');
-        }
-        if (!isGarmentAvailable(garment)) {
-          throw new DomainError('INVALID_GARMENTS', 'Esta prenda ya no está disponible.');
-        }
-      }
-      return;
-    }
-    const filter =
-      ids.length === 1
-        ? 'id=eq.' + enc(ids[0])
-        : 'id=in.(' + ids.map(enc).join(',') + ')';
-    const { body } = await http.request(
-      '/rest/v1/garments?select=' + GARMENT_COLUMNS + '&' + filter + '&user_id=eq.' + enc(userId),
-      { token },
-    );
-    if (!Array.isArray(body)) {
-      throw new DomainError('INVALID_DATA', 'La respuesta del armario no es válida.');
-    }
-    const byId = new Map<string, GarmentRef>();
-    for (const row of body) {
-      const garment = mapGarmentRow(row, userId);
-      byId.set(garment.id, garment);
-    }
-    for (const id of ids) {
-      const garment = byId.get(id);
-      if (!garment || !isGarmentAvailable(garment)) {
-        throw new DomainError('INVALID_GARMENTS', 'Alguna prenda ya no está disponible.');
-      }
-    }
-  }
-
   return {
     async suggestOutfits(request: SuggestOutfitsRequest) {
       const session = await requireSession();
@@ -256,90 +218,35 @@ export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsP
     async saveOutfit(draft) {
       const session = await requireSession();
       const parsed = parseOutfitDraft(draft);
-      await verifyGarments(parsed.garmentIds, session.userId, session.accessToken);
       const id = newId();
-      const { body } = await http.request('/rest/v1/outfits', {
+      const { body } = await http.request('/rest/v1/rpc/c_save_outfit', {
         method: 'POST',
         token: session.accessToken,
-        headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          id,
-          user_id: session.userId,
-          occasion: parsed.occasion,
-          explanation: parsed.explanation ?? '',
+          p_id: id,
+          p_occasion: parsed.occasion,
+          p_explanation: parsed.explanation ?? '',
+          p_garment_ids: parsed.garmentIds,
         }),
       });
-      if (!Array.isArray(body) || body.length === 0) {
-        throw new DomainError('INVALID_DATA', 'La respuesta al guardar el outfit no es válida.');
-      }
-      try {
-        await http.request('/rest/v1/outfit_items', {
-          method: 'POST',
-          token: session.accessToken,
-          headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify(
-            parsed.garmentIds.map((garmentId) => ({ outfit_id: id, garment_id: garmentId })),
-          ),
-        });
-      } catch (error) {
-        // Compensación: si fallan las prendas, no dejamos un outfit vacío.
-        await http
-          .request('/rest/v1/outfits?id=eq.' + enc(id), {
-            method: 'DELETE',
-            token: session.accessToken,
-            headers: { Prefer: 'return=minimal' },
-          })
-          .catch(() => undefined);
-        throw error;
-      }
-      return mapOutfitRow(body[0], session.userId, parsed.garmentIds);
+      return parseOutfitRef(body, session.userId);
     },
 
     async replaceGarment(request: ReplaceGarmentRequest) {
       const session = await requireSession();
       const parsed = parseReplaceGarmentRequest(request);
-      const outfit = await loadOutfit(parsed.outfitId, session.userId, session.accessToken);
-      if (!outfit.garmentIds.includes(parsed.fromGarmentId)) {
-        throw new DomainError('INVALID_INPUT', 'Esa prenda no forma parte del outfit.');
-      }
-      if (outfit.garmentIds.includes(parsed.toGarmentId)) {
-        throw new DomainError('INVALID_INPUT', 'Esa prenda ya está en el outfit.');
-      }
-      await verifyGarments([parsed.toGarmentId], session.userId, session.accessToken);
-      await http.request(
-        '/rest/v1/outfit_items?outfit_id=eq.' +
-          enc(parsed.outfitId) +
-          '&garment_id=eq.' +
-          enc(parsed.fromGarmentId),
-        {
-          method: 'DELETE',
-          token: session.accessToken,
-          headers: { Prefer: 'return=minimal' },
-        },
-      );
-      try {
-        await http.request('/rest/v1/outfit_items', {
-          method: 'POST',
-          token: session.accessToken,
-          headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify([
-            { outfit_id: parsed.outfitId, garment_id: parsed.toGarmentId },
-          ]),
-        });
-      } catch (error) {
-        await http
-          .request('/rest/v1/outfit_items', {
-            method: 'POST',
-            token: session.accessToken,
-            headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-            body: JSON.stringify([
-              { outfit_id: parsed.outfitId, garment_id: parsed.fromGarmentId },
-            ]),
-          })
-          .catch(() => undefined);
-        throw error;
-      }
-      return loadOutfit(parsed.outfitId, session.userId, session.accessToken);
+      const { body } = await http.request('/rest/v1/rpc/c_replace_garment', {
+        method: 'POST',
+        token: session.accessToken,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          p_outfit_id: parsed.outfitId,
+          p_from_garment_id: parsed.fromGarmentId,
+          p_to_garment_id: parsed.toGarmentId,
+        }),
+      });
+      return parseOutfitRef(body, session.userId);
     },
 
     async listOutfitsByGarment(garmentId) {
