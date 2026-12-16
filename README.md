@@ -134,7 +134,7 @@ Executable references: [contracts reference](contracts/reference.mjs) and
 4. **Garment detail** (`/garments/[id]`): photo, tags, immutable wear count, outfits worn with the
    piece, edit, archive and confirmed delete.
 
-## Intended Clothsy usage
+## Clothsy integration
 
 Try-on is owned by domain A and is invoked server-side so the provider never needs a public body
 photo. The app sends the authenticated user and selected garment IDs; the backend resolves owned,
@@ -142,11 +142,15 @@ consented images and calls Clothsy, storing results in the private `tryon-images
 CI never call Clothsy and require no credits. Provider reference:
 [Clothsy API](https://clothsyai.fabricvton.com/docs/api/).
 
+The try-on schema and Edge Function are deployed. Domain A validated the provider locally;
+the hosted provider key and real-image journey still need validation. In live account mode,
+the app shares A's session with wardrobe and lookbook, including refresh and logout.
+
 ## Known limitations
 
 - Unit tests use fixtures and simulated providers. Separate PostgreSQL tests and the
   [hosted integration check](docs/project/quality/INTEGRATION.md) verify RLS, authenticated storage,
-  transactions and account deletion with temporary users. Real AI/Clothsy and the complete UI
+  transactions, try-on rows and account deletion with temporary users. Hosted AI/Clothsy and the complete UI
   journey remain pending.
 - Mobile camera/crop and screen-reader audits are still manual tasks on a device.
 - Lato (Stitch reference font) is not bundled yet; the system sans is used.

@@ -1,0 +1,11 @@
+{
+  "id": "c849deb7-8e66-48aa-81c6-017a42f9a52c",
+  "status": "FINISHED",
+  "sourceCommit": "76f69c8dd4762d4ede6da922d6d07d723ecac53c",
+  "completedAt": "2026-12-16T10:04:41.620Z",
+  "url": "https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/c849deb7-8e66-48aa-81c6-017a42f9a52c",
+  "artifact": "https://expo.dev/artifacts/eas/Y7KoR4YcxJzHC5lYNJRp9sGfLNgzpQc3vZiEgKup-9o.apk",
+  "sha256": "f9796140a3cbf9ba9accd8934fe1e5e9be704ba480d11123e59980e554b0003b",
+  "bytes": 103119640,
+  "installedVerification": "Separate CI APK, run 49766846662; same app source, different signing key"
+}

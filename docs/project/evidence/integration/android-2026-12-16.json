@@ -1,0 +1,36 @@
+{
+  "mode": "fixture",
+  "sourceCommit": "a0f9a99e7c5c093be0c2de96844cafbe32659786",
+  "sha256": "c0f6198a3b9489d1ae9b79a7c6a544f4656883162a753ba8bf090e3780755331",
+  "bytes": 62040714,
+  "signing": "Disposable Android preview key; not the Expo distribution key",
+  "architectures": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "runId": "49766846662",
+  "pullRequestHead": "76f69c8dd4762d4ede6da922d6d07d723ecac53c",
+  "sourceTree": "fa5b18654888c7164b17aaf0275f757ff26867b1",
+  "checkout": "GitHub pull-request merge ref; tree equals the Expo source",
+  "status": "passed",
+  "tests": 2,
+  "failures": 0,
+  "checks": [
+    "Domain D installed preview - fixture journey",
+    "Domain D Android capture picker and honest demo fallback"
+  ],
+  "touchTargets": [
+    {
+      "label": "Cambiar captura seleccionada",
+      "widthDp": 320.72727272727275,
+      "heightDp": 52.0
+    },
+    {
+      "label": "Crear mi versi\u00f3n",
+      "widthDp": 320.72727272727275,
+      "heightDp": 52.0
+    }
+  ],
+  "archiveIntegrity": "SHA-256, byte length and ZIP CRC verified",
+  "runUrl": "https://github.com/Fashion-Victims/Dressipe/actions/runs/49766846662"
+}

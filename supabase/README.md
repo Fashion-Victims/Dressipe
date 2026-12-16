@@ -78,7 +78,11 @@ migration; add a new one.
 | `20261210130500_shared_api_grants.sql`      | shared | Explicit grants for A/B tables and `service_role`                                                |
 | `20261210131000_shared_demo_storage.sql`    | shared | Demo read policy and read-only guard for all buckets                                             |
 | `20261210132000_c_demo_readonly.sql`        | C      | Anonymous demo read and read-only guard for C + RPC                                              |
+| `20261210140000_d_demo_readonly.sql`        | D      | Read-only demo policies and RPC guard                                                           |
+| `20261211100000_a_profiles_demo_readonly.sql` | A    | Read-only demo profile policy                                                                   |
+| `20261211110000_a_profiles_favorite_colors.sql` | A  | Favourite colours with bounded-array validation                                                 |
 | `20261214120000_a_tryons.sql`               | A      | `tryons` (read-only for the app), `a_start_tryons` with idempotency, reuse and the 90-credit cap |
+| `20261216120000_c_atomic_outfit_writes.sql` | C      | Atomic outfit save/replacement RPCs                                                             |
 
 Convention:
 
@@ -146,7 +150,7 @@ npm run test:domain-b
 npm run test:ui
 ```
 
-`npm run test:rls` resets the local database and runs 85 assertions:
+`npm run test:rls` resets the local database and runs the pgTAP assertions:
 
 - `supabase/tests/c_outfits_rls.test.sql` (58): two users, cross-tenant reads/writes,
   idempotency, RPC conflicts, immutable history after outfit deletion, anonymous demo
