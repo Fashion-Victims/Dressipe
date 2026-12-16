@@ -1,0 +1,236 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Link } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { AppText, Card, StatusBanner, colors, radius, spacing } from '@/ui';
+import { cityLabel, formatObservedAt, greetingForHour, weatherSummary, type TodayWeatherState } from './todayModel.ts';
+import type { TodayData } from './useTodayScreen.ts';
+
+function CtaLink({ label, href, primary = true }: { label: string; href: '/what-to-wear' | '/garments/new' | '/profile'; primary?: boolean }) {
+  return (
+    <Link href={href} asChild>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        style={({ pressed }) => ({
+          minHeight: 48,
+          paddingHorizontal: 22,
+          paddingVertical: 12,
+          borderRadius: 999,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: primary ? colors.primary : colors.card,
+          borderWidth: 1.5,
+          borderColor: primary ? colors.primary : colors.outlineVariant,
+          opacity: pressed ? 0.85 : 1,
+          alignSelf: 'flex-start',
+        })}
+      >
+        <AppText variant="labelMd" tone={primary ? 'onPrimary' : 'ink'}>{label}</AppText>
+      </Pressable>
+    </Link>
+  );
+}
+
+function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityName: string | null }) {
+  if (weather.status === 'no-city') {
+    return (
+      <Card style={{ gap: spacing.sm }}>
+        <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
+        <AppText variant="titleMd">Sin ciudad guardada</AppText>
+        <AppText variant="bodySm" tone="muted">Añade tu ciudad en el perfil para ver el tiempo real y afinar las propuestas.</AppText>
+        <CtaLink label="Añadir ciudad" href="/profile" />
+      </Card>
+    );
+  }
+  if (weather.status === 'loading') {
+    return (
+      <Card style={{ gap: spacing.sm }}>
+        <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
+        <AppText variant="titleMd">Cargando tiempo…</AppText>
+        <AppText variant="bodySm" tone="muted">Consultando el tiempo para {cityName ?? 'tu ciudad'}.</AppText>
+      </Card>
+    );
+  }
+  if (weather.status === 'error') {
+    const fallback = weather.fallback;
+    return (
+      <Card style={{ gap: spacing.sm }}>
+        <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
+        <AppText variant="titleMd">Tiempo no disponible</AppText>
+        <AppText variant="bodySm" tone="muted">{weather.message}</AppText>
+        {fallback ? (
+          <View style={{ gap: 2 }}>
+            <AppText variant="bodyMd">{weatherSummary(fallback.weather)}</AppText>
+            <AppText variant="bodySm" tone="muted">Último dato: {formatObservedAt(fallback.fetchedAt)}</AppText>
+          </View>
+        ) : (
+          <AppText variant="bodySm" tone="muted">Puedes seguir eligiendo qué ponerte sin el dato de tiempo.</AppText>
+        )}
+      </Card>
+    );
+  }
+  return (
+    <Card style={{ gap: spacing.sm }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
+        <View style={{ flex: 1, gap: 4 }}>
+          <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
+          <AppText variant="headlineMd">{Math.round(weather.weather.temperatureC)}°C</AppText>
+          <AppText variant="bodyMd">{weatherSummary(weather.weather)}</AppText>
+          <AppText variant="bodySm" tone="muted">
+            {cityLabel(weather.weather.city) ?? cityName}
+            {weather.source === 'cache' ? ` · último dato ${formatObservedAt(weather.fetchedAt)}` : ''}
+          </AppText>
+        </View>
+        <View style={styles.weatherIcon}>
+          <Ionicons name="partly-sunny-outline" size={28} color={colors.onPrimary} />
+        </View>
+      </View>
+    </Card>
+  );
+}
+
+function LastLookCard({ data }: { data: TodayData }) {
+  const outfit = data.lastLook;
+  return (
+    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
+      <AppText variant="labelMd" tone="muted">Último look</AppText>
+      {outfit ? (
+        <>
+          <View style={[styles.thumb, styles.thumbEmpty]}>
+            <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+          </View>
+          <AppText variant="titleMd">{outfit.occasion || 'Look guardado'}</AppText>
+          <AppText variant="bodySm" tone="muted">{outfit.garmentIds.length} prendas · {outfit.wornCount ?? 0} usos registrados</AppText>
+          <Link href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} asChild>
+            <Pressable accessibilityRole="button" style={styles.inlineLink}>
+              <AppText variant="labelMd" tone="onPrimary">Ver detalle</AppText>
+              <Ionicons name="chevron-forward" size={16} color={colors.onPrimary} />
+            </Pressable>
+          </Link>
+        </>
+      ) : (
+        <>
+          <View style={[styles.thumb, styles.thumbEmpty]}>
+            <Ionicons name="sparkles-outline" size={28} color={colors.muted} />
+          </View>
+          <AppText variant="bodySm" tone="muted">Cuando guardes un outfit, aparecerá aquí.</AppText>
+        </>
+      )}
+    </Card>
+  );
+}
+
+function StatCard({ data }: { data: TodayData }) {
+  const { stats } = data;
+  return (
+    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
+      <AppText variant="labelMd" tone="muted">Impacto real</AppText>
+      <AppText variant="headlineMd">{stats.totalWears}</AppText>
+      <AppText variant="bodySm" tone="muted">usos registrados en tus outfits</AppText>
+      <View style={styles.statRow}>
+        <View style={styles.statPill}>
+          <AppText variant="titleMd">{stats.outfits}</AppText>
+          <AppText variant="bodySm" tone="muted">outfits</AppText>
+        </View>
+        <View style={styles.statPill}>
+          <AppText variant="titleMd">{data.wardrobeCount}</AppText>
+          <AppText variant="bodySm" tone="muted">prendas listas</AppText>
+        </View>
+      </View>
+      {stats.mostWorn ? (
+        <AppText variant="bodySm" tone="muted">Más usado: {stats.mostWorn.outfit.occasion || 'Outfit'} ({stats.mostWorn.count} usos)</AppText>
+      ) : (
+        <AppText variant="bodySm" tone="muted">Aún no hay usos registrados. Cuando marques un look como usado, lo verás aquí.</AppText>
+      )}
+    </Card>
+  );
+}
+
+export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixture' | 'live' }) {
+  const greeting = greetingForHour(new Date().getHours());
+  const name = data.profile?.name;
+  const cityName = cityLabel(data.profile?.city);
+  const emptyWardrobe = data.wardrobeCount === 0;
+
+  return (
+    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+      <View style={styles.inner}>
+        <View style={{ gap: 4 }}>
+          <AppText variant="bodyMd" tone="muted">{greeting}{name ? `, ${name}` : ''}</AppText>
+          <AppText variant="headlineMd" accessibilityRole="header">Hoy</AppText>
+          {cityName ? <AppText variant="bodySm" tone="muted">{cityName}</AppText> : null}
+        </View>
+
+        {mode === 'fixture' ? <StatusBanner tone="info" title="Demo" message="Datos de ejemplo. El modo real usa tu sesión y Open-Meteo." /> : null}
+
+        <WeatherCard weather={data.weather} cityName={cityName} />
+
+        <Card style={styles.ctaCard}>
+          <View style={{ flex: 1, gap: spacing.xs }}>
+            <AppText variant="labelMd" tone="muted">¿Qué me pongo?</AppText>
+            <AppText variant="titleMd">Una propuesta para hoy</AppText>
+            <AppText variant="bodySm" tone="muted">
+              {emptyWardrobe
+                ? 'Primero añade alguna prenda para poder combinar looks.'
+                : 'Elige ocasión y te proponemos combinaciones con tu armario.'}
+            </AppText>
+          </View>
+          <View style={{ gap: spacing.sm, alignItems: 'flex-start' }}>
+            <CtaLink label={emptyWardrobe ? 'Añadir prenda' : '¿Qué me pongo?'} href={emptyWardrobe ? '/garments/new' : '/what-to-wear'} />
+            {!emptyWardrobe ? (
+              <Link href="/garments/new" asChild>
+                <Pressable accessibilityRole="button" style={styles.inlineLink}>
+                  <AppText variant="labelMd" tone="onPrimary">Añadir prenda</AppText>
+                </Pressable>
+              </Link>
+            ) : null}
+          </View>
+        </Card>
+
+        <View style={styles.row}>
+          <LastLookCard data={data} />
+          <StatCard data={data} />
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
+
+export function TodayLoading() {
+  return (
+    <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
+      <AppText variant="headlineMd">Hoy</AppText>
+      <Card><AppText variant="bodyMd" tone="muted">Cargando tu portada…</AppText></Card>
+    </View>
+  );
+}
+
+export function TodayError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
+      <AppText variant="headlineMd">Hoy</AppText>
+      <StatusBanner tone="error" title="No se ha podido cargar" message={message} actionLabel="Reintentar" onAction={onRetry} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.surface },
+  content: { padding: spacing.page, paddingBottom: 48 },
+  inner: { width: '100%', maxWidth: 840, alignSelf: 'center', gap: spacing.md },
+  ctaCard: { gap: spacing.md, backgroundColor: colors.tint },
+  row: { flexDirection: 'row', gap: spacing.bento, flexWrap: 'wrap' },
+  weatherIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: radius.full,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  thumb: { width: '100%', height: 140, borderRadius: radius.md, backgroundColor: colors.surface },
+  thumbEmpty: { alignItems: 'center', justifyContent: 'center' },
+  inlineLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
+  statRow: { flexDirection: 'row', gap: spacing.lg },
+  statPill: { gap: 2 },
+});

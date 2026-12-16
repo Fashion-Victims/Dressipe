@@ -1,15 +1,9 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { TodayScreenView, TodayError, TodayLoading } from '@/features/outfits/TodayScreen';
+import { useTodayScreen } from '@/features/outfits/useTodayScreen';
 
 export default function TodayScreen() {
-  return (
-    <PlaceholderScreen
-      number={4}
-      title="Hoy"
-      story="US-04"
-      links={[
-        { label: '¿Qué me pongo?', href: '/what-to-wear' },
-        { label: 'Añadir prenda', href: '/garments/new' },
-      ]}
-    />
-  );
+  const state = useTodayScreen();
+  if (state.status === 'loading') return <TodayLoading />;
+  if (state.status === 'error') return <TodayError message={state.message} onRetry={state.retry} />;
+  return <TodayScreenView data={state.data} mode={state.mode} />;
 }
