@@ -37,6 +37,19 @@ test('the pgTAP profile test plans exactly the assertions it runs', () => {
   assert.match(rlsTest, /A solo ve su propio perfil/);
 });
 
+test('tryons: the app only reads, the Edge Function starts try-ons under a hard 90 cap', () => {
+  const sql = read('supabase/migrations/20261214120000_a_tryons.sql');
+  const pg = read('supabase/tests/a_tryons_rls.test.sql');
+  assert.match(sql, /alter table public\.tryons enable row level security/);
+  assert.match(sql, /grant select on public\.tryons to authenticated;/);
+  assert.doesNotMatch(sql, /for (insert|update|delete) to authenticated/);
+  assert.match(sql, /least\(greatest\(coalesce\(p_global_cap, 90\), 0\), 90\)/);
+  assert.match(sql, /garment_id uuid not null references public\.garments\(id\) on delete cascade/);
+  assert.match(sql, /from public, anon, authenticated;/);
+  const planned = Number(pg.match(/select plan\((\d+)\)/)[1]);
+  assert.equal(pg.match(/^select (is|ok|throws_ok)\(/gm).length, planned);
+});
+
 test('Supabase allows the auth e-mail redirects for web, Expo Go and the app scheme', () => {
   const list = JSON.parse(
     config

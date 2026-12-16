@@ -44,7 +44,16 @@ export type TryonRef = {
   asset?: AssetRef;
   errorCode?: string;
   createdAt?: string;
+  /**
+   * Additive (A only): set when the provider image could not be copied to our storage yet.
+   * The public provider URL works until expiresAt (24 h); the server keeps retrying the copy.
+   */
+  previewUrl?: string;
+  expiresAt?: string;
 };
+
+/** Clothsy deletes its result images after 24 h. */
+export const TRYON_PROVIDER_TTL_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Minimal views of foreign data A needs. Structural copies of the v1.1
@@ -53,6 +62,8 @@ export type TryonRef = {
 export type TryonGarment = {
   id: string;
   userId: string;
+  /** Optional display name (GarmentRef.name); the UI falls back to the category label. */
+  name?: string;
   imagePath: string;
   category: string;
   tryonable: boolean;
@@ -140,7 +151,16 @@ export function parseTryon(value: unknown, expectedUserId?: string): TryonRef {
       [TRYON_IMAGE_BUCKET],
     );
   }
-  if (status === 'ready' && !tryon.imagePath) {
+  if (raw.previewUrl !== undefined && raw.previewUrl !== null) {
+    if (typeof raw.previewUrl !== 'string' || !/^https:\/\/[^\s]+$/.test(raw.previewUrl)) {
+      throw new DomainError('INVALID_DATA', 'La imagen de la prueba no es válida.');
+    }
+    tryon.previewUrl = raw.previewUrl;
+  }
+  if (typeof raw.expiresAt === 'string' && !Number.isNaN(Date.parse(raw.expiresAt))) {
+    tryon.expiresAt = raw.expiresAt;
+  }
+  if (status === 'ready' && !tryon.imagePath && !tryon.previewUrl) {
     throw new DomainError('INVALID_DATA', 'La prueba terminada no tiene imagen.');
   }
   if (raw.errorCode !== undefined && raw.errorCode !== null) {
@@ -157,13 +177,21 @@ export function isTerminal(tryon: TryonRef): boolean {
   return TERMINAL_STATUSES.includes(tryon.status);
 }
 
+/** Categories the provider cannot dress, even if B's tryonable flag says otherwise (#25). */
+export const NON_TRYON_CATEGORIES: readonly string[] = ['shoes', 'bag', 'accessory'];
+
+export function isTryonCategory(category: string): boolean {
+  return !NON_TRYON_CATEGORIES.includes(category);
+}
+
 /** Only ready, not archived, tryonable garments of the same user can be sent (#25). */
 export function canTryOn(garment: TryonGarment, userId: string): boolean {
   return (
     garment.userId === userId &&
     garment.status === 'ready' &&
     garment.archived !== true &&
-    garment.tryonable === true
+    garment.tryonable === true &&
+    isTryonCategory(garment.category)
   );
 }
 

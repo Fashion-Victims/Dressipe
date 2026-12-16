@@ -67,17 +67,18 @@ This account and password are local fixtures only. Never reuse them in a hosted 
 Migrations run in filename order and are owned by one block each. Do not edit an applied
 migration; add a new one.
 
-| Migration                                   | Owner  | Contents                                                                                    |
-| ------------------------------------------- | ------ | ------------------------------------------------------------------------------------------- |
-| `20261210120000_a_profiles.sql`             | A      | `profiles`, own-row RLS, `handle_new_user` trigger                                          |
-| `20261210121000_b_garments.sql`             | B      | `garments` and own-row RLS                                                                  |
-| `20261210122000_a_b_storage.sql`            | A/B    | `garment-images`, `body-photos`, `tryon-images`                                             |
-| `20261210123000_c_outfits_history.sql`      | C      | `outfits`, `outfit_items`, immutable `wear_events`/`wear_event_items`, `c_mark_outfit_worn` |
-| `20261210124000_d_inspiration_lookbook.sql` | D      | `inspirations`, `looks`, `d_save_look`, inspiration/look buckets                            |
-| `20261210130000_shared_demo_helpers.sql`    | shared | `demo_user_id()`, `is_demo_user()`, `is_demo_path()`                                        |
-| `20261210130500_shared_api_grants.sql`      | shared | Explicit grants for A/B tables and `service_role`                                           |
-| `20261210131000_shared_demo_storage.sql`    | shared | Demo read policy and read-only guard for all buckets                                        |
-| `20261210132000_c_demo_readonly.sql`        | C      | Anonymous demo read and read-only guard for C + RPC                                         |
+| Migration                                   | Owner  | Contents                                                                                         |
+| ------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------ |
+| `20261210120000_a_profiles.sql`             | A      | `profiles`, own-row RLS, `handle_new_user` trigger                                               |
+| `20261210121000_b_garments.sql`             | B      | `garments` and own-row RLS                                                                       |
+| `20261210122000_a_b_storage.sql`            | A/B    | `garment-images`, `body-photos`, `tryon-images`                                                  |
+| `20261210123000_c_outfits_history.sql`      | C      | `outfits`, `outfit_items`, immutable `wear_events`/`wear_event_items`, `c_mark_outfit_worn`      |
+| `20261210124000_d_inspiration_lookbook.sql` | D      | `inspirations`, `looks`, `d_save_look`, inspiration/look buckets                                 |
+| `20261210130000_shared_demo_helpers.sql`    | shared | `demo_user_id()`, `is_demo_user()`, `is_demo_path()`                                             |
+| `20261210130500_shared_api_grants.sql`      | shared | Explicit grants for A/B tables and `service_role`                                                |
+| `20261210131000_shared_demo_storage.sql`    | shared | Demo read policy and read-only guard for all buckets                                             |
+| `20261210132000_c_demo_readonly.sql`        | C      | Anonymous demo read and read-only guard for C + RPC                                              |
+| `20261214120000_a_tryons.sql`               | A      | `tryons` (read-only for the app), `a_start_tryons` with idempotency, reuse and the 90-credit cap |
 
 Convention:
 
@@ -180,6 +181,7 @@ supabase secrets set B_AI_API_KEY=<provider-key> B_AI_MODEL=gpt-4o-mini B_ALLOWE
 supabase functions deploy tag-garment
 supabase functions deploy analyze-pin
 supabase functions deploy delete-account
+supabase functions deploy tryon   # mock until A_TRYON_PROVIDER=clothsy (see functions/tryon/README.md)
 ```
 
 `B_AI_API_KEY` is optional: without it the functions return `AI_NOT_CONFIGURED` and the UI

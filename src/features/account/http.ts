@@ -31,6 +31,8 @@ function ensureHttps(url: string): string {
 
 function errorCodeOf(body: unknown): string {
   if (!isRecord(body)) return '';
+  // Our Edge Functions answer {ok:false, error:{code, message, retryable}}.
+  if (isRecord(body.error) && typeof body.error.code === 'string') return body.error.code;
   for (const key of ['error_code', 'code', 'error']) {
     if (typeof body[key] === 'string') return body[key] as string;
   }
@@ -74,7 +76,9 @@ export function createSupabaseHttp(config: SupabaseConfig): SupabaseHttp {
         return { status: response.status, body };
       }
       const code = errorCodeOf(body);
-      const message = isRecord(body) && typeof body.message === 'string' ? body.message : '';
+      const envelope = isRecord(body) && isRecord(body.error) ? body.error : body;
+      const message =
+        isRecord(envelope) && typeof envelope.message === 'string' ? envelope.message : '';
       if (response.status === 429 && code === 'QUOTA_EXCEEDED') {
         throw new DomainError(code, message || 'Has llegado al límite de pruebas virtuales.');
       }

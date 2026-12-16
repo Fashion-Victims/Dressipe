@@ -225,3 +225,22 @@ supabase/functions/.env` y la app en modo `live` contra `http://127.0.0.1:54321`
 - Al volver, las casillas aparecen marcadas si ya hay consentimiento y se indica si hay foto guardada.
 
 Pruebas: `tests/domain-a/bodyPhotoOnboarding.test.mjs` y `bodyCheckFunction.test.mjs`. La cámara real solo se prueba en el móvil.
+
+## Pantalla 12 · Try-on con Clothsy (US-12, #20)
+
+Código en `src/features/tryon/`; servidor en `supabase/functions/tryon/` (ver su README).
+
+- `/tryon/[id]` recibe un `outfitId`. Al entrar se prueba la primera prenda que se puede probar;
+  el resto muestra «Probar». Zapatos, bolsos, accesorios, prendas archivadas o sin procesar
+  aparecen deshabilitadas (`tryonPills.ts`).
+- Estados por pastilla: sin probar, creando (anillo de progreso, sondeo cada 2,5 s), lista,
+  rechazada o error (con «Reintentar» si sirve) y no se puede probar.
+- Resultado: carrusel deslizable entre prendas listas, insignia «Hecho con IA», punto sobre la
+  prenda en posición aproximada por categoría y «Antes / Después» con la foto de cuerpo.
+- «Guardar en el lookbook» abre la ruta pública de D `/lookbook/save` con un `SaveLookRequest`
+  (`saveLook.ts`); solo imágenes ya copiadas a `tryon-images`. Si la copia falla se avisa de
+  la caducidad de 24 h.
+- Modo demo (por defecto): outfit de ejemplo, sin red ni créditos; el «Antes» se oculta porque no
+  hay foto de la misma persona. Modo real: `EXPO_PUBLIC_TRYON_MODE=live` + función `tryon`.
+- B/C se leen con columnas del contrato y el token de la usuaria (`lookups.ts`); #83 puede
+  inyectar sus puertas públicas con `configureTryonScreen`.
