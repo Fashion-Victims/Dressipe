@@ -23,6 +23,8 @@ prepara los puertos y las pruebas; las pantallas 4 y 9 usan dobles locales, y 10
 - `src/lib/weather/mock.ts`, `openMeteo.ts` y `fixtures.ts`: mock, adaptador HTTP real y datos demo.
 - `src/lib/weather/service.ts`: servicio de geocoding/tiempo con caché por ubicación redondeada,
   reutilización de dato reciente y fallback al último dato válido con fecha visible.
+- `supabase/functions/suggest-outfits/`: Edge Function de US-10 (#50). Handler puro, prompt,
+  proveedor LLM inyectable y validación de salida; fallback determinista sin créditos en pruebas.
 - `src/features/outfits/whatToWearModel.ts`: reglas puras de US-09 (#48): ocasiones, ánimo,
   validación mínima por categoría sobre `GarmentRef[]` y texto del tiempo.
 - `src/features/outfits/useWhatToWear.ts`: composición de perfil, armario propio y tiempo
@@ -65,7 +67,7 @@ y `what-to-wear.screen.test.mjs` cubren listas vacías/incompletas, sin ciudad, 
 fallback y carga de datos con dobles. Se ejecuta con:
 
 ```sh
-npm run test:domain-c    # 56 pruebas, sin red ni credenciales
+npm run test:domain-c    # sin red ni credenciales
 npm run test:contracts
 npm run check:project
 npm run check:migrations
@@ -75,6 +77,24 @@ npx eslint "src/features/outfits/WhatToWearScreen.tsx" "src/features/outfits/use
 `npx tsc --noEmit` sigue bloqueado por dependencias de lookbook ajenas a C (`expo-crypto`,
 `expo-sharing`, `expo-media-library`). La comprobación cruzada real (perfil/armario de A/B y
 Open-Meteo) queda pendiente de #83 y #92.
+
+### US-10.1: Edge Function `suggest-outfits` (#50)
+
+La función obtiene la usuaria del JWT, lee su perfil y armario por RLS y usa la ciudad de la
+petición o del perfil para cargar el tiempo con Open-Meteo. El proveedor LLM es inyectable y su
+salida se valida estrictamente: solo IDs propios, activos y combinables; sin campos extra ni
+duplicados. Ante ausencia de clave, timeout, red caída o JSON inválido se usa `suggest.ts` como
+fallback y la respuesta indica `source: "fallback"` y `fallbackReason`. Un armario vacío devuelve
+`INSUFFICIENT_WARDROBE`. `tests/domain-c/suggest-function.test.mjs` cubre éxito, ID ajeno, timeout,
+tiempo no disponible, armario vacío y seguridad, usando `fetcher`, IA y tiempo falsos: sin red,
+credenciales ni créditos IA. El contrato y las variables de entorno están en
+`supabase/functions/suggest-outfits/README.md`.
+
+```sh
+npm run test:domain-c    # incluye suggest-function.test.mjs
+npm run check:migrations
+npm run check:project
+```
 
 ## Contrato y comportamiento
 
