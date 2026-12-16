@@ -20,6 +20,10 @@ export type TryonPill = {
   canRetry: boolean;
 };
 
+/** Shown under every result: Clothsy keeps the look, not the exact cut or size. */
+export const RESULT_DISCLAIMER =
+  'Imagen orientativa creada con IA: el corte y la talla pueden variar.';
+
 export const PILL_MESSAGES: Record<PillState, string> = {
   unavailable: 'No se puede probar',
   idle: 'Sin probar',

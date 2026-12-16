@@ -158,3 +158,9 @@ test('a ready try-on needs our image or an https provider preview', () => {
   assert.equal(parsed.expiresAt, '2026-12-15T10:00:00Z');
   assert.equal(parseTryon({ ...raw, imagePath: user + '/r.png' }).imagePath, user + '/r.png');
 });
+
+test('results carry an honest disclaimer about cut and size', async () => {
+  const { RESULT_DISCLAIMER } = await import('../../src/features/tryon/tryonPills.ts');
+  assert.match(RESULT_DISCLAIMER, /orientativa/);
+  assert.match(RESULT_DISCLAIMER, /corte y la talla/);
+});

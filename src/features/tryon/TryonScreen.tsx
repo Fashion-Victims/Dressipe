@@ -27,6 +27,7 @@ import {
   hotspotFor,
   progressFor,
   readyPills,
+  RESULT_DISCLAIMER,
   type TryonPill,
 } from './tryonPills.ts';
 import { useTryonSession } from './useTryonSession.ts';
@@ -768,6 +769,12 @@ export function TryonScreen() {
           )}
 
           {stage()}
+
+          {showingResult && (
+            <AppText variant="labelSm" tone="muted" style={{ textAlign: 'center' }}>
+              {RESULT_DISCLAIMER}
+            </AppText>
+          )}
 
           {notice && (
             <StatusBanner tone="warning" title="Imagen sin guardar" message={notice.message} />
