@@ -3,9 +3,15 @@
 ## Actualización · 16 de diciembre
 
 - Web publicada: [preview](https://dressipe-fashion-victims--demo.expo.app/inspiration), despliegue
-  `x0gjm9o2ic`, fuente `440a513`. Incluye Hoy, ocasión/tiempo y try-on de las PR #127/#128/#131,
+  `0bnv1m30t7`, fuente `76f69c8`. Incluye Hoy, ocasión/tiempo y try-on de las PR #127/#128/#131,
   sugerencias/persistencia #129/#130 y conexión de sesión #132. La preview sigue en modo fixture.
   Ocho recorridos D aprobados en CI y siete rutas/archivos comparados byte a byte con la publicación.
+- [APK CI instalado y probado](https://github.com/Fashion-Victims/Dressipe/actions/runs/49766846662):
+  dos recorridos Android aprobados. Checkout `a0f9a99`, cuyo árbol Git es idéntico a `76f69c8`;
+  firma de preview desechable. [Evidencia](../project/evidence/integration/android-2026-12-16.json).
+- [APK firmado por Expo](https://expo.dev/accounts/fabileoruf/projects/dressipe/builds/c849deb7-8e66-48aa-81c6-017a42f9a52c):
+  terminado, fuente `76f69c8`. Ambos APK se descargaron y verificaron por tamaño, SHA-256 e
+  integridad ZIP; la prueba instalada corresponde al APK CI, con el mismo código y otra firma.
 - Supabase: 14 migraciones y siete funciones activas con JWT. `tryon` y `suggest-outfits`
   desplegadas; diez comprobaciones alojadas aprobadas, incluidas `tryons`, aislamiento/borrado y
   guardado A → D mediante los adaptadores de sesión. [Evidencia](../project/evidence/integration/hosted-2026-12-16.json).

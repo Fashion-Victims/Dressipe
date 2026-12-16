@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T09:39:36.898Z",
+  "checkedAt": "2026-12-16T09:44:14.784Z",
   "mode": "live app with intercepted API",
   "checks": [
     "Sign-in completes through the real root session provider",
@@ -7,5 +7,7 @@
     "Restored session saves A try-on image through D",
     "Logout clears D before a protected action can be sent"
   ],
-  "pageErrors": []
+  "pageErrors": [],
+  "sourceCommit": "76f69c8dd4762d4ede6da922d6d07d723ecac53c",
+  "ciRun": 49766846703
 }

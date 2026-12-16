@@ -1,6 +1,6 @@
 # Plan de trabajo y seguimiento
 
-Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projects/1) verificada el 2026-12-14T10:23:57.681699+00:00.
+Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projects/1) verificada el 2026-12-16T10:13:13.262651+00:00.
 
 **52 h estimadas por participante, 70 subtareas y 208 h**. US-00.1 (#2) y US-00.2 (#3) quedan fuera de ese total; su contenido se conservó. El equipo las completó al integrar la base Expo. La historia #1 de base compartida está terminada.
 
@@ -8,7 +8,7 @@ Instantánea de [GitHub Projects](https://github.com/orgs/Fashion-Victims/projec
 - [Calidad, contratos, demo y referencias](quality/README.md).
 - [Contratos ejecutables](../../contracts/README.md).
 
-La exportación contiene 91 issues, 15 campos y 4 vistas. Los estados reflejan el trabajo real. Hay 16 subtareas de Fabiana y tres historias D terminadas (19 tarjetas en Done), incluida calidad #93. Las entregas están en las PR #95, #117, #118 y #119: web, APK instalado y adaptador Supabase real verificados. Siguen abiertos #83 (integración/entrega) y las historias compartidas #74/#79. Se conservan las 52 h por participante. La fuente vigente es GitHub; [manifest.json](data/manifest.json) identifica la fecha de esta copia.
+La exportación contiene 91 issues, 15 campos y 4 vistas. Los estados reflejan el trabajo real. Hay 16 subtareas de Fabiana y tres historias D terminadas (19 tarjetas en Done), incluida calidad #93. Las entregas D están en las PR #95, #117, #118 y #119; las PR #126 y #132 amplían la validación alojada, tryons y la conexión de sesión. Las previews y sus commits exactos se registran en docs/domain-d/RELEASE.md. Siguen abiertos #83 (integración/entrega) y las historias compartidas #74/#79. Se conservan las 52 h por participante. La fuente vigente es GitHub; [manifest.json](data/manifest.json) identifica la fecha de esta copia.
 
 | Issue | Título | Responsable | Estimación | Ejecución |
 | --- | --- | --- | ---: | --- |
