@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-16T09:39:28.911052+00:00",
+  "sourceCommit": "440a5131bbec2ea3dc289f80ac3b4c563ebf89c2",
+  "ciRun": 49765321476,
+  "deployment": "x0gjm9o2ic",
+  "url": "https://dressipe-fashion-victims--demo.expo.app",
+  "byteVerified": [
+    {
+      "route": "/inspiration",
+      "sha256": "9fd1bf80be978b9990aedec6e92e1f233ec4faabe86d323532470e7fcc0cecd1"
+    },
+    {
+      "route": "/lookbook",
+      "sha256": "9fd1bf80be978b9990aedec6e92e1f233ec4faabe86d323532470e7fcc0cecd1"
+    },
+    {
+      "route": "/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js",
+      "sha256": "6ed428141070f637abfae2d1c05bcb4195c94b03b063685135e2bbc5a5f499d0"
+    },
+    {
+      "route": "/_expo/static/js/web/__common-f6311bfcbd276c71cc7ba304bb4b69db.js",
+      "sha256": "5a139ebd7ef95299ea5723958027f12cbca07ce503f1b67bb23ca3e25a7ad7e8"
+    },
+    {
+      "route": "/_expo/static/js/web/entry-eca07974e8565420e8fac063a8490e6d.js",
+      "sha256": "3201f30b096d3e004f7abca973ad2f24770d768f4d6586430d88e5f8a7a3d1b5"
+    },
+    {
+      "route": "/assets/assets/domain-d/top.bf7d40d3e0048a81c4eeb3a011da7d62.png",
+      "sha256": "2d3539717e7acbafba09b172a4a7024f86f15a71dd1706a38c46695107df731c"
+    },
+    {
+      "route": "/assets/assets/domain-d/shoes.b4791398abc991e12a71ba1391739a90.png",
+      "sha256": "99a099064cb832bddeab954f21d114e92935588742a6fc09b6c264e6c9be3a0b"
+    }
+  ],
+  "mode": "fixture"
+}

@@ -1,6 +1,22 @@
 # Preview y coordinación de entrega
 
-## Actualización · 14 de diciembre
+## Actualización · 16 de diciembre
+
+- Web publicada: [preview](https://dressipe-fashion-victims--demo.expo.app/inspiration), despliegue
+  `x0gjm9o2ic`, fuente `440a513`. Incluye Hoy, ocasión/tiempo y try-on de las PR #127/#128/#131,
+  sugerencias/persistencia #129/#130 y conexión de sesión #132. La preview sigue en modo fixture.
+  Ocho recorridos D aprobados en CI y siete rutas/archivos comparados byte a byte con la publicación.
+- Supabase: 14 migraciones y siete funciones activas con JWT. `tryon` y `suggest-outfits`
+  desplegadas; diez comprobaciones alojadas aprobadas, incluidas `tryons`, aislamiento/borrado y
+  guardado A → D mediante los adaptadores de sesión. [Evidencia](../project/evidence/integration/hosted-2026-12-16.json).
+- La sesión live se verifica también desde Chromium (Auth/Data API interceptadas): inicio,
+  navegación a B, restauración/guardado de imagen propia en D y cierre sin peticiones posteriores.
+  [Evidencia UI](../project/evidence/integration/live-session-web-2026-12-16.json).
+- Clothsy fue probado por A en su entorno local; falta configurar/validar el proveedor alojado.
+  No se consumieron créditos en estas comprobaciones. El recorrido UI completo y los medios finales
+  siguen en #83; no se ha enviado la candidatura.
+
+## Historial de preview · 14 de diciembre
 
 - [Web publicada](https://dressipe-fashion-victims--demo.expo.app/inspiration): despliegue `6jkjln16i8`,
   artefacto CI del commit `e233ac6`, ocho recorridos web aprobados y siete rutas/archivos comparados
@@ -41,11 +57,11 @@ La cuenta y el projectId están configurados y EAS creó la firma de Android. No
 
 ## Supabase
 
-Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. Acceso personal verificado. Las 12 migraciones de dev y cinco funciones están desplegadas; los adaptadores y el circuito API/BD se comprobaron contra el proyecto real. Los proveedores IA siguen sin configurar; véase [VALIDATION.md](VALIDATION.md).
+Proyecto creado por Fabiana: [Dressipe](https://supabase.com/dashboard/project/lfzcvixuyobcpdpwbbem), organización Fashion Victims. Acceso personal verificado. Las 14 migraciones de dev y siete funciones están desplegadas; los adaptadores y el circuito API/BD se comprobaron contra el proyecto real. Los proveedores IA siguen sin configurar; véase [VALIDATION.md](VALIDATION.md).
 
 Para cambios futuros, inspeccionar las migraciones remotas y el dry-run antes de aplicar solo cambios revisados. Los dos entrypoints D incluyen su `deno.json`, que el CLI descubre al desplegar; no dependen de un mapa de importación pasado manualmente.
 
-Configurar los secrets desde el panel o un archivo local ignorado; nunca subirlos al repositorio. Activar modo live tras inyectar los adaptadores de sesión/armario/outfit y confirmar que las rutas de imágenes privadas son correctas. Comprobar la función en el runtime Edge real: el test Node no certifica por sí solo compatibilidad del transporte TLS/DNS.
+Configurar los secrets desde el panel o un archivo local ignorado; nunca subirlos al repositorio. El modo ACCOUNT_MODE=live ya conecta la sesión A con B/D; TRYON_MODE=live activa el adaptador del probador. Confirmar las rutas privadas y el proveedor antes de una entrega live. Comprobar la función en el runtime Edge real: el test Node no certifica por sí solo compatibilidad del transporte TLS/DNS.
 
 ## Medios
 
@@ -58,8 +74,8 @@ La validación --final exige medios reales y aprobados. Nunca renombrar un fixtu
 | Comprobación | Evidencia necesaria | Estado |
 | --- | --- | --- |
 | Cuenta → armario → outfit, objetivo 16 dic | Sesión real A, garments B y saveOutfit C | API/BD alojada verificada; recorrido UI pendiente |
-| Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | Backend D verificado; cruce real C/A pendiente |
-| Borrado de cuenta | Auth + tablas/buckets desplegados, dos usuarias | Verificado; ampliar cuando exista tryons |
+| Inspiración → probar → guardar, objetivo 23 dic | Endpoint D desplegado, outfitId C y try-on A | API/sesión A → D y tryons verificados; proveedor y recorrido UI completo pendientes |
+| Borrado de cuenta | Auth + tablas/buckets desplegados, dos usuarias | Verificado, incluidas tryons e imágenes anidadas |
 | APK/web y medios definitivos | Instalación, HTTPS, vídeo C, README B | Pendiente de entrega conjunta |
 
 Meta interna: 30-12-2026 20:00 Europe/Madrid. Confirmar la diferencia entre horas publicadas por el evento. #83 y sus historias de coordinación permanecen abiertas hasta aportar evidencia real.

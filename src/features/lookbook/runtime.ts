@@ -41,7 +41,7 @@ let configured: DomainRuntime | undefined;
 export function configureDomainD(runtime: DomainRuntime | undefined) { configured = runtime; }
 export function getDomainRuntime(): DomainRuntime {
   if (configured) return configured;
-  if (process.env.EXPO_PUBLIC_DOMAIN_D_MODE === 'live') throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para abrir tu lookbook.');
+  if (process.env.EXPO_PUBLIC_DOMAIN_D_MODE === 'live' || process.env.EXPO_PUBLIC_ACCOUNT_MODE === 'live') throw new DomainError('SESSION_REQUIRED', 'Inicia sesión para abrir tu lookbook.');
   return demo;
 }
 export const newRequestId = () => Crypto.randomUUID();

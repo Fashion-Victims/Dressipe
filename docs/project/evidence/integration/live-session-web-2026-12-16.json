@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-16T09:39:36.898Z",
+  "mode": "live app with intercepted API",
+  "checks": [
+    "Sign-in completes through the real root session provider",
+    "B receives A session during in-app navigation",
+    "Restored session saves A try-on image through D",
+    "Logout clears D before a protected action can be sent"
+  ],
+  "pageErrors": []
+}

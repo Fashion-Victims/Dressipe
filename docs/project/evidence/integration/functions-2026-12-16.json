@@ -1,0 +1,47 @@
+{
+  "project": "lfzcvixuyobcpdpwbbem",
+  "functions": [
+    {
+      "slug": "analyze-pin",
+      "status": "ACTIVE",
+      "version": 6,
+      "verify_jwt": true
+    },
+    {
+      "slug": "tag-garment",
+      "status": "ACTIVE",
+      "version": 3,
+      "verify_jwt": true
+    },
+    {
+      "slug": "check-body-photo",
+      "status": "ACTIVE",
+      "version": 3,
+      "verify_jwt": true
+    },
+    {
+      "slug": "delete-account",
+      "status": "ACTIVE",
+      "version": 3,
+      "verify_jwt": true
+    },
+    {
+      "slug": "tryon",
+      "status": "ACTIVE",
+      "version": 1,
+      "verify_jwt": true
+    },
+    {
+      "slug": "suggest-outfits",
+      "status": "ACTIVE",
+      "version": 1,
+      "verify_jwt": true
+    },
+    {
+      "slug": "domain-d",
+      "status": "ACTIVE",
+      "version": 6,
+      "verify_jwt": true
+    }
+  ]
+}

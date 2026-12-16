@@ -1,0 +1,55 @@
+{
+  "project": "lfzcvixuyobcpdpwbbem",
+  "recordedAt": "2026-12-16T09:34:37.749Z",
+  "temporaryData": true,
+  "aiCreditsUsed": 0,
+  "sourceHashes": {
+    "supabase/functions/_shared/a-delete-account-handler.mjs": "7c902cd177c4b8622ddcc4685479b5f7f9e51139de0b47c91071dff7dacad70e",
+    "supabase/functions/_shared/a-body-check-handler.mjs": "cfd5ffd2fda8439cc7e26012d18a497545fa19425eedaaf6f2f25979513acf95",
+    "supabase/functions/_shared/b-tag-handler.mjs": "81dfddda81b70c7c7fe0ff0998bbfec77fd615facec1db360b33c75b54cbb591",
+    "supabase/functions/_shared/a-tryon-handler.mjs": "a861e1207fc7eba3ee727d02dc083edbe4fcfc5858925557267afe56850e84b2",
+    "src/integration/liveDomains.ts": "1a9cf84eb474d1c244906d5f9a96fd85f5020b807f959fb64ae10d2d39c27725"
+  },
+  "checks": [
+    {
+      "name": "Private fixture images in all five buckets, including nested paths",
+      "status": "passed"
+    },
+    {
+      "name": "New profile migration persists favourite colours with user isolation",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted A/B/C/D circuit: garment, outfit, saved look, wear and history",
+      "status": "passed"
+    },
+    {
+      "name": "Atomic outfit replacement keeps wear history and rejects foreign garments",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted tryons RLS and A/B/C/D session handoff save a private try-on image",
+      "status": "passed"
+    },
+    {
+      "name": "New deployed functions authenticate and allow only the published web origin",
+      "status": "passed"
+    },
+    {
+      "name": "check-body-photo explicitly reports unconfigured AI without consuming credits",
+      "status": "passed"
+    },
+    {
+      "name": "tag-garment explicitly reports unconfigured AI without consuming credits",
+      "status": "passed"
+    },
+    {
+      "name": "Delete-account removes owned nested images, domain rows and Auth only",
+      "status": "passed"
+    },
+    {
+      "name": "Temporary users and images removed",
+      "status": "passed"
+    }
+  ]
+}

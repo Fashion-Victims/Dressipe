@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { createLiveDomains } from '../src/integration/liveDomains.ts';
+import { saveLookRoute } from '../src/features/tryon/saveLook.ts';
 
 assert.ok(
   process.argv.includes('--hosted-dressipe'),
@@ -102,7 +104,15 @@ async function upload(user, bucket, nested = false) {
   objects.push(asset);
   return asset;
 }
-const functions = ['check-body-photo', 'tag-garment', 'delete-account', 'domain-d', 'analyze-pin'];
+const functions = [
+  'check-body-photo',
+  'tag-garment',
+  'delete-account',
+  'domain-d',
+  'analyze-pin',
+  'tryon',
+  'suggest-outfits',
+];
 let failure;
 try {
   const a = await signup(),
@@ -133,7 +143,7 @@ try {
     assert.deepEqual(own[0].favorite_colors, ['sage']);
     assert.deepEqual(await api('/rest/v1/profiles?user_id=eq.' + a.id, b.token), []);
   });
-  let garment, outfit, look;
+  let garment, outfit, look, bTryon;
   await step('Hosted A/B/C/D circuit: garment, outfit, saved look, wear and history', async () => {
     const asset = aAssets.find((x) => x.bucket === 'garment-images');
     garment = (
@@ -151,18 +161,11 @@ try {
         { Prefer: 'return=representation' },
       )
     )[0];
-    outfit = (
-      await api(
-        '/rest/v1/outfits',
-        a.token,
-        'POST',
-        { user_id: a.id, occasion: 'Casual', explanation: 'Temporary integration fixture' },
-        { Prefer: 'return=representation' },
-      )
-    )[0];
-    await api('/rest/v1/outfit_items', a.token, 'POST', {
-      outfit_id: outfit.id,
-      garment_id: garment.id,
+    outfit = await api('/rest/v1/rpc/c_save_outfit', a.token, 'POST', {
+      p_id: randomUUID(),
+      p_occasion: 'Casual',
+      p_explanation: 'Temporary integration fixture',
+      p_garment_ids: [garment.id],
     });
     const payload = {
       p_name: 'Integration',
@@ -215,6 +218,136 @@ try {
       );
     }
   });
+  await step(
+    'Atomic outfit replacement keeps wear history and rejects foreign garments',
+    async () => {
+      const replacement = (
+        await api(
+          '/rest/v1/garments',
+          a.token,
+          'POST',
+          {
+            user_id: a.id,
+            image_path: aAssets.find((x) => x.bucket === 'garment-images').path,
+            category: 'dress',
+            colors: ['white'],
+            status: 'ready',
+          },
+          { Prefer: 'return=representation' },
+        )
+      )[0];
+      const replace = {
+        p_outfit_id: outfit.id,
+        p_from_garment_id: garment.id,
+        p_to_garment_id: replacement.id,
+      };
+      assert.ok(!(await request('/rest/v1/rpc/c_replace_garment', b.token, 'POST', replace)).ok);
+      const changed = await api('/rest/v1/rpc/c_replace_garment', a.token, 'POST', replace);
+      assert.deepEqual(changed.garmentIds, [replacement.id]);
+      assert.equal(
+        (await api('/rest/v1/wear_event_items?garment_id=eq.' + garment.id, a.token)).length,
+        1,
+      );
+      assert.deepEqual(
+        await api('/rest/v1/wear_event_items?garment_id=eq.' + replacement.id, a.token),
+        [],
+      );
+      await api('/rest/v1/rpc/c_replace_garment', a.token, 'POST', {
+        ...replace,
+        p_from_garment_id: replacement.id,
+        p_to_garment_id: garment.id,
+      });
+    },
+  );
+  await step(
+    'Hosted tryons RLS and A/B/C/D session handoff save a private try-on image',
+    async () => {
+      const otherGarment = (
+        await api(
+          '/rest/v1/garments',
+          b.token,
+          'POST',
+          {
+            user_id: b.id,
+            image_path: bAssets.find((x) => x.bucket === 'garment-images').path,
+            category: 'top',
+            colors: ['white'],
+            status: 'ready',
+          },
+          { Prefer: 'return=representation' },
+        )
+      )[0];
+      let aTryon;
+      for (const [user, g, assets] of [
+        [a, garment, aAssets],
+        [b, otherGarment, bAssets],
+      ]) {
+        // Fixtures reserved directly in SQL with live=false. Never POST to Clothsy, even if a key is added during the run.
+        const payload = {
+          p_user_id: user.id,
+          p_idempotency_key: randomUUID(),
+          p_garment_ids: [g.id],
+          p_outfit_id: user === a ? outfit.id : null,
+          p_body_photo_path: assets.find((x) => x.bucket === 'body-photos').path,
+          p_live: false,
+        };
+        const row = (await api('/rest/v1/rpc/a_start_tryons', admin, 'POST', payload))[0];
+        assert.equal(
+          (await api('/rest/v1/rpc/a_start_tryons', admin, 'POST', payload))[0].id,
+          row.id,
+        );
+        await api('/rest/v1/tryons?id=eq.' + row.id, admin, 'PATCH', {
+          status: 'ready',
+          image_path: assets.find((x) => x.bucket === 'tryon-images').path,
+        });
+        if (user === a) aTryon = row;
+        else bTryon = row;
+        assert.equal((await api('/rest/v1/tryons?id=eq.' + row.id, user.token)).length, 1);
+        assert.deepEqual(
+          await api('/rest/v1/tryons?id=eq.' + row.id, user === a ? b.token : a.token),
+          [],
+        );
+        const denied = await request(
+          '/rest/v1/tryons?id=eq.' + row.id,
+          user.token,
+          'PATCH',
+          { live: true },
+          { Prefer: 'return=representation' },
+        );
+        assert.ok(
+          denied.status === 403 || (denied.ok && Array.isArray(denied.body) && !denied.body.length),
+        );
+      }
+      const current = {
+        userId: a.id,
+        accessToken: a.token,
+        email: 'temporary@dressipe.test',
+        isDemo: false,
+      };
+      const bridge = createLiveDomains({
+        url: base,
+        publishableKey: anon,
+        session: current,
+        account: { getSession: async () => current },
+      });
+      assert.ok((await bridge.runtime.wardrobe.listGarments()).some((g) => g.id === garment.id));
+      const path = aAssets.find((x) => x.bucket === 'tryon-images').path;
+      const route = saveLookRoute(
+        [{ id: aTryon.id, userId: a.id, garmentId: garment.id, status: 'ready', imagePath: path }],
+        outfit.id,
+      );
+      const saved = await bridge.runtime.domain.saveLook({
+        ...JSON.parse(route.params.request),
+        name: 'Temporary try-on',
+        idempotencyKey: randomUUID(),
+      });
+      assert.equal(saved.userId, a.id);
+      assert.ok(saved.assets.some((x) => x.bucket === 'tryon-images' && x.path === path));
+      const read = await api('/functions/v1/tryon?id=' + aTryon.id, a.token);
+      assert.equal(read.tryon?.status, 'ready');
+      assert.ok(!(await request('/functions/v1/tryon?id=' + aTryon.id, b.token)).ok);
+    },
+  );
   await step(
     'New deployed functions authenticate and allow only the published web origin',
     async () => {
@@ -280,12 +413,14 @@ try {
       'looks',
       'inspirations',
       'wear_events',
+      'tryons',
     ]) {
       assert.deepEqual(await api(`/rest/v1/${table}?user_id=eq.${a.id}`, admin), []);
     }
     assert.deepEqual(await api('/rest/v1/wear_event_items?garment_id=eq.' + garment.id, admin), []);
     assert.equal((await request('/auth/v1/admin/users/' + a.id, admin)).status, 404);
     assert.equal((await api('/auth/v1/user', b.token)).id, b.id);
+    assert.equal((await api('/rest/v1/tryons?id=eq.' + bTryon.id, b.token)).length, 1);
     for (const asset of aAssets) {
       const signed = await request(
         `/storage/v1/object/sign/${asset.bucket}/${asset.path}`,
@@ -330,6 +465,8 @@ try {
     'supabase/functions/_shared/a-delete-account-handler.mjs',
     'supabase/functions/_shared/a-body-check-handler.mjs',
     'supabase/functions/_shared/b-tag-handler.mjs',
+    'supabase/functions/_shared/a-tryon-handler.mjs',
+    'src/integration/liveDomains.ts',
   ];
   const sourceHashes = Object.fromEntries(
     await Promise.all(

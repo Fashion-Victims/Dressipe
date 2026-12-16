@@ -2,10 +2,11 @@ import '@/global.css';
 
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { DomainSessionProvider } from '../integration/DomainSessionProvider';
 
 export default function RootLayout() {
   return (
-    <>
+    <DomainSessionProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -22,6 +23,6 @@ export default function RootLayout() {
         <Stack.Screen name="your-version/[id]" options={{ title: 'Tu versión' }} />
         <Stack.Screen name="profile" options={{ title: 'Perfil' }} />
       </Stack>
-    </>
+    </DomainSessionProvider>
   );
 }

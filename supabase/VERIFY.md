@@ -70,3 +70,9 @@ VERIFY_ALLOW_WRITES=1 VERIFY_WRITE_HISTORY=1 npm run verify:supabase  # + outfit
 - If email confirmation is enabled, use users that are already confirmed for the test.
 - This complements `npm run test:domain-a` / `test:domain-b` (which use fakes); it does not replace a
   manual UI pass in Expo Go or the two-user checks planned in #83.
+
+La ampliación del 16 de diciembre verifica las RPC c_save_outfit/c_replace_garment, el historial
+inmutable, filas tryons de dos usuarias, guardado de su imagen mediante el puente de sesión
+A/B/C/D y borrado aislado. Las filas de prueba llevan live=false y no se inician trabajos Clothsy,
+aunque se añada una clave durante la ejecución. El flujo UI separado se comprueba en el job
+Live session handoff in browser con API interceptada; no equivale a usar Clothsy real.

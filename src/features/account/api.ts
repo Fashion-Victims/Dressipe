@@ -216,7 +216,10 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
     });
     if (!response.ok) {
       if (response.status === 400 || response.status === 401) {
-        await sessionStore.removeItem(SESSION_KEY);
+        const current = await readStored();
+        if (current?.userId === stored.userId && current?.refreshToken === stored.refreshToken) {
+          await sessionStore.removeItem(SESSION_KEY);
+        }
         return null;
       }
       throw new AccountError('UNAVAILABLE', 'No hemos podido renovar la sesión.', true);
@@ -225,9 +228,16 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
       await response.json().catch(() => null),
       stored.isDemo === true,
     );
+    const current = await readStored();
+    if (current?.userId !== stored.userId || current?.refreshToken !== stored.refreshToken) {
+      // A late refresh must not restore a signed-out or replaced account.
+      return null;
+    }
     await persist(session);
     return session;
   }
+
+  let refreshing: { token: string | undefined; promise: Promise<Session | null> } | undefined;
 
   const port: AccountPort = {
     async signIn(credentials: Credentials) {
@@ -312,7 +322,11 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
       const stored = await readStored();
       if (!stored) return null;
       if (stored.expiresAt && stored.expiresAt - now() < 30_000) {
-        return refresh(stored);
+        if (refreshing && refreshing.token === stored.refreshToken) return refreshing.promise;
+        const pending = { token: stored.refreshToken, promise: refresh(stored) };
+        refreshing = pending;
+        try { return await pending.promise; }
+        finally { if (refreshing === pending) refreshing = undefined; }
       }
       return toSession(stored);
     },

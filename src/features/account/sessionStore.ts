@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { SessionStore } from './sessionStoreCore.ts';
+import { observeSessionStore } from './sessionStoreCore.ts';
 
-export const asyncSessionStore: SessionStore = {
+export const asyncSessionStore = observeSessionStore({
   getItem: (key) => AsyncStorage.getItem(key),
   setItem: (key, value) => AsyncStorage.setItem(key, value),
   removeItem: (key) => AsyncStorage.removeItem(key),
-};
+});

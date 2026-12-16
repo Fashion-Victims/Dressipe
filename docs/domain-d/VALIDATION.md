@@ -53,3 +53,11 @@ node --experimental-strip-types tests/domain-d/runtime/check.mjs --hosted-dressi
 El comando crea y elimina datos temporales únicamente en ese proyecto; guarda el informe en `test-results/domain-d-runtime/hosted.json`. Rechaza la ejecución si existe `D_AI_API_KEY`, para no consumir créditos. La clave administrativa solo se usa en memoria para las cuentas efímeras; las operaciones de producto usan el JWT de cada usuaria.
 
 La cuenta Expo personal fabileoruf está autenticada. El proveedor de visión D y Clothsy son integraciones distintas y siguen pendientes en #83; no se han consumido créditos ni publicado fotos personales. La preview continúa identificada como demo y no cambia automáticamente a live. La integración completa con las pantallas/adaptadores reales A/B/C, la IA y el borrado de cuenta se verifica por separado en #83. Supabase es una decisión técnica del proyecto, no un almacenamiento prometido por el organizador.
+
+## Actualización de integración · 16 de diciembre
+
+La PR #132 conecta la sesión A con B/D, conserva el outfitId hacia try-on y verifica guardado
+de imágenes propias. Diez comprobaciones alojadas aprobadas incluyen tryons, sustitución atómica
+C, historial e aislamiento/borrado de dos usuarias. Chromium comprueba la conexión de UI con
+Auth/Data API interceptadas. El proveedor Clothsy alojado y el recorrido UI completo con fotos
+reales siguen pendientes. Véanse [integración](../project/quality/INTEGRATION.md) y [release](RELEASE.md).
