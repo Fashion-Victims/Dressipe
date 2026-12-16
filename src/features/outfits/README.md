@@ -2,7 +2,7 @@
 
 Contrato v1.1 de C (US-00.10 / #86): propuestas de outfits, detalle, guardado, sustitución de
 prendas, outfits por prenda, registro de uso inmutable e idempotente, geocoding y tiempo. Este kit
-prepara los puertos y las pruebas; las pantallas 4 y 9–11 llegan en F1.
+prepara los puertos y las pruebas; las pantallas 4 y 9 usan dobles locales, y 10-11 llegan en F1.
 
 ## Estructura
 
@@ -23,6 +23,12 @@ prepara los puertos y las pruebas; las pantallas 4 y 9–11 llegan en F1.
 - `src/lib/weather/mock.ts`, `openMeteo.ts` y `fixtures.ts`: mock, adaptador HTTP real y datos demo.
 - `src/lib/weather/service.ts`: servicio de geocoding/tiempo con caché por ubicación redondeada,
   reutilización de dato reciente y fallback al último dato válido con fecha visible.
+- `src/features/outfits/whatToWearModel.ts`: reglas puras de US-09 (#48): ocasiones, ánimo,
+  validación mínima por categoría sobre `GarmentRef[]` y texto del tiempo.
+- `src/features/outfits/useWhatToWear.ts`: composición de perfil, armario propio y tiempo
+  automático (caché/fallback) con dobles inyectables.
+- `src/features/outfits/WhatToWearScreen.tsx`: UI de ocasión y tiempo (#47) según el diseño Stitch;
+  aviso cuando faltan prendas y CTA a propuestas.
 - `assets/outfits/outfit-demo.png`: imagen sintética propia (sin personas reales).
 
 ## Datos demo
@@ -48,6 +54,27 @@ Los tests de `tests/domain-c/` no necesitan Supabase, claves ni funciones de otr
 comprueban serialización, cabeceras, sin resultados, red lenta/fallo, repetición, caché por
 ubicación redondeada y fallback al último dato con fecha. **No demuestran RLS, Auth ni
 transacciones reales**. Eso se verifica en F1/#83 y en la tarea de calidad #92.
+
+### US-09: ¿Qué me pongo?
+
+La pantalla ofrece ocasiones (trabajo, cita, casual, fiesta, deporte) y ánimo opcional, y carga el
+tiempo automáticamente desde la ciudad del perfil con el servicio con caché. La validación de #48
+solo usa `GarmentRef[]`: exige parte de arriba + abajo o vestido, y avisa si faltan prendas base o calzado, o hay
+pocas prendas listas (falta de calzado incluida). Los archivados, pendientes y ajenos se ignoran. `what-to-wear.model.test.mjs`
+y `what-to-wear.screen.test.mjs` cubren listas vacías/incompletas, sin ciudad, fallo con y sin
+fallback y carga de datos con dobles. Se ejecuta con:
+
+```sh
+npm run test:domain-c    # 56 pruebas, sin red ni credenciales
+npm run test:contracts
+npm run check:project
+npm run check:migrations
+npx eslint "src/features/outfits/WhatToWearScreen.tsx" "src/features/outfits/useWhatToWear.ts" "src/features/outfits/whatToWearModel.ts" "src/app/(tabs)/what-to-wear.tsx" "tests/domain-c/what-to-wear.*.test.mjs"
+```
+
+`npx tsc --noEmit` sigue bloqueado por dependencias de lookbook ajenas a C (`expo-crypto`,
+`expo-sharing`, `expo-media-library`). La comprobación cruzada real (perfil/armario de A/B y
+Open-Meteo) queda pendiente de #83 y #92.
 
 ## Contrato y comportamiento
 

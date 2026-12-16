@@ -1,12 +1,9 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { WhatToWearScreenView, WhatToWearError, WhatToWearLoading } from '@/features/outfits/WhatToWearScreen';
+import { useWhatToWearScreen } from '@/features/outfits/useWhatToWear';
 
 export default function WhatToWearScreen() {
-  return (
-    <PlaceholderScreen
-      number={9}
-      title="¿Qué me pongo?"
-      story="US-09"
-      links={[{ label: 'Ver propuestas', href: '/outfits/suggestions' }]}
-    />
-  );
+  const state = useWhatToWearScreen();
+  if (state.status === 'loading') return <WhatToWearLoading />;
+  if (state.status === 'error') return <WhatToWearError message={state.message} onRetry={state.retry} />;
+  return <WhatToWearScreenView data={state.data} mode={state.mode} />;
 }
