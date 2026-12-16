@@ -76,9 +76,8 @@ npm run check:migrations
 npx eslint "src/features/outfits/WhatToWearScreen.tsx" "src/features/outfits/useWhatToWear.ts" "src/features/outfits/whatToWearModel.ts" "src/app/(tabs)/what-to-wear.tsx" "tests/domain-c/what-to-wear.*.test.mjs"
 ```
 
-`npx tsc --noEmit` sigue bloqueado por dependencias de lookbook ajenas a C (`expo-crypto`,
-`expo-sharing`, `expo-media-library`). La comprobación cruzada real (perfil/armario de A/B y
-Open-Meteo) queda pendiente de #83 y #92.
+`npx tsc --noEmit` pasa en la integración actual. La comprobación cruzada de estas pantallas
+con perfil/armario reales de A/B y Open-Meteo queda pendiente de #83 y #92.
 
 ### US-10.1: Edge Function `suggest-outfits` (#50)
 
