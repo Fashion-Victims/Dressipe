@@ -1,5 +1,5 @@
 /**
- * Real adapter for TryonPort: POST /functions/v1/tryon (#21) and reads from `tryons` (#22).
+ * Real adapter for TryonPort: POST /functions/v1/tryon (#21) and GET ?id= to poll (#22).
  * Consent, body photo, ownership and credits are verified server-side; the client
  * only sends {outfitId?, garmentIds} plus an Idempotency-Key.
  */
@@ -11,8 +11,6 @@ import type { TryonRef } from '../../contracts/tryon/index.ts';
 import type { TryonPort } from '../../contracts/tryon/ports.ts';
 import { createSupabaseHttp, isRecord } from '../account/http.ts';
 import type { SupabaseConfig } from '../account/http.ts';
-
-const TRYON_COLUMNS = 'id,user_id,garment_id,outfit_id,status,image_path,error_code,created_at';
 
 export type SupabaseTryonOptions = SupabaseConfig & {
   session: SessionSource;
@@ -32,6 +30,8 @@ export function mapTryonRow(row: unknown, userId: string): TryonRef {
       imagePath: row.image_path ?? undefined,
       errorCode: row.error_code ?? undefined,
       createdAt: row.created_at ?? undefined,
+      previewUrl: row.preview_url ?? undefined,
+      expiresAt: row.expires_at ?? undefined,
     },
     userId,
   );
@@ -45,7 +45,8 @@ function randomKey(): string {
 }
 
 export function createSupabaseTryon(options: SupabaseTryonOptions): TryonPort {
-  const http = createSupabaseHttp(options);
+  // Starting a try-on uploads images to the provider: allow more than the default 15 s.
+  const http = createSupabaseHttp({ ...options, timeoutMs: options.timeoutMs ?? 60000 });
   const newKey = options.newKey ?? randomKey;
   /** Same action → same key across network retries; a new key only after a definitive answer. */
   const pendingKeys = new Map<string, string>();
@@ -92,20 +93,15 @@ export function createSupabaseTryon(options: SupabaseTryonOptions): TryonPort {
       const session = await requireSession();
       if (!id.trim())
         throw new DomainError('INVALID_INPUT', 'Falta el identificador de la prueba.');
-      const { body } = await http.request(
-        '/rest/v1/tryons?select=' +
-          TRYON_COLUMNS +
-          '&id=eq.' +
-          encodeURIComponent(id) +
-          '&user_id=eq.' +
-          encodeURIComponent(session.userId) +
-          '&limit=1',
-        { method: 'GET', token: session.accessToken },
-      );
-      if (!Array.isArray(body) || body.length === 0) {
-        throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prueba.');
-      }
-      return mapTryonRow(body[0], session.userId);
+      // Polling goes through the Edge Function: it advances the provider job and copies
+      // the result to our storage. RLS still limits the row to its owner.
+      const { body } = await http.request('/functions/v1/tryon?id=' + encodeURIComponent(id), {
+        method: 'GET',
+        token: session.accessToken,
+      });
+      const row = isRecord(body) && 'tryon' in body ? body.tryon : body;
+      if (!row) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta prueba.');
+      return mapTryonRow(row, session.userId);
     },
   };
 }

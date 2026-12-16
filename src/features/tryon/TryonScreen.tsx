@@ -1,0 +1,810 @@
+/**
+ * Pantalla 12 · Try-on (US-12, #23/#24/#20). Mockups: try_on_creating and try_on_result.
+ * Plain style objects only: NativeWind's Pressable wrapper ignores style callbacks on native.
+ */
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  View,
+  useWindowDimensions,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewInstance,
+} from 'react-native';
+import { AppText, Button, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import type { TryonGarment, TryonRef } from '../../contracts/tryon/index.ts';
+import { saveLookRoute } from './saveLook.ts';
+import { getTryonScreenRuntime, type ImageSource } from './screenRuntime.ts';
+import {
+  categoryLabel,
+  expiryNotice,
+  garmentLabel,
+  hotspotFor,
+  progressFor,
+  readyPills,
+  RESULT_DISCLAIMER,
+  type TryonPill,
+} from './tryonPills.ts';
+import { useTryonSession } from './useTryonSession.ts';
+
+type IconName = ComponentProps<typeof MaterialIcons>['name'];
+const STAGE_HEIGHT = 520;
+const SHADOW = {
+  shadowColor: colors.ink,
+  shadowOpacity: 0.12,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: 6 },
+  elevation: 3,
+} as const;
+
+/** Resolves an image once per key (signed URLs in live mode, bundled assets in the demo). */
+function useImage(key: string | undefined, load: () => Promise<ImageSource | undefined>) {
+  const [resolved, setResolved] = useState<{ key: string; source?: ImageSource }>();
+  useEffect(() => {
+    if (!key) return;
+    let active = true;
+    load()
+      .then((source) => {
+        if (active) setResolved({ key, source });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+    // `load` is recreated every render; the key identifies the image.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return resolved && resolved.key === key ? resolved.source : undefined;
+}
+
+function CircleButton({
+  icon,
+  label,
+  onPress,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+}) {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{
+        width: touchTarget,
+        height: touchTarget,
+        borderRadius: radius.full,
+        backgroundColor: pressed ? colors.tint : colors.card,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <MaterialIcons name={icon} size={20} color={colors.ink} />
+    </Pressable>
+  );
+}
+
+function AiBadge() {
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        top: 14,
+        left: 14,
+        borderRadius: radius.full,
+        backgroundColor: 'rgba(255,255,255,0.92)',
+        paddingHorizontal: 12,
+        paddingVertical: 4,
+        ...SHADOW,
+      }}
+    >
+      <AppText variant="labelSm">Hecho con IA</AppText>
+    </View>
+  );
+}
+
+function Thumb({ garment, grey }: { garment: TryonGarment; grey?: boolean }) {
+  const runtime = getTryonScreenRuntime();
+  const source = useImage(garment.id + garment.imagePath, () => runtime.garmentImage(garment));
+  return (
+    <View
+      style={{
+        width: 26,
+        height: 26,
+        borderRadius: radius.full,
+        overflow: 'hidden',
+        backgroundColor: colors.surface,
+        opacity: grey ? 0.5 : 1,
+      }}
+    >
+      {source !== undefined && (
+        <Image
+          source={source}
+          accessibilityIgnoresInvertColors
+          style={{ width: 26, height: 26 }}
+          resizeMode="cover"
+        />
+      )}
+    </View>
+  );
+}
+
+function Pill({
+  pill,
+  garment,
+  selected,
+  onPress,
+}: {
+  pill: TryonPill;
+  garment: TryonGarment;
+  selected: boolean;
+  onPress: () => void;
+}) {
+  const [pressed, setPressed] = useState(false);
+  const disabled = pill.state === 'unavailable';
+  const name = garmentLabel(garment);
+  const dark = selected && !disabled;
+  const text = disabled ? colors.muted : colors.ink;
+  const status =
+    pill.state === 'creating'
+      ? 'creando'
+      : pill.state === 'ready'
+        ? 'lista'
+        : pill.state === 'idle'
+          ? 'sin probar'
+          : pill.state === 'rejected'
+            ? 'rechazada'
+            : pill.state === 'error'
+              ? 'no ha funcionado'
+              : 'no se puede probar';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={name + ', ' + status}
+      accessibilityHint={disabled ? pill.message : undefined}
+      accessibilityState={{ selected, disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{
+        minHeight: touchTarget,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.sm,
+        borderRadius: radius.full,
+        paddingLeft: 6,
+        paddingRight: 12,
+        borderWidth: dark ? 0 : 1,
+        borderColor: colors.outlineVariant,
+        backgroundColor: dark ? colors.primary : disabled ? colors.surface : colors.card,
+        opacity: pressed ? 0.85 : 1,
+      }}
+    >
+      <Thumb garment={garment} grey={disabled} />
+      <AppText variant="labelMd" style={{ color: text }}>
+        {name}
+      </AppText>
+      {pill.state === 'creating' && <ActivityIndicator size="small" color={colors.ink} />}
+      {pill.state === 'ready' && <MaterialIcons name="check-circle" size={16} color={colors.ink} />}
+      {pill.state === 'idle' && (
+        <View
+          style={{
+            borderRadius: radius.full,
+            backgroundColor: colors.tint,
+            paddingHorizontal: 8,
+            paddingVertical: 2,
+          }}
+        >
+          <AppText variant="labelSm">Probar</AppText>
+        </View>
+      )}
+      {(pill.state === 'rejected' || pill.state === 'error') && (
+        <MaterialIcons name="error-outline" size={16} color={colors.error} />
+      )}
+      {disabled && (
+        <AppText variant="labelSm" tone="muted">
+          No se puede probar
+        </AppText>
+      )}
+    </Pressable>
+  );
+}
+
+/** Ring of 40 ticks; no SVG dependency needed. */
+function ProgressRing({ value }: { value: number }) {
+  const size = 96;
+  const ticks = 40;
+  const lit = Math.round((value / 100) * ticks);
+  return (
+    <View
+      accessibilityRole="progressbar"
+      accessibilityLabel="Progreso de la prueba"
+      accessibilityValue={{ min: 0, max: 100, now: value }}
+      style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
+    >
+      {Array.from({ length: ticks }, (_, index) => (
+        <View
+          key={index}
+          style={{
+            position: 'absolute',
+            width: 4,
+            height: size,
+            alignItems: 'center',
+            transform: [{ rotate: (index * 360) / ticks + 'deg' }],
+          }}
+        >
+          <View
+            style={{
+              width: 4,
+              height: 10,
+              borderRadius: 2,
+              backgroundColor: index < lit ? colors.primary : colors.outlineVariant,
+            }}
+          />
+        </View>
+      ))}
+      <AppText variant="headlineMd" style={{ fontVariant: ['tabular-nums'] }}>
+        {value + '%'}
+      </AppText>
+    </View>
+  );
+}
+
+function CreatingStage({ backdrop, progress }: { backdrop?: ImageSource; progress: number }) {
+  return (
+    <View
+      accessibilityLiveRegion="polite"
+      style={{
+        height: STAGE_HEIGHT,
+        borderRadius: radius.card,
+        overflow: 'hidden',
+        backgroundColor: colors.tint,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      {backdrop !== undefined && (
+        <Image
+          source={backdrop}
+          blurRadius={18}
+          accessibilityIgnoresInvertColors
+          style={{ position: 'absolute', width: '100%', height: '100%' }}
+          resizeMode="cover"
+        />
+      )}
+      <View
+        style={{
+          position: 'absolute',
+          width: '100%',
+          height: '100%',
+          backgroundColor: 'rgba(246,247,245,0.75)',
+        }}
+      />
+      <AiBadge />
+      <View style={{ alignItems: 'center', gap: spacing.md, maxWidth: 280, paddingHorizontal: 24 }}>
+        <ProgressRing value={progress} />
+        <AppText
+          variant="headlineLgMobile"
+          accessibilityRole="header"
+          style={{ textAlign: 'center' }}
+        >
+          Creando tu prueba
+        </AppText>
+        <AppText tone="muted" style={{ textAlign: 'center' }}>
+          Unos 30 segundos por prenda. Puedes seguir mirando tu armario.
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+function MessageStage({
+  icon,
+  title,
+  message,
+  actionLabel,
+  onAction,
+  busy,
+}: {
+  icon: IconName;
+  title: string;
+  message?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  busy?: boolean;
+}) {
+  return (
+    <View
+      style={{
+        height: STAGE_HEIGHT,
+        borderRadius: radius.card,
+        backgroundColor: colors.tint,
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: spacing.md,
+        paddingHorizontal: spacing.lg,
+      }}
+    >
+      <MaterialIcons name={icon} size={40} color={colors.muted} />
+      <AppText variant="headlineMd" style={{ textAlign: 'center' }}>
+        {title}
+      </AppText>
+      {message && (
+        <AppText tone="muted" style={{ textAlign: 'center' }}>
+          {message}
+        </AppText>
+      )}
+      {actionLabel && onAction && (
+        <View style={{ alignSelf: 'center' }}>
+          <Button label={actionLabel} onPress={onAction} loading={busy} disabled={busy} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+function ResultPage({
+  pill,
+  garment,
+  width,
+  showBefore,
+  before,
+}: {
+  pill: TryonPill;
+  garment: TryonGarment;
+  width: number;
+  showBefore: boolean;
+  before?: ImageSource;
+}) {
+  const runtime = getTryonScreenRuntime();
+  const tryon = pill.tryon as TryonRef;
+  const after = useImage(tryon.id + (tryon.imagePath ?? tryon.previewUrl), () =>
+    runtime.tryonImage(tryon),
+  );
+  const [open, setOpen] = useState(true);
+  const spot = hotspotFor(garment.category);
+  const name = garmentLabel(garment);
+  const source = showBefore && before !== undefined ? before : after;
+  return (
+    <View style={{ width, height: STAGE_HEIGHT }}>
+      {source !== undefined ? (
+        <Image
+          source={source}
+          accessibilityLabel={
+            showBefore ? 'Tu foto sin la prenda' : 'Prueba virtual con ' + name.toLowerCase()
+          }
+          style={{ width: '100%', height: '100%' }}
+          resizeMode="cover"
+        />
+      ) : (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <ActivityIndicator color={colors.ink} />
+        </View>
+      )}
+      {!showBefore && <AiBadge />}
+      {!showBefore && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={'Ver ' + name}
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen((value) => !value)}
+          style={{
+            position: 'absolute',
+            top: `${spot.top}%`,
+            left: `${spot.left}%`,
+            width: touchTarget,
+            height: touchTarget,
+            marginLeft: -touchTarget / 2,
+            marginTop: -touchTarget / 2,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <View
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: radius.full,
+              backgroundColor: 'rgba(255,255,255,0.85)',
+              borderWidth: 2,
+              borderColor: colors.card,
+              alignItems: 'center',
+              justifyContent: 'center',
+              ...SHADOW,
+            }}
+          >
+            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: colors.ink }} />
+          </View>
+        </Pressable>
+      )}
+      {!showBefore && open && (
+        <View
+          style={{
+            position: 'absolute',
+            left: 14,
+            bottom: 16,
+            width: 240,
+            borderRadius: radius.lg,
+            backgroundColor: colors.card,
+            padding: 10,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 10,
+            ...SHADOW,
+          }}
+        >
+          <Thumb garment={garment} />
+          <View style={{ flex: 1 }}>
+            <AppText variant="labelMd" numberOfLines={1}>
+              {name}
+            </AppText>
+            <AppText variant="labelSm" tone="muted">
+              {categoryLabel(garment.category)}
+            </AppText>
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
+
+function ResultCarousel({
+  pills,
+  garments,
+  selectedId,
+  onSelect,
+  showBefore,
+  before,
+}: {
+  pills: TryonPill[];
+  garments: Map<string, TryonGarment>;
+  selectedId: string;
+  onSelect: (garmentId: string) => void;
+  showBefore: boolean;
+  before?: ImageSource;
+}) {
+  const [width, setWidth] = useState(0);
+  const scroller = useRef<ScrollViewInstance>(null);
+  const index = Math.max(
+    0,
+    pills.findIndex((pill) => pill.garmentId === selectedId),
+  );
+  useEffect(() => {
+    if (width > 0) scroller.current?.scrollTo({ x: index * width, animated: true });
+  }, [index, width]);
+  function settle(event: NativeSyntheticEvent<NativeScrollEvent>) {
+    if (!width) return;
+    const page = Math.round(event.nativeEvent.contentOffset.x / width);
+    const pill = pills[page];
+    if (pill && pill.garmentId !== selectedId) onSelect(pill.garmentId);
+  }
+  return (
+    <View
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      style={{
+        height: STAGE_HEIGHT,
+        borderRadius: radius.card,
+        overflow: 'hidden',
+        backgroundColor: colors.tint,
+      }}
+    >
+      {width > 0 && (
+        <ScrollView
+          ref={scroller}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          onMomentumScrollEnd={settle}
+          onScrollEndDrag={settle}
+          accessibilityLabel="Resultados de la prueba: desliza para ver cada prenda"
+        >
+          {pills.map((pill) => (
+            <ResultPage
+              key={pill.garmentId}
+              pill={pill}
+              garment={garments.get(pill.garmentId)!}
+              width={width}
+              showBefore={showBefore}
+              before={before}
+            />
+          ))}
+        </ScrollView>
+      )}
+      {pills.length > 1 && (
+        <View
+          style={{
+            position: 'absolute',
+            top: 18,
+            right: 14,
+            flexDirection: 'row',
+            gap: 6,
+          }}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {pills.map((pill, dot) => (
+            <View
+              key={pill.garmentId}
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: dot === index ? colors.ink : 'rgba(255,255,255,0.85)',
+              }}
+            />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
+
+function BeforeAfter({ value, onChange }: { value: boolean; onChange: (before: boolean) => void }) {
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel="Comparar antes y después"
+      style={{
+        flexDirection: 'row',
+        borderRadius: radius.full,
+        borderWidth: 1,
+        borderColor: colors.outlineVariant,
+        backgroundColor: colors.card,
+        padding: 4,
+      }}
+    >
+      {[
+        { label: 'Antes', before: true },
+        { label: 'Después', before: false },
+      ].map((option) => {
+        const active = option.before === value;
+        return (
+          <Pressable
+            key={option.label}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: active }}
+            onPress={() => onChange(option.before)}
+            style={{
+              minHeight: 32,
+              justifyContent: 'center',
+              borderRadius: radius.full,
+              paddingHorizontal: 14,
+              backgroundColor: active ? colors.primary : 'transparent',
+            }}
+          >
+            <AppText variant="labelSm" tone={active ? 'ink' : 'muted'}>
+              {option.label}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function TryonScreen() {
+  const params = useLocalSearchParams<{ id?: string }>();
+  const outfitId = typeof params.id === 'string' ? params.id : '';
+  const runtime = getTryonScreenRuntime();
+  const session = useTryonSession(outfitId, runtime);
+  const { width: windowWidth } = useWindowDimensions();
+  const [showBefore, setShowBefore] = useState(false);
+  const before = useImage(session.loaded ? 'body' : undefined, () => runtime.bodyPhoto());
+  const garmentImageKey = session.selected?.garmentId;
+  const garments = new Map((session.loaded?.garments ?? []).map((g) => [g.id, g] as const));
+  const selectedGarment = session.selected ? garments.get(session.selected.garmentId) : undefined;
+  const backdropGarment = useImage(
+    selectedGarment ? garmentImageKey + selectedGarment.imagePath : undefined,
+    () => (selectedGarment ? runtime.garmentImage(selectedGarment) : Promise.resolve(undefined)),
+  );
+
+  const ready = readyPills(session.pills);
+  const selected = session.selected;
+  const showingResult = selected?.state === 'ready';
+  const notice =
+    showingResult && selected.tryon ? expiryNotice(selected.tryon, session.now) : undefined;
+  const actionNeedsProfile =
+    session.actionError?.code === 'BODY_PHOTO_REQUIRED' ||
+    session.actionError?.code === 'CONSENT_REQUIRED' ||
+    session.actionError?.code === 'PERSON_PHOTO_REJECTED';
+
+  function goBack() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/today');
+  }
+
+  function stage() {
+    if (!selected || !selectedGarment) {
+      return (
+        <MessageStage
+          icon="checkroom"
+          title="Este outfit no tiene prendas"
+          message="Añade prendas al outfit para probártelas."
+        />
+      );
+    }
+    if (selected.state === 'ready') {
+      return (
+        <ResultCarousel
+          pills={ready}
+          garments={garments}
+          selectedId={selected.garmentId}
+          onSelect={session.select}
+          showBefore={showBefore && before !== undefined}
+          before={before}
+        />
+      );
+    }
+    if (selected.state === 'creating') {
+      const since = selected.tryon ? session.startedAt(selected.tryon.id) : undefined;
+      return (
+        <CreatingStage
+          backdrop={before ?? backdropGarment}
+          progress={progressFor(since ?? session.now, session.now)}
+        />
+      );
+    }
+    if (selected.state === 'rejected' || selected.state === 'error') {
+      return (
+        <MessageStage
+          icon={selected.state === 'rejected' ? 'block' : 'cloud-off'}
+          title={
+            selected.state === 'rejected' ? 'Esta prenda no ha funcionado' : 'No ha funcionado'
+          }
+          message={selected.message}
+          actionLabel={
+            selected.canRetry
+              ? 'Reintentar'
+              : selected.tryon?.errorCode === 'PERSON_PHOTO_REJECTED'
+                ? 'Cambiar mi foto'
+                : undefined
+          }
+          onAction={() =>
+            selected.canRetry
+              ? void session.tryGarment(selected.garmentId)
+              : router.push('/onboarding/body-photo')
+          }
+          busy={session.busy}
+        />
+      );
+    }
+    if (selected.state === 'unavailable') {
+      return (
+        <MessageStage icon="do-not-disturb" title="No se puede probar" message={selected.message} />
+      );
+    }
+    return (
+      <MessageStage
+        icon="auto-awesome"
+        title={'¿Cómo te queda ' + garmentLabel(selectedGarment).toLowerCase() + '?'}
+        message="Crearemos una imagen tuya con esta prenda. Tarda unos 30 segundos."
+        actionLabel="Probar esta prenda"
+        onAction={() => void session.tryGarment(selected.garmentId)}
+        busy={session.busy}
+      />
+    );
+  }
+
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.surface }}
+      contentContainerStyle={{
+        width: '100%',
+        maxWidth: 480,
+        alignSelf: 'center',
+        padding: spacing.page,
+        gap: spacing.md,
+        minWidth: Math.min(windowWidth, 320),
+      }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <CircleButton icon="arrow-back" label="Volver" onPress={goBack} />
+        {showingResult && before !== undefined ? (
+          <BeforeAfter value={showBefore} onChange={setShowBefore} />
+        ) : (
+          <AppText variant="labelMd" accessibilityRole="header">
+            Probador virtual
+          </AppText>
+        )}
+        <View style={{ width: touchTarget }} />
+      </View>
+
+      {session.loadError ? (
+        <StatusBanner
+          tone="error"
+          title="No hemos podido abrir el probador"
+          message={session.loadError.message}
+          actionLabel={session.loadError.retryable ? 'Reintentar' : undefined}
+          onAction={session.reload}
+        />
+      ) : !session.loaded ? (
+        <View style={{ height: STAGE_HEIGHT, alignItems: 'center', justifyContent: 'center' }}>
+          <ActivityIndicator color={colors.ink} />
+          <AppText tone="muted">Preparando tu probador…</AppText>
+        </View>
+      ) : (
+        <>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            accessibilityLabel="Prendas del outfit"
+            contentContainerStyle={{ gap: spacing.sm, paddingVertical: 2 }}
+          >
+            {session.pills.map((pill) => (
+              <Pill
+                key={pill.garmentId}
+                pill={pill}
+                garment={garments.get(pill.garmentId)!}
+                selected={pill.garmentId === selected?.garmentId}
+                onPress={() => {
+                  session.select(pill.garmentId);
+                  if (pill.state === 'idle') void session.tryGarment(pill.garmentId);
+                }}
+              />
+            ))}
+          </ScrollView>
+
+          {session.actionError && (
+            <StatusBanner
+              tone="error"
+              title="No hemos podido crear la prueba"
+              message={session.actionError.message}
+              actionLabel={actionNeedsProfile ? 'Ir a mi foto' : 'Cerrar'}
+              onAction={
+                actionNeedsProfile
+                  ? () => router.push('/onboarding/body-photo')
+                  : session.dismissError
+              }
+            />
+          )}
+
+          {stage()}
+
+          {showingResult && (
+            <AppText variant="labelSm" tone="muted" style={{ textAlign: 'center' }}>
+              {RESULT_DISCLAIMER}
+            </AppText>
+          )}
+
+          {notice && (
+            <StatusBanner tone="warning" title="Imagen sin guardar" message={notice.message} />
+          )}
+
+          <View style={{ gap: spacing.sm }}>
+            {showingResult ? (
+              <>
+                <Button
+                  label="Guardar en el lookbook"
+                  fullWidth
+                  disabled={!saveLookRoute(session.tryons, session.loaded.outfit.id)}
+                  onPress={() => {
+                    const route = saveLookRoute(session.tryons, session.loaded!.outfit.id);
+                    if (route) router.push(route);
+                  }}
+                />
+                <Button label="Probar otra prenda" variant="secondary" fullWidth onPress={goBack} />
+              </>
+            ) : selected?.state === 'creating' ? (
+              <Button
+                label="Seguir viendo el armario"
+                variant="secondary"
+                fullWidth
+                onPress={() => router.push('/wardrobe')}
+              />
+            ) : null}
+          </View>
+        </>
+      )}
+    </ScrollView>
+  );
+}

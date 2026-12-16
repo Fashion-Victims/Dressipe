@@ -1,5 +1,11 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { Stack } from 'expo-router';
+import { TryonScreen } from '@/features/tryon/TryonScreen';
 
-export default function TryOnScreen() {
-  return <PlaceholderScreen number={12} title="Try-on con Clothsy" story="US-12" />;
+export default function TryOnRoute() {
+  return (
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <TryonScreen />
+    </>
+  );
 }
