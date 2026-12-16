@@ -171,6 +171,8 @@ export function createTryonHandler({
       });
     } catch (error) {
       if (error instanceof ProviderError && error.kind !== 'transient') {
+        // Provider code or HTTP status only (e.g. HTTP_400, IMAGE_TOO_LARGE): no URLs or images.
+        console.error('tryon: start ' + error.kind, error.code, safeLabel(error));
         return patchRow(row.id, {
           status: error.kind === 'rejected' ? 'rejected' : 'error',
           error_code: error.code,

@@ -41,8 +41,12 @@ const FINAL = {
 
 /** Maps a Clothsy error response to a ProviderError. Never includes URLs or images. */
 export function clothsyError(status, body) {
-  const raw = body && typeof body === 'object' ? (body.error ?? body) : {};
-  const code = typeof raw === 'object' && typeof raw.code === 'string' ? raw.code : '';
+  // Clothsy docs: { "error": "human text", "code": "PERSON_PHOTO_REJECTED" }. Nested
+  // { error: { code } } is still accepted in case a gateway wraps it.
+  const flat = body && typeof body === 'object' ? body : {};
+  const nested = flat.error && typeof flat.error === 'object' ? flat.error : {};
+  const code =
+    typeof flat.code === 'string' ? flat.code : typeof nested.code === 'string' ? nested.code : '';
   if (REJECTED[code]) return new ProviderError('rejected', REJECTED[code], code);
   if (FINAL[code]) return new ProviderError('final', FINAL[code], code);
   if (status === 429 || status >= 500) {

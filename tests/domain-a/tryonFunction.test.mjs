@@ -454,6 +454,13 @@ test('Clothsy errors: 4xx are never retried, out of credits is a final quota err
     [['final', 'QUOTA_EXCEEDED']],
   );
   assert.equal(clothsyError(422, { code: 'PERSON_PHOTO_REJECTED' }).kind, 'rejected');
+  // Documented shape: human text in `error`, stable `code` next to it.
+  const documented = clothsyError(422, {
+    error: 'Please use a clear photo of one adult person.',
+    code: 'PERSON_PHOTO_REJECTED',
+  });
+  assert.deepEqual([documented.kind, documented.code], ['rejected', 'PERSON_PHOTO_REJECTED']);
+  assert.equal(clothsyError(422, { error: 'x', code: 'IMAGE_REJECTED' }).code, 'GARMENT_REJECTED');
   assert.equal(clothsyError(429, {}).kind, 'transient');
   assert.equal(clothsyError(500, null).kind, 'transient');
   assert.equal(clothsyError(400, { error: { code: 'INVALID_IMAGE_URL' } }).kind, 'final');
