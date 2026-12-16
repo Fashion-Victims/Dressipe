@@ -58,3 +58,27 @@ npx supabase functions serve tryon
 
 Then run the app with `EXPO_PUBLIC_TRYON_MODE=live`. Tests: `npm run test:domain-a`
 (`tryonFunction.test.mjs`) and `npm run test:rls` (`a_tryons_rls.test.sql`).
+
+## Live test notes (16/12/2026, 5 credits)
+
+Real Clothsy calls against the local stack, one person photo + one garment each:
+
+| Category  | Result | Notes                                                                              |
+| --------- | ------ | ---------------------------------------------------------------------------------- |
+| top       | ok     | Loose fit even when the real garment is tight: the cut and size are approximate.   |
+| bottom    | ok     | Only with a product photo. A photo of someone wearing the jeans moved their shoes. |
+| outerwear | ok     | Product photo of an overshirt over a long leather jacket.                          |
+| dress     | ok     | After changing the person photo (a swimsuit photo got `PERSON_PHOTO_REJECTED`).    |
+
+- **Garment photo:** the garment alone, flat or on a hanger, plain background. A photo of a person
+  wearing it confuses the engine (it took the shoes instead of the trousers).
+- **Person photo:** our `check-body-photo` accepted a swimsuit photo that Clothsy rejected
+  (`PERSON_PHOTO_REJECTED`, no credit used). Mirror selfies with a jacket still worked.
+- **Cut and size:** Clothsy has no fit or size field; only `title` helps. Results show
+  «Imagen orientativa creada con IA: el corte y la talla pueden variar».
+- **Shoes:** not tested on purpose, but in the bad trousers test Clothsy replaced the person's
+  sneakers with the shoes in the garment photo, so it can render footwear. Shoes, bags and
+  accessories stay blocked by the US-12 acceptance criterion; enabling them is a team decision
+  for after the MVP (`NON_TRYON_CATEGORIES` in `src/contracts/tryon/index.ts` plus a hotspot).
+- **Errors:** Clothsy sends `{ "error": "text", "code": "PERSON_PHOTO_REJECTED" }`; rejected and
+  failed starts use no credits.
