@@ -21,7 +21,8 @@ jobs:
     env:
       EXPO_PUBLIC_ACCOUNT_MODE: live
       EXPO_PUBLIC_WARDROBE_MODE: live
-      EXPO_PUBLIC_DOMAIN_D_MODE: live
+      # ACCOUNT_MODE=live owns session integration even with the default D setting.
+      EXPO_PUBLIC_DOMAIN_D_MODE: demo
       EXPO_PUBLIC_SUPABASE_URL: https://session-test.supabase.co
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: test-public
     steps:
