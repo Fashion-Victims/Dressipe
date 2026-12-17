@@ -121,6 +121,38 @@ npm run check:migrations
 npm run check:project
 ```
 
+### US-11.1: detalle de outfit y cambio de prenda (#55)
+
+La ruta `/outfits/[id]` deja de ser un placeholder:
+
+- `src/features/outfits/outfitDetailModel.ts` (puro): construye la vista del outfit con sus
+  prendas (categoría, colores, imagen y estado), explicación, ocasión y número de usos. Las
+  prendas archivadas o que ya no están en el catálogo se siguen mostrando para conservar el
+  historial, marcadas como no disponibles, y nunca se ofrecen como recambio. `replacementOptions`
+  propone solo prendas propias, `ready`, no archivadas, de la misma categoría y que no estén ya
+  en el outfit, priorizando las que comparten etiquetas de estilo. `validateReplacement` rechaza
+  antes de llamar al puerto cualquier cambio inválido (ajena, archivada, pendiente, repetida, de
+  otra categoría o inexistente).
+- `src/features/outfits/useOutfitDetail.ts`: carga el outfit y el catálogo propio
+  (`loadOutfitDetailData`) y expone `changeGarment` (`changeOutfitGarment`) con estados de carga,
+  error y reintento; los fallos del puerto se devuelven como mensaje sin perder el outfit.
+- `src/features/outfits/OutfitDetailScreen.tsx` y `src/app/outfits/[id].tsx`: cabecera con
+  ocasión y usos, tarjeta «Por qué funciona», avisos para prendas archivadas o no disponibles,
+  lista «En este look» con miniatura y botón «Cambiar» por prenda, y panel de sustitución con
+  alternativas de la misma categoría (o CTA para añadir prenda si no hay). Al cambiar una prenda
+  se actualiza el outfit y se avisa de que las próximas propuestas usarán la nueva prenda
+  mientras el historial de usos no cambia. Miniaturas en `outfitDetailAssets.ts`.
+- Pruebas aisladas (sin red, credenciales ni créditos IA): `tests/domain-c/outfit-detail.model.test.mjs`
+  y `tests/domain-c/outfit-detail.screen.test.mjs`.
+
+```sh
+node --experimental-strip-types --test tests/domain-c/outfit-detail.model.test.mjs tests/domain-c/outfit-detail.screen.test.mjs
+npm run test:domain-c
+npm run test:contracts
+npx eslint "src/features/outfits/outfitDetailModel.ts" "src/features/outfits/useOutfitDetail.ts" "src/features/outfits/OutfitDetailScreen.tsx" "src/features/outfits/outfitDetailAssets.ts" "src/app/outfits/[id].tsx" "tests/domain-c/outfit-detail.*.test.mjs"
+npx tsc --noEmit
+```
+
 ## Contrato y comportamiento
 
 - `suggestOutfits`: máximo 5 propuestas, solo prendas `ready` y no archivadas. Sin clima, el texto
