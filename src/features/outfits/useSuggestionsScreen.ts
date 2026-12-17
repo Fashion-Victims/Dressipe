@@ -7,12 +7,14 @@ import type {
   OutfitSuggestion,
   SuggestOutfitsRequest,
 } from '../../contracts/outfits/index.ts';
-import type { CityRef } from '../../contracts/weather/index.ts';
+import type { CityRef, WeatherRef } from '../../contracts/weather/index.ts';
 import { createWeatherService } from '../../lib/weather/index.ts';
 import type { WeatherSnapshot } from '../../lib/weather/index.ts';
 import { createFixtureWeather } from '../../lib/weather/mock.ts';
 import { DEMO_USER, fixtureCities, fixtureGarments } from './fixtures.ts';
 import { createFixtureOutfits } from './mock.ts';
+import { suggestOutfits as deterministicSuggestions } from './suggest.ts';
+import type { SuggestInput } from './suggest.ts';
 import {
   MAX_PROPOSALS,
   buildSuggestionCards,
@@ -44,6 +46,8 @@ export type SuggestionsDeps = {
   saveOutfit: (draft: OutfitDraft) => Promise<OutfitRef>;
   getWeather: (city: CityRef) => Promise<WeatherSnapshot>;
   getLastWeather: (city: CityRef) => Promise<WeatherSnapshot | null>;
+  /** Motor determinista local; sustituible en pruebas. Por defecto, `suggest.ts`. */
+  fallback?: (input: SuggestInput) => OutfitSuggestion[];
 };
 
 export type SuggestionsContext = {
@@ -155,6 +159,18 @@ export function buildSuggestRequest(context: SuggestionsContext): SuggestOutfits
   return request;
 }
 
+function fallbackWeather(context: SuggestionsContext): WeatherRef | undefined {
+  if (context.weather.status === 'ready') return context.weather.weather;
+  if (context.weather.status === 'error') return context.weather.fallback?.weather;
+  return undefined;
+}
+
+/**
+ * Pide propuestas al puerto principal (IA/adaptador real o mock). Si falla, responde con
+ * prendas inválidas o la IA no está configurada, usa el motor determinista local como
+ * respaldo y lo indica en `source`/`fallbackReason`. Un armario insuficiente nunca es un
+ * error genérico: se devuelve como estado `insufficient`.
+ */
 export async function requestSuggestions(
   deps: SuggestionsDeps,
   context: SuggestionsContext,
@@ -169,27 +185,80 @@ export async function requestSuggestions(
     };
   }
 
-  let raw: OutfitSuggestion[];
+  const userId = context.profile?.userId;
+  let primaryError: unknown = null;
+  let fallbackReason: string | null = null;
+
   try {
-    raw = await deps.suggestOutfits(buildSuggestRequest(context));
+    const raw = await deps.suggestOutfits(buildSuggestRequest(context));
+    if (!Array.isArray(raw)) {
+      // Respuesta mal formada: se descarta y se intenta el respaldo determinista.
+      fallbackReason = 'INVALID_RESPONSE';
+    } else if (raw.length === 0) {
+      return {
+        status: 'insufficient',
+        reason: 'no-combinations',
+        message: insufficientCopy('no-combinations').message,
+      };
+    } else {
+      const normalized = normalizeSuggestions(raw, context.garments, {
+        limit: MAX_PROPOSALS,
+        userId,
+      });
+      if (normalized.length > 0) {
+        return {
+          status: 'ready',
+          suggestions: normalized,
+          source: 'engine',
+          fallbackReason: null,
+        };
+      }
+      // La respuesta solo traía prendas ajenas, archivadas, pendientes o desconocidas.
+      fallbackReason = 'INVALID_RESPONSE';
+    }
   } catch (error) {
-    return { status: 'error', message: toMessage(error), retryable: true };
+    if (error instanceof DomainError && error.code === 'INSUFFICIENT_WARDROBE') {
+      return {
+        status: 'insufficient',
+        reason: 'no-combinations',
+        message: insufficientCopy('no-combinations', error.message).message,
+      };
+    }
+    primaryError = error;
+    fallbackReason = error instanceof DomainError ? error.code : 'AI_UNAVAILABLE';
   }
 
-  const normalized = normalizeSuggestions(raw, context.garments, {
+  const fallback = deps.fallback ?? deterministicSuggestions;
+  const weather = fallbackWeather(context);
+  let fallbackRaw: OutfitSuggestion[];
+  try {
+    fallbackRaw = fallback({
+      garments: context.garments,
+      occasion: context.occasion.label,
+      ...(weather ? { weather } : {}),
+      limit: MAX_PROPOSALS,
+    });
+  } catch {
+    fallbackRaw = [];
+  }
+  const fallbackNormalized = normalizeSuggestions(fallbackRaw, context.garments, {
     limit: MAX_PROPOSALS,
-    userId: context.profile?.userId,
+    userId,
   });
-  if (normalized.length === 0) {
-    const copy = insufficientCopy('no-combinations');
-    return { status: 'insufficient', reason: 'no-combinations', message: copy.message };
+  if (fallbackNormalized.length > 0) {
+    return {
+      status: 'ready',
+      suggestions: fallbackNormalized,
+      source: 'fallback',
+      fallbackReason,
+    };
   }
-
   return {
-    status: 'ready',
-    suggestions: normalized,
-    source: 'engine',
-    fallbackReason: null,
+    status: 'error',
+    message: primaryError
+      ? toMessage(primaryError)
+      : 'No se han podido generar propuestas. Inténtalo de nuevo.',
+    retryable: true,
   };
 }
 

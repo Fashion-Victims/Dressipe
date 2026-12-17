@@ -5,7 +5,7 @@ import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } fro
 import { AppText, Card, StatusBanner, colors, radius, spacing } from '@/ui';
 import { garmentAssets } from './demoAssets.ts';
 import type { SuggestionCard, SuggestionGarmentView } from './suggestionsModel.ts';
-import { isDisplayableImagePath } from './suggestionsModel.ts';
+import { insufficientCopy, isDisplayableImagePath } from './suggestionsModel.ts';
 import type { SuggestionsScreenState } from './useSuggestionsScreen.ts';
 import { toMessage } from './useSuggestionsScreen.ts';
 import type { WeatherUiState } from './useWhatToWear.ts';
@@ -212,11 +212,30 @@ function LookCard({
   );
 }
 
-function SecondaryLink({ label, href }: { label: string; href: '/what-to-wear' | '/garments/new' }) {
+function LinkButton({
+  label,
+  href,
+  primary = false,
+  icon,
+}: {
+  label: string;
+  href: '/what-to-wear' | '/garments/new';
+  primary?: boolean;
+  icon?: IconName;
+}) {
   return (
     <Link href={href} asChild>
-      <Pressable accessibilityRole="button" style={styles.secondaryButton}>
-        <AppText variant="labelMd">{label}</AppText>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        style={primary ? styles.primaryLink : styles.secondaryButton}
+      >
+        {icon ? (
+          <Ionicons name={icon} size={20} color={primary ? colors.onPrimary : colors.ink} />
+        ) : null}
+        <AppText variant={primary ? 'labelLg' : 'labelMd'} tone={primary ? 'onPrimary' : 'ink'}>
+          {label}
+        </AppText>
       </Pressable>
     </Link>
   );
@@ -227,6 +246,13 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
   const [savingKey, setSavingKey] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const { outcome, context, regenerating } = state;
+  const insufficient =
+    outcome.status === 'insufficient'
+      ? insufficientCopy(outcome.reason, outcome.message)
+      : null;
+  const fallbackHasWeather =
+    context.weather.status === 'ready' ||
+    (context.weather.status === 'error' && context.weather.fallback !== undefined);
 
   async function selectCard(card: SuggestionCard) {
     if (savingKey !== null || regenerating) return;
@@ -257,20 +283,26 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
 
         <WeatherLine weather={context.weather} city={context.profile?.city ?? null} />
 
-        {outcome.status === 'insufficient' ? (
+        {outcome.status === 'insufficient' && insufficient ? (
           <View style={styles.sectionGap}>
             <StatusBanner
               tone={outcome.reason === 'no-combinations' ? 'warning' : 'error'}
-              title={
-                outcome.reason === 'empty'
-                  ? 'Armario vacío'
-                  : outcome.reason === 'missing-base'
-                    ? 'Faltan prendas para combinar'
-                    : 'Aún no hay propuestas'
-              }
-              message={outcome.message}
+              title={insufficient.title}
+              message={insufficient.message}
             />
-            <SecondaryLink label="Añadir prenda" href="/garments/new" />
+            <View style={styles.footerLinks}>
+              <LinkButton label="Añadir prenda" href="/garments/new" primary icon="add-outline" />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Actualizar propuestas"
+                onPress={state.retry}
+                style={styles.secondaryButton}
+              >
+                <Ionicons name="refresh" size={18} color={colors.ink} />
+                <AppText variant="labelMd">Actualizar propuestas</AppText>
+              </Pressable>
+              <LinkButton label="Cambiar ocasión" href="/what-to-wear" />
+            </View>
           </View>
         ) : null}
 
@@ -296,6 +328,17 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
 
         {outcome.status === 'ready' ? (
           <View style={styles.sectionGap}>
+            {outcome.source === 'fallback' ? (
+              <StatusBanner
+                tone="warning"
+                title="Propuestas de respaldo"
+                message={
+                  'La IA no está disponible ahora mismo. Te mostramos combinaciones creadas con tu armario' +
+                  (fallbackHasWeather ? ' y el tiempo.' : ' y la ocasión.') +
+                  ' Puedes pulsar Regenerar para intentarlo de nuevo.'
+                }
+              />
+            ) : null}
             {saveError ? (
               <StatusBanner
                 tone="error"
@@ -315,7 +358,7 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
           </View>
         ) : null}
 
-        {outcome.status !== 'insufficient' || outcome.reason === 'no-combinations' ? (
+        {outcome.status === 'ready' ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Regenerar propuestas"
@@ -335,10 +378,12 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
           </Pressable>
         ) : null}
 
-        <View style={styles.footerLinks}>
-          <SecondaryLink label="Cambiar ocasión" href="/what-to-wear" />
-          <SecondaryLink label="Añadir prenda" href="/garments/new" />
-        </View>
+        {outcome.status !== 'insufficient' ? (
+          <View style={styles.footerLinks}>
+            <LinkButton label="Cambiar ocasión" href="/what-to-wear" />
+            <LinkButton label="Añadir prenda" href="/garments/new" />
+          </View>
+        ) : null}
       </View>
     </ScrollView>
   );
@@ -481,11 +526,22 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.primary,
   },
+  primaryLink: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.full,
+    backgroundColor: colors.primary,
+  },
   secondaryButton: {
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: spacing.sm,
     paddingHorizontal: spacing.md,
     borderRadius: radius.full,
     borderWidth: 1.5,
