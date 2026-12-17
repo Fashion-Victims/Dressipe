@@ -156,6 +156,39 @@ npx eslint "src/features/outfits/suggestionsModel.ts" "src/features/outfits/useS
 npx tsc --noEmit
 ```
 
+### US-10.4: errores, respaldo y armario insuficiente (#53)
+
+- **Armario insuficiente**: se distinguen tres casos con `StatusBanner` y copia propia
+  (`insufficientCopy`): armario vacío (`empty`), sin combinación base (`missing-base`) y sin
+  combinaciones suficientes (`no-combinations`, incluido el error `INSUFFICIENT_WARDROBE` que
+  devuelve la Edge Function). La pantalla ofrece «Añadir prenda» → `/garments/new`, «Actualizar
+  propuestas» (recarga perfil, armario y tiempo) y «Cambiar ocasión» → `/what-to-wear`. Los
+  estados de armario se evalúan antes de llamar al puerto de propuestas.
+- **Respaldo si la IA no responde**: si `suggestOutfits` lanza un error (`AI_TIMEOUT`,
+  `UNAVAILABLE`, `NETWORK`, `KIT_ERROR`…), devuelve una respuesta mal formada o solo con prendas
+  ajenas/archivadas/pendientes/desconocidas, la pantalla usa el motor determinista local
+  `suggest.ts` con el armario propio y el tiempo disponible (o el último dato válido si el tiempo
+  falla; sin ciudad, el texto dice «sin datos de tiempo»). El resultado se marca con
+  `source: 'fallback'` y `fallbackReason`, se muestra el aviso «Propuestas de respaldo» y
+  «Regenerar» permite reintentar. El respaldo es inyectable (`deps.fallback`) para las pruebas.
+- **Error**: si ni el motor principal ni el respaldo producen propuestas, se muestra el estado de
+  error con «Reintentar». Si fallan la carga de perfil o armario, `SuggestionsLoadError` muestra
+  el error con «Reintentar». Un fallo de `saveOutfit` al pulsar «Ver outfit» muestra un aviso sin
+  perder las tarjetas.
+- `tests/domain-c/suggestions.screen.test.mjs` cubre, con dobles y sin red ni créditos IA, el
+  armario vacío/incompleto, `INSUFFICIENT_WARDROBE`, fallo de IA con y sin tiempo, tiempo en
+  caché, respuesta inválida o con prendas ajenas, fallo del propio respaldo, ausencia de ciudad y
+  fallo de carga de perfil.
+
+```sh
+npm run test:domain-c
+npm run test:contracts
+npm run check:project
+npm run check:migrations
+npx eslint "src/features/outfits/suggestionsModel.ts" "src/features/outfits/useSuggestionsScreen.ts" "src/features/outfits/SuggestionsScreen.tsx" "src/features/outfits/demoAssets.ts" "src/features/outfits/mock.ts" "src/features/outfits/useWhatToWear.ts" "src/app/outfits/suggestions.tsx" "tests/domain-c/suggestions.*.test.mjs"
+npx tsc --noEmit
+```
+
 ## Contrato y comportamiento
 
 - `suggestOutfits`: máximo 5 propuestas, solo prendas `ready` y no archivadas. Sin clima, el texto
