@@ -1,0 +1,525 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Link, useRouter } from 'expo-router';
+import { useMemo, useState, type ComponentProps } from 'react';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
+import { AppText, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import { garmentAssets } from './outfitDetailAssets.ts';
+import {
+  capitalize,
+  colorsLabel,
+  isDisplayableImagePath,
+  replacementOptions,
+  wornCountLabel,
+  type DetailGarment,
+  type ReplacementOption,
+} from './outfitDetailModel.ts';
+import type { OutfitDetailState } from './useOutfitDetail.ts';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+type ReadyState = Extract<OutfitDetailState, { status: 'ready' }>;
+
+const CATEGORY_ICONS: Record<NonNullable<DetailGarment['category']>, IconName> = {
+  top: 'shirt-outline',
+  bottom: 'layers-outline',
+  dress: 'woman-outline',
+  outerwear: 'snow-outline',
+  shoes: 'footsteps-outline',
+  bag: 'bag-handle-outline',
+  accessory: 'glasses-outline',
+};
+
+function categoryIcon(category: DetailGarment['category']): IconName {
+  return category ? CATEGORY_ICONS[category] : 'help-circle-outline';
+}
+
+function GarmentThumb({
+  id,
+  category,
+  imagePath,
+  size = 64,
+}: {
+  id: string;
+  category: DetailGarment['category'];
+  imagePath?: string;
+  size?: number;
+}) {
+  const [failed, setFailed] = useState(false);
+  const local = garmentAssets[id];
+  const remote = isDisplayableImagePath(imagePath) ? imagePath : undefined;
+  const hasImage = !failed && (local !== undefined || remote !== undefined);
+  return (
+    <View style={[styles.thumb, { width: size, height: size }]}>
+      {hasImage ? (
+        <Image
+          accessibilityLabel="Imagen de la prenda"
+          source={local !== undefined ? local : { uri: remote as string }}
+          style={styles.thumbImage}
+          resizeMode="contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <Ionicons name={categoryIcon(category)} size={Math.round(size * 0.42)} color={colors.muted} />
+      )}
+    </View>
+  );
+}
+
+function BackButton() {
+  const router = useRouter();
+  function goBack() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/today');
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Volver"
+      onPress={goBack}
+      style={styles.backButton}
+    >
+      <Ionicons name="arrow-back" size={20} color={colors.ink} />
+    </Pressable>
+  );
+}
+
+function Heading({ state }: { state: ReadyState }) {
+  const { view } = state;
+  return (
+    <View style={styles.heading}>
+      <AppText variant="bodyMd" tone="muted">
+        Tu look
+      </AppText>
+      <AppText variant="displayLgMobile" accessibilityRole="header">
+        {view.title}
+      </AppText>
+      <AppText variant="bodyMd" tone="muted">
+        {wornCountLabel(view.wornCount)}
+      </AppText>
+    </View>
+  );
+}
+
+function PieceRow({
+  piece,
+  disabled,
+  active,
+  onPress,
+}: {
+  piece: DetailGarment;
+  disabled: boolean;
+  active: boolean;
+  onPress: () => void;
+}) {
+  const canOpen = piece.present && !disabled;
+  return (
+    <View style={styles.pieceRow}>
+      <GarmentThumb id={piece.id} category={piece.category} imagePath={piece.imagePath} />
+      <View style={styles.pieceText}>
+        <AppText variant="labelSm" tone="muted">
+          {capitalize(piece.label)}
+        </AppText>
+        <AppText variant="bodyMd" numberOfLines={1}>
+          {piece.present ? colorsLabel(piece.colors) : 'Ya no está en tu armario'}
+        </AppText>
+        {piece.archived ? (
+          <View style={styles.archivedBadge}>
+            <AppText variant="labelSm" tone="muted">
+              Archivada · solo se muestra
+            </AppText>
+          </View>
+        ) : null}
+      </View>
+      {piece.present ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={'Cambiar ' + piece.label}
+          accessibilityState={{ disabled: !canOpen, expanded: active }}
+          disabled={!canOpen}
+          onPress={onPress}
+          style={[styles.changeButton, active ? styles.changeButtonActive : null]}
+        >
+          <Ionicons name="swap-horizontal-outline" size={18} color={colors.ink} />
+          <AppText variant="labelMd">Cambiar</AppText>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+function ReplacementPanel({
+  piece,
+  options,
+  busyId,
+  onChoose,
+  onCancel,
+}: {
+  piece: DetailGarment;
+  options: ReplacementOption[];
+  busyId: string | null;
+  onChoose: (option: ReplacementOption) => void;
+  onCancel: () => void;
+}) {
+  const busy = busyId !== null;
+  return (
+    <Card tone="tint" style={styles.panel}>
+      <View style={styles.panelHeader}>
+        <View style={styles.panelHeaderText}>
+          <AppText variant="titleMd">Cambiar {piece.label}</AppText>
+          <AppText variant="bodySm" tone="muted">
+            Elige otra prenda de la misma categoría de tu armario.
+          </AppText>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Cerrar cambio de prenda"
+          accessibilityState={{ disabled: busy }}
+          disabled={busy}
+          onPress={onCancel}
+          style={styles.iconButton}
+        >
+          <Ionicons name="close" size={20} color={colors.ink} />
+        </Pressable>
+      </View>
+
+      {options.length === 0 ? (
+        <View style={styles.panelEmpty}>
+          <AppText variant="bodySm" tone="muted">
+            No tienes otras prendas de esta categoría disponibles en tu armario.
+          </AppText>
+          <Link href="/garments/new" asChild>
+            <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+              <Ionicons name="add-outline" size={18} color={colors.ink} />
+              <AppText variant="labelMd">Añadir prenda</AppText>
+            </Pressable>
+          </Link>
+        </View>
+      ) : (
+        <View style={styles.optionList}>
+          {options.map((option) => {
+            const saving = busyId === option.id;
+            return (
+              <Pressable
+                key={option.id}
+                accessibilityRole="button"
+                accessibilityLabel={'Usar ' + option.label + ' ' + colorsLabel(option.colors)}
+                accessibilityState={{ disabled: busy, busy: saving }}
+                disabled={busy}
+                onPress={() => onChoose(option)}
+                style={[styles.optionRow, busy && !saving ? styles.buttonDisabled : null]}
+              >
+                <GarmentThumb
+                  id={option.id}
+                  category={option.category}
+                  imagePath={option.imagePath}
+                  size={52}
+                />
+                <View style={styles.optionText}>
+                  <AppText variant="labelSm" tone="muted">
+                    {capitalize(option.label)}
+                  </AppText>
+                  <AppText variant="bodyMd" numberOfLines={1}>
+                    {colorsLabel(option.colors)}
+                  </AppText>
+                </View>
+                {saving ? (
+                  <ActivityIndicator color={colors.ink} />
+                ) : (
+                  <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+                )}
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+    </Card>
+  );
+}
+
+type Notice = { tone: 'success' | 'error' | 'info'; title: string; message: string };
+
+export function OutfitDetailView({ state }: { state: ReadyState }) {
+  const { view, outfit, garments } = state;
+  const [changingId, setChangingId] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
+
+  const changingPiece = changingId
+    ? (view.garments.find((piece) => piece.id === changingId) ?? null)
+    : null;
+  const options = useMemo(
+    () => (changingPiece ? replacementOptions(outfit, garments, changingPiece.id) : []),
+    [changingPiece, outfit, garments],
+  );
+
+  async function chooseReplacement(option: ReplacementOption) {
+    if (!changingPiece || busyId !== null) return;
+    setBusyId(option.id);
+    setNotice(null);
+    const result = await state.changeGarment(changingPiece.id, option.id);
+    setBusyId(null);
+    if (result.ok) {
+      setChangingId(null);
+      setNotice({
+        tone: 'success',
+        title: 'Prenda cambiada',
+        message:
+          'Las próximas propuestas usarán la nueva prenda. Tu historial de usos no cambia.',
+      });
+    } else {
+      setNotice({
+        tone: 'error',
+        title: 'No se ha podido cambiar la prenda',
+        message: result.message,
+      });
+    }
+  }
+
+  return (
+    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+      <View style={styles.inner}>
+        <View style={styles.topBar}>
+          <BackButton />
+        </View>
+
+        <Heading state={state} />
+
+        {state.mode === 'fixture' ? (
+          <StatusBanner
+            tone="info"
+            title="Demo"
+            message="Datos de ejemplo para probar el flujo sin depender de otros módulos."
+          />
+        ) : null}
+
+        {notice ? (
+          <StatusBanner
+            tone={notice.tone}
+            title={notice.title}
+            message={notice.message}
+            actionLabel="Cerrar"
+            onAction={() => setNotice(null)}
+          />
+        ) : null}
+
+        <Card style={styles.explanation}>
+          <AppText variant="labelMd">Por qué funciona</AppText>
+          <AppText variant="bodyMd" tone="muted">
+            {view.explanation}
+          </AppText>
+        </Card>
+
+        {view.hasArchived ? (
+          <StatusBanner
+            tone="info"
+            title="Este look incluye prendas archivadas"
+            message="Se muestran para conservar tu historial. Puedes cambiarlas por otras de tu armario; no se usarán en nuevas combinaciones."
+          />
+        ) : null}
+
+        {view.missingIds.length > 0 ? (
+          <StatusBanner
+            tone="warning"
+            title="Algunas prendas ya no están disponibles"
+            message="No aparecen en tu armario actual, pero se conservan en el historial del outfit."
+          />
+        ) : null}
+
+        <View style={styles.sectionHeader}>
+          <AppText variant="titleMd">En este look</AppText>
+          <AppText variant="labelSm" tone="muted">
+            {view.garments.length} {view.garments.length === 1 ? 'prenda' : 'prendas'}
+          </AppText>
+        </View>
+
+        <View style={styles.pieceList}>
+          {view.garments.map((piece) => (
+            <View key={piece.id} style={styles.pieceBlock}>
+              <PieceRow
+                piece={piece}
+                disabled={busyId !== null}
+                active={changingId === piece.id}
+                onPress={() => {
+                  setNotice(null);
+                  setChangingId((current) => (current === piece.id ? null : piece.id));
+                }}
+              />
+              {changingId === piece.id && changingPiece ? (
+                <ReplacementPanel
+                  piece={changingPiece}
+                  options={options}
+                  busyId={busyId}
+                  onChoose={(option) => void chooseReplacement(option)}
+                  onCancel={() => setChangingId(null)}
+                />
+              ) : null}
+            </View>
+          ))}
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
+
+export function OutfitDetailLoading() {
+  return (
+    <View style={[styles.page, { padding: spacing.page }]}>
+      <View style={[styles.inner, { gap: spacing.lg }]}>
+        <View style={styles.topBar}>
+          <BackButton />
+        </View>
+        <View style={styles.heading}>
+          <AppText variant="bodyMd" tone="muted">
+            Tu look
+          </AppText>
+          <AppText variant="displayLgMobile" accessibilityRole="header">
+            Detalle de outfit
+          </AppText>
+        </View>
+        <Card tone="tint" style={styles.loadingCard}>
+          <ActivityIndicator color={colors.ink} />
+          <AppText variant="titleMd">Abriendo tu look…</AppText>
+        </Card>
+        {[1, 2].map((slot) => (
+          <Card key={slot} style={styles.skeletonCard}>
+            <View style={styles.skeletonThumb} />
+            <View style={styles.skeletonLines}>
+              <View style={styles.skeletonLine} />
+              <View style={[styles.skeletonLine, styles.skeletonLineShort]} />
+            </View>
+          </Card>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+export function OutfitDetailLoadError({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  return (
+    <View style={[styles.page, { padding: spacing.page }]}>
+      <View style={[styles.inner, { gap: spacing.lg }]}>
+        <View style={styles.topBar}>
+          <BackButton />
+        </View>
+        <StatusBanner
+          tone="error"
+          title="No se ha podido cargar el outfit"
+          message={message}
+          actionLabel="Reintentar"
+          onAction={onRetry}
+        />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.surface },
+  content: { padding: spacing.page, paddingBottom: spacing.section },
+  inner: { width: '100%', maxWidth: 840, alignSelf: 'center', gap: spacing.lg },
+  topBar: { flexDirection: 'row', alignItems: 'center' },
+  backButton: {
+    width: touchTarget,
+    height: touchTarget,
+    borderRadius: radius.full,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heading: { gap: spacing.xs },
+  explanation: { gap: spacing.xs },
+  sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  pieceList: { gap: spacing.md },
+  pieceBlock: { gap: spacing.sm },
+  pieceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.bento,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.card,
+  },
+  pieceText: { flex: 1, gap: 2 },
+  archivedBadge: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: radius.full,
+    backgroundColor: colors.tint,
+    marginTop: 2,
+  },
+  thumb: {
+    borderRadius: radius.sm,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  thumbImage: { width: '100%', height: '100%' },
+  changeButton: {
+    minHeight: touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.bento,
+    borderRadius: radius.full,
+    borderWidth: 1.5,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.card,
+  },
+  changeButtonActive: { backgroundColor: colors.tint, borderColor: colors.primary },
+  panel: { gap: spacing.md },
+  panelHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  panelHeaderText: { flex: 1, gap: 2 },
+  iconButton: {
+    width: touchTarget,
+    height: touchTarget,
+    borderRadius: radius.full,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  panelEmpty: { gap: spacing.sm, alignItems: 'flex-start' },
+  optionList: { gap: spacing.sm },
+  optionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.bento,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.card,
+  },
+  optionText: { flex: 1, gap: 2 },
+  secondaryButton: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.full,
+    borderWidth: 1.5,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.card,
+    alignSelf: 'flex-start',
+  },
+  buttonDisabled: { opacity: 0.55 },
+  loadingCard: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.lg },
+  skeletonCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.bento },
+  skeletonThumb: { width: 64, height: 64, borderRadius: radius.sm, backgroundColor: colors.outlineVariant },
+  skeletonLines: { flex: 1, gap: spacing.sm },
+  skeletonLine: { height: 14, borderRadius: radius.sm, backgroundColor: colors.outlineVariant, opacity: 0.7 },
+  skeletonLineShort: { width: '60%' },
+});
