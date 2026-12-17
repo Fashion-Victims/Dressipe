@@ -2,16 +2,35 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DomainError } from '../../contracts/outfits/index.ts';
 import type {
   GarmentRef,
+  MarkedWear,
+  MarkOutfitWornRequest,
   OutfitRef,
   ReplaceGarmentRequest,
+  SaveLookRequest,
+  TryonRequest,
 } from '../../contracts/outfits/index.ts';
+import type {
+  SaveLookRequestPort,
+  TryonRequestPort,
+} from '../../contracts/outfits/ports.ts';
 import { fixtureCities, fixtureGarments } from './fixtures.ts';
+import { createFakeSaveLookRequests, createFakeTryonRequests } from './doubles.ts';
+import { requestTryonForOutfit, saveOutfitAsLook } from './handoff.ts';
 import { createFixtureOutfits } from './mock.ts';
 import {
+  buildMarkWornRequest,
   buildOutfitDetailView,
+  createWearKey,
+  createWearKeyStore,
+  describeWear,
   ownGarments,
+  planSaveLook,
+  planTryon,
   validateReplacement,
   type OutfitDetailView,
+  type SaveLookTarget,
+  type TryonTarget,
+  type WearKeyStore,
 } from './outfitDetailModel.ts';
 import { createFixtureWeather } from '../../lib/weather/mock.ts';
 
@@ -22,6 +41,13 @@ export type OutfitDetailDeps = {
   getOutfit: (id: string) => Promise<OutfitRef>;
   listGarments: () => Promise<GarmentRef[]>;
   replaceGarment: (request: ReplaceGarmentRequest) => Promise<OutfitRef>;
+  markOutfitWorn: (request: MarkOutfitWornRequest) => Promise<MarkedWear>;
+  /** Receptor local de A para TryonRequest; en vivo apunta al puerto público de A. */
+  tryonPort: TryonRequestPort;
+  /** Receptor local de D para SaveLookRequest; en vivo apunta al puerto público de D. */
+  saveLookPort: SaveLookRequestPort;
+  now?: () => number;
+  newWearKey?: (outfitId: string) => string;
 };
 
 export type OutfitDetailData = {
@@ -35,6 +61,25 @@ export type ChangeGarmentResult =
   | { ok: true; outfit: OutfitRef; view: OutfitDetailView }
   | { ok: false; message: string };
 
+export type WearResult =
+  | {
+      ok: true;
+      outfit: OutfitRef;
+      view: OutfitDetailView;
+      marked: MarkedWear;
+      replayed: boolean;
+      message: string;
+    }
+  | { ok: false; message: string };
+
+export type TryonActionResult =
+  | { ok: true; href: TryonTarget; request: TryonRequest }
+  | { ok: false; message: string };
+
+export type SaveLookActionResult =
+  | { ok: true; href: SaveLookTarget; request: SaveLookRequest }
+  | { ok: false; message: string };
+
 export type OutfitDetailState =
   | { status: 'loading'; mode: OutfitsMode }
   | { status: 'error'; message: string; retry: () => void; mode: OutfitsMode }
@@ -46,6 +91,9 @@ export type OutfitDetailState =
       view: OutfitDetailView;
       retry: () => void;
       changeGarment: (fromGarmentId: string, toGarmentId: string) => Promise<ChangeGarmentResult>;
+      markWorn: () => Promise<WearResult>;
+      probar: () => Promise<TryonActionResult>;
+      guardar: () => Promise<SaveLookActionResult>;
     };
 
 export function toDetailMessage(error: unknown): string {
@@ -69,6 +117,8 @@ export function createFixtureOutfitDetailDeps(
     weather: createFixtureWeather(),
     city: fixtureCities[0],
   });
+  const tryonPort = createFakeTryonRequests();
+  const saveLookPort = createFakeSaveLookRequests();
   return {
     mode: 'fixture',
     getOutfit: (id) => outfits.getOutfit(id),
@@ -76,6 +126,9 @@ export function createFixtureOutfitDetailDeps(
       return fixtureGarments.map((garment) => structuredClone(garment));
     },
     replaceGarment: (request) => outfits.replaceGarment(request),
+    markOutfitWorn: (request) => outfits.markOutfitWorn(request),
+    tryonPort,
+    saveLookPort,
     ...overrides,
   };
 }
@@ -116,6 +169,74 @@ export async function changeOutfitGarment(
   }
 }
 
+/**
+ * Registra «Me lo he puesto» con la clave de idempotencia pendiente del outfit. Si el puerto
+ * falla, la clave no se descarta: el siguiente intento reutiliza la misma y el servidor puede
+ * responder `replayed` sin duplicar el evento ni el contador.
+ */
+export async function registerOutfitWear(
+  deps: Pick<OutfitDetailDeps, 'markOutfitWorn'>,
+  data: OutfitDetailData,
+  keys: WearKeyStore,
+): Promise<WearResult> {
+  const outfitId = data.outfit.id;
+  const idempotencyKey = keys.keyFor(outfitId);
+  try {
+    const request = buildMarkWornRequest(outfitId, idempotencyKey);
+    const marked = await deps.markOutfitWorn(request);
+    keys.settle(outfitId, idempotencyKey);
+    return {
+      ok: true,
+      outfit: marked.outfit,
+      view: buildOutfitDetailView(marked.outfit, data.garments),
+      marked,
+      replayed: marked.replayed,
+      message: describeWear(marked),
+    };
+  } catch (error) {
+    return { ok: false, message: toDetailMessage(error) };
+  }
+}
+
+/** C → A: entrega TryonRequest al receptor y devuelve la ruta /tryon/[id] con el outfit. */
+export async function requestOutfitTryon(
+  deps: Pick<OutfitDetailDeps, 'tryonPort'>,
+  outfit: OutfitRef,
+): Promise<TryonActionResult> {
+  const plan = planTryon(outfit);
+  if (!plan.ok) return plan;
+  try {
+    await requestTryonForOutfit(outfit, deps.tryonPort);
+    return { ok: true, href: plan.href, request: plan.request };
+  } catch (error) {
+    return { ok: false, message: toDetailMessage(error) };
+  }
+}
+
+/**
+ * C → D: construye el SaveLookRequest v1.1, lo entrega al receptor y devuelve la ruta
+ * /lookbook/save con el contrato serializado en `request` para el receptor de la pantalla.
+ */
+export async function prepareOutfitLook(
+  deps: Pick<OutfitDetailDeps, 'saveLookPort'>,
+  outfit: OutfitRef,
+  garments: GarmentRef[],
+): Promise<SaveLookActionResult> {
+  const plan = planSaveLook(outfit, garments);
+  if (!plan.ok) return plan;
+  try {
+    await saveOutfitAsLook(
+      outfit,
+      plan.request.imagePaths,
+      deps.saveLookPort,
+      plan.request.suggestedName,
+    );
+    return { ok: true, href: plan.href, request: plan.request };
+  } catch (error) {
+    return { ok: false, message: toDetailMessage(error) };
+  }
+}
+
 type LoadedState =
   | { version: number; status: 'ready'; data: OutfitDetailData }
   | { version: number; status: 'error'; message: string };
@@ -130,6 +251,15 @@ export function useOutfitDetail(
   const [loaded, setLoaded] = useState<LoadedState | null>(null);
   const loadedRef = useRef<LoadedState | null>(null);
   const requestRef = useRef(0);
+  const wearKeys = useMemo(
+    () =>
+      createWearKeyStore((outfitId) =>
+        resolved.newWearKey
+          ? resolved.newWearKey(outfitId)
+          : createWearKey(outfitId, (resolved.now ?? Date.now)()),
+      ),
+    [resolved],
+  );
 
   const retry = useCallback(() => {
     setVersion((value) => value + 1);
@@ -186,6 +316,43 @@ export function useOutfitDetail(
     [resolved],
   );
 
+  const markWorn = useCallback(async (): Promise<WearResult> => {
+    const entry = loadedRef.current;
+    if (!entry || entry.status !== 'ready') {
+      return { ok: false, message: 'El outfit todavía no está cargado.' };
+    }
+    const result = await registerOutfitWear(resolved, entry.data, wearKeys);
+    if (result.ok) {
+      const latest = loadedRef.current;
+      if (latest && latest.status === 'ready' && latest.data.outfit.id === result.outfit.id) {
+        const next: LoadedState = {
+          version: latest.version,
+          status: 'ready',
+          data: { ...latest.data, outfit: result.outfit, view: result.view },
+        };
+        loadedRef.current = next;
+        setLoaded(next);
+      }
+    }
+    return result;
+  }, [resolved, wearKeys]);
+
+  const probar = useCallback(async (): Promise<TryonActionResult> => {
+    const entry = loadedRef.current;
+    if (!entry || entry.status !== 'ready') {
+      return { ok: false, message: 'El outfit todavía no está cargado.' };
+    }
+    return requestOutfitTryon(resolved, entry.data.outfit);
+  }, [resolved]);
+
+  const guardar = useCallback(async (): Promise<SaveLookActionResult> => {
+    const entry = loadedRef.current;
+    if (!entry || entry.status !== 'ready') {
+      return { ok: false, message: 'El outfit todavía no está cargado.' };
+    }
+    return prepareOutfitLook(resolved, entry.data.outfit, entry.data.garments);
+  }, [resolved]);
+
   if (!loaded || loaded.version !== version) {
     return { status: 'loading', mode: resolved.mode };
   }
@@ -200,5 +367,8 @@ export function useOutfitDetail(
     view: loaded.data.view,
     retry,
     changeGarment,
+    markWorn,
+    probar,
+    guardar,
   };
 }
