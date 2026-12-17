@@ -121,6 +121,41 @@ npm run check:migrations
 npm run check:project
 ```
 
+### US-10.3: pantalla de 3 propuestas, regenerar y carga (#52)
+
+La ruta `/outfits/suggestions` recibe `occasion` y `mood` desde ¿Qué me pongo? y también admite
+abrirse sin parámetros (cae a `casual` / `comodo`). La pantalla:
+
+- `src/features/outfits/suggestionsModel.ts` (puro): resuelve ocasión/ánimo, normaliza las
+  propuestas (máximo 3, solo prendas propias `ready` y no archivadas, sin duplicados), construye
+  las tarjetas con título corto por colores, explicación y etiquetas de categoría, y calcula la
+  rotación al regenerar.
+- `src/features/outfits/useSuggestionsScreen.ts`: carga perfil, armario propio, tiempo (con el
+  mismo servicio y fallback de US-09) y pide las propuestas al puerto `suggestOutfits` con
+  `limit: 3`, la ocasión resuelta y la ciudad del perfil. Expone estados de carga, listo, error y
+  armario insuficiente. Las funciones `loadSuggestionsContext`, `requestSuggestions`,
+  `loadSuggestionsScreenData` y `saveSuggestionCard` se prueban sin montar React.
+- `src/features/outfits/SuggestionsScreen.tsx` y `src/app/outfits/suggestions.tsx`: estado de
+  carga («Creando tus 3 looks…» con tarjetas esqueleto), tarjetas de look con miniatura, categoría,
+  colores, explicación («Por qué funciona») y acción «Ver outfit». Al pulsar «Ver outfit» se guarda
+  la propuesta con `saveOutfit` y se navega a `/outfits/[id]` con el id devuelto. «Regenerar» vuelve
+  a pedir propuestas; si el motor determinista devuelve exactamente las mismas, rota su orden para
+  ofrecer otra primera opción sin inventar prendas. El botón queda deshabilitado y muestra
+  «Regenerando…» mientras dura la petición.
+- `src/features/outfits/demoAssets.ts`: miniaturas estáticas de las prendas demo de C; si una
+  prenda no tiene miniatura local se usa `imagePath` cuando es una URI pública/local y, si no, un
+  marcador por categoría. Las propuestas del mock ya solo usan prendas de la usuaria de la sesión.
+
+Pruebas aisladas (sin red, credenciales ni créditos IA): `tests/domain-c/suggestions.model.test.mjs`
+y `tests/domain-c/suggestions.screen.test.mjs`.
+
+```sh
+npm run test:domain-c
+npm run test:contracts
+npx eslint "src/features/outfits/suggestionsModel.ts" "src/features/outfits/useSuggestionsScreen.ts" "src/features/outfits/SuggestionsScreen.tsx" "src/features/outfits/demoAssets.ts" "src/features/outfits/mock.ts" "src/features/outfits/useWhatToWear.ts" "src/app/outfits/suggestions.tsx" "tests/domain-c/suggestions.*.test.mjs"
+npx tsc --noEmit
+```
+
 ## Contrato y comportamiento
 
 - `suggestOutfits`: máximo 5 propuestas, solo prendas `ready` y no archivadas. Sin clima, el texto

@@ -1,0 +1,352 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { DomainError } from '../../contracts/outfits/index.ts';
+import type {
+  GarmentRef,
+  OutfitDraft,
+  OutfitRef,
+  OutfitSuggestion,
+  SuggestOutfitsRequest,
+} from '../../contracts/outfits/index.ts';
+import type { CityRef } from '../../contracts/weather/index.ts';
+import { createWeatherService } from '../../lib/weather/index.ts';
+import type { WeatherSnapshot } from '../../lib/weather/index.ts';
+import { createFixtureWeather } from '../../lib/weather/mock.ts';
+import { DEMO_USER, fixtureCities, fixtureGarments } from './fixtures.ts';
+import { createFixtureOutfits } from './mock.ts';
+import {
+  MAX_PROPOSALS,
+  buildSuggestionCards,
+  insufficientCopy,
+  mergeRegenerated,
+  normalizeSuggestions,
+  resolveMood,
+  resolveOccasion,
+  type InsufficientReason,
+  type SelectorOption,
+  type SuggestionCard,
+  type SuggestionParams,
+  type SuggestionSource,
+} from './suggestionsModel.ts';
+import { loadWeatherState } from './useWhatToWear.ts';
+import type { WeatherUiState } from './useWhatToWear.ts';
+import { validateWardrobeForSuggestions } from './whatToWearModel.ts';
+import type { WardrobeReadiness } from './whatToWearModel.ts';
+
+export type OutfitsMode = 'fixture' | 'live';
+
+export type SuggestionsProfile = { userId: string; city: CityRef | null };
+
+export type SuggestionsDeps = {
+  mode: OutfitsMode;
+  loadProfile: () => Promise<SuggestionsProfile | null>;
+  listGarments: () => Promise<GarmentRef[]>;
+  suggestOutfits: (request: SuggestOutfitsRequest) => Promise<OutfitSuggestion[]>;
+  saveOutfit: (draft: OutfitDraft) => Promise<OutfitRef>;
+  getWeather: (city: CityRef) => Promise<WeatherSnapshot>;
+  getLastWeather: (city: CityRef) => Promise<WeatherSnapshot | null>;
+};
+
+export type SuggestionsContext = {
+  profile: SuggestionsProfile | null;
+  /** Solo prendas propias; la vista vuelve a exigir ready y no archivadas. */
+  garments: GarmentRef[];
+  readiness: WardrobeReadiness;
+  weather: WeatherUiState;
+  occasion: SelectorOption;
+  mood: SelectorOption;
+};
+
+export type SuggestionsOutcome =
+  | { status: 'insufficient'; reason: InsufficientReason; message: string }
+  | { status: 'error'; message: string; retryable: boolean }
+  | {
+      status: 'ready';
+      suggestions: OutfitSuggestion[];
+      source: SuggestionSource;
+      fallbackReason: string | null;
+    };
+
+export type SuggestionsScreenData = {
+  context: SuggestionsContext;
+  outcome: SuggestionsOutcome;
+};
+
+export type SuggestionsScreenState =
+  | { status: 'loading'; mode: OutfitsMode }
+  | { status: 'error'; message: string; retry: () => void; mode: OutfitsMode }
+  | {
+      status: 'ready';
+      mode: OutfitsMode;
+      context: SuggestionsContext;
+      outcome: SuggestionsOutcome;
+      cards: SuggestionCard[];
+      regenerating: boolean;
+      round: number;
+      regenerate: () => void;
+      retry: () => void;
+      saveSuggestion: (card: SuggestionCard) => Promise<OutfitRef>;
+    };
+
+export function toMessage(error: unknown): string {
+  if (error instanceof DomainError) return error.message;
+  if (
+    error &&
+    typeof error === 'object' &&
+    'message' in error &&
+    typeof (error as { message: unknown }).message === 'string'
+  ) {
+    return (error as { message: string }).message;
+  }
+  return 'No se ha podido cargar la pantalla. Inténtalo de nuevo.';
+}
+
+export function createFixtureSuggestionsDeps(
+  overrides: Partial<SuggestionsDeps> = {},
+): SuggestionsDeps {
+  const weatherPort = createFixtureWeather();
+  const weather = createWeatherService({ geocoding: weatherPort, weather: weatherPort });
+  const outfits = createFixtureOutfits({
+    garments: fixtureGarments,
+    weather: weatherPort,
+    city: fixtureCities[0],
+  });
+  return {
+    mode: 'fixture',
+    getWeather: (city) => weather.getWeather(city),
+    getLastWeather: (city) => weather.getLastWeather(city),
+    async loadProfile() {
+      return { userId: DEMO_USER, city: fixtureCities[0] ?? null };
+    },
+    async listGarments() {
+      return fixtureGarments.map((garment) => ({ ...garment }));
+    },
+    suggestOutfits: (request) => outfits.suggestOutfits(request),
+    saveOutfit: (draft) => outfits.saveOutfit(draft),
+    ...overrides,
+  };
+}
+
+export async function loadSuggestionsContext(
+  deps: SuggestionsDeps,
+  params: SuggestionParams = {},
+): Promise<SuggestionsContext> {
+  const [profile, allGarments] = await Promise.all([deps.loadProfile(), deps.listGarments()]);
+  // Los dobles pueden devolver prendas de otros usuarios: C solo cuenta las propias.
+  const garments = profile
+    ? allGarments.filter((garment) => garment.userId === profile.userId)
+    : allGarments;
+  const weather = await loadWeatherState(deps, profile?.city ?? null);
+  return {
+    profile,
+    garments,
+    readiness: validateWardrobeForSuggestions(garments),
+    weather,
+    occasion: resolveOccasion(params.occasion),
+    mood: resolveMood(params.mood),
+  };
+}
+
+export function buildSuggestRequest(context: SuggestionsContext): SuggestOutfitsRequest {
+  const request: SuggestOutfitsRequest = {
+    occasion: context.occasion.label,
+    limit: MAX_PROPOSALS,
+  };
+  if (context.profile?.city) request.city = context.profile.city;
+  return request;
+}
+
+export async function requestSuggestions(
+  deps: SuggestionsDeps,
+  context: SuggestionsContext,
+): Promise<SuggestionsOutcome> {
+  if (!context.readiness.hasMinimum) {
+    const reason: InsufficientReason =
+      context.readiness.totalReady === 0 ? 'empty' : 'missing-base';
+    return {
+      status: 'insufficient',
+      reason,
+      message: insufficientCopy(reason, context.readiness.message).message,
+    };
+  }
+
+  let raw: OutfitSuggestion[];
+  try {
+    raw = await deps.suggestOutfits(buildSuggestRequest(context));
+  } catch (error) {
+    return { status: 'error', message: toMessage(error), retryable: true };
+  }
+
+  const normalized = normalizeSuggestions(raw, context.garments, {
+    limit: MAX_PROPOSALS,
+    userId: context.profile?.userId,
+  });
+  if (normalized.length === 0) {
+    const copy = insufficientCopy('no-combinations');
+    return { status: 'insufficient', reason: 'no-combinations', message: copy.message };
+  }
+
+  return {
+    status: 'ready',
+    suggestions: normalized,
+    source: 'engine',
+    fallbackReason: null,
+  };
+}
+
+export async function loadSuggestionsScreenData(
+  deps: SuggestionsDeps,
+  params: SuggestionParams = {},
+): Promise<SuggestionsScreenData> {
+  const context = await loadSuggestionsContext(deps, params);
+  const outcome = await requestSuggestions(deps, context);
+  return { context, outcome };
+}
+
+export function saveSuggestionCard(deps: SuggestionsDeps, card: SuggestionCard): Promise<OutfitRef> {
+  return deps.saveOutfit({
+    garmentIds: [...card.garmentIds],
+    occasion: card.occasion,
+    explanation: card.explanation,
+  });
+}
+
+export function cardsForOutcome(
+  context: SuggestionsContext,
+  outcome: SuggestionsOutcome,
+): SuggestionCard[] {
+  if (outcome.status !== 'ready') return [];
+  return buildSuggestionCards(outcome.suggestions, context.garments, {
+    occasionLabel: context.occasion.label,
+    moodLabel: context.mood.label,
+    userId: context.profile?.userId,
+  });
+}
+
+type InternalState =
+  | { status: 'error'; message: string }
+  | {
+      status: 'ready';
+      context: SuggestionsContext;
+      outcome: SuggestionsOutcome;
+      regenerating: boolean;
+      round: number;
+    };
+
+type LoadedState = { version: number; state: InternalState };
+
+export function useSuggestionsScreen(
+  deps?: SuggestionsDeps,
+  params?: SuggestionParams,
+): SuggestionsScreenState {
+  const resolved = useMemo(() => deps ?? createFixtureSuggestionsDeps(), [deps]);
+  const occasionParam = typeof params?.occasion === 'string' ? params.occasion : params?.occasion?.[0];
+  const moodParam = typeof params?.mood === 'string' ? params.mood : params?.mood?.[0];
+  const [version, setVersion] = useState(0);
+  const [loaded, setLoaded] = useState<LoadedState | null>(null);
+  const loadedRef = useRef<LoadedState | null>(null);
+  const requestRef = useRef(0);
+
+  const retry = useCallback(() => {
+    setVersion((value) => value + 1);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const requestId = ++requestRef.current;
+    const publish = (next: InternalState) => {
+      if (!active || requestRef.current !== requestId) return;
+      const entry: LoadedState = { version, state: next };
+      loadedRef.current = entry;
+      setLoaded(entry);
+    };
+    void loadSuggestionsContext(resolved, { occasion: occasionParam, mood: moodParam })
+      .then(async (context) => {
+        if (!active || requestRef.current !== requestId) return;
+        const outcome = await requestSuggestions(resolved, context);
+        publish({ status: 'ready', context, outcome, regenerating: false, round: 0 });
+      })
+      .catch((error) => {
+        publish({ status: 'error', message: toMessage(error) });
+      });
+    return () => {
+      active = false;
+    };
+  }, [resolved, version, occasionParam, moodParam]);
+
+  const regenerate = useCallback(() => {
+    const entry = loadedRef.current;
+    if (!entry || entry.state.status !== 'ready' || entry.state.regenerating) return;
+    const current = entry.state;
+    const requestId = ++requestRef.current;
+    const nextRound = current.round + 1;
+    const started: LoadedState = {
+      version: entry.version,
+      state: { ...current, regenerating: true, round: nextRound },
+    };
+    loadedRef.current = started;
+    setLoaded(started);
+    void requestSuggestions(resolved, current.context)
+      .then((outcome) => {
+        if (requestRef.current !== requestId) return;
+        const latest = loadedRef.current;
+        if (!latest || latest.state.status !== 'ready') return;
+        let nextOutcome = outcome;
+        if (outcome.status === 'ready' && latest.state.outcome.status === 'ready') {
+          nextOutcome = {
+            ...outcome,
+            suggestions: mergeRegenerated(
+              latest.state.outcome.suggestions,
+              outcome.suggestions,
+              nextRound,
+            ),
+          };
+        }
+        const next: LoadedState = {
+          version: latest.version,
+          state: { ...latest.state, outcome: nextOutcome, regenerating: false },
+        };
+        loadedRef.current = next;
+        setLoaded(next);
+      })
+      .catch((error) => {
+        if (requestRef.current !== requestId) return;
+        const latest = loadedRef.current;
+        if (!latest || latest.state.status !== 'ready') return;
+        const next: LoadedState = {
+          version: latest.version,
+          state: {
+            ...latest.state,
+            outcome: { status: 'error', message: toMessage(error), retryable: true },
+            regenerating: false,
+          },
+        };
+        loadedRef.current = next;
+        setLoaded(next);
+      });
+  }, [resolved]);
+
+  const saveSuggestion = useCallback(
+    (card: SuggestionCard) => saveSuggestionCard(resolved, card),
+    [resolved],
+  );
+
+  if (!loaded || loaded.version !== version) {
+    return { status: 'loading', mode: resolved.mode };
+  }
+  if (loaded.state.status === 'error') {
+    return { status: 'error', message: loaded.state.message, retry, mode: resolved.mode };
+  }
+  const state = loaded.state;
+  return {
+    status: 'ready',
+    mode: resolved.mode,
+    context: state.context,
+    outcome: state.outcome,
+    cards: cardsForOutcome(state.context, state.outcome),
+    regenerating: state.regenerating,
+    round: state.round,
+    regenerate,
+    retry,
+    saveSuggestion,
+  };
+}

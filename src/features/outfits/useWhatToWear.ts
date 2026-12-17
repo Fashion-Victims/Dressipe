@@ -59,7 +59,10 @@ export function createFixtureWhatToWearDeps(overrides: Partial<WhatToWearDeps> =
   };
 }
 
-async function loadWeather(deps: WhatToWearDeps, city: CityRef | null): Promise<WeatherUiState> {
+export async function loadWeatherState(
+  deps: Pick<WhatToWearDeps, 'getWeather' | 'getLastWeather'>,
+  city: CityRef | null,
+): Promise<WeatherUiState> {
   if (!city) return { status: 'no-city' };
   try {
     const snapshot = await deps.getWeather(city);
@@ -80,7 +83,7 @@ export async function loadWhatToWearData(deps: WhatToWearDeps): Promise<WhatToWe
   const garments = profile
     ? allGarments.filter((garment) => garment.userId === profile.userId)
     : allGarments;
-  const weather = await loadWeather(deps, profile?.city ?? null);
+  const weather = await loadWeatherState(deps, profile?.city ?? null);
   return { profile, weather, garments, readiness: validateWardrobeForSuggestions(garments) };
 }
 
