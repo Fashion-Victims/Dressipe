@@ -188,6 +188,39 @@ npx eslint "src/features/outfits/outfitDetailModel.ts" "src/features/outfits/use
 npx tsc --noEmit
 ```
 
+### US-11.2: registro idempotente de uso y navegación Probar/Guardar (#56)
+
+- **Me lo he puesto**: `registerOutfitWear` valida la petición (`parseMarkOutfitWornRequest`) y
+  llama a `markOutfitWorn` con una clave de idempotencia (`createWearKey`, máximo 100 caracteres).
+  `createWearKeyStore` reutiliza la clave pendiente mientras la petición falla o se reintenta y la
+  descarta tras un éxito, de modo que un nuevo uso cuenta como evento distinto. Si el servidor
+  responde `replayed`, la UI lo indica y el contador no sube. El historial de usos es inmutable:
+  cambiar una prenda después no modifica los eventos ya registrados (cubierto también en
+  `tests/domain-c/database.test.mjs`).
+- **Probar**: `planTryon`/`buildTryonRequest` construyen el `TryonRequest` v1.1 (`outfitId` +
+  `garmentIds`), `requestOutfitTryon` lo entrega al `TryonRequestPort` (receptor local de A) y la
+  pantalla navega a `/tryon/[id]` con el id del outfit. Los errores del receptor se muestran en
+  un aviso y no navegan.
+- **Guardar**: `buildSaveLookRequest`/`planSaveLook` construyen el `SaveLookRequest` v1.1 con
+  `outfitId`, `garmentIds`, `imagePaths` (solo rutas de Storage propias `userId/...` de las
+  prendas del outfit) y `suggestedName`; si no hay imágenes propias devuelve un aviso en vez de
+  un contrato inválido. `prepareOutfitLook` lo entrega al `SaveLookRequestPort` (receptor local de
+  D) y navega a `/lookbook/save` con el contrato serializado en el parámetro `request` (la
+  pantalla receptora de D lo valida y pide el nombre; C no importa su código).
+- `OutfitDetailScreen.tsx` añade las acciones «Probar», «Guardar» y «Me lo he puesto» con estado
+  ocupado, avisos de éxito/error y contador de usos actualizado.
+- Pruebas aisladas: `tests/domain-c/outfit-detail.wear.test.mjs` (claves de idempotencia, replay,
+  reintento con la misma clave, peticiones a receptores falsos de A y D, rutas y errores). No
+  necesitan red, credenciales ni créditos IA; los cruces reales se validan en #83.
+
+```sh
+node --experimental-strip-types --test tests/domain-c/outfit-detail.model.test.mjs tests/domain-c/outfit-detail.screen.test.mjs tests/domain-c/outfit-detail.wear.test.mjs
+npm run test:domain-c
+npm run test:contracts
+npx eslint "src/features/outfits/outfitDetailModel.ts" "src/features/outfits/useOutfitDetail.ts" "src/features/outfits/OutfitDetailScreen.tsx" "src/features/outfits/outfitDetailAssets.ts" "src/app/outfits/[id].tsx" "tests/domain-c/outfit-detail.*.test.mjs"
+npx tsc --noEmit
+```
+
 ### US-10.4: errores, respaldo y armario insuficiente (#53)
 
 - **Armario insuficiente**: se distinguen tres casos con `StatusBanner` y copia propia

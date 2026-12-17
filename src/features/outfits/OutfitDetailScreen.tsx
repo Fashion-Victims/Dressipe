@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link, useRouter } from 'expo-router';
+import { Link, useRouter, type Href } from 'expo-router';
 import { useMemo, useState, type ComponentProps } from 'react';
 import {
   ActivityIndicator,
@@ -9,7 +9,16 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import { AppText, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import {
+  AppText,
+  Button,
+  Card,
+  StatusBanner,
+  colors,
+  radius,
+  spacing,
+  touchTarget,
+} from '@/ui';
 import { garmentAssets } from './outfitDetailAssets.ts';
 import {
   capitalize,
@@ -244,10 +253,14 @@ function ReplacementPanel({
 
 type Notice = { tone: 'success' | 'error' | 'info'; title: string; message: string };
 
+type ActionBusy = 'probar' | 'guardar' | 'wear' | null;
+
 export function OutfitDetailView({ state }: { state: ReadyState }) {
+  const router = useRouter();
   const { view, outfit, garments } = state;
   const [changingId, setChangingId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [actionBusy, setActionBusy] = useState<ActionBusy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
 
   const changingPiece = changingId
@@ -257,6 +270,57 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
     () => (changingPiece ? replacementOptions(outfit, garments, changingPiece.id) : []),
     [changingPiece, outfit, garments],
   );
+
+  async function handleTryon() {
+    if (actionBusy !== null) return;
+    setActionBusy('probar');
+    setNotice(null);
+    const result = await state.probar();
+    setActionBusy(null);
+    if (result.ok) {
+      router.push(result.href as Href);
+    } else {
+      setNotice({
+        tone: 'error',
+        title: 'No se ha podido abrir la prueba virtual',
+        message: result.message,
+      });
+    }
+  }
+
+  async function handleSave() {
+    if (actionBusy !== null) return;
+    setActionBusy('guardar');
+    setNotice(null);
+    const result = await state.guardar();
+    setActionBusy(null);
+    if (result.ok) {
+      router.push(result.href as Href);
+    } else {
+      setNotice({
+        tone: 'info',
+        title: 'No se ha podido enviar al lookbook',
+        message: result.message,
+      });
+    }
+  }
+
+  async function handleWear() {
+    if (actionBusy !== null) return;
+    setActionBusy('wear');
+    setNotice(null);
+    const result = await state.markWorn();
+    setActionBusy(null);
+    if (result.ok) {
+      setNotice({ tone: 'success', title: 'Me lo he puesto', message: result.message });
+    } else {
+      setNotice({
+        tone: 'error',
+        title: 'No se ha podido registrar el uso',
+        message: result.message + ' Puedes reintentar; no se sumará dos veces.',
+      });
+    }
+  }
 
   async function chooseReplacement(option: ReplacementOption) {
     if (!changingPiece || busyId !== null) return;
@@ -361,6 +425,45 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
               ) : null}
             </View>
           ))}
+        </View>
+
+        <View style={styles.actions}>
+          <Button
+            label="Probar"
+            icon="person-outline"
+            fullWidth
+            loading={actionBusy === 'probar'}
+            disabled={actionBusy !== null || view.garments.length === 0}
+            onPress={() => void handleTryon()}
+          />
+          <View style={styles.actionRow}>
+            <View style={styles.actionFlex}>
+              <Button
+                label="Guardar"
+                variant="secondary"
+                icon="bookmark-outline"
+                fullWidth
+                loading={actionBusy === 'guardar'}
+                disabled={actionBusy !== null || view.garments.length === 0}
+                onPress={() => void handleSave()}
+              />
+            </View>
+            <View style={styles.actionFlex}>
+              <Button
+                label="Me lo he puesto"
+                variant="secondary"
+                icon="checkmark-circle-outline"
+                fullWidth
+                loading={actionBusy === 'wear'}
+                disabled={actionBusy !== null || view.garments.length === 0}
+                onPress={() => void handleWear()}
+              />
+            </View>
+          </View>
+          <AppText variant="bodySm" tone="muted" style={styles.actionsHint}>
+            «Probar» abre el probador virtual con este outfit; «Guardar» envía el look al
+            lookbook. «Me lo he puesto» suma un uso a tu historial.
+          </AppText>
         </View>
       </View>
     </ScrollView>
@@ -516,6 +619,10 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   buttonDisabled: { opacity: 0.55 },
+  actions: { gap: spacing.sm },
+  actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  actionFlex: { flexGrow: 1, flexBasis: 200 },
+  actionsHint: { textAlign: 'center' },
   loadingCard: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.lg },
   skeletonCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.bento },
   skeletonThumb: { width: 64, height: 64, borderRadius: radius.sm, backgroundColor: colors.outlineVariant },

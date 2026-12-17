@@ -1,16 +1,23 @@
 import {
   CATEGORY_LABELS,
   DomainError,
+  MAX_IDEMPOTENCY_KEY,
   isGarmentAvailable,
+  parseMarkOutfitWornRequest,
   parseReplaceGarmentRequest,
+  parseSaveLookRequest,
+  parseTryonRequest,
 } from '../../contracts/outfits/index.ts';
 import type {
   GarmentRef,
+  MarkedWear,
   OutfitRef,
   ReplaceGarmentRequest,
+  SaveLookRequest,
+  TryonRequest,
 } from '../../contracts/outfits/index.ts';
 
-/** US-11.1: detalle de outfit y cambio de una prenda por otra de su misma categoría. */
+/** US-11: detalle de outfit, cambio de prenda, uso idempotente y salida a Probar/Guardar. */
 
 export type DetailGarment = {
   id: string;
@@ -220,4 +227,152 @@ export function validateReplacement(
     throw new DomainError('INVALID_INPUT', 'Elige una prenda de la misma categoría.');
   }
   return parsed;
+}
+
+// -------------------- US-11.2: uso idempotente y navegación Probar / Guardar --------------------
+
+/** Destino tipado de la ruta /tryon/[id]: el id es el del outfit. */
+export type TryonTarget = { pathname: '/tryon/[id]'; params: { id: string } };
+
+/** Destino de /lookbook/save: el contrato viaja como JSON en el parámetro `request`. */
+export type SaveLookTarget = { pathname: '/lookbook/save'; params: { request: string } };
+
+/**
+ * Clave de idempotencia estable por intento de uso: si la petición falla o se reintenta se
+ * reutiliza la misma clave (el servidor no duplica el evento); tras un éxito se descarta para
+ * que un nuevo «Me lo he puesto» cuente como un uso distinto.
+ */
+export function createWearKey(
+  outfitId: string,
+  now: number = Date.now(),
+  nonce: string = Math.random().toString(36).slice(2, 10),
+): string {
+  const cleanNonce = nonce.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'k';
+  const base = 'wear-' + outfitId + '-' + Math.abs(Math.trunc(now)).toString(36) + '-' + cleanNonce;
+  return base.slice(0, MAX_IDEMPOTENCY_KEY);
+}
+
+export type WearKeyStore = {
+  keyFor: (outfitId: string) => string;
+  settle: (outfitId: string, key: string) => void;
+};
+
+export function createWearKeyStore(
+  newKey: (outfitId: string) => string = (outfitId) => createWearKey(outfitId),
+): WearKeyStore {
+  let pending: { outfitId: string; key: string } | null = null;
+  return {
+    keyFor(outfitId) {
+      if (pending && pending.outfitId === outfitId) return pending.key;
+      pending = { outfitId, key: newKey(outfitId) };
+      return pending.key;
+    },
+    settle(outfitId, key) {
+      if (pending && pending.outfitId === outfitId && pending.key === key) pending = null;
+    },
+  };
+}
+
+export function buildTryonRequest(outfit: OutfitRef): TryonRequest {
+  return parseTryonRequest({ outfitId: outfit.id, garmentIds: [...outfit.garmentIds] });
+}
+
+export function tryonHref(outfitId: string): TryonTarget {
+  return { pathname: '/tryon/[id]', params: { id: outfitId } };
+}
+
+/** Solo rutas de Storage propias (userId/...) sirven como imagen para el lookbook. */
+function isOwnStoragePath(path: string | undefined, userId: string): path is string {
+  if (typeof path !== 'string') return false;
+  const trimmed = path.trim();
+  if (!trimmed || trimmed.includes('..')) return false;
+  if (/^(https?:|data:|file:|blob:|\/)/i.test(trimmed)) return false;
+  return trimmed.startsWith(userId + '/');
+}
+
+export function saveLookImagePaths(outfit: OutfitRef, garments: GarmentRef[]): string[] {
+  const index = new Map<string, GarmentRef>();
+  for (const garment of garments) {
+    if (garment.userId !== outfit.userId) continue;
+    index.set(garment.id, garment);
+  }
+  const paths: string[] = [];
+  for (const id of outfit.garmentIds) {
+    const garment = index.get(id);
+    if (!garment || !isOwnStoragePath(garment.imagePath, outfit.userId)) continue;
+    if (!paths.includes(garment.imagePath.trim())) paths.push(garment.imagePath.trim());
+  }
+  return paths;
+}
+
+export function buildSaveLookRequest(
+  outfit: OutfitRef,
+  garments: GarmentRef[],
+  suggestedName?: string,
+): SaveLookRequest {
+  const imagePaths = saveLookImagePaths(outfit, garments);
+  if (imagePaths.length === 0) {
+    throw new DomainError(
+      'INVALID_INPUT',
+      'Este outfit no tiene imágenes guardadas para enviar al lookbook.',
+    );
+  }
+  const name = (suggestedName ?? 'Look · ' + capitalize(outfit.occasion)).trim().slice(0, 80);
+  return parseSaveLookRequest({
+    outfitId: outfit.id,
+    garmentIds: [...outfit.garmentIds],
+    imagePaths,
+    ...(name ? { suggestedName: name } : {}),
+  });
+}
+
+export function saveLookHref(request: SaveLookRequest): SaveLookTarget {
+  return { pathname: '/lookbook/save', params: { request: JSON.stringify(request) } };
+}
+
+export type TryonPlan =
+  | { ok: true; request: TryonRequest; href: TryonTarget }
+  | { ok: false; message: string };
+
+export function planTryon(outfit: OutfitRef): TryonPlan {
+  try {
+    const request = buildTryonRequest(outfit);
+    return { ok: true, request, href: tryonHref(outfit.id) };
+  } catch (error) {
+    return {
+      ok: false,
+      message: error instanceof DomainError ? error.message : 'No se puede probar este outfit.',
+    };
+  }
+}
+
+export type SaveLookPlan =
+  | { ok: true; request: SaveLookRequest; href: SaveLookTarget }
+  | { ok: false; message: string };
+
+export function planSaveLook(outfit: OutfitRef, garments: GarmentRef[]): SaveLookPlan {
+  try {
+    const request = buildSaveLookRequest(outfit, garments);
+    return { ok: true, request, href: saveLookHref(request) };
+  } catch (error) {
+    return {
+      ok: false,
+      message:
+        error instanceof DomainError
+          ? error.message
+          : 'No se ha podido preparar el look para guardarlo.',
+    };
+  }
+}
+
+export function describeWear(marked: MarkedWear): string {
+  if (marked.replayed) return 'Este uso ya estaba registrado: no se ha sumado otro.';
+  const count = marked.outfit.wornCount;
+  if (count === 1) return 'Registrado. Lo has usado 1 vez.';
+  return 'Registrado. Lo has usado ' + count + ' veces.';
+}
+
+/** Valida la petición de uso antes de salir al puerto con la clave de idempotencia indicada. */
+export function buildMarkWornRequest(outfitId: string, idempotencyKey: string) {
+  return parseMarkOutfitWornRequest({ outfitId, idempotencyKey });
 }
