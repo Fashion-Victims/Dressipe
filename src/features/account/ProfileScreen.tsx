@@ -1,6 +1,6 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
@@ -63,11 +63,32 @@ function RowCard({
     );
   }
   return (
+    <PressableRow accessibilityLabel={title + '. ' + subtitle} onPress={onPress}>
+      {content}
+    </PressableRow>
+  );
+}
+
+// Plain style object only: NativeWind's Pressable wrapper ignores style callbacks on native,
+// which left this row without background and stacked vertically on Android/iOS.
+function PressableRow({
+  accessibilityLabel,
+  onPress,
+  children,
+}: {
+  accessibilityLabel: string;
+  onPress: () => void;
+  children: ReactNode;
+}) {
+  const [pressed, setPressed] = useState(false);
+  return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={title + '. ' + subtitle}
+      accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      style={({ pressed }) => ({
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{
         minHeight: touchTarget,
         borderRadius: radius.card,
         backgroundColor: colors.card,
@@ -76,9 +97,9 @@ function RowCard({
         alignItems: 'center',
         gap: spacing.sm,
         opacity: pressed ? 0.9 : 1,
-      })}
+      }}
     >
-      {content}
+      {children}
     </Pressable>
   );
 }
