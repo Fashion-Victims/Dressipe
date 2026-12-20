@@ -1,14 +1,16 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
 import {
+  DELETE_CONFIRM_WORD,
   PRIVACY_POINTS,
   bodyPhotoLabel,
   displayNameFromEmail,
   initialsFromEmail,
+  isDeleteConfirmed,
   preferenceSummary,
 } from './profileView.ts';
 import { useProfileScreen } from './useProfileScreen.ts';
@@ -86,6 +88,18 @@ export function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const screen = useProfileScreen();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [confirmText, setConfirmText] = useState('');
+  const [confirmFocused, setConfirmFocused] = useState(false);
+  const canDelete = isDeleteConfirmed(confirmText);
+  const openDeleteDialog = () => {
+    setConfirmText('');
+    setConfirmDelete(true);
+  };
+  const closeDeleteDialog = () => {
+    setConfirmDelete(false);
+    setConfirmText('');
+  };
 
   return (
     <>
@@ -217,17 +231,37 @@ export function ProfileScreen() {
               <RowCard icon="language" title="Idioma" subtitle="Español" />
 
               <Card style={{ gap: spacing.sm }}>
-                <AppText variant="titleMd">Privacidad</AppText>
-                {PRIVACY_POINTS.map((point) => (
-                  <AppText key={point} variant="bodySm" tone="muted">
-                    {point}
-                  </AppText>
-                ))}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Privacidad"
+                  accessibilityHint={privacyOpen ? 'Oculta los detalles' : 'Muestra los detalles'}
+                  accessibilityState={{ expanded: privacyOpen }}
+                  onPress={() => setPrivacyOpen((open) => !open)}
+                  style={{
+                    minHeight: touchTarget,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <AppText variant="titleMd">Privacidad</AppText>
+                  <MaterialIcons
+                    name={privacyOpen ? 'expand-less' : 'expand-more'}
+                    size={24}
+                    color={colors.ink}
+                  />
+                </Pressable>
+                {privacyOpen &&
+                  PRIVACY_POINTS.map((point) => (
+                    <AppText key={point} variant="bodySm" tone="muted">
+                      {point}
+                    </AppText>
+                  ))}
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel="Eliminar mi cuenta y mis datos"
                   disabled={screen.busy === 'delete'}
-                  onPress={() => setConfirmDelete(true)}
+                  onPress={openDeleteDialog}
                   style={{
                     minHeight: touchTarget,
                     borderRadius: radius.full,
@@ -271,7 +305,7 @@ export function ProfileScreen() {
         visible={confirmDelete}
         transparent
         animationType="fade"
-        onRequestClose={() => setConfirmDelete(false)}
+        onRequestClose={closeDeleteDialog}
       >
         <View
           style={{
@@ -290,11 +324,40 @@ export function ProfileScreen() {
               Se borrarán tu cuenta, tu foto de cuerpo, tus prendas, outfits y looks. Esta acción no
               se puede deshacer.
             </AppText>
+            <View style={{ gap: 6 }}>
+              <AppText variant="labelMd">
+                Para confirmar, escribe {DELETE_CONFIRM_WORD}
+              </AppText>
+              <TextInput
+                accessibilityLabel={'Escribe ' + DELETE_CONFIRM_WORD + ' para confirmar'}
+                value={confirmText}
+                onChangeText={setConfirmText}
+                onFocus={() => setConfirmFocused(true)}
+                onBlur={() => setConfirmFocused(false)}
+                autoCapitalize="characters"
+                autoCorrect={false}
+                autoComplete="off"
+                placeholder={DELETE_CONFIRM_WORD}
+                placeholderTextColor={colors.muted}
+                style={{
+                  minHeight: 48,
+                  borderWidth: 1,
+                  borderColor: confirmFocused ? colors.ink : colors.outlineVariant,
+                  borderRadius: radius.md,
+                  paddingHorizontal: spacing.md,
+                  backgroundColor: colors.card,
+                  color: colors.ink,
+                  fontSize: 15,
+                }}
+              />
+            </View>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Eliminar definitivamente"
+              accessibilityState={{ disabled: !canDelete }}
+              disabled={!canDelete}
               onPress={() => {
-                setConfirmDelete(false);
+                closeDeleteDialog();
                 void screen.remove();
               }}
               style={{
@@ -303,6 +366,7 @@ export function ProfileScreen() {
                 backgroundColor: colors.error,
                 alignItems: 'center',
                 justifyContent: 'center',
+                opacity: canDelete ? 1 : 0.45,
               }}
             >
               <AppText variant="labelLg" style={{ color: colors.card }}>
@@ -312,7 +376,7 @@ export function ProfileScreen() {
             <Button
               label="Cancelar"
               variant="secondary"
-              onPress={() => setConfirmDelete(false)}
+              onPress={closeDeleteDialog}
               fullWidth
             />
           </Card>

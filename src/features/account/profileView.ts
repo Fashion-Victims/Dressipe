@@ -46,3 +46,11 @@ export const PRIVACY_POINTS: string[] = [
   'Usamos IA para etiquetar prendas y proponer combinaciones. Clothsy procesa tu foto solo con tu consentimiento y las imágenes temporales caducan en 24 h.',
   'Debes ser mayor de 18 años. Puedes borrar tu foto o tu cuenta y todos tus datos cuando quieras.',
 ];
+
+/** Word the user types to confirm account deletion (second confirmation step). */
+export const DELETE_CONFIRM_WORD = 'ELIMINAR';
+
+/** Case and surrounding spaces are ignored so mobile autocapitalisation does not block it. */
+export function isDeleteConfirmed(input: string): boolean {
+  return input.trim().toUpperCase() === DELETE_CONFIRM_WORD;
+}
