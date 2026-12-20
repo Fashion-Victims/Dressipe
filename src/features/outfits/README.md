@@ -121,6 +121,139 @@ npm run check:migrations
 npm run check:project
 ```
 
+### US-10.3: pantalla de 3 propuestas, regenerar y carga (#52)
+
+La ruta `/outfits/suggestions` recibe `occasion` y `mood` desde ¿Qué me pongo? y también admite
+abrirse sin parámetros (cae a `casual` / `comodo`). La pantalla:
+
+- `src/features/outfits/suggestionsModel.ts` (puro): resuelve ocasión/ánimo, normaliza las
+  propuestas (máximo 3, solo prendas propias `ready` y no archivadas, sin duplicados), construye
+  las tarjetas con título corto por colores, explicación y etiquetas de categoría, y calcula la
+  rotación al regenerar.
+- `src/features/outfits/useSuggestionsScreen.ts`: carga perfil, armario propio, tiempo (con el
+  mismo servicio y fallback de US-09) y pide las propuestas al puerto `suggestOutfits` con
+  `limit: 3`, la ocasión resuelta y la ciudad del perfil. Expone estados de carga, listo, error y
+  armario insuficiente. Las funciones `loadSuggestionsContext`, `requestSuggestions`,
+  `loadSuggestionsScreenData` y `saveSuggestionCard` se prueban sin montar React.
+- `src/features/outfits/SuggestionsScreen.tsx` y `src/app/outfits/suggestions.tsx`: estado de
+  carga («Creando tus 3 looks…» con tarjetas esqueleto), tarjetas de look con miniatura, categoría,
+  colores, explicación («Por qué funciona») y acción «Ver outfit». Al pulsar «Ver outfit» se guarda
+  la propuesta con `saveOutfit` y se navega a `/outfits/[id]` con el id devuelto. «Regenerar» vuelve
+  a pedir propuestas; si el motor determinista devuelve exactamente las mismas, rota su orden para
+  ofrecer otra primera opción sin inventar prendas. El botón queda deshabilitado y muestra
+  «Regenerando…» mientras dura la petición.
+- `src/features/outfits/demoAssets.ts`: miniaturas estáticas de las prendas demo de C; si una
+  prenda no tiene miniatura local se usa `imagePath` cuando es una URI pública/local y, si no, un
+  marcador por categoría. Las propuestas del mock ya solo usan prendas de la usuaria de la sesión.
+
+Pruebas aisladas (sin red, credenciales ni créditos IA): `tests/domain-c/suggestions.model.test.mjs`
+y `tests/domain-c/suggestions.screen.test.mjs`.
+
+```sh
+npm run test:domain-c
+npm run test:contracts
+npx eslint "src/features/outfits/suggestionsModel.ts" "src/features/outfits/useSuggestionsScreen.ts" "src/features/outfits/SuggestionsScreen.tsx" "src/features/outfits/demoAssets.ts" "src/features/outfits/mock.ts" "src/features/outfits/useWhatToWear.ts" "src/app/outfits/suggestions.tsx" "tests/domain-c/suggestions.*.test.mjs"
+npx tsc --noEmit
+```
+
+### US-11.1: detalle de outfit y cambio de prenda (#55)
+
+La ruta `/outfits/[id]` deja de ser un placeholder:
+
+- `src/features/outfits/outfitDetailModel.ts` (puro): construye la vista del outfit con sus
+  prendas (categoría, colores, imagen y estado), explicación, ocasión y número de usos. Las
+  prendas archivadas o que ya no están en el catálogo se siguen mostrando para conservar el
+  historial, marcadas como no disponibles, y nunca se ofrecen como recambio. `replacementOptions`
+  propone solo prendas propias, `ready`, no archivadas, de la misma categoría y que no estén ya
+  en el outfit, priorizando las que comparten etiquetas de estilo. `validateReplacement` rechaza
+  antes de llamar al puerto cualquier cambio inválido (ajena, archivada, pendiente, repetida, de
+  otra categoría o inexistente).
+- `src/features/outfits/useOutfitDetail.ts`: carga el outfit y el catálogo propio
+  (`loadOutfitDetailData`) y expone `changeGarment` (`changeOutfitGarment`) con estados de carga,
+  error y reintento; los fallos del puerto se devuelven como mensaje sin perder el outfit.
+- `src/features/outfits/OutfitDetailScreen.tsx` y `src/app/outfits/[id].tsx`: cabecera con
+  ocasión y usos, tarjeta «Por qué funciona», avisos para prendas archivadas o no disponibles,
+  lista «En este look» con miniatura y botón «Cambiar» por prenda, y panel de sustitución con
+  alternativas de la misma categoría (o CTA para añadir prenda si no hay). Al cambiar una prenda
+  se actualiza el outfit y se avisa de que las próximas propuestas usarán la nueva prenda
+  mientras el historial de usos no cambia. Miniaturas en `outfitDetailAssets.ts`.
+- Pruebas aisladas (sin red, credenciales ni créditos IA): `tests/domain-c/outfit-detail.model.test.mjs`
+  y `tests/domain-c/outfit-detail.screen.test.mjs`.
+
+```sh
+node --experimental-strip-types --test tests/domain-c/outfit-detail.model.test.mjs tests/domain-c/outfit-detail.screen.test.mjs
+npm run test:domain-c
+npm run test:contracts
+npx eslint "src/features/outfits/outfitDetailModel.ts" "src/features/outfits/useOutfitDetail.ts" "src/features/outfits/OutfitDetailScreen.tsx" "src/features/outfits/outfitDetailAssets.ts" "src/app/outfits/[id].tsx" "tests/domain-c/outfit-detail.*.test.mjs"
+npx tsc --noEmit
+```
+
+### US-11.2: registro idempotente de uso y navegación Probar/Guardar (#56)
+
+- **Me lo he puesto**: `registerOutfitWear` valida la petición (`parseMarkOutfitWornRequest`) y
+  llama a `markOutfitWorn` con una clave de idempotencia (`createWearKey`, máximo 100 caracteres).
+  `createWearKeyStore` reutiliza la clave pendiente mientras la petición falla o se reintenta y la
+  descarta tras un éxito, de modo que un nuevo uso cuenta como evento distinto. Si el servidor
+  responde `replayed`, la UI lo indica y el contador no sube. El historial de usos es inmutable:
+  cambiar una prenda después no modifica los eventos ya registrados (cubierto también en
+  `tests/domain-c/database.test.mjs`).
+- **Probar**: `planTryon`/`buildTryonRequest` construyen el `TryonRequest` v1.1 (`outfitId` +
+  `garmentIds`), `requestOutfitTryon` lo entrega al `TryonRequestPort` (receptor local de A) y la
+  pantalla navega a `/tryon/[id]` con el id del outfit. Los errores del receptor se muestran en
+  un aviso y no navegan.
+- **Guardar**: `buildSaveLookRequest`/`planSaveLook` construyen el `SaveLookRequest` v1.1 con
+  `outfitId`, `garmentIds`, `imagePaths` (solo rutas de Storage propias `userId/...` de las
+  prendas del outfit) y `suggestedName`; si no hay imágenes propias devuelve un aviso en vez de
+  un contrato inválido. `prepareOutfitLook` lo entrega al `SaveLookRequestPort` (receptor local de
+  D) y navega a `/lookbook/save` con el contrato serializado en el parámetro `request` (la
+  pantalla receptora de D lo valida y pide el nombre; C no importa su código).
+- `OutfitDetailScreen.tsx` añade las acciones «Probar», «Guardar» y «Me lo he puesto» con estado
+  ocupado, avisos de éxito/error y contador de usos actualizado.
+- Pruebas aisladas: `tests/domain-c/outfit-detail.wear.test.mjs` (claves de idempotencia, replay,
+  reintento con la misma clave, peticiones a receptores falsos de A y D, rutas y errores). No
+  necesitan red, credenciales ni créditos IA; los cruces reales se validan en #83.
+
+```sh
+node --experimental-strip-types --test tests/domain-c/outfit-detail.model.test.mjs tests/domain-c/outfit-detail.screen.test.mjs tests/domain-c/outfit-detail.wear.test.mjs
+npm run test:domain-c
+npm run test:contracts
+npx eslint "src/features/outfits/outfitDetailModel.ts" "src/features/outfits/useOutfitDetail.ts" "src/features/outfits/OutfitDetailScreen.tsx" "src/features/outfits/outfitDetailAssets.ts" "src/app/outfits/[id].tsx" "tests/domain-c/outfit-detail.*.test.mjs"
+npx tsc --noEmit
+```
+
+### US-10.4: errores, respaldo y armario insuficiente (#53)
+
+- **Armario insuficiente**: se distinguen tres casos con `StatusBanner` y copia propia
+  (`insufficientCopy`): armario vacío (`empty`), sin combinación base (`missing-base`) y sin
+  combinaciones suficientes (`no-combinations`, incluido el error `INSUFFICIENT_WARDROBE` que
+  devuelve la Edge Function). La pantalla ofrece «Añadir prenda» → `/garments/new`, «Actualizar
+  propuestas» (recarga perfil, armario y tiempo) y «Cambiar ocasión» → `/what-to-wear`. Los
+  estados de armario se evalúan antes de llamar al puerto de propuestas.
+- **Respaldo si la IA no responde**: si `suggestOutfits` lanza un error (`AI_TIMEOUT`,
+  `UNAVAILABLE`, `NETWORK`, `KIT_ERROR`…), devuelve una respuesta mal formada o solo con prendas
+  ajenas/archivadas/pendientes/desconocidas, la pantalla usa el motor determinista local
+  `suggest.ts` con el armario propio y el tiempo disponible (o el último dato válido si el tiempo
+  falla; sin ciudad, el texto dice «sin datos de tiempo»). El resultado se marca con
+  `source: 'fallback'` y `fallbackReason`, se muestra el aviso «Propuestas de respaldo» y
+  «Regenerar» permite reintentar. El respaldo es inyectable (`deps.fallback`) para las pruebas.
+- **Error**: si ni el motor principal ni el respaldo producen propuestas, se muestra el estado de
+  error con «Reintentar». Si fallan la carga de perfil o armario, `SuggestionsLoadError` muestra
+  el error con «Reintentar». Un fallo de `saveOutfit` al pulsar «Ver outfit» muestra un aviso sin
+  perder las tarjetas.
+- `tests/domain-c/suggestions.screen.test.mjs` cubre, con dobles y sin red ni créditos IA, el
+  armario vacío/incompleto, `INSUFFICIENT_WARDROBE`, fallo de IA con y sin tiempo, tiempo en
+  caché, respuesta inválida o con prendas ajenas, fallo del propio respaldo, ausencia de ciudad y
+  fallo de carga de perfil.
+
+```sh
+npm run test:domain-c
+npm run test:contracts
+npm run check:project
+npm run check:migrations
+npx eslint "src/features/outfits/suggestionsModel.ts" "src/features/outfits/useSuggestionsScreen.ts" "src/features/outfits/SuggestionsScreen.tsx" "src/features/outfits/demoAssets.ts" "src/features/outfits/mock.ts" "src/features/outfits/useWhatToWear.ts" "src/app/outfits/suggestions.tsx" "tests/domain-c/suggestions.*.test.mjs"
+npx tsc --noEmit
+```
+
 ## Contrato y comportamiento
 
 - `suggestOutfits`: máximo 5 propuestas, solo prendas `ready` y no archivadas. Sin clima, el texto

@@ -1,14 +1,17 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { useLocalSearchParams } from 'expo-router';
+import {
+  SuggestionsLoadError,
+  SuggestionsLoading,
+  SuggestionsScreenView,
+} from '@/features/outfits/SuggestionsScreen';
+import { useSuggestionsScreen } from '@/features/outfits/useSuggestionsScreen';
 
 export default function SuggestionsScreen() {
-  return (
-    <PlaceholderScreen
-      number={10}
-      title="3 propuestas"
-      story="US-10"
-      links={[
-        { label: 'Ver outfit demo', href: { pathname: '/outfits/[id]', params: { id: 'demo' } } },
-      ]}
-    />
-  );
+  const params = useLocalSearchParams<{ occasion?: string; mood?: string }>();
+  const state = useSuggestionsScreen(undefined, params);
+  if (state.status === 'loading') return <SuggestionsLoading />;
+  if (state.status === 'error') {
+    return <SuggestionsLoadError message={state.message} onRetry={state.retry} />;
+  }
+  return <SuggestionsScreenView state={state} />;
 }

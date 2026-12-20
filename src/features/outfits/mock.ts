@@ -129,7 +129,8 @@ export function createFixtureOutfits(options: FixtureOutfitsOptions = {}): Fixtu
       const parsed = parseSuggestOutfitsRequest(request);
       const weather = await resolveWeather(parsed);
       return suggestOutfits({
-        garments,
+        // El mock puede recibir prendas de varias usuarias: solo propone con las propias.
+        garments: garments.filter((garment) => garment.userId === userId),
         occasion: parsed.occasion,
         weather,
         limit: parsed.limit,
