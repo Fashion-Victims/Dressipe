@@ -1,0 +1,44 @@
+﻿{
+  "domain": "C",
+  "issue": "#92",
+  "date": "2026-12-20",
+  "branch": "feat/us-17-7-c",
+  "contractVersion": "v1.1",
+  "scope": ["screen-4-today", "screen-9-what-to-wear", "screen-10-suggestions", "screen-11-outfit-detail"],
+  "checks": {
+    "test:domain-c": { "status": "pass", "tests": 125, "fail": 0 },
+    "test:contracts": { "status": "pass", "tests": 21, "fail": 0 },
+    "typecheck": { "status": "pass" },
+    "check:project": { "status": "pass" },
+    "check:migrations": { "status": "pass" },
+    "lint": { "status": "fail-preexisting", "notes": "Unrelated pre-existing errors in src/features/lookbook/sharing.ts (missing expo packages in env) and BOM warning in src/lib/weather/index.ts; no domain-C lint errors reported." }
+  },
+  "coverage": {
+    "successEmptyErrorLoading": true,
+    "weatherFailureFallbackNoCity": true,
+    "ownIdsOnlyProposals": true,
+    "persistenceAtomicityRlsPglite": true,
+    "wearHistoryImmutableIdempotent": true,
+    "editedOutfitAfterFiveUses": true,
+    "twoUserIsolation": true,
+    "slowNetworkHandling": true,
+    "producerConsumerHandoff": true
+  },
+  "notClaimed": [
+    "real Supabase Auth/RLS/storage with two real users",
+    "real Open-Meteo/LLM/Clothsy provider calls",
+    "real cross-domain real integration (#83)"
+  ],
+  "defects": [
+    {
+      "id": "C-QA-001",
+      "severity": "low",
+      "area": "a11y",
+      "screen": "9-what-to-wear",
+      "description": "Weather edit icon touch target was 40x40px (styles.weatherEdit) below the 44px minimum.",
+      "status": "fixed",
+      "fix": "Increased to 44x44 in src/features/outfits/WhatToWearScreen.tsx",
+      "evidence": "tests/domain-c/a11y.test.mjs"
+    }
+  ]
+}
