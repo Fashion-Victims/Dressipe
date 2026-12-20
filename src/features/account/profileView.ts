@@ -54,3 +54,36 @@ export const DELETE_CONFIRM_WORD = 'ELIMINAR';
 export function isDeleteConfirmed(input: string): boolean {
   return input.trim().toUpperCase() === DELETE_CONFIRM_WORD;
 }
+
+/** Name shown in the profile (and offered to C's greeting): chosen name, else derived from email. */
+export function displayNameFor(profile: Pick<ProfileRef, 'displayName'>, email: string): string {
+  return profile.displayName || displayNameFromEmail(email);
+}
+
+/** Up to two initials from a name, for the avatar placeholder. */
+export function avatarInitials(name: string): string {
+  const letters = name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join('');
+  return letters || '?';
+}
+
+export const AVATAR_SIZE = 512;
+
+/** Centered square crop, then resize to AVATAR_SIZE (never upscaled). */
+export function planAvatarCrop(width: number, height: number) {
+  const side = Math.max(1, Math.floor(Math.min(width, height)));
+  return {
+    crop: {
+      originX: Math.floor((width - side) / 2),
+      originY: Math.floor((height - side) / 2),
+      width: side,
+      height: side,
+    },
+    size: Math.min(side, AVATAR_SIZE),
+  };
+}

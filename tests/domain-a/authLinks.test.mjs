@@ -433,7 +433,7 @@ test('app entry restores the session and picks welcome, onboarding or Today', as
   assert.equal(await resolveStartRoute(account), '/today');
 
   await account.signOut();
-  await account.signUp({ email: 'nueva@example.com', password: 'nueva1234' });
+  await account.signUp({ email: 'nueva@example.com', password: 'nueva1234', displayName: 'Nueva' });
   assert.equal(await resolveStartRoute(account), '/onboarding/style');
 
   const broken = {

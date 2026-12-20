@@ -15,7 +15,7 @@
   },
   "types": {
     "CityRef": "{ name: string, latitude: number, longitude: number, countryCode?: string }",
-    "ProfileRef": "{ id: string, userId: string, styleTags: string[], city: CityRef | null, bodyPhotoPath: string | null, consent: { acceptedAt: string, version: string, adultConfirmed: boolean } | null }",
+    "ProfileRef": "{ id: string, userId: string, styleTags: string[], city: CityRef | null, bodyPhotoPath: string | null, consent: { acceptedAt: string, version: string, adultConfirmed: boolean } | null, displayName?: string | null, avatarAsset?: AssetRef | null }",
     "GarmentRef": "{ id: string, userId: string, imagePath: string, category: string, colors: string[], seasons: string[], styleTags: string[], tryonable: boolean, status: 'pending' | 'ready' | 'error' }",
     "WeatherRef": "{ city: CityRef, observedAt: string, temperatureC: number, precipitationMm: number, weatherCode: string }",
     "OutfitRef": "{ id: string, userId: string, garmentIds: string[], occasion: string, explanation: string, wornCount: number }",
@@ -36,6 +36,8 @@
       "updateProfile",
       "uploadBodyPhoto",
       "deleteBodyPhoto",
+      "uploadAvatar",
+      "deleteAvatar",
       "createTryon",
       "getTryon",
       "deleteAccount"
@@ -114,7 +116,8 @@
   "assetBuckets": {
     "A": [
       "body-photos",
-      "tryon-images"
+      "tryon-images",
+      "avatars"
     ],
     "B": [
       "garment-images"

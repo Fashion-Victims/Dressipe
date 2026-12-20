@@ -20,6 +20,9 @@ export interface ProfilePort {
   updateProfile(update: ProfileUpdate): Promise<ProfileRef>;
   uploadBodyPhoto(photo: BodyPhotoUpload): Promise<ProfileRef>;
   deleteBodyPhoto(): Promise<ProfileRef>;
+  /** v1.1 additive (US-16): private profile picture in `avatars/<userId>/`. */
+  uploadAvatar(photo: BodyPhotoUpload): Promise<ProfileRef>;
+  deleteAvatar(): Promise<ProfileRef>;
   deleteAccount(): Promise<void>;
 }
 
@@ -61,6 +64,8 @@ export function publishProfilePort(port: ProfilePort): PublicProfilePort {
     updateProfile: (update) => result(() => port.updateProfile(update)),
     uploadBodyPhoto: (photo) => result(() => port.uploadBodyPhoto(photo)),
     deleteBodyPhoto: () => result(() => port.deleteBodyPhoto()),
+    uploadAvatar: (photo) => result(() => port.uploadAvatar(photo)),
+    deleteAvatar: () => result(() => port.deleteAvatar()),
     deleteAccount: () => result(() => port.deleteAccount()),
   };
 }
@@ -71,6 +76,8 @@ export function consumePublicProfile(port: PublicProfilePort): ProfilePort {
     updateProfile: async (update) => unwrap(await port.updateProfile(update)),
     uploadBodyPhoto: async (photo) => unwrap(await port.uploadBodyPhoto(photo)),
     deleteBodyPhoto: async () => unwrap(await port.deleteBodyPhoto()),
+    uploadAvatar: async (photo) => unwrap(await port.uploadAvatar(photo)),
+    deleteAvatar: async () => unwrap(await port.deleteAvatar()),
     deleteAccount: async () => unwrap(await port.deleteAccount()),
   };
 }

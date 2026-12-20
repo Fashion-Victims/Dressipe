@@ -14,7 +14,7 @@ Tipos acordados:
 
 ```text
 CityRef = { name: string, latitude: number, longitude: number, countryCode?: string }
-ProfileRef = { id: string, userId: string, styleTags: string[], city: CityRef | null, bodyPhotoPath: string | null, consent: { acceptedAt: string, version: string, adultConfirmed: boolean } | null }
+ProfileRef = { id: string, userId: string, styleTags: string[], city: CityRef | null, bodyPhotoPath: string | null, consent: { acceptedAt: string, version: string, adultConfirmed: boolean } | null, displayName?: string | null, avatarAsset?: AssetRef | null }
 GarmentRef = { id: string, userId: string, imagePath: string, category: string, colors: string[], seasons: string[], styleTags: string[], tryonable: boolean, status: 'pending' | 'ready' | 'error' }
 WeatherRef = { city: CityRef, observedAt: string, temperatureC: number, precipitationMm: number, weatherCode: string }
 OutfitRef = { id: string, userId: string, garmentIds: string[], occasion: string, explanation: string, wornCount: number }
@@ -29,7 +29,7 @@ Result = { ok: true, data: T } | { ok: false, error: { code: string, message: st
 
 Operaciones publicadas por dominio:
 
-- **A**: `signIn`, `signUp`, `signOut`, `getProfile`, `updateProfile`, `uploadBodyPhoto`, `deleteBodyPhoto`, `createTryon`, `getTryon`, `deleteAccount`.
+- **A**: `signIn`, `signUp`, `signOut`, `getProfile`, `updateProfile`, `uploadBodyPhoto`, `deleteBodyPhoto`, `uploadAvatar`, `deleteAvatar`, `createTryon`, `getTryon`, `deleteAccount`.
 - **B**: `listGarments`, `getGarment`, `createGarment`, `updateGarment`, `deleteGarment`, `tagGarment`, `listOutfitsByGarment`.
 - **C**: `searchCities`, `getWeather`, `suggestOutfits`, `getOutfit`, `saveOutfit`, `replaceGarment`, `listOutfitsByGarment`, `markOutfitWorn`.
 - **D**: `analyzeInspiration`, `matchInspiration`, `saveLook`, `listLooks`, `getLook`, `downloadLook`, `shareLook`.
@@ -92,6 +92,13 @@ Las pruebas de referencia reproducen el caso: vestir top-1/bottom-1, cambiar el 
 ## Compatibilidad y evolución
 
 Cada PR que cambia contratos incluye un ejemplo productor y consumidor, un caso de error y una prueba de compatibilidad con los fixtures canónicos. Los endpoints reales de cada dominio se verifican en F1; los mocks son dobles de servicios ajenos, no sustitutos de la lógica que cada responsable debe implementar.
+
+### ProfileRef.displayName y avatarAsset (A, aditivo, 20-12-2026)
+
+- **Productor A:** el alta envía `displayName` como metadato y `handle_new_user()` lo copia a `profiles.display_name` (1–40 caracteres). `updateProfile({ displayName })` lo cambia. La foto de perfil vive en el bucket privado `avatars/<userId>/` (`uploadAvatar`/`deleteAvatar`) y se borra con la cuenta.
+- **Consumidor C (saludo de «Hoy»):** `const r = await profilePort.getProfile(); const name = r.ok ? r.data.displayName ?? undefined : undefined;`. Sin nombre se mantiene «Buenos días» sin nombre.
+- **Error:** un nombre vacío o de más de 40 caracteres devuelve `{ ok: false, error: { code: 'INVALID_INPUT' } }` (`INVALID_NAME` en el alta).
+- **Compatibilidad:** los dos campos son opcionales; un `ProfileRef` sin ellos sigue siendo válido (`tests/domain-a/profileNameAvatar.test.mjs`).
 
 Para un consumidor antiguo de markOutfitWorn(outfitId), el adaptador conserva la clave durante los reintentos de esa acción y devuelve response.outfit. No generar una clave nueva por cada intento de red.
 
