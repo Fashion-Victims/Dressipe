@@ -32,10 +32,11 @@ import {
   categoryLabel,
   expiryNotice,
   garmentLabel,
-  hotspotFor,
+  placePoint,
   progressFor,
   readyPills,
   RESULT_DISCLAIMER,
+  type Size,
   type TryonPill,
 } from './tryonPills.ts';
 import { useTryonSession } from './useTryonSession.ts';
@@ -411,6 +412,34 @@ function MessageStage({
   );
 }
 
+/**
+ * Natural pixel size of an image source: bundled assets know it up front, remote images are
+ * asked with Image.getSize (works on native and web, unlike the onLoad event's payload).
+ */
+function useNaturalSize(source: ImageSource | undefined): Size | null {
+  const [remote, setRemote] = useState<{ uri: string; value: Size } | null>(null);
+  const uri = typeof source === 'object' ? source.uri : '';
+  useEffect(() => {
+    if (!uri) return;
+    let active = true;
+    Image.getSize(
+      uri,
+      (width, height) => {
+        if (active) setRemote({ uri, value: { width, height } });
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+  }, [uri]);
+  if (typeof source === 'number') {
+    const asset = Image.resolveAssetSource(source);
+    return asset?.width && asset?.height ? { width: asset.width, height: asset.height } : null;
+  }
+  return remote && remote.uri === uri ? remote.value : null;
+}
+
 function ResultPage({
   pill,
   garment,
@@ -430,7 +459,14 @@ function ResultPage({
     runtime.tryonImage(tryon),
   );
   const [open, setOpen] = useState(true);
-  const spot = hotspotFor(garment.category);
+  // Natural size of the result image, to map the garment point through resizeMode "cover".
+  const imageSize = useNaturalSize(after);
+  const spot = placePoint(
+    tryon.garmentPoint,
+    garment.category,
+    { width, height: STAGE_HEIGHT },
+    imageSize,
+  );
   const name = garmentLabel(garment);
   const source = showBefore && before !== undefined ? before : after;
   return (
@@ -458,8 +494,8 @@ function ResultPage({
           onPress={() => setOpen((value) => !value)}
           style={{
             position: 'absolute',
-            top: `${spot.top}%`,
-            left: `${spot.left}%`,
+            top: spot.top,
+            left: spot.left,
             width: touchTarget,
             height: touchTarget,
             marginLeft: -touchTarget / 2,

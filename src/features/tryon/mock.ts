@@ -5,7 +5,7 @@
 import { DomainError, hasValidConsent, unwrap } from '../../contracts/account/index.ts';
 import type { ProfileRef } from '../../contracts/account/index.ts';
 import { canTryOn, parseTryonRequest } from '../../contracts/tryon/index.ts';
-import type { TryonRef } from '../../contracts/tryon/index.ts';
+import type { GarmentPoint, TryonGarment, TryonRef } from '../../contracts/tryon/index.ts';
 import type {
   GarmentLookupPort,
   OutfitLookupPort,
@@ -27,10 +27,12 @@ export type MockTryonOptions = {
   credits?: number;
   /** Polls needed to reach a terminal state (default 2: pending → processing → ready). */
   pollsToFinish?: number;
+  /** Where the garment is in the demo result image (the real server asks a vision model). */
+  pointFor?: (garment: TryonGarment) => GarmentPoint | null;
 };
 
 export function createMockTryon(options: MockTryonOptions): TryonPort & { creditsLeft(): number } {
-  const jobs = new Map<string, { tryon: TryonRef; polls: number }>();
+  const jobs = new Map<string, { tryon: TryonRef; polls: number; garment?: TryonGarment }>();
   const reject = new Set(options.rejectGarmentIds ?? []);
   const rejectOnce = new Set(options.rejectOnceGarmentIds ?? []);
   const pollsToFinish = options.pollsToFinish ?? 2;
@@ -61,8 +63,10 @@ export function createMockTryon(options: MockTryonOptions): TryonPort & { credit
           throw new DomainError('INVALID_INPUT', 'Alguna prenda no forma parte de este outfit.');
         }
       }
+      const garments = new Map<string, TryonGarment>();
       for (const id of request.garmentIds) {
         const garment = unwrap(await options.garments.getGarment(id));
+        garments.set(id, garment);
         if (garment.userId !== userId)
           throw new DomainError('FORBIDDEN', 'Esta prenda no es tuya.');
         if (!canTryOn(garment, userId)) {
@@ -85,7 +89,7 @@ export function createMockTryon(options: MockTryonOptions): TryonPort & { credit
           status: 'pending',
         };
         if (request.outfitId) tryon.outfitId = request.outfitId;
-        jobs.set(tryon.id, { tryon, polls: 0 });
+        jobs.set(tryon.id, { tryon, polls: 0, garment: garments.get(garmentId) });
         return structuredClone(tryon);
       });
     },
@@ -112,6 +116,8 @@ export function createMockTryon(options: MockTryonOptions): TryonPort & { credit
               imagePath: path,
               asset: { bucket: 'tryon-images', path },
             };
+            const point = job.garment && options.pointFor?.(job.garment);
+            if (point) job.tryon.garmentPoint = point;
           }
         } else {
           job.tryon = { ...job.tryon, status: 'processing' };
