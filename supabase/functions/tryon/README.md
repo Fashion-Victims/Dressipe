@@ -36,6 +36,13 @@ A_TRYON_USER_LIMIT=10
 A_ALLOWED_ORIGINS=http://localhost:8081
 ```
 
+Optional, to put the dot of the result screen on the tried garment (#90): the same vision
+secrets as `check-body-photo` (`A_AI_API_KEY`, `A_AI_MODEL`, `A_AI_BASE_URL`). After a ready
+try-on, one low-detail vision call returns the garment centre and stores it in
+`tryons.garment_x/garment_y` (migration `20261220130000_a_tryons_garment_point.sql`). Without
+the key, or if the call fails, the try-on is still ready and the app uses an approximate position
+per category.
+
 `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` come from the platform.
 
 ## Rules kept

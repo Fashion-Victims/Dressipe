@@ -21,7 +21,7 @@
     "OutfitRef": "{ id: string, userId: string, garmentIds: string[], occasion: string, explanation: string, wornCount: number }",
     "OutfitDraft": "OutfitRef sin id; el userId se toma de la sesión",
     "TryonRequest": "{ outfitId?: string, garmentIds: string[] }",
-    "TryonRef": "{ id: string, userId: string, garmentId: string, outfitId?: string, status: 'pending' | 'processing' | 'ready' | 'rejected' | 'error', imagePath?: string, errorCode?: string }",
+    "TryonRef": "{ id: string, userId: string, garmentId: string, outfitId?: string, status: 'pending' | 'processing' | 'ready' | 'rejected' | 'error', imagePath?: string, errorCode?: string, garmentPoint?: { x: number, y: number } | null }",
     "SaveLookRequest": "{ outfitId?: string, garmentIds: string[], imagePaths: string[], suggestedName?: string }",
     "LookRef": "{ id: string, userId: string, name: string, outfitId?: string, garmentIds: string[], imagePaths: string[] }",
     "AssetRef": "{ bucket: string, path: string }",
