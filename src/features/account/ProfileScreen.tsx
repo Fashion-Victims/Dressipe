@@ -8,11 +8,11 @@ import {
   DELETE_CONFIRM_WORD,
   PRIVACY_POINTS,
   bodyPhotoLabel,
-  displayNameFromEmail,
-  initialsFromEmail,
+  displayNameFor,
   isDeleteConfirmed,
   preferenceSummary,
 } from './profileView.ts';
+import { ProfileAccountCard } from './ProfileAccountCard.tsx';
 import { useProfileScreen } from './useProfileScreen.ts';
 
 function IconCircle({ icon }: { icon: 'style' | 'language' | 'accessibility-new' | 'person' }) {
@@ -170,28 +170,16 @@ export function ProfileScreen() {
 
           {screen.status === 'ready' && (
             <>
-              <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-                <View
-                  style={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: radius.full,
-                    backgroundColor: colors.tint,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <AppText variant="headlineMd">{initialsFromEmail(screen.session.email)}</AppText>
-                </View>
-                <View style={{ flex: 1, gap: 2 }}>
-                  <AppText variant="headlineLgMobile" accessibilityRole="header">
-                    {displayNameFromEmail(screen.session.email)}
-                  </AppText>
-                  <AppText variant="bodySm" tone="muted">
-                    {screen.session.email}
-                  </AppText>
-                </View>
-              </Card>
+              <ProfileAccountCard
+                name={displayNameFor(screen.profile, screen.session.email)}
+                email={screen.session.email}
+                avatarUri={screen.avatarUri}
+                hasAvatar={Boolean(screen.profile.avatarAsset)}
+                busy={screen.busy === 'name' || screen.busy === 'avatar' ? screen.busy : null}
+                onRename={screen.rename}
+                onChangeAvatar={(source) => void screen.changeAvatar(source)}
+                onRemoveAvatar={() => void screen.removeAvatar()}
+              />
 
               <Card
                 tone="tint"
@@ -325,9 +313,7 @@ export function ProfileScreen() {
               se puede deshacer.
             </AppText>
             <View style={{ gap: 6 }}>
-              <AppText variant="labelMd">
-                Para confirmar, escribe {DELETE_CONFIRM_WORD}
-              </AppText>
+              <AppText variant="labelMd">Para confirmar, escribe {DELETE_CONFIRM_WORD}</AppText>
               <TextInput
                 accessibilityLabel={'Escribe ' + DELETE_CONFIRM_WORD + ' para confirmar'}
                 value={confirmText}
@@ -373,12 +359,7 @@ export function ProfileScreen() {
                 Eliminar definitivamente
               </AppText>
             </Pressable>
-            <Button
-              label="Cancelar"
-              variant="secondary"
-              onPress={closeDeleteDialog}
-              fullWidth
-            />
+            <Button label="Cancelar" variant="secondary" onPress={closeDeleteDialog} fullWidth />
           </Card>
         </View>
       </Modal>
