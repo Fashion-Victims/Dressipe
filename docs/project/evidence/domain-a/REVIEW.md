@@ -142,3 +142,101 @@ El estado no depende solo del color: el botón de borrado lleva icono y texto, y
 ## Pendiente real
 
 - Repetir en Expo Go (Android): teclado, lector de pantalla (TalkBack) y modal de borrado.
+
+# Pantalla 2 · Tu estilo y ciudad (US-02)
+
+Revisión para #90 frente a Stitch `your_style`. Cuenta nueva en modo demo (alta «Lucía» →
+`/onboarding/style`), Chromium headless a 390 px.
+
+## Capturas
+
+| Estado        | Imagen                                | Qué se comprueba                                                           |
+| ------------- | ------------------------------------- | -------------------------------------------------------------------------- |
+| Vacía         | ![Vacía](./screen-2-empty.png)        | Paso 2 de 3, «Saltar», cinco estilos con foto, colores y ciudad.           |
+| Sin estilo    | ![Error](./screen-2-error.png)        | «Continuar» sin estilo: «Elige al menos un estilo, o pulsa «Saltar»».      |
+| Buscar ciudad | ![Ciudad](./screen-2-city-search.png) | Resultados al escribir «Bar» (doble de geocodificación de C en demo).      |
+| Completa      | ![Completa](./screen-2-filled.png)    | Casual y Minimal marcados con check, Salvia elegido, Barcelona confirmada. |
+
+## Comportamiento verificado
+
+- Estilos como casillas (`checkbox` con estado marcado); colores como botones con estado
+  seleccionado (`Chip` de `@/ui`); el estado se ve también con el icono ✓, no solo con el color.
+- Teclado en web: Volver → Saltar → Casual → Clásico → Deportivo… con contorno de foco visible.
+- Objetivos táctiles: estilos 169×172, Minimal 350×120, colores ≥ 70×44, Continuar 350×48.
+- **Corregido en esta revisión:** «Volver» medía 40×40 y el campo «Tu ciudad» 37 px de alto;
+  ahora 44×44 y 44 px.
+
+## Desviaciones con Stitch
+
+- Textos en castellano («Tell us what feels like you» → «Tu estilo»).
+- Colores con nombre propio (Carbón, Salvia, Índigo, Rosa, Sol) como en la maqueta.
+
+# Pantalla 3 · Foto de cuerpo y consentimiento (US-03)
+
+Revisión para #90 frente a Stitch `your_try_on_photo`. Misma cuenta nueva, Chromium headless a
+390 px. La comprobación de cuerpo entero usa el doble de demo (sin IA ni créditos).
+
+## Capturas
+
+| Estado       | Imagen                            | Qué se comprueba                                                                |
+| ------------ | --------------------------------- | ------------------------------------------------------------------------------- |
+| Vacía        | ![Vacía](./screen-3-empty.png)    | Marco guía, consejos, Hacer foto / Subir de la galería, «Terminar» desactivado. |
+| Foto elegida | ![Elegida](./screen-3-picked.png) | Vista previa dentro del marco, «Descartar foto», «Hacer otra foto».             |
+| Lista        | ![Lista](./screen-3-ready.png)    | Mayoría de edad y consentimiento marcados; «Terminar» lleva a `/today`.         |
+
+## Comportamiento verificado
+
+- «Terminar» desactivado hasta marcar las dos casillas, con el aviso «Marca las dos casillas para
+  terminar.». Sin consentimiento no se sube la foto (`CONSENT_REQUIRED` en `scenarios.test.mjs` y
+  `api.test.mjs`).
+- En web «Hacer foto» abre el selector de archivos (no hay cámara); en Android/iOS abre la cámara.
+- Teclado en web: Volver → Hacer foto → Subir de la galería → 18+ → Consentimiento → Política.
+  «Terminar» desactivado se salta. Después el foco pasa al contenedor de desplazamiento sin contorno
+  visible (menor, no bloquea).
+- Objetivos táctiles: Volver 44×44, botones 350×48, casillas 350×44, Descartar 145×44.
+- **Corregido en esta revisión:** «Volver» medía 40×40 (ahora 44×44) y el borde de la casilla sin
+  marcar tenía 1,7:1 de contraste (`outline`); ahora usa `muted`, 6,4:1 (WCAG 1.4.11 pide 3:1).
+
+## Desviaciones con Stitch
+
+- Textos en castellano; «Set up virtual try-on» → «Prepara el probador virtual».
+- La comprobación de cuerpo entero (US-03, #19) no está en la maqueta: rechaza fotos sin una
+  persona de cuerpo entero antes de subirlas.
+
+## Contraste de las pantallas 2 y 3
+
+| Par de colores (`src/ui/theme.ts`)                 | Contraste     | Mínimo |
+| -------------------------------------------------- | ------------- | ------ |
+| Texto `ink` sobre `tint` (tarjeta seleccionada)    | 13,31:1       | 4,5:1  |
+| Texto `muted` sobre `card` / `surface`             | 6,44 / 5,99:1 | 4,5:1  |
+| Borde de casilla sin marcar (`muted` sobre `card`) | 6,44:1        | 3:1    |
+| Icono ✓ de ciudad (`success` sobre `card`)         | 6,26:1        | 3:1    |
+
+**Pendiente (compartido, `@/ui` de B):** el borde de los campos de texto (`outlineVariant` sobre
+`card`, 1,24:1) y el de las tarjetas seleccionadas (`primary`, 1,76:1) no llegan a 3:1. En los
+campos lo compensan la etiqueta visible y el contorno de foco; en las tarjetas, el icono ✓. Se
+anota para el equipo, no se cambia el token desde A.
+
+# Contratos: productor y consumidor (criterio 4)
+
+Ejemplos reales del bloque A con tests ejecutables en CI (`npm run test:domain-a`). Los mocks
+son dobles de otros dominios; la integración real se comprobó aparte en Supabase alojado.
+
+| Productor → consumidor      | Qué se intercambia                                    | Prueba                                                                                                     |
+| --------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| A (sesión) → B y D          | Sesión verificada, renovación y cierre                | `liveDomains.test.mjs`: «A session connects B and D; a live try-on saves through the real D adapter»       |
+| A (try-on) → D (lookbook)   | `SaveLookRequest` con imágenes `tryon-images` propias | `tryonScreen.test.mjs`: «#20 isolated receiver: D accepts the route payload…»; `contract.test.mjs`         |
+| B y C (dobles) → A (try-on) | `GarmentRef`/`OutfitRef` → `TryonRef` → D             | `scenarios.test.mjs`: «consumer: try-on an outfit (B and C doubles) → poll → ready image → D save request» |
+| A (perfil) → C («Hoy»)      | `ProfileRef.displayName` (aditivo v1.1)               | `profileNameAvatar.test.mjs`; ejemplo en `docs/project/quality/CONTRACTS.md`                               |
+| A → cualquiera (errores)    | Sobre `Result<T>` también en errores                  | `scenarios.test.mjs`: «producer: auth… keeps the Result envelope», «producer: profile requires…»           |
+
+**Verificado de verdad (no con mocks)**, según #83 (14 y 16 de diciembre): dos identidades en el
+Supabase alojado, RLS de perfiles y `tryons`, guardado de la imagen del try-on con los adaptadores
+reales de A y D, y borrado de cuenta (Auth, BD y storage) conservando la otra cuenta.
+
+**Pendiente, no se declara integrado:**
+
+- Try-on real con Clothsy: falta `A_CLOTHSY_API_KEY` en el Supabase alojado.
+- Nombre en el saludo de «Hoy»: C todavía usa el nombre fijo de su demo.
+- Migración `20261220120000_a_profiles_name_avatar.sql` y `delete-account` con `avatars`: sin
+  desplegar en el Supabase alojado; RLS nuevo escrito y pendiente de `npm run test:rls`.
