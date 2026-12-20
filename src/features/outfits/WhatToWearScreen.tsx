@@ -230,7 +230,10 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
             accessibilityRole="button"
             accessibilityState={{ disabled: !canSuggest }}
             disabled={!canSuggest}
-            style={[styles.primaryButton, !canSuggest ? styles.primaryButtonDisabled : null]}
+            style={StyleSheet.flatten([
+              styles.primaryButton,
+              !canSuggest ? styles.primaryButtonDisabled : null,
+            ])}
           >
             <Ionicons
               name="sparkles"
