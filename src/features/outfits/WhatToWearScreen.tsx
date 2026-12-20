@@ -1,4 +1,4 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
+﻿import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import { useState, type ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -79,7 +79,7 @@ function WeatherCard({ weather, city }: { weather: WeatherUiState; city: CityRef
     <Link href="/profile" asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Editar tiempo y ubicación"
+        accessibilityLabel="Editar tiempo y ubicaciÃ³n"
         style={styles.weatherEdit}
       >
         <Ionicons name="create-outline" size={18} color={colors.ink} />
@@ -93,21 +93,21 @@ function WeatherCard({ weather, city }: { weather: WeatherUiState; city: CityRef
 
   if (weather.status === 'no-city') {
     title = 'Sin ciudad guardada';
-    detail = 'Añade tu ciudad para cargar el tiempo automáticamente.';
+    detail = 'AÃ±ade tu ciudad para cargar el tiempo automÃ¡ticamente.';
   } else if (weather.status === 'loading') {
-    title = 'Cargando tiempo…';
+    title = 'Cargando tiempoâ€¦';
     detail = `Consultando el tiempo para ${cityName}.`;
   } else if (weather.status === 'error') {
     title = 'Tiempo no disponible';
     detail = weather.message;
     if (weather.fallback) {
-      detail += ` Último dato: ${weatherSummary(weather.fallback.weather)} · ${formatObservedAt(weather.fallback.fetchedAt)}.`;
+      detail += ` Ãšltimo dato: ${weatherSummary(weather.fallback.weather)} Â· ${formatObservedAt(weather.fallback.fetchedAt)}.`;
     }
   } else {
     icon = WEATHER_ICONS[weatherIcon(weather.weather)];
-    title = `${Math.round(weather.weather.temperatureC)}°C · ${weatherTitle(weather.weather)}`;
-    detail = `${cityLabel(weather.weather.city) ?? cityName} · ${weatherAdvice(weather.weather)}`;
-    if (weather.source === 'cache') detail += ` · último dato ${formatObservedAt(weather.fetchedAt)}`;
+    title = `${Math.round(weather.weather.temperatureC)}Â°C Â· ${weatherTitle(weather.weather)}`;
+    detail = `${cityLabel(weather.weather.city) ?? cityName} Â· ${weatherAdvice(weather.weather)}`;
+    if (weather.source === 'cache') detail += ` Â· Ãºltimo dato ${formatObservedAt(weather.fetchedAt)}`;
   }
 
   return (
@@ -150,7 +150,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
             Con {data.readiness.totalReady} {data.readiness.totalReady === 1 ? 'prenda lista' : 'prendas listas'} en tu armario
           </AppText>
           <AppText variant="displayLgMobile" accessibilityRole="header">
-            ¿Qué me pongo hoy?
+            Â¿QuÃ© me pongo hoy?
           </AppText>
         </View>
 
@@ -158,7 +158,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
           <StatusBanner
             tone="info"
             title="Demo"
-            message="Datos de ejemplo para probar el flujo sin depender de otros módulos."
+            message="Datos de ejemplo para probar el flujo sin depender de otros mÃ³dulos."
           />
         ) : null}
 
@@ -166,7 +166,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
 
         <View style={styles.section}>
           <AppText variant="headlineMd" accessibilityRole="header">
-            Ocasión
+            OcasiÃ³n
           </AppText>
           <View style={styles.chips}>
             {OCCASION_OPTIONS.map((option) => (
@@ -184,7 +184,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <AppText variant="headlineMd" accessibilityRole="header">
-              Ánimo
+              Ãnimo
             </AppText>
             <AppText variant="bodySm" tone="muted">
               Opcional
@@ -209,7 +209,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
               tone={canSuggest ? 'warning' : 'error'}
               title={
                 data.readiness.totalReady === 0
-                  ? 'Armario vacío'
+                  ? 'Armario vacÃ­o'
                   : canSuggest
                     ? 'Armario con pocas prendas'
                     : 'Faltan prendas para combinar'
@@ -219,7 +219,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
             <Link href="/garments/new" asChild>
               <Pressable accessibilityRole="button" style={styles.secondaryButton}>
                 <Ionicons name="add-outline" size={18} color={colors.ink} style={styles.ctaIcon} />
-                <AppText variant="labelMd">Añadir prenda</AppText>
+                <AppText variant="labelMd">AÃ±adir prenda</AppText>
               </Pressable>
             </Link>
           </View>
@@ -258,11 +258,11 @@ export function WhatToWearLoading() {
         Generador de looks
       </AppText>
       <AppText variant="displayLgMobile" accessibilityRole="header">
-        ¿Qué me pongo hoy?
+        Â¿QuÃ© me pongo hoy?
       </AppText>
       <Card tone="tint">
         <AppText variant="bodyMd" tone="muted">
-          Cargando tu armario y el tiempo…
+          Cargando tu armario y el tiempoâ€¦
         </AppText>
       </Card>
     </View>
@@ -273,7 +273,7 @@ export function WhatToWearError({ message, onRetry }: { message: string; onRetry
   return (
     <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
       <AppText variant="displayLgMobile" accessibilityRole="header">
-        ¿Qué me pongo hoy?
+        Â¿QuÃ© me pongo hoy?
       </AppText>
       <StatusBanner
         tone="error"
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   weatherBody: { flex: 1, gap: 2 },
-  weatherEdit: { width: 40, height: 40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  weatherEdit: { width: 44, height: 44, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   warning: { gap: spacing.sm },
   primaryButton: {
     minHeight: 54,
