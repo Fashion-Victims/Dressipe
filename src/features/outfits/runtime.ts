@@ -1,9 +1,9 @@
-import type { GarmentCatalogPort, OutfitsPort, SessionSource } from '../../contracts/outfits/ports.ts';
+import type { GarmentCatalogPort, SessionSource } from '../../contracts/outfits/ports.ts';
 import type { GeocodingPort, WeatherPort } from '../../contracts/weather/ports.ts';
 import { fixtureCities } from '../../lib/weather/fixtures.ts';
 import { createFixtureWeather } from '../../lib/weather/mock.ts';
 import { createOpenMeteo } from '../../lib/weather/openMeteo.ts';
-import { createSupabaseOutfits } from './api.ts';
+import { createSupabaseOutfits, type OutfitListPort } from './api.ts';
 import { fixtureGarments } from './fixtures.ts';
 import { createFixtureOutfits } from './mock.ts';
 
@@ -17,7 +17,8 @@ export type OutfitsDependencies = {
 
 export type OutfitsRuntime = {
   mode: OutfitsMode;
-  outfits: OutfitsPort;
+  /** `OutfitsPort` + la lectura `listOutfits` que consume la portada «Hoy». */
+  outfits: OutfitListPort;
   weather: WeatherPort;
   geocoding: GeocodingPort;
 };

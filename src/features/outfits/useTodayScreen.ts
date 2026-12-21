@@ -70,6 +70,11 @@ function isSnapshot(value: unknown): value is WeatherSnapshotLike {
   );
 }
 
+/**
+ * Datos offline de la portada: solo para pruebas y llamadas sin dependencias.
+ * La ruta `app/(tabs)/today.tsx` inyecta `createTodayDeps()` (sesión, perfil y
+ * armario reales), que es lo que se ve en pantalla.
+ */
 export function createFixtureTodayDeps(overrides: Partial<TodayDeps> = {}): TodayDeps {
   const weatherPort = createFixtureWeather();
   return {
@@ -108,7 +113,18 @@ async function loadWeather(weather: WeatherSource, city: CityRef | null): Promis
 }
 
 export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
-  const [profile, outfits, garments] = await Promise.all([deps.loadProfile(), deps.listOutfits(), deps.listGarments()]);
+  const [profile, allOutfits, allGarments] = await Promise.all([
+    deps.loadProfile(),
+    deps.listOutfits(),
+    deps.listGarments(),
+  ]);
+  // Los dobles pueden devolver datos de otros usuarios: la portada solo cuenta los propios.
+  const outfits = profile
+    ? allOutfits.filter((outfit) => outfit.userId === profile.userId)
+    : allOutfits;
+  const garments = profile
+    ? allGarments.filter((garment) => garment.userId === profile.userId)
+    : allGarments;
   const weather = await loadWeather(deps.weather, profile?.city ?? null);
   const wardrobeGarments = visibleGarments(garments);
   return {

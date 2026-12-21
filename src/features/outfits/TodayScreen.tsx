@@ -269,7 +269,7 @@ export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixtur
       <View style={styles.inner}>
         <View style={{ gap: 4 }}>
           <AppText variant="bodyMd" tone="muted">{greeting}{name ? `, ${name}` : ''}</AppText>
-          <AppText variant="headlineMd" accessibilityRole="header">Hoy</AppText>
+          <AppText variant="headlineMd" accessibilityRole="header">¿Qué me pongo hoy?</AppText>
           {cityName ? <AppText variant="bodySm" tone="muted">{cityName}</AppText> : null}
         </View>
 
@@ -316,7 +316,7 @@ export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixtur
 export function TodayLoading() {
   return (
     <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
-      <AppText variant="headlineMd">Hoy</AppText>
+      <AppText variant="headlineMd">¿Qué me pongo hoy?</AppText>
       <Card><AppText variant="bodyMd" tone="muted">Cargando tu portada…</AppText></Card>
     </View>
   );
@@ -325,7 +325,7 @@ export function TodayLoading() {
 export function TodayError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
-      <AppText variant="headlineMd">Hoy</AppText>
+      <AppText variant="headlineMd">¿Qué me pongo hoy?</AppText>
       <StatusBanner tone="error" title="No se ha podido cargar" message={message} actionLabel="Reintentar" onAction={onRetry} />
     </View>
   );
