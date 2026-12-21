@@ -261,6 +261,9 @@ npx tsc --noEmit
 - `saveOutfit`: el `userId` sale de la sesión; el borrador no puede enviarlo. Máximo 8 prendas.
 - `replaceGarment`: cambia la composición actual, no el historial.
 - `listOutfitsByGarment`: consulta `outfit_items` y filtra por la usuaria de la sesión.
+- `listOutfits`: lectura interna (fuera del contrato `OutfitsPort`) ordenada por creación; la
+  consume la portada «Hoy» desde `src/integration/todayRuntime.ts` para mostrar los outfits de la
+  sesión actual.
 - `markOutfitWorn`: usa eventos inmutables; `(userId, idempotencyKey)` es único. Repetir la misma
   clave devuelve `replayed: true` sin incrementar; reutilizarla con otro outfit produce
   `IDEMPOTENCY_CONFLICT`. `wornCount` se deriva de los eventos, no de la composición mutable.

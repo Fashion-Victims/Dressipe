@@ -41,6 +41,14 @@ export type SupabaseOutfitsOptions = OutfitsHttpConfig & {
   newId?: () => string;
 };
 
+/**
+ * Lectura extra que consume la capa de integración (portada «Hoy»): no forma parte
+ * del contrato público `OutfitsPort`, que sigue siendo la frontera entre dominios.
+ */
+export type OutfitListPort = OutfitsPort & {
+  listOutfits(): Promise<OutfitRef[]>;
+};
+
 function randomId(): string {
   return (
     globalThis.crypto?.randomUUID?.() ??
@@ -95,7 +103,7 @@ function mapOutfitRow(row: unknown, userId: string, garmentIds: string[]): Outfi
  * Adaptador real de C: PostgREST para lecturas y RPC atómicas para guardar,
  * sustituir prendas y registrar uso. RLS y Auth se verifican en el servidor (#83).
  */
-export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsPort {
+export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitListPort {
   const http = createOutfitsHttp(options);
   const newId = options.newId ?? randomId;
 
@@ -279,6 +287,16 @@ export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsP
         }),
       });
       return parseOutfitRef(body, session.userId);
+    },
+
+    /** Outfits propios de la sesión, del más reciente al más antiguo (portada «Hoy»). */
+    async listOutfits() {
+      const session = await requireSession();
+      const rows = await fetchOutfitRows(
+        'user_id=eq.' + enc(session.userId),
+        session.accessToken,
+      );
+      return mapOutfits(rows, session.userId, session.accessToken);
     },
 
     async listOutfitsByGarment(garmentId) {

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createFixtureWeather } from '../../src/lib/weather/mock.ts';
 import { createWeatherService } from '../../src/lib/weather/service.ts';
 import { loadTodayData } from '../../src/features/outfits/useTodayScreen.ts';
@@ -66,4 +67,50 @@ test('loadTodayData falls back to last cached weather on provider failure', asyn
   assert.equal(data.weather.status, 'ready');
   assert.equal(data.weather.source, 'cache');
   assert.equal(data.weather.weather.observedAt, '2026-12-14T09:00:00.000Z');
+});
+
+test('loadTodayData only counts the signed-in user outfits and garments', async () => {
+  const own = {
+    id: 'g1',
+    userId: 'demo-user-001',
+    imagePath: 'demo-user-001/g1.png',
+    category: 'top',
+    colors: ['blanco'],
+    seasons: [],
+    styleTags: [],
+    tryonable: true,
+    status: 'ready',
+  };
+  const foreign = { ...own, id: 'g2', userId: 'other-user-002' };
+  const data = await loadTodayData(
+    deps({
+      async listGarments() {
+        return [own, foreign];
+      },
+      async listOutfits() {
+        return [
+          { id: 'o1', userId: 'demo-user-001', garmentIds: ['g1'], occasion: 'Casual', explanation: '', wornCount: 2 },
+          { id: 'o2', userId: 'other-user-002', garmentIds: ['g2'], occasion: 'Fiesta', explanation: '', wornCount: 9 },
+        ];
+      },
+    }),
+  );
+  assert.deepEqual(
+    data.garments.map((garment) => garment.id),
+    ['g1'],
+  );
+  assert.equal(data.wardrobeCount, 1);
+  assert.equal(data.stats.outfits, 1);
+  assert.equal(data.stats.totalWears, 2);
+  assert.equal(data.lastLook?.id, 'o1');
+});
+
+test('the portada greets the signed-in user and asks what to wear today', () => {
+  const source = readFileSync(
+    new URL('../../src/features/outfits/TodayScreen.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(source, /¿Qué me pongo hoy\?/);
+  // El saludo usa el nombre del perfil, nunca uno fijo.
+  assert.match(source, /\{greeting\}\{name \? `, \$\{name\}` : ''\}/);
 });
