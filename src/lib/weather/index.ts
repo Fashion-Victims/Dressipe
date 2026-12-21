@@ -1,4 +1,4 @@
-﻿export {
+export {
   CONTRACT_VERSION,
   DomainError,
   describeWeather,

@@ -1,4 +1,4 @@
-﻿# Bloque C — Outfits, tiempo y registro de uso
+# Bloque C — Outfits, tiempo y registro de uso
 
 Contrato v1.1 de C (US-00.10 / #86): propuestas de outfits, detalle, guardado, sustitución de
 prendas, outfits por prenda, registro de uso inmutable e idempotente, geocoding y tiempo. Este kit

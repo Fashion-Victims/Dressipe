@@ -18,7 +18,7 @@ export default function RootLayout() {
         <Stack.Screen name="garments/[id]/tags" options={{ title: 'Etiquetas' }} />
         <Stack.Screen name="garments/[id]/index" options={{ title: 'Prenda' }} />
         <Stack.Screen name="outfits/suggestions" options={{ title: 'Propuestas' }} />
-        <Stack.Screen name="outfits/[id]" options={{ title: 'Outfit' }} />
+        <Stack.Screen name="outfits/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="tryon/[id]" options={{ title: 'Probar' }} />
         <Stack.Screen name="your-version/[id]" options={{ title: 'Tu versión' }} />
         <Stack.Screen name="profile" options={{ title: 'Perfil' }} />

@@ -23,7 +23,11 @@ export type DetailGarment = {
   id: string;
   category: GarmentRef['category'] | null;
   label: string;
+  /** Nombre visible de la prenda; si B no lo aporta se usa la categoría. */
+  name: string;
   colors: string[];
+  /** Usos de la prenda en el histórico; ausente cuando no hay dato. */
+  wornCount?: number;
   imagePath?: string;
   /** La prenda existe en el catálogo propio. */
   present: boolean;
@@ -47,6 +51,7 @@ export type ReplacementOption = {
   id: string;
   category: GarmentRef['category'];
   label: string;
+  name?: string;
   colors: string[];
   imagePath?: string;
   styleTags: string[];
@@ -80,6 +85,24 @@ export function wornCountLabel(count: number): string {
   return count === 1 ? '1 uso' : count + ' usos';
 }
 
+/**
+ * Nombre del look como en la maqueta («Sage & Denim»): colores de las prendas
+ * en orden. Sin colores se conserva el título por ocasión («Look · Casual»).
+ */
+export function lookTitle(pieces: DetailGarment[], occasion: string): string {
+  const colors: string[] = [];
+  for (const piece of pieces) {
+    if (!piece.present) continue;
+    for (const raw of piece.colors) {
+      const word = capitalize(raw.trim());
+      if (word && !colors.includes(word)) colors.push(word);
+    }
+  }
+  if (colors.length >= 2) return colors.slice(0, 2).join(' & ');
+  if (colors.length === 1) return colors[0];
+  return 'Look · ' + capitalize(occasion);
+}
+
 export function buildOutfitDetailView(
   outfit: OutfitRef,
   garments: GarmentRef[],
@@ -97,6 +120,7 @@ export function buildOutfitDetailView(
         id,
         category: null,
         label: 'Prenda no disponible',
+        name: '',
         colors: [],
         present: false,
         archived: false,
@@ -108,12 +132,14 @@ export function buildOutfitDetailView(
       id,
       category: garment.category,
       label: CATEGORY_LABELS[garment.category],
+      name: garment.name?.trim() ?? '',
       colors: [...garment.colors],
       present: true,
       archived,
       available: isGarmentAvailable(garment),
     };
     if (garment.imagePath) piece.imagePath = garment.imagePath;
+    if (garment.wornCount !== undefined) piece.wornCount = garment.wornCount;
     return piece;
   });
 
@@ -129,7 +155,7 @@ export function buildOutfitDetailView(
   return {
     id: outfit.id,
     occasion,
-    title: 'Look · ' + capitalize(occasion),
+    title: lookTitle(pieces, occasion),
     explanation,
     wornCount: outfit.wornCount,
     garments: pieces,
@@ -186,6 +212,7 @@ export function replacementOptions(
         colors: [...garment.colors],
         styleTags: [...garment.styleTags],
       };
+      if (garment.name?.trim()) option.name = garment.name.trim();
       if (garment.imagePath) option.imagePath = garment.imagePath;
       return option;
     });

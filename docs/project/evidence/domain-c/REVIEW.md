@@ -1,4 +1,4 @@
-﻿# Calidad y evidencia — Bloque C (US-17.3 / #77)
+# Calidad y evidencia — Bloque C (US-17.3 / #77)
 
 Revisión del bloque de tiempo y outfits (pantallas 4 y 9–11) para los hitos F1 de #83. Las capturas
 y el clip se generaron desde el build web (`npm run build:web`) en modo fixture, sin credenciales ni

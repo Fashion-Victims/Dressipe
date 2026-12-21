@@ -25,7 +25,7 @@ const demoOutfit = fixtureOutfits.find((outfit) => outfit.id === DEMO_OUTFIT_ID)
 test('detail view lists pieces, explanation and worn count of the outfit', () => {
   const view = buildOutfitDetailView(demoOutfit, fixtureGarments);
   assert.equal(view.id, DEMO_OUTFIT_ID);
-  assert.equal(view.title, 'Look · Casual');
+  assert.equal(view.title, 'Blanco & Azul');
   assert.equal(view.occasion, 'Casual');
   assert.equal(view.wornCount, 5);
   assert.equal(view.explanation, demoOutfit.explanation);
@@ -39,10 +39,32 @@ test('detail view lists pieces, explanation and worn count of the outfit', () =>
     view.garments.map((piece) => piece.label),
     ['parte de arriba', 'parte de abajo'],
   );
+  assert.deepEqual(
+    view.garments.map((piece) => piece.name),
+    ['Camiseta blanca', 'Vaquero recto'],
+  );
+  assert.deepEqual(
+    view.garments.map((piece) => piece.wornCount),
+    [5, 5],
+  );
   assert.deepEqual(view.garments[0].colors, ['blanco']);
   assert.equal(view.garments[0].present, true);
   assert.equal(view.garments[0].available, true);
   assert.equal(view.garments[0].archived, false);
+});
+
+test('look title falls back to the occasion when the pieces have no colors', () => {
+  const noColor = { ...fixtureGarments[0], colors: [] };
+  const outfit = {
+    id: 'outfit-sin-color',
+    userId: DEMO_USER,
+    garmentIds: [noColor.id],
+    occasion: 'Trabajo',
+    explanation: '',
+    wornCount: 0,
+  };
+  const view = buildOutfitDetailView(outfit, [noColor]);
+  assert.equal(view.title, 'Look · Trabajo');
 });
 
 test('archived and missing pieces stay visible in the detail but are marked', () => {
@@ -55,7 +77,7 @@ test('archived and missing pieces stay visible in the detail but are marked', ()
     wornCount: 0,
   };
   const view = buildOutfitDetailView(outfit, fixtureGarments);
-  assert.equal(view.title, 'Look · Sin ocasión');
+  assert.equal(view.title, 'Gris & Verde');
   assert.match(view.explanation, /4 prendas de tu armario/);
   assert.equal(view.archivedCount, 1);
   assert.equal(view.hasArchived, true);

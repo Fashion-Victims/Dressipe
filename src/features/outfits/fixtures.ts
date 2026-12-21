@@ -31,12 +31,14 @@ function garment(
   tags: string[],
   seasons: string[],
   colors: string[],
-  options: { tryonable?: boolean; status?: GarmentRef['status']; archived?: boolean; user?: string } = {},
+  options: { tryonable?: boolean; status?: GarmentRef['status']; archived?: boolean; user?: string; name?: string; wornCount?: number } = {},
 ): GarmentRef {
   const userId = options.user ?? DEMO_USER;
   return {
     id,
     userId,
+    ...(options.name ? { name: options.name } : {}),
+    ...(options.wornCount !== undefined ? { wornCount: options.wornCount } : {}),
     imagePath: userId + '/' + id + '.png',
     category,
     colors,
@@ -49,24 +51,30 @@ function garment(
 }
 
 export const fixtureGarments: GarmentRef[] = [
-  garment(DEMO_TOP_ID, 'top', ['casual', 'básico'], ['primavera', 'verano', 'otoño', 'invierno'], ['blanco']),
-  garment(DEMO_BOTTOM_ID, 'bottom', ['casual', 'diario'], ['otoño', 'invierno'], ['azul']),
-  garment('demo-garment-top-002', 'top', ['trabajo', 'formal'], ['primavera', 'otoño'], ['azul']),
-  garment('demo-garment-bottom-002', 'bottom', ['formal', 'trabajo'], ['otoño', 'invierno'], ['negro']),
-  garment('demo-garment-dress-001', 'dress', ['fiesta', 'elegante'], ['primavera', 'verano'], ['rosa']),
-  garment('demo-garment-outerwear-001', 'outerwear', ['abrigo', 'casual'], ['otoño', 'invierno'], ['beige']),
+  garment(DEMO_TOP_ID, 'top', ['casual', 'básico'], ['primavera', 'verano', 'otoño', 'invierno'], ['blanco'], { name: 'Camiseta blanca', wornCount: 5 }),
+  garment(DEMO_BOTTOM_ID, 'bottom', ['casual', 'diario'], ['otoño', 'invierno'], ['azul'], { name: 'Vaquero recto', wornCount: 5 }),
+  garment('demo-garment-top-002', 'top', ['trabajo', 'formal'], ['primavera', 'otoño'], ['azul'], { name: 'Camisa azul', wornCount: 3 }),
+  garment('demo-garment-bottom-002', 'bottom', ['formal', 'trabajo'], ['otoño', 'invierno'], ['negro'], { name: 'Pantalón negro', wornCount: 2 }),
+  garment('demo-garment-dress-001', 'dress', ['fiesta', 'elegante'], ['primavera', 'verano'], ['rosa'], { name: 'Vestido midi', wornCount: 4 }),
+  garment('demo-garment-outerwear-001', 'outerwear', ['abrigo', 'casual'], ['otoño', 'invierno'], ['beige'], { name: 'Abrigo beige', wornCount: 1 }),
   garment('demo-garment-shoes-001', 'shoes', ['casual', 'deporte'], ['primavera', 'verano', 'otoño', 'invierno'], ['blanco'], {
     tryonable: false,
+    name: 'Zapatillas blancas',
+    wornCount: 6,
   }),
   garment('demo-garment-shoes-002', 'shoes', ['abrigo', 'casual'], ['otoño', 'invierno'], ['marrón'], {
     tryonable: false,
+    name: 'Botas marrones',
+    wornCount: 2,
   }),
   garment('demo-garment-accessory-001', 'accessory', ['abrigo', 'complemento'], ['otoño', 'invierno'], ['verde'], {
     tryonable: false,
+    name: 'Bufanda verde',
+    wornCount: 3,
   }),
-  garment('demo-garment-top-003', 'top', ['abrigo'], ['invierno'], ['gris'], { archived: true }),
-  garment('demo-garment-top-004', 'top', ['casual'], ['verano'], ['verde'], { status: 'pending' }),
-  garment('other-user-garment-001', 'top', ['casual'], ['verano'], ['rojo'], { user: 'other-user-002' }),
+  garment('demo-garment-top-003', 'top', ['abrigo'], ['invierno'], ['gris'], { archived: true, name: 'Jersey gris', wornCount: 1 }),
+  garment('demo-garment-top-004', 'top', ['casual'], ['verano'], ['verde'], { status: 'pending', name: 'Camiseta verde' }),
+  garment('other-user-garment-001', 'top', ['casual'], ['verano'], ['rojo'], { user: 'other-user-002', name: 'Camiseta roja' }),
 ];
 
 export const fixtureOutfits: OutfitRef[] = [
