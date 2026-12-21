@@ -5,10 +5,24 @@ import type { DomainDPort, OutfitPort, WardrobePort } from '../../contracts/look
 import { DomainError } from '../../contracts/lookbook/index.ts';
 import { fixtureAssets, fixtureInspiration, fixtureWardrobe, DEMO_USER } from '../inspiration/fixtures';
 import { matchByAttributes } from '../inspiration/matching';
+import { demoAssetKey } from './demoAssets';
 import { createLocalLookRepository } from './repository';
 
 export type DomainRuntime = { domain: DomainDPort; wardrobe: WardrobePort; outfits: OutfitPort };
 const local = createLocalLookRepository(AsyncStorage, DEMO_USER, Crypto.randomUUID);
+const demoAssets: Record<string, number> = {
+  ...fixtureAssets,
+  tryon: require('../../../assets/tryon/tryon-demo.jpeg'),
+  tee: require('../../../assets/wardrobe/tee.png'),
+  shirt: require('../../../assets/wardrobe/shirt.png'),
+  jeans: require('../../../assets/wardrobe/jeans.png'),
+  'pantalon-negro': require('../../../assets/wardrobe/pantalon-negro.png'),
+  dress: require('../../../assets/wardrobe/dress.png'),
+  jacket: require('../../../assets/wardrobe/jacket.png'),
+  sneakers: require('../../../assets/wardrobe/sneakers.png'),
+  'botas-marron': require('../../../assets/wardrobe/botas-marron.png'),
+  'bufanda-verde': require('../../../assets/wardrobe/bufanda-verde.png'),
+};
 const demo: DomainRuntime = {
   domain: {
     mode: 'fixture', userId: DEMO_USER, ...local,
@@ -19,10 +33,7 @@ const demo: DomainRuntime = {
     async getInspiration(id) { if (id !== fixtureInspiration.id) throw new DomainError('NOT_FOUND', 'No se ha encontrado esta inspiración.'); return fixtureInspiration; },
     async matchInspiration(inspiration, garments) { return matchByAttributes(inspiration, garments, DEMO_USER); },
     async resolveAsset(asset) {
-      if (!asset.path.startsWith(DEMO_USER + '/')) throw new DomainError('FORBIDDEN', 'Imagen no disponible.');
-      const key = asset.path.split('/').pop()?.replace('.png', '') as keyof typeof fixtureAssets;
-      if (!Object.hasOwn(fixtureAssets, key)) throw new DomainError('NOT_FOUND', 'Imagen no disponible.');
-      const source = Asset.fromModule(fixtureAssets[key]);
+      const source = Asset.fromModule(demoAssets[demoAssetKey(asset, DEMO_USER)]);
       await source.downloadAsync();
       return source.localUri ?? source.uri;
     },
