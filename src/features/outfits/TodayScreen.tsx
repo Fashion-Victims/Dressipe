@@ -1,17 +1,22 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText, Card, StatusBanner, colors, radius, spacing } from '@/ui';
 import { cityLabel, formatObservedAt, greetingForHour, weatherSummary, type TodayWeatherState } from './todayModel.ts';
 import type { TodayData } from './useTodayScreen.ts';
 
 function CtaLink({ label, href, primary = true }: { label: string; href: '/what-to-wear' | '/garments/new' | '/profile'; primary?: boolean }) {
+  // NativeWind ignores style callbacks on native; track pressed state explicitly.
+  const [pressed, setPressed] = useState(false);
   return (
     <Link href={href} asChild>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        style={({ pressed }) => ({
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        style={{
           minHeight: 48,
           paddingHorizontal: 22,
           paddingVertical: 12,
@@ -23,7 +28,7 @@ function CtaLink({ label, href, primary = true }: { label: string; href: '/what-
           borderColor: primary ? colors.primary : colors.outlineVariant,
           opacity: pressed ? 0.85 : 1,
           alignSelf: 'flex-start',
-        })}
+        }}
       >
         <AppText variant="labelMd" tone={primary ? 'onPrimary' : 'ink'}>{label}</AppText>
       </Pressable>

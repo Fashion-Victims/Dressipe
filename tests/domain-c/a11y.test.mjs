@@ -1,0 +1,47 @@
+﻿import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const source = (file) =>
+  readFileSync(new URL('../../src/features/outfits/' + file, import.meta.url), 'utf8');
+
+// US-17.7 / #92: static accessibility evidence for C screens (4, 9-11).
+// Heuristic guard only; does not replace manual screen-reader/focus testing.
+
+test('C screens expose accessible roles, labels and states', () => {
+  for (const file of ['TodayScreen.tsx', 'WhatToWearScreen.tsx', 'SuggestionsScreen.tsx', 'OutfitDetailScreen.tsx']) {
+    const text = source(file);
+    assert.match(text, /accessibilityRole=/, file + ' lacks accessibilityRole');
+    assert.match(text, /accessibilityLabel|accessibilityRole="header"/, file + ' lacks labels/headers');
+  }
+  assert.match(source('WhatToWearScreen.tsx'), /accessibilityState=\{\{ selected \}\}/);
+  assert.match(source('WhatToWearScreen.tsx'), /accessibilityState=\{\{ disabled: !canSuggest \}\}/);
+  assert.match(source('SuggestionsScreen.tsx'), /Regenerando|Regenerar propuestas/);
+  const detail = source('OutfitDetailScreen.tsx');
+  assert.match(detail, /accessibilityState=\{\{ disabled: !canOpen, expanded: active \}\}/);
+  assert.match(detail, /accessibilityState=\{\{ disabled: busy(, busy: saving)? \}\}/);
+});
+
+test('C primary actions declare touch-target sizes (>=44px)', () => {
+  const whatToWear = source('WhatToWearScreen.tsx');
+  assert.match(whatToWear, /minHeight: 54/);
+  assert.match(whatToWear, /minHeight: 48/);
+  assert.match(whatToWear, /width: 44,\s*height: 44/); // weather edit icon target
+  assert.match(source('SuggestionsScreen.tsx'), /minHeight: 48/);
+  const detail = source('OutfitDetailScreen.tsx');
+  assert.match(detail, /minHeight: touchTarget|minHeight: 44/);
+  assert.match(detail, /minHeight: 48/);
+  assert.match(source('TodayScreen.tsx'), /minHeight: 48|paddingVertical: 12/);
+});
+
+test('C screens expose loading/error/empty semantics', () => {
+  assert.match(source('TodayScreen.tsx'), /Cargando tu portada/);
+  assert.match(source('TodayScreen.tsx'), /No se ha podido cargar/);
+  assert.match(source('WhatToWearScreen.tsx'), /Cargando tu armario/);
+  assert.match(source('WhatToWearScreen.tsx'), /No se ha podido cargar/);
+  assert.match(source('SuggestionsScreen.tsx'), /Creando tus 3 looks/);
+  assert.match(source('SuggestionsScreen.tsx'), /No se ha podido cargar tus datos|No se ha podido guardar el outfit/);
+  assert.match(source('OutfitDetailScreen.tsx'), /Abriendo tu look|Detalle de outfit/);
+  assert.match(source('OutfitDetailScreen.tsx'), /No se ha podido cargar el outfit/);
+  assert.match(source('OutfitDetailScreen.tsx'), /StatusBanner/);
+});

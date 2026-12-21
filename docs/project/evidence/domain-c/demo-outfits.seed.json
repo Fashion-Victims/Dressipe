@@ -1,0 +1,48 @@
+﻿{
+  "domain": "C",
+  "contractVersion": "v1.1",
+  "userId": "demo-user-001",
+  "note": "C-domain coherent fixtures derived from src/features/outfits/fixtures.ts and src/lib/weather/fixtures.ts. Garment IDs are the synthetic IDs published in #1 / manifest; no real B seed required. Wear history is immutable and based on real wear_event rows (snapshot garmentIds + occurredAt + idempotencyKey).",
+  "sharedIds": {
+    "user": "demo-user-001",
+    "garments": ["demo-garment-top-001", "demo-garment-bottom-001"],
+    "outfit": "demo-outfit-001"
+  },
+  "cities": [
+    { "name": "Barcelona", "latitude": 41.3874, "longitude": 2.1686, "countryCode": "ES" },
+    { "name": "Girona", "latitude": 41.9794, "longitude": 2.8214, "countryCode": "ES" },
+    { "name": "Madrid", "latitude": 40.4168, "longitude": -3.7038, "countryCode": "ES" },
+    { "name": "Roses", "latitude": 42.2619, "longitude": 3.1765, "countryCode": "ES" }
+  ],
+  "weather": [
+    { "case": "cloudy", "city": "Barcelona", "observedAt": "2026-12-10T12:00:00Z", "temperatureC": 14, "precipitationMm": 0, "weatherCode": "3" },
+    { "case": "rainy", "city": "Barcelona", "observedAt": "2026-12-10T12:00:00Z", "temperatureC": 11, "precipitationMm": 4.2, "weatherCode": "61" },
+    { "case": "warm", "city": "Barcelona", "observedAt": "2026-07-10T12:00:00Z", "temperatureC": 27, "precipitationMm": 0, "weatherCode": "0" }
+  ],
+  "outfits": [
+    {
+      "id": "demo-outfit-001",
+      "userId": "demo-user-001",
+      "garmentIds": ["demo-garment-top-001", "demo-garment-bottom-001"],
+      "occasion": "Casual",
+      "explanation": "Camiseta blanca y vaquero recto para el día a día.",
+      "wornCount": 5
+    },
+    {
+      "id": "demo-outfit-002",
+      "userId": "demo-user-001",
+      "garmentIds": ["demo-garment-dress-001", "demo-garment-shoes-001"],
+      "occasion": "Fiesta",
+      "explanation": "Vestido midi con zapatillas blancas.",
+      "wornCount": 0
+    }
+  ],
+  "wearEvents": [
+    { "id": "demo-wear-1", "userId": "demo-user-001", "outfitId": "demo-outfit-001", "garmentIds": ["demo-garment-top-001", "demo-garment-bottom-001"], "occurredAt": "2026-12-01T09:00:00Z", "idempotencyKey": "demo-wear-key-1" },
+    { "id": "demo-wear-2", "userId": "demo-user-001", "outfitId": "demo-outfit-001", "garmentIds": ["demo-garment-top-001", "demo-garment-bottom-001"], "occurredAt": "2026-12-02T09:00:00Z", "idempotencyKey": "demo-wear-key-2" },
+    { "id": "demo-wear-3", "userId": "demo-user-001", "outfitId": "demo-outfit-001", "garmentIds": ["demo-garment-top-001", "demo-garment-bottom-001"], "occurredAt": "2026-12-03T09:00:00Z", "idempotencyKey": "demo-wear-key-3" },
+    { "id": "demo-wear-4", "userId": "demo-user-001", "outfitId": "demo-outfit-001", "garmentIds": ["demo-garment-top-001", "demo-garment-bottom-001"], "occurredAt": "2026-12-04T09:00:00Z", "idempotencyKey": "demo-wear-key-4" },
+    { "id": "demo-wear-5", "userId": "demo-user-001", "outfitId": "demo-outfit-001", "garmentIds": ["demo-garment-top-001", "demo-garment-bottom-001"], "occurredAt": "2026-12-05T09:00:00Z", "idempotencyKey": "demo-wear-key-5" }
+  ],
+  "historyInvariant": "Editing or archiving outfit demo-outfit-001 after these 5 uses must not move or erase them: wornCount/usage is derived from wear_events snapshots, not current outfit composition."
+}

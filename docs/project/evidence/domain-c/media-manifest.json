@@ -1,0 +1,28 @@
+﻿{
+  "domain": "C",
+  "contractVersion": "v1.1",
+  "screenRange": [4, 9, 10, 11],
+  "mode": "fixture",
+  "source": {
+    "fixtures": [
+      "src/features/outfits/fixtures.ts",
+      "src/lib/weather/fixtures.ts",
+      "docs/project/evidence/domain-c/demo-outfits.seed.json"
+    ],
+    "capture": "Playwright Chromium headless over `npm run build:web` dist/ (fixture mode), viewport 430x932 @2x"
+  },
+  "screenshots": [
+    { "screenId": "4", "file": "screen-4-today.png", "mode": "fixture", "contractVersion": "v1.1" },
+    { "screenId": "9", "file": "screen-9-what-to-wear.png", "mode": "fixture", "contractVersion": "v1.1" },
+    { "screenId": "10", "file": "screen-10-suggestions.png", "mode": "fixture", "contractVersion": "v1.1" },
+    { "screenId": "10", "file": "screen-10-suggestions-regenerated.png", "mode": "fixture", "contractVersion": "v1.1" },
+    { "screenId": "11", "file": "screen-11-outfit-detail.png", "mode": "fixture", "contractVersion": "v1.1" }
+  ],
+  "clip": {
+    "file": "walkthrough-c.webm",
+    "mode": "fixture",
+    "durationSeconds": 14,
+    "resolution": "430x932",
+    "note": "Web fixture walkthrough recorded with Playwright over dist export (screens 4, 9, 10 regenerate, 11). ffmpeg not available on this machine so webm was kept; convert to mp4 for final montage if needed."
+  }
+}
