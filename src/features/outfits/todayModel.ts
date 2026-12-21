@@ -1,6 +1,6 @@
 import { describeWeather } from '../../contracts/weather/index.ts';
 import type { CityRef, WeatherRef } from '../../contracts/weather/index.ts';
-import type { OutfitRef } from '../../contracts/outfits/index.ts';
+import type { GarmentRef, OutfitRef } from '../../contracts/outfits/index.ts';
 
 type GarmentLike = {
   id: string;
@@ -71,4 +71,18 @@ export function visibleGarmentCount(garments: GarmentLike[]): number {
 
 export function outfitCoverGarmentId(outfit: OutfitRef | null): string | null {
   return outfit?.garmentIds[0] ?? null;
+}
+
+/**
+ * Prendas listas que aún no aparecen en ningún outfit: el «Olvidado en tu
+ * armario» de la maqueta y la cifra de prendas redescubiertas del portada.
+ */
+export function forgottenGarments(garments: GarmentRef[], outfits: OutfitRef[]): GarmentRef[] {
+  const used = new Set(outfits.flatMap((outfit) => outfit.garmentIds));
+  return garments.filter(
+    (garment) =>
+      garment.status === 'ready' &&
+      garment.archived !== true &&
+      !used.has(garment.id),
+  );
 }

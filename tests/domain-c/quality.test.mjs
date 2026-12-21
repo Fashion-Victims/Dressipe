@@ -1,4 +1,4 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DomainError } from '../../src/contracts/outfits/index.ts';
 import { createFixtureOutfits, loadingFixtureOutfits } from '../../src/features/outfits/mock.ts';

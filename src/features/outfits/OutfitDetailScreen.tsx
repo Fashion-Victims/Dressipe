@@ -103,13 +103,10 @@ function Heading({ state }: { state: ReadyState }) {
   return (
     <View style={styles.heading}>
       <AppText variant="bodyMd" tone="muted">
-        Tu look
+        {view.occasion} · {wornCountLabel(view.wornCount)}
       </AppText>
       <AppText variant="displayLgMobile" accessibilityRole="header">
         {view.title}
-      </AppText>
-      <AppText variant="bodyMd" tone="muted">
-        {wornCountLabel(view.wornCount)}
       </AppText>
     </View>
   );
@@ -119,44 +116,71 @@ function PieceRow({
   piece,
   disabled,
   active,
+  onTryon,
   onPress,
 }: {
   piece: DetailGarment;
   disabled: boolean;
   active: boolean;
+  onTryon: () => void;
   onPress: () => void;
 }) {
   const canOpen = piece.present && !disabled;
+  const displayName = piece.name || capitalize(piece.label);
+  const meta = piece.present
+    ? [
+        piece.name ? capitalize(piece.label) : '',
+        colorsLabel(piece.colors),
+        piece.wornCount !== undefined ? wornCountLabel(piece.wornCount) : '',
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : 'Ya no está en tu armario';
   return (
-    <View style={styles.pieceRow}>
-      <GarmentThumb id={piece.id} category={piece.category} imagePath={piece.imagePath} />
-      <View style={styles.pieceText}>
-        <AppText variant="labelSm" tone="muted">
-          {capitalize(piece.label)}
-        </AppText>
-        <AppText variant="bodyMd" numberOfLines={1}>
-          {piece.present ? colorsLabel(piece.colors) : 'Ya no está en tu armario'}
-        </AppText>
-        {piece.archived ? (
-          <View style={styles.archivedBadge}>
-            <AppText variant="labelSm" tone="muted">
-              Archivada · solo se muestra
-            </AppText>
-          </View>
-        ) : null}
+    <View style={styles.pieceGroup}>
+      <View style={styles.pieceRow}>
+        <GarmentThumb id={piece.id} category={piece.category} imagePath={piece.imagePath} />
+        <View style={styles.pieceText}>
+          <AppText variant="labelMd" numberOfLines={1}>
+            {piece.present ? displayName : piece.label}
+          </AppText>
+          <AppText variant="bodySm" tone="muted" numberOfLines={2}>
+            {meta}
+          </AppText>
+          {piece.archived ? (
+            <View style={styles.archivedBadge}>
+              <AppText variant="labelSm" tone="muted">
+                Archivada · solo se muestra
+              </AppText>
+            </View>
+          ) : null}
+        </View>
       </View>
       {piece.present ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={'Cambiar ' + piece.label}
-          accessibilityState={{ disabled: !canOpen, expanded: active }}
-          disabled={!canOpen}
-          onPress={onPress}
-          style={[styles.changeButton, active ? styles.changeButtonActive : null]}
-        >
-          <Ionicons name="swap-horizontal-outline" size={18} color={colors.ink} />
-          <AppText variant="labelMd">Cambiar</AppText>
-        </Pressable>
+        <View style={styles.pieceActions}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={'Probar ' + displayName}
+            accessibilityState={{ disabled }}
+            disabled={disabled}
+            onPress={onTryon}
+            style={styles.tryButton}
+          >
+            <Ionicons name="person-outline" size={18} color={colors.ink} />
+            <AppText variant="labelMd">Probar</AppText>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={'Cambiar ' + piece.label}
+            accessibilityState={{ disabled: !canOpen, expanded: active }}
+            disabled={!canOpen}
+            onPress={onPress}
+            style={[styles.changeButton, active ? styles.changeButtonActive : null]}
+          >
+            <Ionicons name="swap-horizontal-outline" size={18} color={colors.ink} />
+            <AppText variant="labelMd">Cambiar</AppText>
+          </Pressable>
+        </View>
       ) : null}
     </View>
   );
@@ -262,6 +286,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionBusy, setActionBusy] = useState<ActionBusy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [feedback, setFeedback] = useState<'like' | 'dislike' | null>(null);
 
   const changingPiece = changingId
     ? (view.garments.find((piece) => piece.id === changingId) ?? null)
@@ -377,6 +402,46 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
           <AppText variant="bodyMd" tone="muted">
             {view.explanation}
           </AppText>
+          <View style={styles.feedbackRow}>
+            <AppText variant="bodySm" tone="muted">
+              ¿Qué te parece?
+            </AppText>
+            <View style={styles.feedbackButtons}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Me gusta este look"
+                accessibilityState={{ selected: feedback === 'like' }}
+                onPress={() => setFeedback((current) => (current === 'like' ? null : 'like'))}
+                style={[styles.feedbackButton, feedback === 'like' ? styles.feedbackButtonActive : null]}
+              >
+                <Ionicons
+                  name="thumbs-up-outline"
+                  size={18}
+                  color={feedback === 'like' ? colors.onPrimary : colors.ink}
+                />
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="No me gusta este look"
+                accessibilityState={{ selected: feedback === 'dislike' }}
+                onPress={() => setFeedback((current) => (current === 'dislike' ? null : 'dislike'))}
+                style={[styles.feedbackButton, feedback === 'dislike' ? styles.feedbackButtonActive : null]}
+              >
+                <Ionicons
+                  name="thumbs-down-outline"
+                  size={18}
+                  color={feedback === 'dislike' ? colors.onPrimary : colors.ink}
+                />
+              </Pressable>
+            </View>
+          </View>
+          {feedback ? (
+            <AppText variant="bodySm" tone="muted">
+              {feedback === 'like'
+                ? '¡Gracias! Usaremos esta valoración para afinar tus propuestas.'
+                : 'Gracias por avisar: probaremos otras combinaciones.'}
+            </AppText>
+          ) : null}
         </Card>
 
         {view.hasArchived ? (
@@ -404,11 +469,12 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
 
         <View style={styles.pieceList}>
           {view.garments.map((piece) => (
-            <View key={piece.id} style={styles.pieceBlock}>
+            <View key={piece.id} style={styles.pieceGroup}>
               <PieceRow
                 piece={piece}
-                disabled={busyId !== null}
+                disabled={busyId !== null || actionBusy !== null}
                 active={changingId === piece.id}
+                onTryon={() => void handleTryon()}
                 onPress={() => {
                   setNotice(null);
                   setChangingId((current) => (current === piece.id ? null : piece.id));
@@ -543,9 +609,28 @@ const styles = StyleSheet.create({
   },
   heading: { gap: spacing.xs },
   explanation: { gap: spacing.xs },
+  feedbackRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+    paddingTop: spacing.xs,
+  },
+  feedbackButtons: { flexDirection: 'row', gap: spacing.sm },
+  feedbackButton: {
+    width: touchTarget,
+    height: touchTarget,
+    borderRadius: radius.full,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.outlineVariant,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feedbackButtonActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   pieceList: { gap: spacing.md },
-  pieceBlock: { gap: spacing.sm },
+  pieceGroup: { gap: spacing.sm },
   pieceRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -553,6 +638,16 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
     borderRadius: radius.md,
     backgroundColor: colors.card,
+  },
+  pieceActions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingLeft: spacing.sm },
+  tryButton: {
+    minHeight: touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.bento,
+    borderRadius: radius.full,
+    backgroundColor: colors.tint,
   },
   pieceText: { flex: 1, gap: 2 },
   archivedBadge: {
