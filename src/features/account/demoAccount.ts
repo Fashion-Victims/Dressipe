@@ -2,6 +2,7 @@ import {
   AccountError,
   normalizeEmail,
   validateCredentials,
+  validateSignUp,
 } from '../../contracts/account/index.ts';
 import type { AccountPort, ProfileRef, Session } from '../../contracts/account/index.ts';
 
@@ -13,6 +14,15 @@ type StoredAccount = {
   password: string;
   profile: ProfileRef | null;
 };
+
+/**
+ * Names given at sign-up in the offline demo, by userId. Plays the role of the Supabase
+ * handle_new_user() trigger: the profile mock reads it when it creates the new profile.
+ */
+const signUpNames = new Map<string, string>();
+export function demoSignUpName(userId: string): string | undefined {
+  return signUpNames.get(userId);
+}
 
 const DEMO_PROFILE: ProfileRef = {
   id: 'profile-demo',
@@ -65,7 +75,7 @@ export function createDemoAccountStore(): AccountPort {
       return current;
     },
     async signUp(credentials) {
-      const valid = validateCredentials(credentials);
+      const valid = validateSignUp(credentials);
       if (accounts.has(valid.email)) {
         throw new AccountError('EMAIL_IN_USE', 'Ese email ya tiene una cuenta.');
       }
@@ -81,6 +91,7 @@ export function createDemoAccountStore(): AccountPort {
         },
       };
       accounts.set(valid.email, account);
+      signUpNames.set(account.session.userId, valid.displayName);
       current = { ...account.session };
       return { status: 'session', session: current };
     },

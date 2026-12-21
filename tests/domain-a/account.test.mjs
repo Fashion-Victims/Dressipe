@@ -68,7 +68,7 @@ test('wrong passwords and duplicate registrations fail visibly', async () => {
     },
   );
   await assert.rejects(
-    () => account.signUp({ email: DEMO_EMAIL, password: 'another123' }),
+    () => account.signUp({ email: DEMO_EMAIL, password: 'another123', displayName: 'Otra' }),
     (error) => {
       assert.equal(error.code, 'EMAIL_IN_USE');
       return true;
@@ -78,7 +78,18 @@ test('wrong passwords and duplicate registrations fail visibly', async () => {
 
 test('a new account has no profile and can sign in again later', async () => {
   const account = createDemoAccountStore();
-  const outcome = await account.signUp({ email: '  New@Dressipe.App ', password: 'newpass123' });
+  await assert.rejects(
+    () => account.signUp({ email: 'new@dressipe.app', password: 'newpass123', displayName: '  ' }),
+    (error) => {
+      assert.equal(error.code, 'INVALID_NAME');
+      return true;
+    },
+  );
+  const outcome = await account.signUp({
+    email: '  New@Dressipe.App ',
+    password: 'newpass123',
+    displayName: 'Nueva',
+  });
   assert.equal(outcome.status, 'session');
   const created = outcome.session;
   assert.equal(created.isDemo, false);

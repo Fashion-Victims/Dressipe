@@ -109,7 +109,8 @@ function ConsentCheck({
           height: 22,
           borderRadius: 6,
           borderWidth: 1.5,
-          borderColor: checked ? colors.primary : colors.outline,
+          // Unchecked border ≥ 3:1 against the card (WCAG 1.4.11): muted, not outline.
+          borderColor: checked ? colors.primary : colors.muted,
           backgroundColor: checked ? colors.primary : colors.card,
           alignItems: 'center',
           justifyContent: 'center',
@@ -341,8 +342,8 @@ export function BodyPhotoScreen() {
                     : router.replace(BODY_PHOTO_BACK_ROUTE as never)
                 }
                 style={{
-                  width: 40,
-                  height: 40,
+                  width: touchTarget,
+                  height: touchTarget,
                   borderRadius: radius.full,
                   backgroundColor: colors.card,
                   alignItems: 'center',
@@ -354,7 +355,7 @@ export function BodyPhotoScreen() {
               <AppText variant="labelMd" tone="muted">
                 Paso 3 de 3
               </AppText>
-              <View style={{ width: 40 }} />
+              <View style={{ width: touchTarget }} />
             </View>
             <View
               accessibilityRole="progressbar"

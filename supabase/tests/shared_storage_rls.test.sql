@@ -32,7 +32,7 @@ values
 
 -- Estructura -----------------------------------------------------------------
 
-select is((select count(*)::int from storage.buckets), 5, 'Existen los cinco buckets privados');
+select is((select count(*)::int from storage.buckets), 6, 'Existen los seis buckets privados (incluye avatars de A)');
 select is((select count(*)::int from storage.buckets where public), 0, 'Ningún bucket es público');
 select ok(
   not exists (select 1 from storage.buckets where file_size_limit is null or file_size_limit <= 0),

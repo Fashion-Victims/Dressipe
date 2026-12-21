@@ -257,8 +257,8 @@ export function StyleScreen() {
                 accessibilityLabel="Volver"
                 onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))}
                 style={{
-                  width: 40,
-                  height: 40,
+                  width: touchTarget,
+                  height: touchTarget,
                   borderRadius: radius.full,
                   backgroundColor: colors.card,
                   alignItems: 'center',
@@ -414,6 +414,7 @@ export function StyleScreen() {
                 textContentType="addressCity"
                 style={{
                   flex: 1,
+                  minHeight: touchTarget,
                   paddingVertical: 10,
                   color: colors.ink,
                   fontSize: 14,

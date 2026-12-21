@@ -75,6 +75,9 @@ export const completeProfile: ProfileRef = {
   bodyPhotoPath: DEMO_BODY_PHOTO_PATH,
   consent: demoConsent,
   bodyPhotoAsset: { bucket: 'body-photos', path: DEMO_BODY_PHOTO_PATH },
+  // Same name as C's demo greeting in «Hoy», so the offline demo reads as one person.
+  displayName: 'Clara',
+  avatarAsset: null,
 };
 
 /** Empty: a freshly registered user with nothing filled in yet. */
@@ -87,6 +90,8 @@ export const emptyProfile: ProfileRef = {
   bodyPhotoPath: null,
   consent: null,
   bodyPhotoAsset: null,
+  displayName: null,
+  avatarAsset: null,
 };
 
 export const fixtureFailure: Failure = {

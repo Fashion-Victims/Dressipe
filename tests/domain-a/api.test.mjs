@@ -158,14 +158,35 @@ test('network errors are retryable and hide raw messages; HTTP is refused', asyn
   });
 });
 
-const tryonAdapter = (fetcher, keys = ['key-1', 'key-2']) =>
+/** A server that never answers: only the client timeout can end the request. */
+const hanging = (_url, init) =>
+  new Promise((_resolve, reject) => {
+    init.signal.addEventListener('abort', () => reject(init.signal.reason));
+  });
+
+const tryonAdapter = (fetcher, keys = ['key-1', 'key-2'], extra = {}) =>
   createSupabaseTryon({
     url: base,
     publishableKey: 'pk',
     fetcher,
     session: async () => session,
     newKey: () => keys.shift(),
+    ...extra,
   });
+
+test('slow network: a request that never answers times out as a retryable NETWORK error', async () => {
+  const slowError = (error) => {
+    assert.equal(error.code, 'NETWORK');
+    assert.equal(error.retryable, true);
+    assert.match(error.message, /tardando demasiado/);
+    return true;
+  };
+  await assert.rejects(() => account(hanging, { timeoutMs: 20 }).getProfile(), slowError);
+  await assert.rejects(
+    () => tryonAdapter(hanging, undefined, { timeoutMs: 20 }).getTryon('t-1'),
+    slowError,
+  );
+});
 
 test('createTryon sends only the request plus an Idempotency-Key and maps rows', async () => {
   const { calls, fetcher } = recorder(() =>

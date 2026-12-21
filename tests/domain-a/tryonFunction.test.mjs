@@ -261,6 +261,8 @@ test('POST checks everything, reserves credits and starts one Clothsy job per ga
     'created_at',
     'error_code',
     'garment_id',
+    'garment_x',
+    'garment_y',
     'id',
     'image_path',
     'outfit_id',
@@ -565,4 +567,53 @@ test('publicTryon hides provider data once the image is ours', () => {
   assert.equal(out.preview_url, undefined);
   assert.equal(out.provider_job_id, undefined);
   assert.equal(out.idempotency_key, undefined);
+});
+
+// #90: the vision locator puts the garment dot on the tried garment; failures never block.
+async function readyWith(locator) {
+  const w = world();
+  const handler = w.handler(undefined, { locator });
+  const { body } = await read(await handler(post({ garmentIds: [TOP] })));
+  const id = body.tryons[0].id;
+  await handler(poll(id));
+  w.state.clothsy.jobs.set('tr_1', {
+    status: 'success',
+    resultUrl: 'https://cdn.clothsy.test/r.png',
+  });
+  w.tick(25_000);
+  return (await read(await handler(poll(id)))).body.tryon;
+}
+
+test('#90 the locator stores where the garment is, with its name and category', async () => {
+  const seen = [];
+  const tryon = await readyWith({
+    async locate(input) {
+      seen.push(input);
+      return { x: 0.42, y: 0.38 };
+    },
+  });
+  assert.equal(tryon.status, 'ready');
+  assert.equal(tryon.garment_x, 0.42);
+  assert.equal(tryon.garment_y, 0.38);
+  assert.equal(seen.length, 1);
+  assert.deepEqual(seen[0].garment, { name: 'Cárdigan de punto', category: 'top' });
+  assert.equal(seen[0].mimeType, 'image/png');
+  assert.ok(seen[0].imageBase64.length > 0);
+});
+
+test('#90 a failing or empty locator keeps the try-on ready without a point', async () => {
+  for (const locator of [
+    {
+      locate: async () => {
+        throw new Error('vision down');
+      },
+    },
+    { locate: async () => null },
+    null,
+  ]) {
+    const tryon = await readyWith(locator);
+    assert.equal(tryon.status, 'ready');
+    assert.equal(tryon.garment_x, null);
+    assert.equal(tryon.garment_y, null);
+  }
 });

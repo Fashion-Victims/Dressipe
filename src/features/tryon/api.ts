@@ -32,6 +32,10 @@ export function mapTryonRow(row: unknown, userId: string): TryonRef {
       createdAt: row.created_at ?? undefined,
       previewUrl: row.preview_url ?? undefined,
       expiresAt: row.expires_at ?? undefined,
+      garmentPoint:
+        row.garment_x == null || row.garment_y == null
+          ? undefined
+          : { x: Number(row.garment_x), y: Number(row.garment_y) },
     },
     userId,
   );

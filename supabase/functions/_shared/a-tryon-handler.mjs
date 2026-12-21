@@ -33,6 +33,8 @@ const PUBLIC_COLUMNS = [
   'image_path',
   'error_code',
   'created_at',
+  'garment_x',
+  'garment_y',
 ];
 const PROVIDER_TTL_MS = 24 * 60 * 60 * 1000;
 /** A job not started or not finished after this is shown as a retryable timeout. */
@@ -73,6 +75,15 @@ export function publicTryon(row) {
   return out;
 }
 
+/** Base64 without Buffer (works in Deno and Node); chunked to avoid call-stack limits. */
+function toBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
 function extensionFor(contentType) {
   return contentType === 'image/png' ? 'png' : contentType === 'image/webp' ? 'webp' : 'jpg';
 }
@@ -83,6 +94,8 @@ export function createTryonHandler({
   serviceRoleKey,
   allowedOrigins = [],
   provider,
+  /** Optional vision locator (a-tryon-locate-ai.mjs): finds the garment in the result image. */
+  locator = null,
   globalCap = 90,
   userCap = 10,
   fetcher = fetch,
@@ -187,7 +200,28 @@ export function createTryonHandler({
     }
   }
 
-  /** Copies the provider result into tryon-images. Returns the path or null. */
+  /**
+   * Where the tried garment is in the result image. Best effort: any failure (no locator, no
+   * garment, vision error) gives no columns and the client falls back to the category hotspot.
+   */
+  async function locateColumns(row, image) {
+    if (!locator) return {};
+    try {
+      const garment = (await loadGarments(row.user_id, [row.garment_id])).get(row.garment_id);
+      if (!garment) return {};
+      const point = await locator.locate({
+        imageBase64: toBase64(image.bytes),
+        mimeType: image.contentType,
+        garment: { name: garment.name ?? '', category: garment.category },
+      });
+      return point ? { garment_x: point.x, garment_y: point.y } : {};
+    } catch (error) {
+      console.error('tryon: locate failed', error?.code ?? 'UNEXPECTED', safeLabel(error));
+      return {};
+    }
+  }
+
+  /** Copies the provider result into tryon-images. Returns { path, image } or null. */
   async function copyResult(row, outcome) {
     try {
       let image;
@@ -205,7 +239,7 @@ export function createTryonHandler({
       if (image.bytes.byteLength > MAX_RESULT_BYTES) throw new Error('RESULT_TOO_LARGE');
       const path = row.user_id + '/' + row.id + '.' + extensionFor(image.contentType);
       await writeObject('tryon-images', path, image.bytes, image.contentType);
-      return path;
+      return { path, image };
     } catch (error) {
       console.error('tryon: copy failed', safeLabel(error));
       return null;
@@ -221,8 +255,13 @@ export function createTryonHandler({
           provider_result_url: null,
         });
       }
-      const path = await copyResult(row, { resultUrl: row.provider_result_url });
-      return path ? patchRow(row.id, { image_path: path, provider_result_url: null }) : row;
+      const copied = await copyResult(row, { resultUrl: row.provider_result_url });
+      if (!copied) return row;
+      return patchRow(row.id, {
+        image_path: copied.path,
+        provider_result_url: null,
+        ...(await locateColumns(row, copied.image)),
+      });
     }
     if (row.status !== 'processing' || !row.provider_job_id) return row;
 
@@ -251,9 +290,14 @@ export function createTryonHandler({
     const finished = new Date(now()).toISOString();
     const latency = now() - Date.parse(row.started_at ?? row.created_at);
     console.info('tryon: ready', JSON.stringify({ live: row.live, latencyMs: latency }));
-    const path = await copyResult(row, outcome);
-    if (path) {
-      return patchRow(row.id, { status: 'ready', image_path: path, finished_at: finished });
+    const copied = await copyResult(row, outcome);
+    if (copied) {
+      return patchRow(row.id, {
+        status: 'ready',
+        image_path: copied.path,
+        finished_at: finished,
+        ...(await locateColumns(row, copied.image)),
+      });
     }
     if (!outcome.resultUrl) {
       return patchRow(row.id, { status: 'error', error_code: 'PROVIDER_ERROR' });

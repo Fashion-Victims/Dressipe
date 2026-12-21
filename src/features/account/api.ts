@@ -2,6 +2,7 @@ import {
   AccountError,
   normalizeEmail,
   validateCredentials,
+  validateSignUp,
 } from '../../contracts/account/index.ts';
 import type {
   AccountPort,
@@ -264,10 +265,15 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
     },
 
     async signUp(credentials: Credentials): Promise<SignUpOutcome> {
-      const valid = validateCredentials(credentials);
+      const valid = validateSignUp(credentials);
+      // The name travels as user metadata; handle_new_user() copies it into profiles.display_name.
       const response = await send('/auth/v1/signup', {
         method: 'POST',
-        body: JSON.stringify({ email: valid.email, password: valid.password }),
+        body: JSON.stringify({
+          email: valid.email,
+          password: valid.password,
+          data: { display_name: valid.displayName },
+        }),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => null);
@@ -325,8 +331,11 @@ export function createSupabaseAccount(options: SupabaseAccountOptions): AccountP
         if (refreshing && refreshing.token === stored.refreshToken) return refreshing.promise;
         const pending = { token: stored.refreshToken, promise: refresh(stored) };
         refreshing = pending;
-        try { return await pending.promise; }
-        finally { if (refreshing === pending) refreshing = undefined; }
+        try {
+          return await pending.promise;
+        } finally {
+          if (refreshing === pending) refreshing = undefined;
+        }
       }
       return toSession(stored);
     },

@@ -6,8 +6,8 @@ server-side with the **service_role** key; the client only sends its session Bea
 ## Flow (retry-safe order)
 
 1. Verify the session against `/auth/v1/user` and take `userId` from the verified token (never from the body).
-2. Remove every object under `<userId>/` in the five private buckets:
-   `body-photos`, `tryon-images`, `garment-images`, `inspiration-images`, `look-images`.
+2. Remove every object under `<userId>/` in the six private buckets:
+   `body-photos`, `avatars`, `tryon-images`, `garment-images`, `inspiration-images`, `look-images`.
 3. Delete domain rows by `user_id` (dependency-safe): `looks`, `inspirations`, `wear_events`,
    `outfits`, `garments`, `profiles`, `tryons` (when present); `outfit_items` and
    `wear_event_items` cascade.

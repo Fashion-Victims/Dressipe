@@ -1,30 +1,42 @@
 /**
- * Real Supabase adapter for ProfilePort (PostgREST `profiles`, Storage `body-photos`,
+ * Real Supabase adapter for ProfilePort (PostgREST `profiles`, Storage `body-photos`/`avatars`,
  * Edge Function `delete-account`). Auth and session persistence stay in api.ts (US-01.2);
  * this adapter receives the verified session from AccountPort.getSession().
  */
 import {
+  AVATAR_BUCKET,
   BODY_PHOTO_BUCKET,
   DomainError,
+  avatarPathFor,
   bodyPhotoPathFor,
   hasValidConsent,
+  parseAvatarUpload,
   parseBodyPhotoUpload,
   parseProfile,
   parseProfileUpdate,
 } from '../../contracts/account/index.ts';
-import type { ProfileRef, ProfileUpdate, Session } from '../../contracts/account/index.ts';
+import type {
+  BodyPhotoUpload,
+  ProfileRef,
+  ProfileUpdate,
+  Session,
+} from '../../contracts/account/index.ts';
 import type { ProfilePort, SessionSource } from '../../contracts/account/ports.ts';
 import { createSupabaseHttp, isRecord } from './http.ts';
 import type { SupabaseConfig } from './http.ts';
 
-const PROFILE_COLUMNS = 'id,user_id,style_tags,favorite_colors,city,body_photo_path,consent';
+const PROFILE_COLUMNS =
+  'id,user_id,style_tags,favorite_colors,city,body_photo_path,consent,display_name,avatar_path';
 
 export type SupabaseProfileOptions = SupabaseConfig & {
   session: SessionSource;
   now?: () => Date;
 };
 
-/** DB row (snake_case) → contract (camelCase), strictly validated. Matches 20261210120000_a_profiles.sql. */
+/**
+ * DB row (snake_case) → contract (camelCase), strictly validated. Matches
+ * 20261210120000_a_profiles.sql plus 20261220120000_a_profiles_name_avatar.sql.
+ */
 export function mapProfileRow(row: unknown, userId: string): ProfileRef {
   if (!isRecord(row))
     throw new DomainError('INVALID_DATA', 'La respuesta del perfil no es válida.');
@@ -37,6 +49,8 @@ export function mapProfileRow(row: unknown, userId: string): ProfileRef {
       city: row.city ?? null,
       bodyPhotoPath: row.body_photo_path ?? null,
       consent: row.consent ?? null,
+      displayName: row.display_name ?? null,
+      avatarPath: row.avatar_path ?? null,
     },
     userId,
   );
@@ -44,6 +58,7 @@ export function mapProfileRow(row: unknown, userId: string): ProfileRef {
 
 export function toProfileRow(update: ProfileUpdate): Record<string, unknown> {
   const row: Record<string, unknown> = {};
+  if (update.displayName !== undefined) row.display_name = update.displayName;
   if (update.styleTags !== undefined) row.style_tags = update.styleTags;
   if (update.favoriteColors !== undefined) row.favorite_colors = update.favoriteColors;
   if (update.city !== undefined) row.city = update.city;
@@ -90,18 +105,23 @@ export function createSupabaseProfile(options: SupabaseProfileOptions): ProfileP
     return mapProfileRow(body[0], current.userId);
   }
 
-  const objectUrl = (path: string) =>
-    '/storage/v1/object/' +
-    BODY_PHOTO_BUCKET +
-    '/' +
-    path.split('/').map(encodeURIComponent).join('/');
+  const objectUrl = (path: string, bucket: string = BODY_PHOTO_BUCKET) =>
+    '/storage/v1/object/' + bucket + '/' + path.split('/').map(encodeURIComponent).join('/');
 
-  async function removeObject(current: Session, path: string) {
-    await http.request(objectUrl(path), {
+  async function removeObject(current: Session, path: string, bucket: string = BODY_PHOTO_BUCKET) {
+    await http.request(objectUrl(path, bucket), {
       method: 'DELETE',
       token: current.accessToken,
       allow404: true,
     });
+  }
+
+  async function readPhoto(photo: BodyPhotoUpload): Promise<Blob> {
+    try {
+      return await (await http.fetcher(photo.uri)).blob();
+    } catch {
+      throw new DomainError('INVALID_INPUT', 'No se ha podido leer la foto.');
+    }
   }
 
   return {
@@ -128,12 +148,7 @@ export function createSupabaseProfile(options: SupabaseProfileOptions): ProfileP
           'Acepta el consentimiento antes de subir tu foto.',
         );
       }
-      let blob: Blob;
-      try {
-        blob = await (await http.fetcher(safe.uri)).blob();
-      } catch {
-        throw new DomainError('INVALID_INPUT', 'No se ha podido leer la foto.');
-      }
+      const blob = await readPhoto(safe);
       const path = bodyPhotoPathFor(current.userId, safe.mimeType, now().toISOString());
       await http.request(objectUrl(path), {
         method: 'POST',
@@ -159,6 +174,40 @@ export function createSupabaseProfile(options: SupabaseProfileOptions): ProfileP
       const before = await readProfile(current);
       if (before.bodyPhotoPath) await removeObject(current, before.bodyPhotoPath);
       return patchProfile(current, { body_photo_path: null });
+    },
+
+    /** US-16: same upload → patch → rollback pattern as the body photo, in `avatars/<uid>/`. */
+    async uploadAvatar(photo) {
+      const current = await requireSession();
+      const safe = parseAvatarUpload(photo);
+      const before = await readProfile(current);
+      const blob = await readPhoto(safe);
+      const path = avatarPathFor(current.userId, safe.mimeType, now().toISOString());
+      await http.request(objectUrl(path, AVATAR_BUCKET), {
+        method: 'POST',
+        token: current.accessToken,
+        headers: { 'Content-Type': safe.mimeType, 'x-upsert': 'false' },
+        body: blob,
+      });
+      let updated: ProfileRef;
+      try {
+        updated = await patchProfile(current, { avatar_path: path });
+      } catch (error) {
+        await removeObject(current, path, AVATAR_BUCKET).catch(() => undefined);
+        throw error;
+      }
+      const old = before.avatarAsset?.path;
+      if (old && old !== path) {
+        await removeObject(current, old, AVATAR_BUCKET).catch(() => undefined);
+      }
+      return updated;
+    },
+
+    async deleteAvatar() {
+      const current = await requireSession();
+      const before = await readProfile(current);
+      if (before.avatarAsset) await removeObject(current, before.avatarAsset.path, AVATAR_BUCKET);
+      return patchProfile(current, { avatar_path: null });
     },
 
     /** Server deletes Auth, rows and buckets (#72). The caller then runs AccountPort.signOut(). */
