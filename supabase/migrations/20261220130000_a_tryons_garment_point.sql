@@ -10,8 +10,12 @@ alter table public.tryons
 alter table public.tryons drop constraint if exists tryons_garment_point_range;
 alter table public.tryons
   add constraint tryons_garment_point_range check (
+    -- Explicit not-null tests: with one side null, "between" is unknown and a check accepts it.
     (garment_x is null and garment_y is null)
-    or (garment_x between 0 and 1 and garment_y between 0 and 1)
+    or (
+      garment_x is not null and garment_y is not null
+      and garment_x between 0 and 1 and garment_y between 0 and 1
+    )
   );
 
 comment on column public.tryons.garment_x is
