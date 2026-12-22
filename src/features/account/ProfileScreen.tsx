@@ -349,7 +349,7 @@ export function ProfileScreen() {
                 style={{
                   minHeight: 48,
                   borderWidth: 1,
-                  borderColor: confirmFocused ? colors.ink : colors.outlineVariant,
+                  borderColor: confirmFocused ? colors.ink : colors.controlBorder,
                   borderRadius: radius.md,
                   paddingHorizontal: spacing.md,
                   backgroundColor: colors.card,

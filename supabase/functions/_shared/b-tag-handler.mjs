@@ -1,6 +1,7 @@
 import {
   DomainError,
   object,
+  parseGarmentSubject,
   parseGarmentTags,
   text,
 } from '../../../src/contracts/wardrobe/index.ts';
@@ -116,6 +117,19 @@ export function createTagHandler({
       const imageUrl = /^https?:\/\//.test(signed) ? signed : base + '/storage/v1' + signed;
 
       const suggestion = await ai.tag({ imageUrl, userId });
+      const subject = parseGarmentSubject(suggestion);
+      if (subject === 'no_garment') {
+        throw new DomainError(
+          'NOT_A_GARMENT',
+          'No hemos detectado ninguna prenda en la foto. Prueba con una sola prenda.',
+        );
+      }
+      if (subject === 'multiple_garments') {
+        throw new DomainError(
+          'MULTIPLE_GARMENTS',
+          'Hemos detectado varias prendas. Haz la foto con una sola.',
+        );
+      }
       let tags;
       try {
         tags = parseGarmentTags(suggestion);
@@ -137,7 +151,9 @@ export function createTagHandler({
               ? 404
               : error.code === 'ORIGIN_DENIED'
                 ? 403
-                : 400;
+                : error.code === 'NOT_A_GARMENT' || error.code === 'MULTIPLE_GARMENTS'
+                  ? 422
+                  : 400;
         return reply(
           {
             ok: false,

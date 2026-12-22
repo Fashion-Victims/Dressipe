@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: colors.outlineVariant,
+    borderColor: colors.controlBorder,
     borderRadius: 999,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -135,6 +135,7 @@ export function Button({
   secondary?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
+  const [pressed, setPressed] = useState(false);
   return (
     <Pressable
       accessibilityRole="button"
@@ -142,7 +143,9 @@ export function Button({
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={({ pressed }) => ({
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{
         minHeight: 48,
         paddingHorizontal: 22,
         paddingVertical: 12,
@@ -151,9 +154,9 @@ export function Button({
         justifyContent: 'center',
         backgroundColor: secondary ? colors.card : colors.primary,
         borderWidth: 1.5,
-        borderColor: focused ? colors.ink : secondary ? colors.outlineVariant : colors.primary,
+        borderColor: focused ? colors.ink : secondary ? colors.controlBorder : colors.primary,
         opacity: pressed ? 0.85 : 1,
-      })}
+      }}
     >
       <Text
         style={{
@@ -169,12 +172,15 @@ export function Button({
 }
 
 export function LinkButton({ label, href }: { label: string; href: '/garments/new' }) {
+  const [pressed, setPressed] = useState(false);
   return (
     <Link href={href} asChild>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        style={({ pressed }) => ({
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        style={{
           minHeight: 48,
           paddingHorizontal: 22,
           paddingVertical: 12,
@@ -183,7 +189,7 @@ export function LinkButton({ label, href }: { label: string; href: '/garments/ne
           justifyContent: 'center',
           backgroundColor: colors.primary,
           opacity: pressed ? 0.85 : 1,
-        })}
+        }}
       >
         <Text style={{ fontSize: 15, fontWeight: '700', color: colors.onPrimary }}>{label}</Text>
       </Pressable>
@@ -218,13 +224,13 @@ function Chip({
         paddingHorizontal: 16,
         paddingVertical: 10,
         borderRadius: 999,
-        borderWidth: 1,
+        borderWidth: selected ? 2 : 1,
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
         justifyContent: 'center',
         backgroundColor: selected ? colors.primary : colors.card,
-        borderColor: focused ? colors.ink : selected ? colors.primary : colors.outlineVariant,
+        borderColor: focused || selected ? colors.ink : colors.controlBorder,
       }}
     >
       {swatch && (
@@ -260,8 +266,8 @@ export function SearchField({
           flexDirection: 'row',
           alignItems: 'center',
           gap: 8,
-          borderWidth: 1,
-          borderColor: focused ? colors.primary : colors.outlineVariant,
+          borderWidth: 1.5,
+          borderColor: focused ? colors.ink : colors.controlBorder,
           borderRadius: 999,
           paddingLeft: 16,
           backgroundColor: colors.card,
@@ -475,20 +481,23 @@ function ColorSwatches({ garment }: { garment: GarmentRef }) {
 
 export function GarmentCard({ garment }: { garment: GarmentRef }) {
   const title = garment.name ?? CATEGORY_LABELS[garment.category];
+  const [pressed, setPressed] = useState(false);
   return (
     <Link href={{ pathname: '/garments/[id]', params: { id: garment.id } }} asChild>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={title + ', ' + CATEGORY_LABELS[garment.category]}
         accessibilityHint="Abre el detalle de la prenda"
-        style={({ pressed }) => ({
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        style={{
           flex: 1,
           backgroundColor: colors.card,
           borderRadius: 28,
           padding: 12,
           gap: 8,
           opacity: pressed ? 0.9 : 1,
-        })}
+        }}
       >
         <GarmentPhoto garment={garment} height={144} />
         <View
