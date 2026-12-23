@@ -10,8 +10,10 @@ import { getProfileRuntime } from '../features/account/onboardingRuntime.ts';
 import { getAccountRuntime } from '../features/account/runtime.ts';
 import { displayNameFor } from '../features/account/profileView.ts';
 import { getWardrobeRuntime } from '../features/wardrobe/runtime.ts';
+import { getDomainRuntime } from '../features/lookbook/runtime.ts';
 import { createOutfitsRuntime } from '../features/outfits/runtime.ts';
-import type { TodayDeps, TodayProfile } from '../features/outfits/useTodayScreen.ts';
+import type { TodayDeps, TodayLook, TodayProfile } from '../features/outfits/useTodayScreen.ts';
+import { latestLookFromLookbook } from './todayLook.ts';
 import { createWeatherService } from '../lib/weather/index.ts';
 
 function activeSession(): Promise<Session | null> {
@@ -62,5 +64,22 @@ export function createTodayDeps(): TodayDeps {
       if (!(await activeSession())) return [];
       return outfits.outfits.listOutfits();
     },
+    // En modo demo la card sigue mostrando el último outfit de ejemplo.
+    ...(outfits.mode === 'live'
+      ? {
+          async latestLook(): Promise<TodayLook | null> {
+            if (!(await activeSession())) return null;
+            return latestLookFromLookbook(getDomainRuntime().domain);
+          },
+          async resolveGarmentImage(garment: GarmentRef): Promise<string | undefined> {
+            if (!garment.imagePath) return undefined;
+            // Mismo firmado que usa la pestaña Armario para mostrar la foto de la prenda.
+            return getWardrobeRuntime().wardrobe.resolveAsset({
+              bucket: 'garment-images',
+              path: garment.imagePath,
+            });
+          },
+        }
+      : {}),
   };
 }
