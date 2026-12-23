@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import {
   CATEGORIES,
   CATEGORY_LABELS,
@@ -245,22 +245,6 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                     />
                   ))}
                 </Section>
-
-                <View
-                  style={[styles.card, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}
-                >
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={styles.filterLabel}>Prueba virtual</Text>
-                    <Text style={styles.small}>Permitir probar esta prenda con Clothsy.</Text>
-                  </View>
-                  <Switch
-                    accessibilityLabel="Permitir prueba virtual"
-                    value={tag.tags.tryonable}
-                    onValueChange={tag.setTryonable}
-                    trackColor={{ false: colors.muted, true: colors.primary }}
-                    thumbColor={colors.card}
-                  />
-                </View>
 
                 {tag.status === 'error' && tag.error && (
                   <View style={[styles.card, { backgroundColor: colors.errorBg }]}>

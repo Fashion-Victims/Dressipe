@@ -9,6 +9,7 @@ import {
   initialTaggingState,
   tagsFromGarment,
   taggingReducer,
+  withDerivedTryonable,
 } from './taggingMachine.ts';
 
 type TagListKey = 'colors' | 'seasons' | 'styleTags';
@@ -94,7 +95,7 @@ export function useGarmentTags(id: string) {
     setValidation(undefined);
     let tags: GarmentTags;
     try {
-      tags = parseGarmentTags(state.tags);
+      tags = withDerivedTryonable(parseGarmentTags(state.tags));
     } catch (error) {
       setValidation(errorMessage(error));
       return;
@@ -132,7 +133,6 @@ export function useGarmentTags(id: string) {
     toggleSeason: (value: string) => toggle('seasons', value),
     toggleStyle: (value: string) => toggle('styleTags', value),
     setCategory: (category: GarmentTags['category']) => update({ category }),
-    setTryonable: (tryonable: boolean) => update({ tryonable }),
     save,
     retryAi,
     goToCloset,
