@@ -9,7 +9,9 @@ import { Button, caught, Loading, Notice, Page, styles } from './ui';
 export function SaveLookSheet() {
   const { request } = useLocalSearchParams<{ request?: string }>();
   const [input] = useState(() => { try { if (!request || request.length > 12000) return null; return object(JSON.parse(request)) as unknown as SaveLookRequest; } catch { return null; } });
-  const [name, setName] = useState(typeof input?.suggestedName === 'string' ? input.suggestedName.slice(0, 80) : '');
+  // The field starts empty: the suggestion is only a grey example, so nothing has to be deleted first.
+  const [name, setName] = useState('');
+  const suggestion = typeof input?.suggestedName === 'string' && input.suggestedName.trim() ? input.suggestedName.trim().slice(0, 80) : 'Un sábado sin planes';
   const [key] = useState(() => input?.idempotencyKey || newRequestId());
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   async function save() {
@@ -20,7 +22,7 @@ export function SaveLookSheet() {
   return <Page eyebrow="03 / GUÁRDALO" title="Un look para volver a ti.">
     {!input ? <Notice message="Abre Guardar desde un outfit o desde Tu versión para seleccionar las prendas." /> :
       <View style={styles.card}><Text style={styles.heading}>Ponle un nombre</Text><Text style={styles.body}>Encuéntralo cuando quieras repetir esa sensación.</Text>
-        <TextInput accessibilityLabel="Nombre del look" placeholder="Por ejemplo: Un sábado sin planes" value={name} onChangeText={setName} maxLength={80} style={styles.input} editable={!busy} />
+        <TextInput accessibilityLabel="Nombre del look" placeholder={'Por ejemplo: ' + suggestion} value={name} onChangeText={setName} maxLength={80} style={styles.input} editable={!busy} />
         <Button label="Guardar en mi lookbook" onPress={() => void save()} disabled={busy || !name.trim()} />
         <Button label="Cancelar" onPress={() => router.back()} secondary disabled={busy} />
       </View>}
