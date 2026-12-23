@@ -7,12 +7,15 @@ import { readFileSync } from 'node:fs';
 const source = (file) =>
   readFileSync(new URL('../../src/features/lookbook/' + file, import.meta.url), 'utf8');
 
-test('the look name starts empty and the suggestion is only the placeholder', () => {
+test('the look name starts empty, shows the suggestion in grey and keeps it if left empty', () => {
   const sheet = source('SaveLookSheet.tsx');
   assert.match(sheet, /useState\(''\)/);
   assert.doesNotMatch(sheet, /useState\(typeof input\?\.suggestedName/);
-  assert.match(sheet, /placeholder=\{'Por ejemplo: ' \+ suggestion\}/);
-  assert.match(sheet, /disabled=\{busy \|\| !name\.trim\(\)\}/);
+  assert.match(sheet, /placeholder=\{suggestion \|\| 'Por ejemplo: Un sábado sin planes'\}/);
+  // CI (verify-live-session-web.mjs) saves without typing: the suggestion becomes the name.
+  assert.match(sheet, /const finalName = name\.trim\(\) \|\| suggestion;/);
+  assert.match(sheet, /name: finalName/);
+  assert.match(sheet, /disabled=\{busy \|\| !finalName\}/);
 });
 
 test('«Tu look» has a «Volver al armario» button that replaces the route with /wardrobe', () => {
