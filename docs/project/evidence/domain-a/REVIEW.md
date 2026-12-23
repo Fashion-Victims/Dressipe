@@ -27,7 +27,7 @@ Referencia: [Stitch oficial](https://stitch.google.com/projects/7502021487195168
 
 ## Desviaciones con Stitch
 
-- El collage usa ilustraciones propias de `assets/wardrobe/`, no fotos de estilo de vida.
+- El collage usa fotos de `assets/account/welcome/` (procedencia por confirmar, ver US-17.2).
 - Lato no está empaquetada; sans del sistema.
 - El formulario se abre en modal (el mockup enlaza a una pantalla aparte).
 
@@ -240,3 +240,64 @@ reales de A y D, y borrado de cuenta (Auth, BD y storage) conservando la otra cu
 - Nombre en el saludo de «Hoy»: C todavía usa el nombre fijo de su demo.
 - Migración `20261220120000_a_profiles_name_avatar.sql` y `delete-account` con `avatars`: sin
   desplegar en el Supabase alojado; RLS nuevo escrito y pendiente de `npm run test:rls`.
+
+# Paquete demo A (US-17.2)
+
+Paquete de #76 para la demo y los hitos de #83, con el mismo formato que B (#75). Todo en modo
+`fixture`: no usa credenciales reales, llamadas a Clothsy ni créditos de IA.
+
+## Contenido
+
+- **Seed en formato contrato:** [`demo-account.seed.json`](./demo-account.seed.json). Contiene la cuenta
+  demo (sin token), el consentimiento, el perfil completo y el vacío, las ciudades del doble de geocodificación,
+  las prendas y el outfit propios de A, los try-ons (listo y rechazado) y los estados
+  carga/vacío/error/éxito de perfil y try-on. Se genera desde `src/features/account/fixtures.ts` y
+  `src/features/tryon/fixtures.ts`.
+- **Manifiesto de medios:** [`media-manifest.json`](./media-manifest.json): 28 capturas y el clip, con
+  pie en inglés, procedencia, `mode: fixture` y `contractVersion: v1.1`. Pasa
+  `scripts/release/check-media.mjs`, el control de medios de la release de D.
+- **Clip demo:** [`walkthrough-a.webm`](./walkthrough-a.webm) (390×844, 27 s). Es una grabación real de la
+  app web con Playwright: bienvenida → recuperar contraseña por enlace → cuenta demo → perfil y
+  privacidad → try-on del outfit demo (creando → resultado).
+
+## Confirmación y recuperación (pantalla 1, US-01.3)
+
+El criterio 1.1 de #76 pide que la demo enseñe estos estados. En modo demo los «correos» van a una
+bandeja local (`authLinksDemo.ts`) y la propia pantalla abre el enlace.
+
+| Estado                 | Imagen                                         | Qué se comprueba                                                        |
+| ---------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
+| Pedir enlace           | ![Pedir](./screen-1-reset-request.png)         | «Recuperar contraseña» con el campo email.                              |
+| Enlace enviado         | ![Enviado](./screen-1-reset-sent.png)          | Caduca en 1 hora y solo sirve una vez; botón «Abrir enlace de prueba».  |
+| No coinciden           | ![No coinciden](./screen-1-reset-mismatch.png) | Las dos contraseñas distintas: «No se ha guardado» y formulario usable. |
+| Contraseña actualizada | ![Actualizada](./screen-1-reset-done.png)      | «Listo» y botón para iniciar sesión.                                    |
+| Enlace caducado        | ![Caducado](./screen-1-confirm-expired.png)    | `/auth/callback` con `otp_expired`: explica el error y deja reenviar.   |
+| Confirmación reenviada | ![Reenviada](./screen-1-confirm-resent.png)    | Mensaje neutro: no revela si la cuenta existe.                          |
+
+## Cómo se comprueba
+
+```sh
+npm run test:domain-a   # incluye demoPackage.test.mjs
+node scripts/release/check-media.mjs docs/project/evidence/domain-a/media-manifest.json
+```
+
+`tests/domain-a/demoPackage.test.mjs` comprueba lo siguiente:
+
+- El seed coincide con los fixtures: si cambia un fixture, el test falla hasta regenerar el seed.
+- El seed pasa los parsers del contrato v1.1 y todo pertenece a `demo-user-001`.
+- Mantiene una prenda que se puede probar, otra que no, y el estado rechazado.
+- No contiene tokens, secretos ni más email que `demo@dressipe.app`.
+- El manifiesto lista todas las capturas y el clip de la carpeta y pasa el control de medios.
+
+Las capturas nuevas y el clip se hicieron con `npx expo export --platform web` en modo demo,
+servido con `scripts/release/serve-preview.mjs` y Chromium headless a 390 px.
+
+## Pendiente real (no se declara terminado)
+
+- **Try-ons reales con Clothsy para la demo:** hacen falta una foto de cuerpo autorizada, prendas
+  como foto de producto y `A_CLOTHSY_API_KEY` en el Supabase alojado (#83). Entrarán en el
+  manifiesto con `mode: real`, `approved` y procedencia.
+- **Consentimiento y procedencia fuera del repo:** registrar quién sale en cada foto real y su
+  permiso, y de dónde vienen las fotos de `assets/account/welcome/`, `assets/dressipe_images/` y
+  `assets/tryon/tryon-demo.jpeg` (procedencia por confirmar).
+- Grabación en dispositivo (Expo Go/APK) del bloque A.

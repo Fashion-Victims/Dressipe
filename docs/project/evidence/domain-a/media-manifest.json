@@ -1,0 +1,269 @@
+{
+  "domain": "A",
+  "contractVersion": "v1.1",
+  "mode": "fixture",
+  "note": "Fixture media for the isolated block A demo. Not evidence of live Clothsy try-ons or cross-domain integration; real try-ons are added with mode \"real\" once recorded with consent.",
+  "media": [
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-welcome.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Welcome screen: brand header, photo collage and create account / sign in / demo account actions.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-login.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Sign-in sheet with email and password, show password and demo credentials.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-login-error.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Wrong password: visible error and the form stays usable.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-signup-name.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Sign-up asks for a name (1–40 characters) before creating the account.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-reset-request.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Password recovery: the user enters their email to get a reset link.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for US-17.2 (#76) on 2026-12-23."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-reset-sent.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Reset link sent: valid for 1 hour and single use; the demo opens it from a local outbox.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for US-17.2 (#76) on 2026-12-23."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-reset-mismatch.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "New password: passwords that do not match are rejected with a clear message.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for US-17.2 (#76) on 2026-12-23."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-reset-done.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Password updated: the user can sign in again with the new password.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for US-17.2 (#76) on 2026-12-23."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-confirm-expired.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Expired confirmation link: explained, with a form to resend the confirmation.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for US-17.2 (#76) on 2026-12-23."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "screen-1-confirm-resent.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Confirmation resent without revealing whether the account exists.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for US-17.2 (#76) on 2026-12-23."
+    },
+    {
+      "domain": "A",
+      "screenId": 2,
+      "file": "screen-2-empty.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Onboarding step 2: style, favourite colours and city, with Skip.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 2,
+      "file": "screen-2-error.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Continue without a style shows a recoverable message.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 2,
+      "file": "screen-2-city-search.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "City search results (geocoding double in demo mode).",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 2,
+      "file": "screen-2-filled.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Styles, colour and city chosen, each marked with a check, not only colour.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 3,
+      "file": "screen-3-empty.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Body photo step: framing guide, tips, camera and gallery; Finish disabled.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 3,
+      "file": "screen-3-picked.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Photo preview inside the guide, with discard and retake.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 3,
+      "file": "screen-3-ready.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Adult (18+) and consent boxes ticked: Finish goes to Today. No upload without consent.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 12,
+      "file": "screen-12-creating.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Virtual try-on in progress: per-garment status pills and a progress ring, labelled AI-made.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 12,
+      "file": "screen-12-result.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Try-on result: garment hotspot, garment card and download / share / save actions.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 12,
+      "file": "screen-12-rejected.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Garment rejected once by the demo provider: recoverable message and Retry.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 12,
+      "file": "screen-12-downloaded.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Image downloaded: short notice that closes itself after 3 s.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-profile.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Profile: account card, body photo, style and city, language and privacy.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-privacy-open.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Privacy section open: the three privacy points and the delete account action.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-delete.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Delete account dialog: the button stays disabled until the user types ELIMINAR.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-delete-confirmed.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Delete account confirmed by typing the word; the button is enabled.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-edit-name.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Edit the display name inline with Save and Cancel.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-avatar-sheet.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Profile photo options: gallery, camera (mobile only) and remove.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 16,
+      "file": "screen-16-avatar.png",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "New account with a square-cropped profile photo.",
+      "provenance": "Headless Chromium capture (390 px) of the Expo web build in fixture mode; no real credentials, providers or AI credits. In-repo images only. Taken for the domain A quality review (#90)."
+    },
+    {
+      "domain": "A",
+      "screenId": 1,
+      "file": "walkthrough-a.webm",
+      "mode": "fixture",
+      "contractVersion": "v1.1",
+      "captionEn": "Block A walkthrough (27 s): welcome, password recovery by email link, demo account, profile and privacy, and a virtual try-on from creating to result.",
+      "provenance": "Playwright screen recording of the Expo web build in fixture mode (390×844), recorded for US-17.2 (#76) on 2026-12-23. The try-on uses the demo provider, not Clothsy."
+    }
+  ]
+}

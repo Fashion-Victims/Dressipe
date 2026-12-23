@@ -68,7 +68,7 @@ Migraciones y buckets: [`supabase/README.md`](../../../supabase/README.md).
 
 - `#12`: rutas `/auth/callback` y `/auth/reset-password`, redirects y enlaces caducados.
 - Validación real de Auth/RLS con dos usuarias en los hitos de #83.
-- Las imágenes del hero son ilustraciones propias de `assets/wardrobe/`; no fotos reales.
+- Las fotos del collage están en `assets/account/welcome/`; su procedencia se registra en US-17.2 (#76).
 
 ## Verificación
 
