@@ -26,6 +26,7 @@ import type {
 import { isRecord } from '../../contracts/weather/index.ts';
 import type { WeatherPort } from '../../contracts/weather/ports.ts';
 import { createOutfitsHttp } from './http.ts';
+import { createOutfitId } from './id.ts';
 import type { OutfitsHttpConfig } from './http.ts';
 import { suggestOutfits as buildSuggestions } from './suggest.ts';
 
@@ -48,13 +49,6 @@ export type SupabaseOutfitsOptions = OutfitsHttpConfig & {
 export type OutfitListPort = OutfitsPort & {
   listOutfits(): Promise<OutfitRef[]>;
 };
-
-function randomId(): string {
-  return (
-    globalThis.crypto?.randomUUID?.() ??
-    'outfit-' + Date.now() + '-' + Math.random().toString(36).slice(2)
-  );
-}
 
 function enc(value: string): string {
   return encodeURIComponent(value);
@@ -105,7 +99,7 @@ function mapOutfitRow(row: unknown, userId: string, garmentIds: string[]): Outfi
  */
 export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitListPort {
   const http = createOutfitsHttp(options);
-  const newId = options.newId ?? randomId;
+  const newId = options.newId ?? (() => createOutfitId());
 
   async function requireSession(): Promise<{ userId: string; accessToken: string }> {
     const session = await options.session();
