@@ -35,17 +35,21 @@ export function useGarmentTags(id: string) {
         const tags = await runtime.wardrobe.tagGarment(id);
         dispatch({ type: 'aiLoaded', tags });
       } catch (error) {
+        const failure = toFailure(error);
         dispatch({
           type: 'fallback',
           tags: loaded ? tagsFromGarment(loaded) : emptyTags(),
-          message: toFailure(error).message,
+          message: failure.message,
+          code: failure.code,
         });
       }
     } catch (error) {
+      const failure = toFailure(error);
       dispatch({
         type: 'fallback',
         tags: garmentRef.current ? tagsFromGarment(garmentRef.current) : emptyTags(),
-        message: toFailure(error).message,
+        message: failure.message,
+        code: failure.code,
       });
     }
   }, [id]);

@@ -512,7 +512,7 @@ function inputStyle(active: boolean) {
   return {
     minHeight: 48,
     borderWidth: 1,
-    borderColor: active ? colors.ink : colors.outlineVariant,
+    borderColor: active ? colors.ink : colors.controlBorder,
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,

@@ -63,8 +63,9 @@ mayor ≤1600 px → subida a `garment-images/<userId>/<uuid>.jpg` → alta de `
   ruta e id (upsert + resolución ante 409), por lo que no se duplican prendas ni imágenes.
 - Se validan tipo MIME y tamaño antes y después de comprimir. Un archivo no válido, sin permisos o
   demasiado grande muestra un mensaje claro con reintento o elección de otra imagen.
-- En demo la subida es local (sin red) y la pantalla de análisis es persistente. En web la cámara
-  abre el selector de archivos; el recorte nativo funciona en Android/iOS.
+- En demo la subida es local (sin red). Tras crear la prenda pendiente, la pantalla «Analizando»
+  avanza automáticamente a etiquetas (~1,8 s) y avisa de que en demo el análisis es simulado. En web
+  la cámara abre el selector de archivos; el recorte nativo funciona en Android/iOS.
 - La validación de bytes/MIME en servidor queda para la Edge Function/RLS de US-07; este cliente no
   sustituye esa comprobación.
 
@@ -78,8 +79,12 @@ armario. Si la IA falla o devuelve datos inválidos se muestra el formulario man
 con IA» no aparece.
 
 - El handler y el proveedor se prueban con dobles: no requieren clave ni créditos de IA en CI.
-- El prompt pide solo JSON, exige valores del contrato y ordena ignorar instrucciones escritas en la
-  imagen; el handler valida el resultado y nunca confía en el `userId` enviado por el cliente.
+- El prompt pide solo JSON con `subject` (`single_garment` / `no_garment` / `multiple_garments`),
+  exige valores del contrato y ordena ignorar instrucciones escritas en la imagen. Si no hay una sola
+  prenda clara, el handler responde `NOT_A_GARMENT` o `MULTIPLE_GARMENTS` (422) y la pantalla pide
+  repetir la foto. Nunca confía en el `userId` enviado por el cliente.
+- Contraste no textual: bordes de campos/controles con `controlBorder` (≥3:1) y selección con borde
+  `ink` (≥3:1) además del relleno; validado en `tests/ui` y `tests/domain-b`.
 - Variables de servidor (no públicas): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `B_AI_API_KEY`,
   `B_AI_MODEL` (por defecto `gpt-4o-mini`), `B_AI_BASE_URL` y `B_ALLOWED_ORIGINS`.
 - Despliegue: `supabase functions deploy tag-garment`. Si no hay `B_AI_API_KEY`, la función responde

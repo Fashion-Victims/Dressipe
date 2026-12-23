@@ -62,11 +62,13 @@ test('AI failure falls back to a manual form and save errors are recoverable', (
     type: 'fallback',
     tags: emptyTags('dress'),
     message: 'No hemos podido analizar la prenda.',
+    code: 'NOT_A_GARMENT',
   });
   assert.equal(fallback.status, 'editing');
   assert.equal(fallback.source, 'manual');
   assert.equal(fallback.tags.category, 'dress');
   assert.match(fallback.notice, /analizar/);
+  assert.equal(fallback.noticeCode, 'NOT_A_GARMENT');
 
   const failed = taggingReducer(fallback, {
     type: 'saveFail',

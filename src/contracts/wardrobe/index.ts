@@ -287,6 +287,22 @@ export type UpdateGarmentTagsInput = {
   tags: GarmentTags;
 };
 
+export const GARMENT_SUBJECTS = ['single_garment', 'no_garment', 'multiple_garments'] as const;
+export type GarmentSubject = (typeof GARMENT_SUBJECTS)[number];
+
+export function parseGarmentSubject(value: unknown): GarmentSubject {
+  const raw = object(value);
+  const subject = raw.subject;
+  if (typeof subject !== 'string' || !GARMENT_SUBJECTS.includes(subject as GarmentSubject)) {
+    throw new DomainError(
+      'INVALID_AI_RESPONSE',
+      'La respuesta de visión no es válida. Rellena las etiquetas a mano.',
+      true,
+    );
+  }
+  return subject as GarmentSubject;
+}
+
 export function parseGarmentTags(value: unknown): GarmentTags {
   const raw = object(value);
   const category = text(raw.category, 'categoría', 40);

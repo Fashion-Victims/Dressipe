@@ -29,6 +29,8 @@ export function GarmentTagsScreen({ id }: { id: string }) {
   const router = useRouter();
   const isSaving = tag.status === 'saving';
 
+  const retakePhoto = tag.noticeCode === 'NOT_A_GARMENT' || tag.noticeCode === 'MULTIPLE_GARMENTS';
+
   const colorOptions = unique(COLOR_OPTIONS, tag.tags.colors);
   const seasonOptions = unique(SEASON_OPTIONS, tag.tags.seasons);
   const styleOptions = unique(STYLE_TAG_OPTIONS, tag.tags.styleTags);
@@ -139,27 +141,49 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                   {tag.notice}
                 </Text>
                 <Text style={styles.small}>
-                  Puedes rellenar las etiquetas a mano o volver a intentar el análisis.
+                  {retakePhoto
+                    ? 'Repite la foto con una sola prenda o rellena las etiquetas a mano.'
+                    : 'Puedes rellenar las etiquetas a mano o volver a intentar el análisis.'}
                 </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel="Volver a analizar"
-                  onPress={tag.retryAi}
-                  style={{
-                    alignSelf: 'flex-start',
-                    minHeight: 44,
-                    paddingHorizontal: 16,
-                    justifyContent: 'center',
-                    borderRadius: 999,
-                    borderWidth: 1,
-                    borderColor: colors.outline,
-                    backgroundColor: colors.card,
-                  }}
-                >
-                  <Text style={{ color: colors.onPrimary, fontWeight: '600' }}>
-                    Volver a analizar
-                  </Text>
-                </Pressable>
+                {retakePhoto ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Repetir foto"
+                    onPress={() => router.replace('/garments/new')}
+                    style={{
+                      alignSelf: 'flex-start',
+                      minHeight: 44,
+                      paddingHorizontal: 16,
+                      justifyContent: 'center',
+                      borderRadius: 999,
+                      borderWidth: 1.5,
+                      borderColor: colors.controlBorder,
+                      backgroundColor: colors.card,
+                    }}
+                  >
+                    <Text style={{ color: colors.onPrimary, fontWeight: '600' }}>Repetir foto</Text>
+                  </Pressable>
+                ) : (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Volver a analizar"
+                    onPress={tag.retryAi}
+                    style={{
+                      alignSelf: 'flex-start',
+                      minHeight: 44,
+                      paddingHorizontal: 16,
+                      justifyContent: 'center',
+                      borderRadius: 999,
+                      borderWidth: 1.5,
+                      borderColor: colors.controlBorder,
+                      backgroundColor: colors.card,
+                    }}
+                  >
+                    <Text style={{ color: colors.onPrimary, fontWeight: '600' }}>
+                      Volver a analizar
+                    </Text>
+                  </Pressable>
+                )}
               </View>
             )}
 
@@ -233,7 +257,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                     accessibilityLabel="Permitir prueba virtual"
                     value={tag.tags.tryonable}
                     onValueChange={tag.setTryonable}
-                    trackColor={{ false: colors.outlineVariant, true: colors.primary }}
+                    trackColor={{ false: colors.muted, true: colors.primary }}
                     thumbColor={colors.card}
                   />
                 </View>
@@ -285,7 +309,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                     minHeight: 52,
                     borderRadius: 999,
                     borderWidth: 1,
-                    borderColor: colors.outline,
+                    borderColor: colors.controlBorder,
                     backgroundColor: colors.card,
                     alignItems: 'center',
                     justifyContent: 'center',

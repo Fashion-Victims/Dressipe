@@ -203,7 +203,7 @@ export function ProfileAccountCard({
                 style={{
                   minHeight: 48,
                   borderWidth: 1,
-                  borderColor: focused ? colors.ink : colors.outlineVariant,
+                  borderColor: focused ? colors.ink : colors.controlBorder,
                   borderRadius: radius.md,
                   paddingHorizontal: spacing.md,
                   backgroundColor: colors.card,

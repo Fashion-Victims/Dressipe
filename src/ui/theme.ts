@@ -8,6 +8,7 @@ export const colors = {
   tint: '#EBF5F5',
   outline: '#BCC9CA',
   outlineVariant: '#E2E8E8',
+  controlBorder: '#6F8284',
   error: '#AE2B33',
   errorBg: '#FBEDEE',
   warning: '#7a5410',

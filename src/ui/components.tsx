@@ -106,7 +106,7 @@ export function Button({
     variant === 'primary'
       ? { background: colors.primary, border: colors.primary, text: colors.onPrimary }
       : variant === 'secondary'
-        ? { background: colors.card, border: colors.outlineVariant, text: colors.onPrimary }
+        ? { background: colors.card, border: colors.controlBorder, text: colors.onPrimary }
         : { background: 'transparent', border: 'transparent', text: colors.onPrimary };
 
   return (
@@ -162,6 +162,7 @@ export function Chip({
   accessibilityLabel?: string;
 }) {
   const [focused, setFocused] = useState(false);
+  const [pressed, setPressed] = useState(false);
   return (
     <Pressable
       accessibilityRole="button"
@@ -171,19 +172,21 @@ export function Chip({
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
       style={{
         minHeight: touchTarget,
         paddingHorizontal: spacing.md,
         paddingVertical: spacing.sm,
         borderRadius: radius.full,
-        borderWidth: 1,
+        borderWidth: selected ? 2 : 1,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         gap: spacing.xs + 2,
         backgroundColor: selected ? colors.primary : colors.card,
-        borderColor: focused ? colors.ink : selected ? colors.primary : colors.outlineVariant,
-        opacity: disabled ? 0.55 : 1,
+        borderColor: focused || selected ? colors.ink : colors.controlBorder,
+        opacity: disabled ? 0.55 : pressed ? 0.85 : 1,
       }}
     >
       {swatch && (
