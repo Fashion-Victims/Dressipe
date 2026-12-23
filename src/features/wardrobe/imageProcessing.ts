@@ -5,7 +5,7 @@ import {
   assertImageAsset,
 } from '../../contracts/wardrobe/index.ts';
 import type { GarmentImageInput, PreparedGarmentImage } from '../../contracts/wardrobe/index.ts';
-import { base64Bytes, planResize } from './imagePlan.ts';
+import { base64Bytes, planResize, stripDataUrl } from './imagePlan.ts';
 
 const INITIAL_QUALITY = 0.82;
 const MIN_QUALITY = 0.25;
@@ -32,6 +32,7 @@ export async function prepareGarmentImage(input: GarmentImageInput): Promise<Pre
         size,
         width: saved.width,
         height: saved.height,
+        base64: stripDataUrl(saved.base64 ?? ''),
       };
     }
     quality = Math.max(MIN_QUALITY, Math.round((quality - 0.18) * 100) / 100);

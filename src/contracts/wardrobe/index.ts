@@ -232,6 +232,8 @@ export type PreparedGarmentImage = {
   size: number;
   width: number;
   height: number;
+  /** JPEG bytes in base64 (no data: prefix). Uploading these avoids re-reading a native file URI. */
+  base64?: string;
 };
 
 export type CreateGarmentInput = {

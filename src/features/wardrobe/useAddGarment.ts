@@ -41,6 +41,7 @@ export function useAddGarment() {
           uri: prepared.uri,
           mimeType: prepared.mimeType,
           size: prepared.size,
+          base64: prepared.base64,
         });
         dispatch({ type: 'saving' });
         const draft: CreateGarmentInput = {
