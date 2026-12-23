@@ -24,6 +24,7 @@ import type {
 import type { ProfilePort, SessionSource } from '../../contracts/account/ports.ts';
 import { createSupabaseHttp, isRecord } from './http.ts';
 import type { SupabaseConfig } from './http.ts';
+import { base64ToBytes, isImageBytes, toArrayBuffer } from './photoBytes.ts';
 
 const PROFILE_COLUMNS =
   'id,user_id,style_tags,favorite_colors,city,body_photo_path,consent,display_name,avatar_path';
@@ -116,12 +117,30 @@ export function createSupabaseProfile(options: SupabaseProfileOptions): ProfileP
     });
   }
 
-  async function readPhoto(photo: BodyPhotoUpload): Promise<Blob> {
-    try {
-      return await (await http.fetcher(photo.uri)).blob();
-    } catch {
-      throw new DomainError('INVALID_INPUT', 'No se ha podido leer la foto.');
+  /**
+   * Bytes to upload. Prefer the compressed base64 (Expo Go can answer «File not found» when the
+   * file URI is fetched again) and never store an empty file or a text error as the photo.
+   */
+  async function readPhoto(photo: BodyPhotoUpload): Promise<Blob | ArrayBuffer> {
+    const unreadable = () => new DomainError('INVALID_INPUT', 'No se ha podido leer la foto.');
+    if (photo.base64) {
+      let bytes: Uint8Array;
+      try {
+        bytes = base64ToBytes(photo.base64);
+      } catch {
+        throw unreadable();
+      }
+      if (!isImageBytes(bytes)) throw unreadable();
+      return toArrayBuffer(bytes);
     }
+    let blob: Blob;
+    try {
+      blob = await (await http.fetcher(photo.uri)).blob();
+    } catch {
+      throw unreadable();
+    }
+    if (blob.size === 0 || blob.type.startsWith('text/')) throw unreadable();
+    return blob;
   }
 
   return {

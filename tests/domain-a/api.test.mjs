@@ -87,7 +87,10 @@ test('uploadBodyPhoto: needs consent, uploads to body-photos/<user>/ and replace
 
   const old = user + '/body-old.jpg';
   const { calls, fetcher } = recorder((url, init) => {
-    if (url === 'file:///b.jpg') return new Response('bytes');
+    if (url === 'file:///b.jpg')
+      return new Response(
+        new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], { type: 'image/jpeg' }),
+      );
     if (url.includes('/storage/')) return json({ Key: 'ok' });
     if (init.method === 'PATCH')
       return json([row({ body_photo_path: JSON.parse(init.body).body_photo_path })]);
@@ -114,7 +117,10 @@ test('uploadBodyPhoto: needs consent, uploads to body-photos/<user>/ and replace
 
 test('uploadBodyPhoto rolls back the stored file if the profile update fails', async () => {
   const { calls, fetcher } = recorder((url, init) => {
-    if (url.startsWith('file:')) return new Response('bytes');
+    if (url.startsWith('file:'))
+      return new Response(
+        new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], { type: 'image/jpeg' }),
+      );
     if (url.includes('/storage/')) return json({});
     if (init.method === 'PATCH') return json({ message: 'down' }, 503);
     return json([row()]);
