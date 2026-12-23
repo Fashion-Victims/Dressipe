@@ -8,6 +8,7 @@ export const DELETE_ACCOUNT_BUCKETS = [
   'garment-images',
   'tryon-images',
   'body-photos',
+  'avatars',
 ];
 
 /** Dependency-safe order. outfit_items/wear_event_items cascade from their parents. */

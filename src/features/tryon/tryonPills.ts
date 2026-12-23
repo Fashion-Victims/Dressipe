@@ -3,7 +3,7 @@
  * garment and the 24 h expiry notice. No React, no network.
  */
 import { TRYON_PROVIDER_TTL_MS, canTryOn, isTryonCategory } from '../../contracts/tryon/index.ts';
-import type { TryonGarment, TryonRef } from '../../contracts/tryon/index.ts';
+import type { GarmentPoint, TryonGarment, TryonRef } from '../../contracts/tryon/index.ts';
 
 export type PillState = 'unavailable' | 'idle' | 'creating' | 'ready' | 'rejected' | 'error';
 
@@ -204,4 +204,53 @@ const HOTSPOTS: Record<string, { top: number; left: number }> = {
 
 export function hotspotFor(category: string): { top: number; left: number } {
   return HOTSPOTS[category] ?? { top: 45, left: 50 };
+}
+
+/**
+ * Hand-measured centre of each garment in the demo result photo (assets/tryon/tryon-demo.jpeg,
+ * 1024×1024): the cardigan's left front panel, not the T-shirt between the panels, and the
+ * jeans' left thigh. The demo photo is the same for every garment.
+ */
+const DEMO_POINTS: Record<string, GarmentPoint> = {
+  top: { x: 0.43, y: 0.37 },
+  outerwear: { x: 0.43, y: 0.37 },
+  dress: { x: 0.43, y: 0.4 },
+  bottom: { x: 0.44, y: 0.57 },
+};
+
+export function demoGarmentPoint(garment: { category: string }): GarmentPoint | null {
+  return DEMO_POINTS[garment.category] ?? null;
+}
+
+export type Size = { width: number; height: number };
+
+/**
+ * Pixel position of the garment dot inside the stage. The image is drawn with resizeMode
+ * "cover" (scaled to fill, centred, overflow cropped), so a point in image fractions is mapped
+ * through that scale and offset. Without a located point it uses the category hotspot; points
+ * that fall in the cropped area are kept just inside the visible stage.
+ */
+export function placePoint(
+  point: GarmentPoint | null | undefined,
+  category: string,
+  stage: Size,
+  image?: Size | null,
+): { left: number; top: number } {
+  if (stage.width <= 0 || stage.height <= 0) return { left: 0, top: 0 };
+  if (!point) {
+    const spot = hotspotFor(category);
+    return { left: (spot.left / 100) * stage.width, top: (spot.top / 100) * stage.height };
+  }
+  let left = point.x * stage.width;
+  let top = point.y * stage.height;
+  if (image && image.width > 0 && image.height > 0) {
+    const scale = Math.max(stage.width / image.width, stage.height / image.height);
+    left = (stage.width - image.width * scale) / 2 + point.x * image.width * scale;
+    top = (stage.height - image.height * scale) / 2 + point.y * image.height * scale;
+  }
+  const margin = 24;
+  return {
+    left: Math.min(Math.max(left, margin), stage.width - margin),
+    top: Math.min(Math.max(top, margin), stage.height - margin),
+  };
 }

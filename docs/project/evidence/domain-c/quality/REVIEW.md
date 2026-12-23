@@ -1,4 +1,4 @@
-﻿# US-17.7 Quality C — evidence (2026-12-20)
+# US-17.7 Quality C — evidence (2026-12-20)
 
 Scope: domain C (weather + outfits + wear history), screens 4 and 9–11. Branch: `feat/us-17-7-c`.
 Contract reference: `contracts/manifest.json` (v1.1), `docs/project/quality/CONTRACTS.md`.

@@ -31,6 +31,7 @@ function ActionButton({
   disabled?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
+  const [pressed, setPressed] = useState(false);
   return (
     <Pressable
       accessibilityRole="button"
@@ -40,7 +41,9 @@ function ActionButton({
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={({ pressed }) => ({
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{
         minHeight: 52,
         paddingHorizontal: 22,
         paddingVertical: 12,
@@ -50,10 +53,14 @@ function ActionButton({
         justifyContent: 'center',
         gap: 8,
         backgroundColor: variant === 'primary' ? colors.primary : colors.card,
-        borderWidth: variant === 'primary' ? 1.5 : 1,
-        borderColor: focused ? colors.ink : variant === 'primary' ? colors.primary : colors.outline,
+        borderWidth: variant === 'primary' ? 1.5 : 1.5,
+        borderColor: focused
+          ? colors.ink
+          : variant === 'primary'
+            ? colors.primary
+            : colors.controlBorder,
         opacity: disabled ? 0.6 : pressed ? 0.85 : 1,
-      })}
+      }}
     >
       <Ionicons name={icon} size={20} color={colors.onPrimary} />
       <Text style={{ fontSize: 15, fontWeight: '700', color: colors.onPrimary }}>{label}</Text>
@@ -233,6 +240,10 @@ export function AddGarmentScreen() {
                   </Text>
                   <Text style={styles.small}>
                     Detectaremos la categoría, el color y la temporada. Después podrás revisarlo.
+                  </Text>
+                  <Text style={styles.small}>
+                    Continuando con las etiquetas…
+                    {mode === 'fixture' ? ' Demo: el análisis es simulado.' : ''}
                   </Text>
                 </View>
               </View>

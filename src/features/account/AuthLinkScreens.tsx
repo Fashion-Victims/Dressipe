@@ -66,7 +66,7 @@ function Field(props: {
             flex: 1,
             minHeight: 48,
             borderWidth: 1,
-            borderColor: focused ? colors.ink : colors.outlineVariant,
+            borderColor: focused ? colors.ink : colors.controlBorder,
             borderRadius: radius.md,
             paddingHorizontal: spacing.md,
             paddingRight: secret ? 44 : spacing.md,

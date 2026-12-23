@@ -5,8 +5,10 @@
  */
 import {
   DomainError,
+  avatarPathFor,
   bodyPhotoPathFor,
   hasValidConsent,
+  parseAvatarUpload,
   parseBodyPhotoUpload,
   parseProfile,
   parseProfileUpdate,
@@ -23,13 +25,29 @@ export type MockProfileOptions = {
   session?: SessionSource;
   latencyMs?: number;
   now?: () => Date;
+  /** Name typed at sign-up (demo store), copied into a new profile like handle_new_user(). */
+  signUpName?: (userId: string) => string | undefined;
 };
+
+/**
+ * Offline demo only: avatar storage path → local picked URI, so the screen can show the picture
+ * without a backend. Live mode signs `avatars/<uid>/…` URLs instead.
+ */
+const demoAvatarUris = new Map<string, string>();
+export function demoAvatarUri(path: string): string | undefined {
+  return demoAvatarUris.get(path);
+}
 
 const clone = <T>(value: T): T => structuredClone(value);
 
 export function createMockProfile(options: MockProfileOptions = {}): ProfilePort & {
   /** Test/harness helper: inspect what was stored. */
-  inspect(): { profile: ProfileRef | null; storedPhotos: string[]; deleted: boolean };
+  inspect(): {
+    profile: ProfileRef | null;
+    storedPhotos: string[];
+    storedAvatars: string[];
+    deleted: boolean;
+  };
 } {
   const scenario = options.scenario ?? 'success';
   const now = options.now ?? (() => new Date());
@@ -43,6 +61,7 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
   let activeUserId = seed.userId;
   let profile: ProfileRef | null = seed;
   const storedPhotos = new Set<string>(seed.bodyPhotoPath ? [seed.bodyPhotoPath] : []);
+  const storedAvatars = new Set<string>(seed.avatarAsset ? [seed.avatarAsset.path] : []);
   let deleted = false;
   let counter = 0;
 
@@ -65,6 +84,7 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
         ...clone(emptyProfile),
         id: 'profile-' + counter,
         userId: active.userId,
+        displayName: options.signUpName?.(active.userId) ?? null,
       });
     }
     activeUserId = active.userId;
@@ -120,8 +140,35 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
       return clone(store({ ...before, bodyPhotoPath: null, bodyPhotoAsset: null }));
     },
 
+    async uploadAvatar(photo) {
+      const before = await current();
+      const safe = parseAvatarUpload(photo);
+      const path = avatarPathFor(before.userId, safe.mimeType, now().toISOString());
+      storedAvatars.add(path);
+      demoAvatarUris.set(path, safe.uri);
+      const old = before.avatarAsset?.path;
+      if (old && old !== path) {
+        storedAvatars.delete(old);
+        demoAvatarUris.delete(old);
+      }
+      return clone(
+        store(parseProfile({ ...before, avatarAsset: { bucket: 'avatars', path } }, before.userId)),
+      );
+    },
+
+    async deleteAvatar() {
+      const before = await current();
+      if (before.avatarAsset) {
+        storedAvatars.delete(before.avatarAsset.path);
+        demoAvatarUris.delete(before.avatarAsset.path);
+      }
+      return clone(store({ ...before, avatarAsset: null }));
+    },
+
     async deleteAccount() {
-      await current();
+      const before = await current();
+      if (before.avatarAsset) demoAvatarUris.delete(before.avatarAsset.path);
+      storedAvatars.clear();
       storedPhotos.clear();
       profiles.delete(activeUserId);
       profile = null;
@@ -129,7 +176,12 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
     },
 
     inspect() {
-      return { profile: clone(profile), storedPhotos: [...storedPhotos], deleted };
+      return {
+        profile: clone(profile),
+        storedPhotos: [...storedPhotos],
+        storedAvatars: [...storedAvatars],
+        deleted,
+      };
     },
   };
 }

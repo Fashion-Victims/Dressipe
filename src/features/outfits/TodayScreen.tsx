@@ -1,9 +1,25 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText, Card, StatusBanner, colors, radius, spacing } from '@/ui';
-import { cityLabel, formatObservedAt, greetingForHour, weatherSummary, type TodayWeatherState } from './todayModel.ts';
+import { CATEGORY_LABELS, type GarmentRef } from '../../contracts/outfits/index.ts';
+import { garmentAssets } from './outfitDetailAssets.ts';
+import {
+  capitalize,
+  colorsLabel,
+  isDisplayableImagePath,
+  wornCountLabel,
+} from './outfitDetailModel.ts';
+import {
+  cityLabel,
+  formatObservedAt,
+  forgottenGarments,
+  greetingForHour,
+  outfitCoverGarmentId,
+  weatherSummary,
+  type TodayWeatherState,
+} from './todayModel.ts';
 import type { TodayData } from './useTodayScreen.ts';
 
 function CtaLink({ label, href, primary = true }: { label: string; href: '/what-to-wear' | '/garments/new' | '/profile'; primary?: boolean }) {
@@ -39,7 +55,7 @@ function CtaLink({ label, href, primary = true }: { label: string; href: '/what-
 function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityName: string | null }) {
   if (weather.status === 'no-city') {
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
         <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
         <AppText variant="titleMd">Sin ciudad guardada</AppText>
         <AppText variant="bodySm" tone="muted">Añade tu ciudad en el perfil para ver el tiempo real y afinar las propuestas.</AppText>
@@ -49,7 +65,7 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
   }
   if (weather.status === 'loading') {
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
         <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
         <AppText variant="titleMd">Cargando tiempo…</AppText>
         <AppText variant="bodySm" tone="muted">Consultando el tiempo para {cityName ?? 'tu ciudad'}.</AppText>
@@ -59,7 +75,7 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
   if (weather.status === 'error') {
     const fallback = weather.fallback;
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
         <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
         <AppText variant="titleMd">Tiempo no disponible</AppText>
         <AppText variant="bodySm" tone="muted">{weather.message}</AppText>
@@ -75,7 +91,7 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
     );
   }
   return (
-    <Card style={{ gap: spacing.sm }}>
+    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
         <View style={{ flex: 1, gap: 4 }}>
           <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
@@ -96,13 +112,27 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
 
 function LastLookCard({ data }: { data: TodayData }) {
   const outfit = data.lastLook;
+  const coverId = outfitCoverGarmentId(outfit);
+  const cover = coverId ? data.garments.find((garment) => garment.id === coverId) : undefined;
+  const localCover = coverId ? garmentAssets[coverId] : undefined;
+  const remoteCover =
+    cover && isDisplayableImagePath(cover.imagePath) ? cover.imagePath : undefined;
   return (
     <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
       <AppText variant="labelMd" tone="muted">Último look</AppText>
       {outfit ? (
         <>
           <View style={[styles.thumb, styles.thumbEmpty]}>
-            <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+            {localCover !== undefined || remoteCover !== undefined ? (
+              <Image
+                accessibilityLabel="Imagen del último look"
+                source={localCover !== undefined ? localCover : { uri: remoteCover as string }}
+                style={styles.thumbImage}
+                resizeMode="cover"
+              />
+            ) : (
+              <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+            )}
           </View>
           <AppText variant="titleMd">{outfit.occasion || 'Look guardado'}</AppText>
           <AppText variant="bodySm" tone="muted">{outfit.garmentIds.length} prendas · {outfit.wornCount ?? 0} usos registrados</AppText>
@@ -151,24 +181,104 @@ function StatCard({ data }: { data: TodayData }) {
   );
 }
 
+function RediscoveredCard({ count }: { count: number }) {
+  return (
+    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
+      <View style={styles.rediscoveredIcon}>
+        <Ionicons name="leaf-outline" size={24} color={colors.ink} />
+      </View>
+      <AppText variant="headlineMd">{count}</AppText>
+      <AppText variant="bodySm" tone="muted">
+        {count === 0
+          ? 'Nada olvidado: todo tu armario se usa en tus looks.'
+          : count === 1
+            ? 'prenda redescubierta en tu armario'
+            : 'prendas redescubiertas en tu armario'}
+      </AppText>
+    </Card>
+  );
+}
+
+function ForgottenSection({ garments }: { garments: GarmentRef[] }) {
+  if (garments.length === 0) return null;
+  return (
+    <View style={styles.section}>
+      <View style={styles.sectionHeader}>
+        <AppText variant="headlineMd" accessibilityRole="header">
+          Olvidado en tu armario
+        </AppText>
+        <Link href="/wardrobe" asChild>
+          <Pressable accessibilityRole="button" accessibilityLabel="Ver todo el armario" style={styles.seeAll}>
+            <AppText variant="labelMd" tone="muted">Ver todo</AppText>
+          </Pressable>
+        </Link>
+      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.hScroll}
+      >
+        {garments.map((garment) => {
+          const local = garmentAssets[garment.id];
+          const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : undefined;
+          const title = garment.name || capitalize(CATEGORY_LABELS[garment.category]);
+          const meta = [
+            garment.name ? capitalize(CATEGORY_LABELS[garment.category]) : '',
+            colorsLabel(garment.colors),
+            garment.wornCount !== undefined ? wornCountLabel(garment.wornCount) : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          return (
+            <Card key={garment.id} style={styles.forgottenCard}>
+              <View style={styles.forgottenImage}>
+                {local !== undefined || remote !== undefined ? (
+                  <Image
+                    accessibilityLabel={'Imagen de ' + title}
+                    source={local !== undefined ? local : { uri: remote as string }}
+                    style={styles.forgottenImageFile}
+                    resizeMode="contain"
+                  />
+                ) : (
+                  <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+                )}
+              </View>
+              <AppText variant="labelMd" numberOfLines={1}>
+                {title}
+              </AppText>
+              <AppText variant="bodySm" tone="muted" numberOfLines={2}>
+                {meta}
+              </AppText>
+            </Card>
+          );
+        })}
+      </ScrollView>
+    </View>
+  );
+}
+
 export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixture' | 'live' }) {
   const greeting = greetingForHour(new Date().getHours());
   const name = data.profile?.name;
   const cityName = cityLabel(data.profile?.city);
   const emptyWardrobe = data.wardrobeCount === 0;
+  const forgotten = forgottenGarments(data.garments, data.outfits);
 
   return (
     <ScrollView style={styles.page} contentContainerStyle={styles.content}>
       <View style={styles.inner}>
         <View style={{ gap: 4 }}>
           <AppText variant="bodyMd" tone="muted">{greeting}{name ? `, ${name}` : ''}</AppText>
-          <AppText variant="headlineMd" accessibilityRole="header">Hoy</AppText>
+          <AppText variant="headlineMd" accessibilityRole="header">¿Qué me pongo hoy?</AppText>
           {cityName ? <AppText variant="bodySm" tone="muted">{cityName}</AppText> : null}
         </View>
 
-        {mode === 'fixture' ? <StatusBanner tone="info" title="Demo" message="Datos de ejemplo. El modo real usa tu sesión y Open-Meteo." /> : null}
+        {mode === 'fixture' ? <StatusBanner tone="info" title="Demo" message={'Datos de ejemplo. El modo real usa tu sesión y Open\u2011Meteo.'} /> : null}
 
-        <WeatherCard weather={data.weather} cityName={cityName} />
+        <View style={styles.row}>
+          <WeatherCard weather={data.weather} cityName={cityName} />
+          <RediscoveredCard count={forgotten.length} />
+        </View>
 
         <Card style={styles.ctaCard}>
           <View style={{ flex: 1, gap: spacing.xs }}>
@@ -192,6 +302,8 @@ export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixtur
           </View>
         </Card>
 
+        <ForgottenSection garments={forgotten} />
+
         <View style={styles.row}>
           <LastLookCard data={data} />
           <StatCard data={data} />
@@ -204,7 +316,7 @@ export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixtur
 export function TodayLoading() {
   return (
     <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
-      <AppText variant="headlineMd">Hoy</AppText>
+      <AppText variant="headlineMd">¿Qué me pongo hoy?</AppText>
       <Card><AppText variant="bodyMd" tone="muted">Cargando tu portada…</AppText></Card>
     </View>
   );
@@ -213,7 +325,7 @@ export function TodayLoading() {
 export function TodayError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
-      <AppText variant="headlineMd">Hoy</AppText>
+      <AppText variant="headlineMd">¿Qué me pongo hoy?</AppText>
       <StatusBanner tone="error" title="No se ha podido cargar" message={message} actionLabel="Reintentar" onAction={onRetry} />
     </View>
   );
@@ -225,6 +337,29 @@ const styles = StyleSheet.create({
   inner: { width: '100%', maxWidth: 840, alignSelf: 'center', gap: spacing.md },
   ctaCard: { gap: spacing.md, backgroundColor: colors.tint },
   row: { flexDirection: 'row', gap: spacing.bento, flexWrap: 'wrap' },
+  section: { gap: spacing.bento },
+  sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  seeAll: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.xs },
+  hScroll: { gap: spacing.bento, paddingRight: spacing.page },
+  forgottenCard: { width: 176, gap: spacing.sm },
+  forgottenImage: {
+    width: '100%',
+    height: 120,
+    borderRadius: radius.sm,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  forgottenImageFile: { width: '100%', height: '100%' },
+  rediscoveredIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.full,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   weatherIcon: {
     width: 56,
     height: 56,
@@ -234,7 +369,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   thumb: { width: '100%', height: 140, borderRadius: radius.md, backgroundColor: colors.surface },
-  thumbEmpty: { alignItems: 'center', justifyContent: 'center' },
+  thumbEmpty: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  thumbImage: { width: '100%', height: '100%' },
   inlineLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
   statRow: { flexDirection: 'row', gap: spacing.lg },
   statPill: { gap: 2 },

@@ -23,7 +23,7 @@ const REQUIRED_OWNERSHIP = {
 };
 
 const REQUIRED_BUCKETS = {
-  A: ['body-photos', 'tryon-images'],
+  A: ['body-photos', 'tryon-images', 'avatars'],
   B: ['garment-images'],
   C: [],
   D: ['inspiration-images', 'look-images'],
@@ -53,6 +53,8 @@ const REQUIRED_OPERATIONS = {
     'updateProfile',
     'uploadBodyPhoto',
     'deleteBodyPhoto',
+    'uploadAvatar',
+    'deleteAvatar',
     'createTryon',
     'getTryon',
     'deleteAccount',

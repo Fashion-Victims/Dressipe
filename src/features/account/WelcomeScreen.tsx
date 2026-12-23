@@ -13,6 +13,7 @@ import {
   View,
 } from 'react-native';
 import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import { DISPLAY_NAME_MAX } from '../../contracts/account/index.ts';
 import { destinationFor, type AuthResult } from './authMachine.ts';
 import { demoCredentials } from './runtime.ts';
 import { useAuth, type AuthMode } from './useAuth.ts';
@@ -101,10 +102,11 @@ export function WelcomeScreen() {
   const auth = useAuth();
   const [formOpen, setFormOpen] = useState(false);
   const [mode, setMode] = useState<AuthMode>('signIn');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [focused, setFocused] = useState<'email' | 'password' | null>(null);
+  const [focused, setFocused] = useState<'name' | 'email' | 'password' | null>(null);
   const [confirmation, setConfirmation] = useState<string | null>(null);
 
   const submitting = auth.status === 'submitting';
@@ -114,6 +116,7 @@ export function WelcomeScreen() {
     auth.reset();
     setConfirmation(null);
     setMode(next);
+    setName('');
     setEmail('');
     setPassword('');
     setShowPassword(false);
@@ -132,7 +135,10 @@ export function WelcomeScreen() {
   }
 
   async function submit() {
-    const result = await auth.submit(mode, { email, password });
+    const result = await auth.submit(
+      mode,
+      mode === 'signUp' ? { email, password, displayName: name } : { email, password },
+    );
     goTo(result);
   }
 
@@ -336,6 +342,29 @@ export function WelcomeScreen() {
                 : 'Crea tu cuenta para guardar prendas y looks.'}
             </AppText>
 
+            {mode === 'signUp' && (
+              <View style={{ gap: 6 }}>
+                <AppText variant="labelMd" tone="muted">
+                  Nombre
+                </AppText>
+                <TextInput
+                  accessibilityLabel="Nombre"
+                  value={name}
+                  onChangeText={setName}
+                  onFocus={() => setFocused('name')}
+                  onBlur={() => setFocused(null)}
+                  autoCapitalize="words"
+                  autoCorrect={false}
+                  textContentType="givenName"
+                  autoComplete="name"
+                  maxLength={DISPLAY_NAME_MAX}
+                  placeholder="¿Cómo quieres que te llamemos?"
+                  placeholderTextColor={colors.muted}
+                  style={inputStyle(focused === 'name')}
+                />
+              </View>
+            )}
+
             <View style={{ gap: 6 }}>
               <AppText variant="labelMd" tone="muted">
                 Email
@@ -483,7 +512,7 @@ function inputStyle(active: boolean) {
   return {
     minHeight: 48,
     borderWidth: 1,
-    borderColor: active ? colors.ink : colors.outlineVariant,
+    borderColor: active ? colors.ink : colors.controlBorder,
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,

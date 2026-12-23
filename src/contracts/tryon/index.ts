@@ -50,7 +50,23 @@ export type TryonRef = {
    */
   previewUrl?: string;
   expiresAt?: string;
+  /**
+   * Additive (A only): where the tried garment is in the result image, as fractions (0–1) of the
+   * image width and height. Located by a vision call after the try-on; null when unknown.
+   */
+  garmentPoint?: GarmentPoint | null;
 };
+
+export type GarmentPoint = { x: number; y: number };
+
+/** A point inside the image (both coordinates finite and within 0–1), or null. */
+export function parseGarmentPoint(value: unknown): GarmentPoint | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const { x, y } = value as Record<string, unknown>;
+  const inside = (n: unknown): n is number =>
+    typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1;
+  return inside(x) && inside(y) ? { x, y } : null;
+}
 
 /** Clothsy deletes its result images after 24 h. */
 export const TRYON_PROVIDER_TTL_MS = 24 * 60 * 60 * 1000;
@@ -170,6 +186,7 @@ export function parseTryon(value: unknown, expectedUserId?: string): TryonRef {
     tryon.errorCode = status === 'rejected' ? 'GARMENT_REJECTED' : 'PROVIDER_ERROR';
   }
   if (typeof raw.createdAt === 'string') tryon.createdAt = raw.createdAt;
+  if (raw.garmentPoint !== undefined) tryon.garmentPoint = parseGarmentPoint(raw.garmentPoint);
   return tryon;
 }
 

@@ -10,6 +10,7 @@ const validTags = {
   styleTags: ['casual'],
   tryonable: true,
 };
+const singleAnalysis = { subject: 'single_garment', ...validTags };
 
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status });
 
@@ -54,7 +55,7 @@ test('tag-garment reads the owned image, signs it and returns validated tags', a
   const respond = handler({
     async tag(input) {
       received = input;
-      return validTags;
+      return singleAnalysis;
     },
   });
   const result = await (await respond(request({ garmentId: 'g-1', userId: 'bob' }))).json();
@@ -70,7 +71,7 @@ test('tag-garment reads the owned image, signs it and returns validated tags', a
 test('malformed AI output never reaches the client as trusted data', async () => {
   const respond = handler({
     async tag() {
-      return { ...validTags, category: 'spaceship' };
+      return { ...singleAnalysis, category: 'spaceship' };
     },
   });
   const response = await respond(request({ garmentId: 'g-1' }));
@@ -100,7 +101,7 @@ test('authentication and ownership are enforced before any AI call', async () =>
   const respond = handler({
     async tag() {
       aiCalled = true;
-      return validTags;
+      return singleAnalysis;
     },
   });
   const anonymous = await respond(
@@ -117,7 +118,7 @@ test('authentication and ownership are enforced before any AI call', async () =>
     {
       async tag() {
         aiCalled = true;
-        return validTags;
+        return singleAnalysis;
       },
     },
     async (url) => {
@@ -135,10 +136,10 @@ test('the vision provider parses fenced JSON and surfaces provider failures', as
     apiKey: 'secret',
     fetcher: async () =>
       json({
-        choices: [{ message: { content: '```json\n' + JSON.stringify(validTags) + '\n```' } }],
+        choices: [{ message: { content: '```json\n' + JSON.stringify(singleAnalysis) + '\n```' } }],
       }),
   });
-  assert.deepEqual(await ok.tag({ imageUrl: 'https://signed.example/g.jpg' }), validTags);
+  assert.deepEqual(await ok.tag({ imageUrl: 'https://signed.example/g.jpg' }), singleAnalysis);
 
   const missingKey = createVisionProvider({ fetcher: async () => json({}) });
   await assert.rejects(() => missingKey.tag({ imageUrl: 'x' }), /no está configurado/);
@@ -152,4 +153,39 @@ test('the vision provider parses fenced JSON and surfaces provider failures', as
       return true;
     },
   );
+});
+
+test('photos without a garment or with several garments are rejected clearly', async () => {
+  for (const [subject, expected] of [
+    ['no_garment', 'NOT_A_GARMENT'],
+    ['multiple_garments', 'MULTIPLE_GARMENTS'],
+  ]) {
+    const respond = handler({
+      async tag() {
+        return { subject };
+      },
+    });
+    const response = await respond(request({ garmentId: 'g-1' }));
+    const result = await response.json();
+    assert.equal(response.status, 422);
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, expected);
+    assert.equal(result.error.retryable, false);
+    assert.match(result.error.message, /prenda/);
+  }
+});
+
+test('missing or unknown subject is treated as an invalid AI response', async () => {
+  for (const analysis of [validTags, { ...singleAnalysis, subject: 'landscape' }]) {
+    const respond = handler({
+      async tag() {
+        return analysis;
+      },
+    });
+    const response = await respond(request({ garmentId: 'g-1' }));
+    const result = await response.json();
+    assert.equal(response.status, 400);
+    assert.equal(result.error.code, 'INVALID_AI_RESPONSE');
+    assert.equal(result.error.retryable, true);
+  }
 });

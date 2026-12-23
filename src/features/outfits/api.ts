@@ -31,7 +31,7 @@ import { suggestOutfits as buildSuggestions } from './suggest.ts';
 
 const OUTFIT_COLUMNS = 'id,user_id,occasion,explanation,worn_count';
 const GARMENT_COLUMNS =
-  'id,user_id,image_path,category,colors,seasons,style_tags,tryonable,status,archived';
+  'id,user_id,name,image_path,category,colors,seasons,style_tags,tryonable,status,archived';
 
 export type SupabaseOutfitsOptions = OutfitsHttpConfig & {
   session: SessionSource;
@@ -39,6 +39,14 @@ export type SupabaseOutfitsOptions = OutfitsHttpConfig & {
   garments?: GarmentCatalogPort;
   weather?: WeatherPort;
   newId?: () => string;
+};
+
+/**
+ * Lectura extra que consume la capa de integración (portada «Hoy»): no forma parte
+ * del contrato público `OutfitsPort`, que sigue siendo la frontera entre dominios.
+ */
+export type OutfitListPort = OutfitsPort & {
+  listOutfits(): Promise<OutfitRef[]>;
 };
 
 function randomId(): string {
@@ -60,6 +68,7 @@ function mapGarmentRow(row: unknown, userId: string): GarmentRef {
     {
       id: row.id,
       userId: row.user_id,
+      name: typeof row.name === 'string' ? row.name : undefined,
       imagePath: row.image_path ?? undefined,
       category: row.category,
       colors: row.colors ?? [],
@@ -94,7 +103,7 @@ function mapOutfitRow(row: unknown, userId: string, garmentIds: string[]): Outfi
  * Adaptador real de C: PostgREST para lecturas y RPC atómicas para guardar,
  * sustituir prendas y registrar uso. RLS y Auth se verifican en el servidor (#83).
  */
-export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsPort {
+export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitListPort {
   const http = createOutfitsHttp(options);
   const newId = options.newId ?? randomId;
 
@@ -166,23 +175,54 @@ export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsP
     });
   }
 
+  /**
+   * Usos por prenda a partir de wear_event_items (historial inmutable de C).
+   * Si el histórico no está disponible se omite el dato y la UI no lo muestra.
+   */
+  async function garmentWearCounts(userId: string, token: string): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    try {
+      const { body } = await http.request(
+        '/rest/v1/wear_event_items?select=garment_id,wear_events!inner(user_id)&wear_events.user_id=eq.' +
+          enc(userId),
+        { token },
+      );
+      if (!Array.isArray(body)) return counts;
+      for (const row of body) {
+        if (!isRecord(row) || typeof row.garment_id !== 'string') continue;
+        counts.set(row.garment_id, (counts.get(row.garment_id) ?? 0) + 1);
+      }
+    } catch {
+      // Sin histórico: el resto del flujo sigue funcionando sin «N usos».
+    }
+    return counts;
+  }
+
   async function fetchGarments(userId: string, token: string): Promise<GarmentRef[]> {
+    let garments: GarmentRef[];
     if (options.garments) {
-      const garments = unwrap(await options.garments.listGarments());
-      return garments.filter((garment) => garment.userId === userId && isGarmentAvailable(garment));
+      const list = unwrap(await options.garments.listGarments());
+      garments = list.filter((garment) => garment.userId === userId && isGarmentAvailable(garment));
+    } else {
+      const { body } = await http.request(
+        '/rest/v1/garments?select=' +
+          GARMENT_COLUMNS +
+          '&user_id=eq.' +
+          enc(userId) +
+          '&status=eq.ready&archived=eq.false',
+        { token },
+      );
+      if (!Array.isArray(body)) {
+        throw new DomainError('INVALID_DATA', 'La respuesta del armario no es válida.');
+      }
+      garments = body.map((row) => mapGarmentRow(row, userId));
     }
-    const { body } = await http.request(
-      '/rest/v1/garments?select=' +
-        GARMENT_COLUMNS +
-        '&user_id=eq.' +
-        enc(userId) +
-        '&status=eq.ready&archived=eq.false',
-      { token },
-    );
-    if (!Array.isArray(body)) {
-      throw new DomainError('INVALID_DATA', 'La respuesta del armario no es válida.');
-    }
-    return body.map((row) => mapGarmentRow(row, userId));
+    const counts = await garmentWearCounts(userId, token);
+    if (counts.size === 0) return garments;
+    return garments.map((garment) => {
+      const count = counts.get(garment.id);
+      return count && count > 0 ? { ...garment, wornCount: count } : garment;
+    });
   }
 
   return {
@@ -247,6 +287,16 @@ export function createSupabaseOutfits(options: SupabaseOutfitsOptions): OutfitsP
         }),
       });
       return parseOutfitRef(body, session.userId);
+    },
+
+    /** Outfits propios de la sesión, del más reciente al más antiguo (portada «Hoy»). */
+    async listOutfits() {
+      const session = await requireSession();
+      const rows = await fetchOutfitRows(
+        'user_id=eq.' + enc(session.userId),
+        session.accessToken,
+      );
+      return mapOutfits(rows, session.userId, session.accessToken);
     },
 
     async listOutfitsByGarment(garmentId) {

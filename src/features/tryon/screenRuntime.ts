@@ -15,6 +15,7 @@ import { createFakeGarments, createFakeOutfits } from './doubles.ts';
 import { DEMO_OUTFIT_ID, DEMO_REJECTED_ID, fixtureGarments, fixtureOutfits } from './fixtures.ts';
 import { createSupabaseLookups, type OutfitWithGarments } from './lookups.ts';
 import { createMockTryon } from './mock.ts';
+import { demoGarmentPoint } from './tryonPills.ts';
 
 export type ImageSource = number | { uri: string };
 
@@ -38,6 +39,7 @@ function createFixtureRuntime(): TryonScreenRuntime {
       garments: createFakeGarments(),
       outfits: createFakeOutfits(),
       rejectOnceGarmentIds: [DEMO_REJECTED_ID],
+      pointFor: demoGarmentPoint,
     }),
     userId: async () => profile.userId,
     async loadOutfit(outfitId) {

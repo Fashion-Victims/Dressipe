@@ -38,6 +38,8 @@ export type FixtureOutfitsOptions = {
 
 export type FixtureOutfits = OutfitsPort & {
   events(): WearEvent[];
+  /** Outfits de la usuaria de la sesión: los usa la portada «Hoy». */
+  listOutfits(): Promise<OutfitRef[]>;
   snapshot(): OutfitRef[];
 };
 
@@ -233,6 +235,12 @@ export function createFixtureOutfits(options: FixtureOutfitsOptions = {}): Fixtu
         event: cloneEvent(event),
         replayed: false,
       } satisfies MarkedWear;
+    },
+
+    async listOutfits() {
+      guard();
+      await wait();
+      return outfits.filter((item) => item.userId === userId).map(cloneOutfit);
     },
 
     events: () => events.map(cloneEvent),

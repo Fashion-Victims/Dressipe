@@ -18,7 +18,7 @@ export type TryonLookups = {
   signedUrl(asset: AssetRef): Promise<string>;
 };
 
-const SIGNABLE = new Set(['garment-images', 'tryon-images', 'body-photos']);
+const SIGNABLE = new Set(['garment-images', 'tryon-images', 'body-photos', 'avatars']);
 
 export function mapGarmentRow(row: unknown): TryonGarment {
   if (!isRecord(row) || typeof row.id !== 'string' || typeof row.user_id !== 'string') {

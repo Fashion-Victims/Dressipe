@@ -12,16 +12,23 @@ export const DEMO_USER = 'demo-user-001';
 
 export const BODY_PHOTO_BUCKET = 'body-photos';
 export const TRYON_IMAGE_BUCKET = 'tryon-images';
-export const DOMAIN_A_BUCKETS = [BODY_PHOTO_BUCKET, TRYON_IMAGE_BUCKET] as const;
+/** v1.1 additive: private profile pictures, one folder per user (US-16). */
+export const AVATAR_BUCKET = 'avatars';
+export const DOMAIN_A_BUCKETS = [BODY_PHOTO_BUCKET, TRYON_IMAGE_BUCKET, AVATAR_BUCKET] as const;
 export type DomainABucket = (typeof DOMAIN_A_BUCKETS)[number];
 
 export const BODY_PHOTO_MAX_BYTES = 4 * 1024 * 1024;
 export const BODY_PHOTO_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export type BodyPhotoMimeType = (typeof BODY_PHOTO_MIME_TYPES)[number];
 
+export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+export const DISPLAY_NAME_MAX = 40;
+
 export type AssetRef = { bucket: string; path: string };
 
 export type ProfileUpdate = {
+  /** v1.1 additive (US-16): shown in the profile and in C's «Hoy» greeting. */
+  displayName?: string;
   styleTags?: string[];
   favoriteColors?: string[];
   city?: CityRef | null;
@@ -69,6 +76,31 @@ function coordinate(value: unknown, field: string, limit: number): number {
     throw new DomainError('INVALID_DATA', 'La coordenada ' + field + ' no es válida.');
   }
   return value;
+}
+
+/**
+ * Name as shown in the app: inner whitespace collapsed, trimmed, 1–40 characters, no control
+ * characters. Returns null when the value is not usable (reading stays lenient).
+ */
+export function cleanDisplayName(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const name = value.replace(/\s+/g, ' ').trim();
+  if (name.length === 0 || name.length > DISPLAY_NAME_MAX || /[\u0000-\u001f\u007f]/.test(name)) {
+    return null;
+  }
+  return name;
+}
+
+/** Strict version for writes (profile edit, sign-up metadata). */
+export function parseDisplayName(value: unknown): string {
+  const name = cleanDisplayName(value);
+  if (name === null) {
+    throw new DomainError(
+      'INVALID_INPUT',
+      'Escribe un nombre de 1 a ' + DISPLAY_NAME_MAX + ' caracteres.',
+    );
+  }
+  return name;
 }
 
 /** Private storage path: `<userId>/<file>`; never a URL, never outside the user's folder. */
@@ -150,6 +182,7 @@ export function parseProfile(value: unknown, expectedUserId?: string): ProfileRe
     city: raw.city === null || raw.city === undefined ? null : parseCity(raw.city),
     bodyPhotoPath,
     consent: raw.consent === null || raw.consent === undefined ? null : parseConsent(raw.consent),
+    displayName: cleanDisplayName(raw.displayName),
   };
   // v1 → v1.1 compatibility: derive the AssetRef from the legacy path.
   profile.bodyPhotoAsset = bodyPhotoPath
@@ -157,12 +190,19 @@ export function parseProfile(value: unknown, expectedUserId?: string): ProfileRe
         BODY_PHOTO_BUCKET,
       ])
     : null;
+  // v1.1 additive: the avatar may come as an AssetRef or as the DB column path.
+  const avatar =
+    raw.avatarAsset ??
+    (typeof raw.avatarPath === 'string' && raw.avatarPath
+      ? { bucket: AVATAR_BUCKET, path: raw.avatarPath }
+      : null);
+  profile.avatarAsset = avatar ? parseAsset(avatar, userId, [AVATAR_BUCKET]) : null;
   return profile;
 }
 
 export function parseProfileUpdate(value: unknown): ProfileUpdate {
   const raw = object(value, 'el perfil');
-  const allowed = ['styleTags', 'favoriteColors', 'city', 'consent'];
+  const allowed = ['displayName', 'styleTags', 'favoriteColors', 'city', 'consent'];
   for (const key of Object.keys(raw)) {
     if (!allowed.includes(key)) {
       // userId, bodyPhotoPath, id… are never accepted from the client.
@@ -170,6 +210,7 @@ export function parseProfileUpdate(value: unknown): ProfileUpdate {
     }
   }
   const update: ProfileUpdate = {};
+  if (raw.displayName !== undefined) update.displayName = parseDisplayName(raw.displayName);
   if (raw.styleTags !== undefined) update.styleTags = tagList(raw.styleTags, 'estilo');
   if (raw.favoriteColors !== undefined) {
     update.favoriteColors = tagList(raw.favoriteColors, 'color');
@@ -195,6 +236,20 @@ export function parseBodyPhotoUpload(value: unknown): BodyPhotoUpload {
     throw new DomainError('PHOTO_TOO_LARGE', 'La foto supera 4 MB. Prueba con otra.');
   }
   return { uri, mimeType: mimeType as BodyPhotoMimeType, sizeBytes: raw.sizeBytes };
+}
+
+/** Same formats as the body photo, smaller limit: the avatar is shown small. */
+export function parseAvatarUpload(value: unknown): BodyPhotoUpload {
+  const raw = object(value, 'la foto');
+  if (typeof raw.sizeBytes === 'number' && raw.sizeBytes > AVATAR_MAX_BYTES) {
+    throw new DomainError('PHOTO_TOO_LARGE', 'La foto de perfil supera 2 MB. Prueba con otra.');
+  }
+  return parseBodyPhotoUpload(raw);
+}
+
+export function avatarPathFor(userId: string, mimeType: BodyPhotoMimeType, stamp: string) {
+  const ext = mimeType === 'image/png' ? 'png' : mimeType === 'image/webp' ? 'webp' : 'jpg';
+  return userId + '/avatar-' + stamp.replace(/[^0-9A-Za-z-]/g, '') + '.' + ext;
 }
 
 export function bodyPhotoPathFor(userId: string, mimeType: BodyPhotoMimeType, stamp: string) {

@@ -72,7 +72,14 @@ function handler(backendResult, { serviceRoleKey = 'service-key' } = {}) {
 test('the deletion inventory covers all contract buckets and tables', () => {
   assert.deepEqual(
     new Set(DELETE_ACCOUNT_BUCKETS),
-    new Set(['body-photos', 'tryon-images', 'garment-images', 'inspiration-images', 'look-images']),
+    new Set([
+      'body-photos',
+      'avatars',
+      'tryon-images',
+      'garment-images',
+      'inspiration-images',
+      'look-images',
+    ]),
   );
   for (const table of [
     'profiles',
@@ -98,7 +105,7 @@ test('deletes private storage, domain rows and the Auth user from the session id
   assert.deepEqual(result, { ok: true, data: { deleted: true } });
 
   const listCalls = backendResult.calls.filter((call) => call.url.includes('/object/list/'));
-  assert.equal(new Set(listCalls.map((call) => call.url.split('/object/list/')[1])).size, 5);
+  assert.equal(new Set(listCalls.map((call) => call.url.split('/object/list/')[1])).size, 6);
   const deletes = backendResult.calls.filter(
     (call) => call.method === 'DELETE' && call.url.includes('/storage/v1/object/'),
   );

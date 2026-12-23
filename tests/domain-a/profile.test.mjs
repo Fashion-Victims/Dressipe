@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  DELETE_CONFIRM_WORD,
   PRIVACY_POINTS,
   bodyPhotoLabel,
   citySummary,
   displayNameFromEmail,
   hasBodyPhoto,
   initialsFromEmail,
+  isDeleteConfirmed,
   preferenceSummary,
   styleSummary,
 } from '../../src/features/account/profileView.ts';
@@ -56,4 +58,13 @@ test('the fixture profile supports the account-delete flow used by the screen', 
       return true;
     },
   );
+});
+
+test('account deletion needs the confirmation word typed exactly', () => {
+  assert.equal(DELETE_CONFIRM_WORD, 'ELIMINAR');
+  assert.equal(isDeleteConfirmed('ELIMINAR'), true);
+  assert.equal(isDeleteConfirmed('  eliminar '), true);
+  assert.equal(isDeleteConfirmed(''), false);
+  assert.equal(isDeleteConfirmed('ELIMINA'), false);
+  assert.equal(isDeleteConfirmed('ELIMINAR YA'), false);
 });

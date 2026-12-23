@@ -18,7 +18,7 @@ test('fixture detail data loads the outfit with own garments and the existing ex
   const deps = createFixtureOutfitDetailDeps();
   const data = await loadOutfitDetailData(deps, DEMO_OUTFIT_ID);
   assert.equal(data.outfit.id, DEMO_OUTFIT_ID);
-  assert.equal(data.view.title, 'Look · Casual');
+  assert.equal(data.view.title, 'Blanco & Azul');
   assert.match(data.view.explanation, /Camiseta blanca/);
   assert.equal(data.view.wornCount, 5);
   assert.equal(data.view.garments.length, 2);

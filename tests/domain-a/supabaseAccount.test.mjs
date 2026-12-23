@@ -90,17 +90,28 @@ test('a rejected refresh clears the session instead of looping', async () => {
 });
 
 test('signUp supports both confirmation-required and auto-confirmed projects', async () => {
+  let sentBody;
   const confirmAccount = createSupabaseAccount(
-    base(async () => json({ user: { id: 'user-2', email: 'new@dressipe.app' } })),
+    base(async (_url, init) => {
+      sentBody = JSON.parse(init.body);
+      return json({ user: { id: 'user-2', email: 'new@dressipe.app' } });
+    }),
   );
   const confirm = await confirmAccount.signUp({
     email: 'new@dressipe.app',
     password: 'newpass123',
+    displayName: '  Ana   María ',
   });
   assert.deepEqual(confirm, { status: 'confirmation_required', email: 'new@dressipe.app' });
+  // The name travels as user metadata; the DB trigger copies it into profiles.display_name.
+  assert.deepEqual(sentBody.data, { display_name: 'Ana María' });
 
   const autoAccount = createSupabaseAccount(base(async () => json(tokenBody('auto-access'))));
-  const auto = await autoAccount.signUp({ email: 'new@dressipe.app', password: 'newpass123' });
+  const auto = await autoAccount.signUp({
+    email: 'new@dressipe.app',
+    password: 'newpass123',
+    displayName: 'Ana',
+  });
   assert.equal(auto.status, 'session');
   if (auto.status === 'session') assert.equal(auto.session.accessToken, 'auto-access');
 });
@@ -119,7 +130,8 @@ test('invalid credentials and duplicate emails map to clear errors', async () =>
     base(async () => json({ msg: 'User already registered' }, 422)),
   );
   await assert.rejects(
-    () => duplicate.signUp({ email: 'demo@dressipe.app', password: 'another1234' }),
+    () =>
+      duplicate.signUp({ email: 'demo@dressipe.app', password: 'another1234', displayName: 'Ana' }),
     (error) => {
       assert.equal(error.code, 'EMAIL_IN_USE');
       return true;
