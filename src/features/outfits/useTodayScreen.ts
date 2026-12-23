@@ -1,16 +1,33 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DomainError } from '../../contracts/outfits/index.ts';
 import type { GarmentRef, OutfitRef } from '../../contracts/outfits/index.ts';
 import type { CityRef, WeatherRef } from '../../contracts/weather/index.ts';
 import { fixtureCities, fixtureGarments } from './fixtures.ts';
 import { createFixtureOutfits } from './mock.ts';
 import { createFixtureWeather } from '../../lib/weather/mock.ts';
-import { computeTodayStats, pickLastLook, type TodayWeatherState } from './todayModel.ts';
+import {
+  computeTodayStats,
+  outfitCoverGarmentId,
+  pickLastLook,
+  type TodayWeatherState,
+} from './todayModel.ts';
+import { isDisplayableImagePath } from './outfitDetailModel.ts';
 
 export type TodayProfile = {
   userId: string;
   name?: string;
   city: CityRef | null;
+};
+
+/**
+ * Último look guardado en el lookbook (D), ya con las imágenes resueltas. Lo compone
+ * `src/integration/todayRuntime.ts`: C no importa a D.
+ */
+export type TodayLook = {
+  id: string;
+  name: string;
+  outfitId?: string;
+  images: { garmentId: string; uri: string }[];
 };
 
 export type TodayData = {
@@ -20,13 +37,24 @@ export type TodayData = {
   garments: GarmentRef[];
   stats: ReturnType<typeof computeTodayStats>;
   lastLook: OutfitRef | null;
+  /** Imagen firmada de la portada del último outfit cuando `imagePath` es una ruta de Storage. */
+  lastLookCover?: string;
+  /** Último look del lookbook; `null` si no hay o si D no responde. */
+  latestLook: TodayLook | null;
   wardrobeCount: number;
 };
 
 export type TodayState =
   | { status: 'loading' }
   | { status: 'error'; message: string; retry: () => void }
-  | { status: 'ready'; data: TodayData; retry: () => void; mode: 'fixture' | 'live' };
+  | {
+      status: 'ready';
+      data: TodayData;
+      retry: () => void;
+      /** Recarga sin pasar por «cargando» (al volver a la pestaña). */
+      refresh: () => void;
+      mode: 'fixture' | 'live';
+    };
 
 type WeatherSnapshotLike = { weather: WeatherRef; source: 'live' | 'cache'; fetchedAt: string };
 
@@ -41,6 +69,10 @@ export type TodayDeps = {
   listGarments: () => Promise<GarmentRef[]>;
   weather: WeatherSource;
   mode: 'fixture' | 'live';
+  /** Último look del lookbook (D), compuesto en la capa de integración. */
+  latestLook?: () => Promise<TodayLook | null>;
+  /** URL mostrable de una prenda cuya imagen es una ruta de Storage (B la firma). */
+  resolveGarmentImage?: (garment: GarmentRef) => Promise<string | undefined>;
 };
 
 function toMessage(error: unknown): string {
@@ -125,7 +157,12 @@ export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
   const garments = profile
     ? allGarments.filter((garment) => garment.userId === profile.userId)
     : allGarments;
-  const weather = await loadWeather(deps.weather, profile?.city ?? null);
+  const lastLook = pickLastLook(outfits);
+  const [weather, latestLook, lastLookCover] = await Promise.all([
+    loadWeather(deps.weather, profile?.city ?? null),
+    deps.latestLook ? deps.latestLook().catch(() => null) : Promise.resolve(null),
+    resolveCover(deps, lastLook, garments),
+  ]);
   const wardrobeGarments = visibleGarments(garments);
   return {
     profile,
@@ -133,9 +170,22 @@ export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
     outfits,
     garments,
     stats: computeTodayStats(outfits),
-    lastLook: pickLastLook(outfits),
+    lastLook,
+    ...(lastLookCover ? { lastLookCover } : {}),
+    latestLook,
     wardrobeCount: wardrobeGarments.length,
   };
+}
+
+async function resolveCover(
+  deps: TodayDeps,
+  outfit: OutfitRef | null,
+  garments: GarmentRef[],
+): Promise<string | undefined> {
+  const coverId = outfitCoverGarmentId(outfit);
+  const cover = coverId ? garments.find((garment) => garment.id === coverId) : undefined;
+  if (!cover || !deps.resolveGarmentImage || isDisplayableImagePath(cover.imagePath)) return undefined;
+  return deps.resolveGarmentImage(cover).catch(() => undefined);
 }
 
 type LoadedState =
@@ -149,6 +199,27 @@ export function useTodayScreen(deps?: TodayDeps): TodayState {
   const retry = useCallback(() => {
     setVersion((value) => value + 1);
   }, []);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  // Al volver a «Hoy» (p. ej. tras registrar un uso) se recargan los datos sin mostrar
+  // «cargando»; si falla, se mantienen los anteriores.
+  const refresh = useCallback(() => {
+    void loadTodayData(resolved)
+      .then((data) => {
+        if (!mounted.current) return;
+        setLoaded((current) =>
+          current && current.value.status === 'ready'
+            ? { version: current.version, value: { status: 'ready', data, mode: resolved.mode } }
+            : current,
+        );
+      })
+      .catch(() => undefined);
+  }, [resolved]);
 
   useEffect(() => {
     let active = true;
@@ -166,5 +237,5 @@ export function useTodayScreen(deps?: TodayDeps): TodayState {
 
   if (!loaded || loaded.version !== version) return { status: 'loading' };
   if (loaded.value.status === 'error') return { status: 'error', message: loaded.value.message, retry };
-  return { status: 'ready', data: loaded.value.data, retry, mode: loaded.value.mode };
+  return { status: 'ready', data: loaded.value.data, retry, refresh, mode: loaded.value.mode };
 }
