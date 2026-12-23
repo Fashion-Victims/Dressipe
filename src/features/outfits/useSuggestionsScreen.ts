@@ -31,7 +31,7 @@ import {
 } from './suggestionsModel.ts';
 import { loadWeatherState } from './useWhatToWear.ts';
 import type { WeatherUiState } from './useWhatToWear.ts';
-import { validateWardrobeForSuggestions } from './whatToWearModel.ts';
+import { possibleLookCount, validateWardrobeForSuggestions } from './whatToWearModel.ts';
 import type { WardrobeReadiness } from './whatToWearModel.ts';
 
 export type OutfitsMode = 'fixture' | 'live';
@@ -150,10 +150,15 @@ export async function loadSuggestionsContext(
   };
 }
 
+/** Never ask for or show more looks than the wardrobe can combine (1 top + 1 bottom = 1 look). */
+export function maxLooksFor(context: Pick<SuggestionsContext, 'garments'>): number {
+  return Math.max(1, Math.min(MAX_PROPOSALS, possibleLookCount(context.garments)));
+}
+
 export function buildSuggestRequest(context: SuggestionsContext): SuggestOutfitsRequest {
   const request: SuggestOutfitsRequest = {
     occasion: context.occasion.label,
-    limit: MAX_PROPOSALS,
+    limit: maxLooksFor(context),
   };
   if (context.profile?.city) request.city = context.profile.city;
   return request;
@@ -186,6 +191,7 @@ export async function requestSuggestions(
   }
 
   const userId = context.profile?.userId;
+  const limit = maxLooksFor(context);
   let primaryError: unknown = null;
   let fallbackReason: string | null = null;
 
@@ -202,7 +208,7 @@ export async function requestSuggestions(
       };
     } else {
       const normalized = normalizeSuggestions(raw, context.garments, {
-        limit: MAX_PROPOSALS,
+        limit,
         userId,
       });
       if (normalized.length > 0) {
@@ -236,13 +242,13 @@ export async function requestSuggestions(
       garments: context.garments,
       occasion: context.occasion.label,
       ...(weather ? { weather } : {}),
-      limit: MAX_PROPOSALS,
+      limit,
     });
   } catch {
     fallbackRaw = [];
   }
   const fallbackNormalized = normalizeSuggestions(fallbackRaw, context.garments, {
-    limit: MAX_PROPOSALS,
+    limit,
     userId,
   });
   if (fallbackNormalized.length > 0) {

@@ -10,8 +10,10 @@ import type { SuggestionsScreenState } from './useSuggestionsScreen.ts';
 import { toMessage } from './useSuggestionsScreen.ts';
 import type { WeatherUiState } from './useWhatToWear.ts';
 import {
+  allLooksShownCopy,
   cityLabel,
   formatObservedAt,
+  possibleLookCount,
   weatherAdvice,
   weatherIcon,
   weatherTitle,
@@ -250,6 +252,10 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
     outcome.status === 'insufficient'
       ? insufficientCopy(outcome.reason, outcome.message)
       : null;
+  const possibleLooks = possibleLookCount(context.garments);
+  // Every combination is already on screen: regenerating would only repeat the same looks.
+  const allLooksShown =
+    outcome.status === 'ready' && state.cards.length > 0 && state.cards.length >= possibleLooks;
   const fallbackHasWeather =
     context.weather.status === 'ready' ||
     (context.weather.status === 'error' && context.weather.fallback !== undefined);
@@ -355,10 +361,21 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
                 onSelect={selectCard}
               />
             ))}
+            {allLooksShown ? (
+              <StatusBanner
+                tone="info"
+                title="No hay más combinaciones"
+                message={allLooksShownCopy(possibleLooks)}
+              />
+            ) : null}
           </View>
         ) : null}
 
-        {outcome.status === 'ready' ? (
+        {allLooksShown ? (
+          <LinkButton label="Añadir prenda" href="/garments/new" primary icon="add-outline" />
+        ) : null}
+
+        {outcome.status === 'ready' && !allLooksShown ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Regenerar propuestas"
@@ -381,7 +398,7 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
         {outcome.status !== 'insufficient' ? (
           <View style={styles.footerLinks}>
             <LinkButton label="Cambiar ocasión" href="/what-to-wear" />
-            <LinkButton label="Añadir prenda" href="/garments/new" />
+            {allLooksShown ? null : <LinkButton label="Añadir prenda" href="/garments/new" />}
           </View>
         ) : null}
       </View>
