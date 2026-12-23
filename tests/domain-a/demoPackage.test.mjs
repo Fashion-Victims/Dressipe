@@ -1,7 +1,7 @@
 // US-17.2 (#76): the block A demo package stays in sync with the fixtures and the media rules.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseCity, parseProfile } from '../../src/contracts/account/index.ts';
@@ -23,28 +23,51 @@ import {
 } from '../../src/features/tryon/fixtures.ts';
 
 const dir = fileURLToPath(new URL('../../docs/project/evidence/domain-a/', import.meta.url));
+const SEED_FILE = dir + 'demo-account.seed.json';
 const read = (file) => JSON.parse(readFileSync(dir + file, 'utf8'));
-const seed = read('demo-account.seed.json');
-const manifest = read('media-manifest.json');
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-test('the A seed is the same data as the fixtures (regenerate it if a fixture changes)', () => {
-  assert.equal(seed.domain, 'A');
-  assert.equal(seed.contractVersion, 'v1.1');
-  assert.equal(seed.userId, DEMO_USER);
-  const { accessToken, ...account } = demoSession;
-  assert.ok(accessToken);
-  assert.deepEqual(seed.account, plain(account));
-  assert.deepEqual(seed.consent, plain(demoConsent));
-  assert.deepEqual(seed.profiles, plain({ complete: completeProfile, empty: emptyProfile }));
-  assert.deepEqual(seed.cities, plain(fixtureCities));
+/** The seed is a JSON copy of the A fixtures: no token, only the demo user's rows. */
+function buildSeed() {
+  const { accessToken: _token, ...account } = demoSession;
+  return plain({
+    domain: 'A',
+    contractVersion: 'v1.1',
+    userId: DEMO_USER,
+    note:
+      'Contract-format demo seed for block A (US-17.2), copied from src/features/account/fixtures.ts ' +
+      'and src/features/tryon/fixtures.ts. Do not edit by hand: after changing a fixture run ' +
+      "UPDATE_SEED=1 npm run test:domain-a. No real credentials. Garments and outfits are A's own " +
+      'copies, not B/C seeds. Map snake_case in the Supabase adapter; UUID-typed id columns need a ' +
+      'stable UUID mapping at import time.',
+    account,
+    consent: demoConsent,
+    profiles: { complete: completeProfile, empty: emptyProfile },
+    cities: fixtureCities,
+    garments: fixtureGarments.filter((garment) => garment.userId === DEMO_USER),
+    outfits: fixtureOutfits,
+    tryons: readyTryons,
+    states: { profile: profileStates, tryon: tryonStates },
+  });
+}
+
+// UPDATE_SEED=1 npm run test:domain-a rewrites the seed from the fixtures before checking it.
+if (process.env.UPDATE_SEED === '1') {
+  const prettier = await import('prettier');
+  const options = (await prettier.resolveConfig(SEED_FILE)) ?? {};
+  const json = JSON.stringify(buildSeed(), null, 2);
+  writeFileSync(SEED_FILE, await prettier.format(json, { ...options, parser: 'json' }));
+}
+const seed = read('demo-account.seed.json');
+const manifest = read('media-manifest.json');
+
+test('the A seed is the same data as the fixtures (UPDATE_SEED=1 regenerates it)', () => {
+  assert.ok(demoSession.accessToken, 'the fixture session has a token the seed must leave out');
   assert.deepEqual(
-    seed.garments,
-    plain(fixtureGarments.filter((garment) => garment.userId === DEMO_USER)),
+    seed,
+    buildSeed(),
+    'demo-account.seed.json is out of date: run UPDATE_SEED=1 npm run test:domain-a',
   );
-  assert.deepEqual(seed.outfits, plain(fixtureOutfits));
-  assert.deepEqual(seed.tryons, plain(readyTryons));
-  assert.deepEqual(seed.states, plain({ profile: profileStates, tryon: tryonStates }));
 });
 
 test('the A seed passes the v1.1 contract parsers and only holds the demo user', () => {

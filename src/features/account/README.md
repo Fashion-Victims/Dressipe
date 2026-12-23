@@ -68,7 +68,7 @@ Migraciones y buckets: [`supabase/README.md`](../../../supabase/README.md).
 
 - `#12`: rutas `/auth/callback` y `/auth/reset-password`, redirects y enlaces caducados.
 - Validación real de Auth/RLS con dos usuarias en los hitos de #83.
-- Las fotos del collage están en `assets/account/welcome/`; su procedencia se registra en US-17.2 (#76).
+- Las fotos del collage están en `assets/account/welcome/` y salen del diseño original de Stitch.
 
 ## Verificación
 
@@ -97,7 +97,7 @@ try-on. Es aditivo: no cambia `AccountPort` ni el flujo de auth anterior.
 | `src/features/account/http.ts`           | Cliente HTTP de Supabase y mapeo de errores                                              |
 | `src/features/account/doubles.ts`        | Doble de `searchCities` de C                                                             |
 | `src/features/tryon/*`                   | Fixtures, dobles de B/C/D, proveedor falso, adaptador real (`Idempotency-Key`) y runtime |
-| `assets/account/welcome`, `assets/tryon` | Fotos del diseño: collage de bienvenida y resultado demo del try-on                      |
+| `assets/account/welcome`, `assets/tryon` | Fotos del diseño original de Stitch: collage de bienvenida y resultado demo del try-on   |
 
 La sesión llega desde `AccountPort.getSession()`:
 

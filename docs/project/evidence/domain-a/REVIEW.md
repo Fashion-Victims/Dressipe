@@ -27,7 +27,7 @@ Referencia: [Stitch oficial](https://stitch.google.com/projects/7502021487195168
 
 ## Desviaciones con Stitch
 
-- El collage usa fotos de `assets/account/welcome/` (procedencia por confirmar, ver US-17.2).
+- El collage usa fotos de `assets/account/welcome/`, sacadas del diseño original de Stitch.
 - Lato no está empaquetada; sans del sistema.
 - El formulario se abre en modal (el mockup enlaza a una pantalla aparte).
 
@@ -77,7 +77,8 @@ Expo en modo demo, Chromium headless a 390 px, sin credenciales ni llamadas a Cl
 ## Pendiente real
 
 - Probar descargar/compartir en Android (Expo Go/APK) con permiso concedido y denegado.
-- Try-on real con Clothsy alojado: falta `A_CLOTHSY_API_KEY` en Supabase (#83).
+- Try-on real de la demo con Clothsy alojado. `A_CLOTHSY_API_KEY` y `A_TRYON_PROVIDER` están
+  configuradas en Supabase desde el 17/12 y la función `tryon` está activa (ver US-17.2).
 
 # Pantalla 16 · Perfil y privacidad (US-16)
 
@@ -236,7 +237,8 @@ reales de A y D, y borrado de cuenta (Auth, BD y storage) conservando la otra cu
 
 **Pendiente, no se declara integrado:**
 
-- Try-on real con Clothsy: falta `A_CLOTHSY_API_KEY` en el Supabase alojado.
+- Try-on real con Clothsy en el Supabase alojado: clave y proveedor configurados el 17/12;
+  falta el recorrido real de la demo (US-17.2).
 - Nombre en el saludo de «Hoy»: C todavía usa el nombre fijo de su demo.
 - Migración `20261220120000_a_profiles_name_avatar.sql` y `delete-account` con `avatars`: sin
   desplegar en el Supabase alojado; RLS nuevo escrito y pendiente de `npm run test:rls`.
@@ -292,12 +294,22 @@ node scripts/release/check-media.mjs docs/project/evidence/domain-a/media-manife
 Las capturas nuevas y el clip se hicieron con `npx expo export --platform web` en modo demo,
 servido con `scripts/release/serve-preview.mjs` y Chromium headless a 390 px.
 
+**Si cambia un fixture**, regenera el seed y revisa el diff:
+
+```sh
+UPDATE_SEED=1 npm run test:domain-a
+```
+
+## Procedencia de las imágenes
+
+Todas las fotos del paquete salen del diseño original de Stitch: el collage de bienvenida
+(`assets/account/welcome/`), las prendas y el avatar (`assets/dressipe_images/`) y el resultado demo
+del try-on (`assets/tryon/tryon-demo.jpeg`). La foto de cuerpo de la demo real también es una imagen
+de Stitch: no sale ninguna persona real, así que no hace falta consentimiento de terceros.
+
 ## Pendiente real (no se declara terminado)
 
-- **Try-ons reales con Clothsy para la demo:** hacen falta una foto de cuerpo autorizada, prendas
-  como foto de producto y `A_CLOTHSY_API_KEY` en el Supabase alojado (#83). Entrarán en el
-  manifiesto con `mode: real`, `approved` y procedencia.
-- **Consentimiento y procedencia fuera del repo:** registrar quién sale en cada foto real y su
-  permiso, y de dónde vienen las fotos de `assets/account/welcome/`, `assets/dressipe_images/` y
-  `assets/tryon/tryon-demo.jpeg` (procedencia por confirmar).
+- **Try-ons reales con Clothsy para la demo:** cuenta nueva en el Supabase alojado, foto de
+  cuerpo de Stitch y tres prendas de Stitch como foto de producto. La clave y el proveedor ya están
+  configurados (17/12). Entrarán en el manifiesto con `mode: real`, `approved` y procedencia.
 - Grabación en dispositivo (Expo Go/APK) del bloque A.

@@ -2,7 +2,7 @@
   "domain": "A",
   "contractVersion": "v1.1",
   "userId": "demo-user-001",
-  "note": "Contract-format demo seed for block A (US-17.2), generated from src/features/account/fixtures.ts and src/features/tryon/fixtures.ts; tests/domain-a/demoPackage.test.mjs keeps them in sync. No tokens or real credentials. Garments and outfits are A's own copies, not B/C seeds. Map snake_case in the Supabase adapter; UUID-typed id columns need a stable UUID mapping at import time.",
+  "note": "Contract-format demo seed for block A (US-17.2), copied from src/features/account/fixtures.ts and src/features/tryon/fixtures.ts. Do not edit by hand: after changing a fixture run UPDATE_SEED=1 npm run test:domain-a. No real credentials. Garments and outfits are A's own copies, not B/C seeds. Map snake_case in the Supabase adapter; UUID-typed id columns need a stable UUID mapping at import time.",
   "account": {
     "userId": "demo-user-001",
     "email": "demo@dressipe.app",
