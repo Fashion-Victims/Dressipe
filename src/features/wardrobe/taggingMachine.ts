@@ -8,13 +8,14 @@ export type TaggingState = {
   source: TaggingSource;
   tags: GarmentTags;
   notice?: string;
+  noticeCode?: string;
   error?: Failure;
 };
 
 export type TaggingAction =
   | { type: 'reload' }
   | { type: 'aiLoaded'; tags: GarmentTags }
-  | { type: 'fallback'; tags: GarmentTags; message: string }
+  | { type: 'fallback'; tags: GarmentTags; message: string; code?: string }
   | { type: 'edit'; tags: GarmentTags }
   | { type: 'saving' }
   | { type: 'saved'; garment: GarmentRef }
@@ -41,7 +42,13 @@ export function initialTaggingState(tags: GarmentTags): TaggingState {
 export function taggingReducer(state: TaggingState, action: TaggingAction): TaggingState {
   switch (action.type) {
     case 'reload':
-      return { ...state, status: 'loading', error: undefined, notice: undefined };
+      return {
+        ...state,
+        status: 'loading',
+        error: undefined,
+        notice: undefined,
+        noticeCode: undefined,
+      };
     case 'aiLoaded':
       return { status: 'editing', source: 'ai', tags: action.tags };
     case 'fallback':
@@ -50,6 +57,7 @@ export function taggingReducer(state: TaggingState, action: TaggingAction): Tagg
         source: 'manual',
         tags: action.tags,
         notice: action.message,
+        noticeCode: action.code,
       };
     case 'edit':
       return { ...state, tags: action.tags, error: undefined };
@@ -61,6 +69,7 @@ export function taggingReducer(state: TaggingState, action: TaggingAction): Tagg
         source: state.source,
         tags: tagsFromGarment(action.garment),
         notice: state.notice,
+        noticeCode: state.noticeCode,
       };
     case 'saveFail':
       return { ...state, status: 'error', error: action.error };

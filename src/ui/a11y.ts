@@ -56,6 +56,43 @@ export const TEXT_CONTRAST_CHECKS: ContrastCheck[] = [
   },
 ];
 
+/** WCAG 1.4.11 non-text contrast for control boundaries and selected states (>= 3:1). */
+export const UI_CONTRAST_CHECKS: ContrastCheck[] = [
+  {
+    name: 'control border on card',
+    foreground: colors.controlBorder,
+    background: colors.card,
+    minimum: 3,
+  },
+  {
+    name: 'control border on surface',
+    foreground: colors.controlBorder,
+    background: colors.surface,
+    minimum: 3,
+  },
+  {
+    name: 'control border on tint',
+    foreground: colors.controlBorder,
+    background: colors.tint,
+    minimum: 3,
+  },
+  { name: 'selected border on card', foreground: colors.ink, background: colors.card, minimum: 3 },
+  {
+    name: 'selected border on primary',
+    foreground: colors.ink,
+    background: colors.primary,
+    minimum: 3,
+  },
+];
+
+export function failingUiContrastChecks(
+  checks: ContrastCheck[] = UI_CONTRAST_CHECKS,
+): ContrastCheck[] {
+  return checks.filter(
+    (check) => contrastRatio(check.foreground, check.background) < check.minimum,
+  );
+}
+
 export function failingContrastChecks(
   checks: ContrastCheck[] = TEXT_CONTRAST_CHECKS,
 ): ContrastCheck[] {

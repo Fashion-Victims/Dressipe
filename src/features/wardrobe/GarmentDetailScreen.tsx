@@ -89,19 +89,22 @@ function OutfitCard({
   outfit: { id: string; occasion?: string; explanation?: string; garmentIds: string[] };
 }) {
   const title = outfit.occasion ?? 'Outfit';
+  const [pressed, setPressed] = useState(false);
   return (
     <Link href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} asChild>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={'Abrir outfit ' + title}
-        style={({ pressed }) => ({
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        style={{
           width: 168,
           backgroundColor: colors.card,
           borderRadius: 28,
           padding: 10,
           gap: 8,
           opacity: pressed ? 0.9 : 1,
-        })}
+        }}
       >
         <View
           style={{

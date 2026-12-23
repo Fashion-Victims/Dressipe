@@ -9,7 +9,13 @@ import {
   touchTarget,
   typography,
 } from '../../src/ui/theme.ts';
-import { TEXT_CONTRAST_CHECKS, contrastRatio, failingContrastChecks } from '../../src/ui/a11y.ts';
+import {
+  TEXT_CONTRAST_CHECKS,
+  UI_CONTRAST_CHECKS,
+  contrastRatio,
+  failingContrastChecks,
+  failingUiContrastChecks,
+} from '../../src/ui/a11y.ts';
 
 const source = (file) => readFileSync(new URL('../../src/ui/' + file, import.meta.url), 'utf8');
 
@@ -20,6 +26,7 @@ test('tokens match the Stitch design system', () => {
   assert.equal(colors.card, '#FFFFFF');
   assert.equal(colors.tint, '#EBF5F5');
   assert.equal(colors.outline, '#BCC9CA');
+  assert.equal(colors.controlBorder, '#6F8284');
   assert.equal(colors.error, '#AE2B33');
 
   assert.equal(spacing.bento, 12);
@@ -44,6 +51,17 @@ test('every token text pair meets WCAG AA', () => {
   }
 });
 
+test('control boundaries and selected states meet WCAG 1.4.11 (3:1)', () => {
+  assert.equal(failingUiContrastChecks().length, 0);
+  for (const check of UI_CONTRAST_CHECKS) {
+    assert.ok(contrastRatio(check.foreground, check.background) >= check.minimum, check.name);
+  }
+  assert.ok(
+    contrastRatio(colors.outlineVariant, colors.card) < 3,
+    'weak outline is decorative only',
+  );
+});
+
 test('touch targets are at least 44x44', () => {
   assert.ok(touchTarget >= 44);
 });
@@ -61,6 +79,11 @@ test('base components expose focus, disabled/loading and accessible roles', () =
   assert.match(components, /ActivityIndicator/);
   assert.match(components, /minHeight: Math\.max\(48, touchTarget\)/);
   assert.match(components, /minHeight: touchTarget/);
+  assert.match(components, /colors\.controlBorder/);
+  assert.match(
+    components,
+    /borderColor: focused \|\| selected \? colors\.ink : colors\.controlBorder/,
+  );
 });
 
 test('status is not conveyed by colour alone', () => {

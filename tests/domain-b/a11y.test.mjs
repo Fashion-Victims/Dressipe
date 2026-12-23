@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   TEXT_CONTRAST_CHECKS,
+  UI_CONTRAST_CHECKS,
   contrastRatio,
   failingContrastChecks,
+  failingUiContrastChecks,
   relativeLuminance,
 } from '../../src/features/wardrobe/a11y.ts';
 
@@ -51,4 +53,19 @@ test('interactive controls declare at least 44px touch targets', () => {
   assert.match(detail, /width: 44/);
   const add = source('AddGarmentScreen.tsx');
   assert.match(add, /minHeight: 52/);
+});
+
+test('wardrobe controls meet non-text contrast (WCAG 1.4.11) and native-safe pressed styles', () => {
+  assert.equal(failingUiContrastChecks().length, 0);
+  for (const check of UI_CONTRAST_CHECKS) {
+    assert.ok(contrastRatio(check.foreground, check.background) >= check.minimum, check.name);
+  }
+  const ui = source('ui.tsx');
+  assert.match(ui, /colors\.controlBorder/);
+  assert.match(ui, /borderColor: focused \|\| selected \? colors\.ink : colors\.controlBorder/);
+  assert.doesNotMatch(ui, /style=\{\(\{ pressed \}\)/);
+  const add = source('AddGarmentScreen.tsx');
+  assert.match(add, /onPressIn=/);
+  assert.match(add, /colors\.controlBorder/);
+  assert.doesNotMatch(add, /style=\{\(\{ pressed \}\)/);
 });

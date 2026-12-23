@@ -94,7 +94,7 @@ function StyleCard({
         alignItems: wide ? 'center' : 'stretch',
         backgroundColor: selected ? colors.tint : colors.card,
         borderWidth: 2,
-        borderColor: selected ? colors.primary : 'transparent',
+        borderColor: selected ? colors.ink : 'transparent',
         transform: [{ scale: pressed ? 0.98 : 1 }],
       }}
     >
@@ -391,8 +391,8 @@ export function StyleScreen() {
                 gap: spacing.sm,
                 borderRadius: radius.full,
                 backgroundColor: colors.card,
-                borderWidth: 1,
-                borderColor: cityFocused ? colors.primary : colors.outlineVariant,
+                borderWidth: 1.5,
+                borderColor: cityFocused ? colors.ink : colors.controlBorder,
                 paddingHorizontal: spacing.md,
                 minHeight: touchTarget,
               }}
@@ -432,7 +432,7 @@ export function StyleScreen() {
                   borderRadius: radius.md,
                   backgroundColor: colors.card,
                   borderWidth: 1,
-                  borderColor: colors.outlineVariant,
+                  borderColor: colors.controlBorder,
                   overflow: 'hidden',
                 }}
               >
