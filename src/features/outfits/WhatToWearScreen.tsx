@@ -11,6 +11,8 @@ import {
   OCCASION_OPTIONS,
   cityLabel,
   formatObservedAt,
+  generateLooksLabel,
+  possibleLookCount,
   weatherAdvice,
   weatherIcon,
   weatherSummary,
@@ -132,6 +134,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
   const [occasion, setOccasion] = useState(DEFAULT_OCCASION);
   const [mood, setMood] = useState(DEFAULT_MOOD);
   const canSuggest = data.readiness.hasMinimum;
+  const looksLabel = generateLooksLabel(possibleLookCount(data.garments));
   const showWarning = data.readiness.message !== null;
 
   return (
@@ -234,7 +237,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
               style={styles.ctaIcon}
             />
             <AppText variant="labelLg" tone="onPrimary">
-              Generar 3 looks
+              {looksLabel}
             </AppText>
           </Pressable>
         </Link>

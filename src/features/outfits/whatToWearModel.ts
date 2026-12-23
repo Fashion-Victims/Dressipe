@@ -70,6 +70,34 @@ function hasMinimumCombination(hasDress: boolean, hasTop: boolean, hasBottom: bo
   return hasDress || (hasTop && hasBottom);
 }
 
+/**
+ * Distinct looks the wardrobe allows: each top + bottom pair, plus each dress. Shoes,
+ * outerwear and accessories complete a look but do not make a new one, so one top, one
+ * bottom and one pair of shoes give a single look.
+ */
+export function possibleLookCount(garments: GarmentRef[]): number {
+  const ready = garments.filter(isGarmentAvailable);
+  const count = (category: GarmentRef['category']) =>
+    ready.filter((garment) => garment.category === category).length;
+  return count('top') * count('bottom') + count('dress');
+}
+
+/** Button copy on «¿Qué me pongo?»: never promises more looks than the wardrobe allows. */
+export function generateLooksLabel(possible: number, max = 3): string {
+  const looks = Math.min(Math.max(possible, 1), max);
+  return looks === 1 ? 'Generar 1 look' : 'Generar ' + looks + ' looks';
+}
+
+/** Shown when every possible combination is already on screen. */
+export function allLooksShownCopy(possible: number): string {
+  return (
+    (possible === 1
+      ? 'Con tus prendas solo hay 1 combinación posible.'
+      : 'Con tus prendas solo hay ' + possible + ' combinaciones posibles.') +
+    ' Añade más prendas para ver más looks.'
+  );
+}
+
 export const OCCASION_OPTIONS: { value: string; label: string }[] = [
   { value: 'trabajo', label: 'Trabajo' },
   { value: 'cita', label: 'Cita' },
