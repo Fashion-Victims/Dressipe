@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Alert, Platform, Text, View } from 'react-native';
 import type { LookRef } from '../../contracts/lookbook';
 import { getDomainRuntime } from './runtime';
@@ -38,6 +38,7 @@ export default function LookDetailScreen() {
       <Text style={styles.small}>Compartir y descargar utiliza la imagen seleccionada. Tus originales siguen siendo privados.</Text>
       <Button label="Compartir imagen" onPress={() => exportImage('share')} disabled={busy || !look.assets.length} />
       <Button label="Descargar imagen" onPress={() => exportImage('download')} disabled={busy || !look.assets.length} secondary />
+      <Button label="Volver al armario" onPress={() => router.replace('/wardrobe')} secondary />
       {!!message && <Text accessibilityLiveRegion="polite" style={styles.body}>{message}</Text>}
     </View>}
   </Page>;
