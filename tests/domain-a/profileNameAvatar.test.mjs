@@ -150,7 +150,10 @@ test('live: rows map display_name/avatar_path and the avatar goes to avatars/<us
   const calls = [];
   const fetcher = async (url, init = {}) => {
     calls.push({ url: String(url), method: init.method ?? 'GET', body: init.body });
-    if (String(url).startsWith('file:')) return new Response('bytes');
+    if (String(url).startsWith('file:'))
+      return new Response(
+        new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], { type: 'image/jpeg' }),
+      );
     if (String(url).includes('/storage/')) return json({ Key: 'ok' });
     if (init.method === 'PATCH') return json([row(JSON.parse(init.body))]);
     return json([row()]);

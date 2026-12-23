@@ -12,6 +12,7 @@ import {
   planBodyPhotoResize,
   type PickedPhoto,
 } from './bodyPhotoOnboarding.ts';
+import { stripDataUrl } from './photoBytes.ts';
 
 export type PhotoSource = 'camera' | 'library';
 
@@ -79,7 +80,12 @@ export async function prepareBodyPhoto(photo: PickedPhoto): Promise<BodyPhotoUpl
     });
     const sizeBytes = base64ByteLength(saved.base64);
     if (fitsBodyPhotoLimit(sizeBytes)) {
-      return { uri: saved.uri, mimeType: 'image/jpeg', sizeBytes };
+      return {
+        uri: saved.uri,
+        mimeType: 'image/jpeg',
+        sizeBytes,
+        base64: stripDataUrl(saved.base64 ?? ''),
+      };
     }
   }
   throw new DomainError(

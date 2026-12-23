@@ -40,6 +40,11 @@ export type BodyPhotoUpload = {
   uri: string;
   mimeType: BodyPhotoMimeType;
   sizeBytes: number;
+  /**
+   * Image bytes in base64 (no data: prefix), from the compression step. When present they are
+   * uploaded instead of re-reading `uri`, which on Expo Go can return «File not found».
+   */
+  base64?: string;
 };
 
 function object(value: unknown, what: string): Record<string, unknown> {
@@ -235,7 +240,19 @@ export function parseBodyPhotoUpload(value: unknown): BodyPhotoUpload {
   if (raw.sizeBytes > BODY_PHOTO_MAX_BYTES) {
     throw new DomainError('PHOTO_TOO_LARGE', 'La foto supera 4 MB. Prueba con otra.');
   }
-  return { uri, mimeType: mimeType as BodyPhotoMimeType, sizeBytes: raw.sizeBytes };
+  const upload: BodyPhotoUpload = {
+    uri,
+    mimeType: mimeType as BodyPhotoMimeType,
+    sizeBytes: raw.sizeBytes,
+  };
+  if (typeof raw.base64 === 'string' && raw.base64.length > 0) {
+    // base64 is 4/3 of the bytes: anything longer cannot fit the 4 MB limit.
+    if (raw.base64.length > Math.ceil((BODY_PHOTO_MAX_BYTES * 4) / 3) + 64) {
+      throw new DomainError('PHOTO_TOO_LARGE', 'La foto supera 4 MB. Prueba con otra.');
+    }
+    upload.base64 = raw.base64;
+  }
+  return upload;
 }
 
 /** Same formats as the body photo, smaller limit: the avatar is shown small. */
