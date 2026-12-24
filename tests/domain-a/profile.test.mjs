@@ -12,6 +12,7 @@ import {
   preferenceSummary,
   styleSummary,
 } from '../../src/features/account/profileView.ts';
+import { bodyPhotoPathFor } from '../../src/contracts/account/profile.ts';
 import { createMockProfile } from '../../src/features/account/mock.ts';
 import { completeProfile, demoSession, emptyProfile } from '../../src/features/account/fixtures.ts';
 
@@ -25,9 +26,13 @@ test('the profile name and initials come from the email safely', () => {
 });
 
 test('style, city and body photo summaries handle complete and empty profiles', () => {
-  assert.equal(styleSummary(completeProfile), 'casual · minimal');
+  assert.equal(styleSummary(completeProfile), 'Casual · Minimal');
+  assert.equal(
+    styleSummary({ ...completeProfile, styleTags: ['sporty', 'classic'] }),
+    'Deportivo · Clásico',
+  );
   assert.equal(citySummary(completeProfile), 'Barcelona');
-  assert.equal(preferenceSummary(completeProfile), 'casual · minimal · Barcelona');
+  assert.equal(preferenceSummary(completeProfile), 'Casual · Minimal · Barcelona');
   assert.equal(hasBodyPhoto(completeProfile), true);
   assert.equal(bodyPhotoLabel(completeProfile), 'Foto añadida');
 
@@ -35,6 +40,29 @@ test('style, city and body photo summaries handle complete and empty profiles', 
   assert.equal(citySummary(emptyProfile), 'Sin ciudad todavía');
   assert.equal(hasBodyPhoto(emptyProfile), false);
   assert.equal(bodyPhotoLabel(emptyProfile), 'Añade una foto de cuerpo entero');
+});
+
+test('the body photo label says when the photo was updated', () => {
+  const now = new Date(2026, 11, 24, 12);
+  const label = (year, month, day) =>
+    bodyPhotoLabel(
+      {
+        ...completeProfile,
+        bodyPhotoPath: bodyPhotoPathFor(
+          completeProfile.userId,
+          'image/jpeg',
+          new Date(year, month - 1, day, 12).toISOString(),
+        ),
+      },
+      now,
+    );
+  assert.equal(label(2026, 12, 24), 'Actualizada hoy');
+  assert.equal(label(2026, 12, 23), 'Actualizada ayer');
+  assert.equal(label(2026, 12, 20), 'Actualizada hace 4 días');
+  assert.equal(label(2026, 12, 17), 'Actualizada hace 1 semana');
+  assert.equal(label(2026, 12, 3), 'Actualizada hace 3 semanas');
+  assert.equal(label(2026, 11, 20), 'Actualizada hace 1 mes');
+  assert.equal(label(2025, 10, 1), 'Actualizada hace 1 año');
 });
 
 test('privacy copy covers consent, AI, Clothsy and 24-hour expiry', () => {

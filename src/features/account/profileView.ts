@@ -1,4 +1,5 @@
 import type { ProfileRef } from '../../contracts/account/index.ts';
+import { STYLE_OPTIONS } from '../../contracts/account/style.ts';
 
 export function displayNameFromEmail(email: string): string {
   const local = email.split('@')[0] ?? '';
@@ -22,7 +23,10 @@ export function initialsFromEmail(email: string): string {
 
 export function styleSummary(profile: ProfileRef): string {
   if (profile.styleTags.length === 0) return 'Sin estilo todavía';
-  return profile.styleTags.join(' · ');
+  // Tags are stored as catalogue ids ('sporty'): show the label the user picked ('Deportivo').
+  return profile.styleTags
+    .map((tag) => STYLE_OPTIONS.find((option) => option.id === tag)?.label ?? tag)
+    .join(' · ');
 }
 
 export function citySummary(profile: ProfileRef): string {
@@ -37,8 +41,31 @@ export function hasBodyPhoto(profile: ProfileRef): boolean {
   return Boolean(profile.bodyPhotoPath);
 }
 
-export function bodyPhotoLabel(profile: ProfileRef): string {
-  return hasBodyPhoto(profile) ? 'Foto añadida' : 'Añade una foto de cuerpo entero';
+/** Upload date, taken from the storage path (`bodyPhotoPathFor`); the demo photo has none. */
+function bodyPhotoDate(path: string): Date | null {
+  const stamp = /\/body-(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})(\d{2})\d*Z\./.exec(path);
+  if (!stamp) return null;
+  const date = new Date(`${stamp[1]}T${stamp[2]}:${stamp[3]}:${stamp[4]}Z`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function timeAgo(date: Date, now: Date): string {
+  const day = (value: Date) => Date.UTC(value.getFullYear(), value.getMonth(), value.getDate());
+  const days = Math.round((day(now) - day(date)) / 86_400_000);
+  const plural = (count: number, one: string, many: string) =>
+    'hace ' + count + ' ' + (count === 1 ? one : many);
+  if (days <= 0) return 'hoy';
+  if (days === 1) return 'ayer';
+  if (days < 7) return plural(days, 'día', 'días');
+  if (days < 30) return plural(Math.floor(days / 7), 'semana', 'semanas');
+  if (days < 365) return plural(Math.floor(days / 30), 'mes', 'meses');
+  return plural(Math.floor(days / 365), 'año', 'años');
+}
+
+export function bodyPhotoLabel(profile: ProfileRef, now: Date = new Date()): string {
+  if (!profile.bodyPhotoPath) return 'Añade una foto de cuerpo entero';
+  const date = bodyPhotoDate(profile.bodyPhotoPath);
+  return date ? 'Actualizada ' + timeAgo(date, now) : 'Foto añadida';
 }
 
 export const PRIVACY_POINTS: string[] = [
