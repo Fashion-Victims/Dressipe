@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Text, TextInput, View } from 'react-native';
+import { View } from 'react-native';
 import { object } from '../../contracts/lookbook';
 import type { SaveLookRequest } from '../../contracts/lookbook';
 import { getDomainRuntime, newRequestId } from './runtime';
 import { Button, caught, Loading, Notice, Page, styles } from './ui';
+import { Text, TextInput } from '../../ui/Text';
 
 export function SaveLookSheet() {
   const { request } = useLocalSearchParams<{ request?: string }>();

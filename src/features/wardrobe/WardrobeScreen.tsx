@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Button,
@@ -19,6 +19,7 @@ import {
   styles,
 } from './ui.tsx';
 import { useGarments } from './useGarments.ts';
+import { Text } from '../../ui/Text.tsx';
 
 function pluralItems(total: number): string {
   return total + (total === 1 ? ' prenda' : ' prendas');

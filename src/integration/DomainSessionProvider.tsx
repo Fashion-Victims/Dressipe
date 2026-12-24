@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState, type PropsWithChildren } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, View } from 'react-native';
 import type { Session } from '../contracts/account/index.ts';
 import { SESSION_KEY } from '../features/account/api.ts';
 import { getAccountRuntime } from '../features/account/runtime.ts';
@@ -7,6 +7,7 @@ import { asyncSessionStore } from '../features/account/sessionStore.ts';
 import { configureWardrobeSession } from '../features/wardrobe/runtime.ts';
 import { configureDomainD } from '../features/lookbook/runtime.ts';
 import { createLiveDomains, storedDomainSession } from './liveDomains.ts';
+import { Text } from '../ui/Text';
 
 function LiveSessionProvider({ children }: PropsWithChildren) {
   const [identity, setIdentity] = useState<string | null>(null);

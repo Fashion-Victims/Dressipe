@@ -1,8 +1,18 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, TextInput, View } from 'react-native';
-import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import {
+  AppText,
+  TextInput,
+  Button,
+  Card,
+  StatusBanner,
+  colors,
+  radius,
+  spacing,
+  touchTarget,
+} from '@/ui';
 import { AUTH_CALLBACK_PATH, RESET_PASSWORD_PATH } from '../../contracts/account/index.ts';
 import { toAuthFailure, type AuthFailure } from './authMachine.ts';
 import { checkNewPassword, resolveAuthCallback, resolveResetStage } from './authLinkFlow.ts';

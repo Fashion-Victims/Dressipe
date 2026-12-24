@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable } from 'react-native';
+import { fonts } from '../../ui/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type ScreenOptions = ComponentProps<typeof Tabs.Screen>['options'];
@@ -46,7 +47,14 @@ function screenOptionsFor(tab: (typeof TABS)[number]): ScreenOptions {
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{ headerRight: () => <ProfileButton /> }}>
+    <Tabs
+      screenOptions={{
+        headerRight: () => <ProfileButton />,
+        // The default 28 px icon box leaves 10 px for the label and cuts the descenders of «Hoy».
+        tabBarIconStyle: { height: 24 },
+        tabBarLabelStyle: { fontFamily: fonts.regular, fontWeight: 'normal', lineHeight: 14 },
+      }}
+    >
       {TABS.map((tab) => (
         <Tabs.Screen key={tab.name} name={tab.name} options={screenOptionsFor(tab)} />
       ))}

@@ -1,7 +1,7 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { Image as ExpoImage } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { LookRef } from '../../contracts/lookbook';
 import { colors, fontFamily, radius, spacing, touchTarget, typography } from '../../ui/theme';
 import { LookRowView } from './LookCards';
@@ -10,6 +10,7 @@ import { withPhotoConsent } from './photoConsent';
 import { getDomainRuntime } from './runtime';
 import { exportLookImage } from './sharing';
 import { Button, caught, Loading, Notice, Page, styles } from './ui';
+import { Text } from '../../ui/Text';
 
 const ecoIcon = require('../../../assets/lookbook/eco.svg');
 type Filter = 'looks' | 'tryons';

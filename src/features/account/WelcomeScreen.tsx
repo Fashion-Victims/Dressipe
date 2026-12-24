@@ -9,10 +9,19 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  TextInput,
   View,
 } from 'react-native';
-import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import {
+  AppText,
+  TextInput,
+  Button,
+  Card,
+  StatusBanner,
+  colors,
+  radius,
+  spacing,
+  touchTarget,
+} from '@/ui';
 import { DISPLAY_NAME_MAX } from '../../contracts/account/index.ts';
 import { destinationFor, type AuthResult } from './authMachine.ts';
 import { demoCredentials } from './runtime.ts';

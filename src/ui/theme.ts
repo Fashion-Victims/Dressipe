@@ -59,7 +59,14 @@ export const typography = {
 
 export type TypographyVariant = keyof typeof typography;
 
-/** Lato is the Stitch reference font; it is not bundled yet, so the system sans is used. */
-export const fontFamily: string | undefined = undefined;
+/** Lato (Stitch and Figma font). One family name per file; loaded by the root layout. */
+export const fonts = { regular: 'Lato-Regular', bold: 'Lato-Bold' } as const;
+
+export const fontFamily: string = fonts.regular;
+
+/** Lato has no medium or semibold here: up to 500 is Regular (as in Figma), from 600 is Bold. */
+export function fontForWeight(weight?: string | number): string {
+  return weight === 'bold' || Number(weight) >= 600 ? fonts.bold : fonts.regular;
+}
 
 export const touchTarget = 44;

@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AssetRef } from '../../contracts/lookbook';
 import { errorMessage } from '../../contracts/lookbook';
 import { getDomainRuntime } from './runtime';
 import { colors, fontFamily, radius, spacing, typography } from '../../ui/theme';
+import { Text } from '../../ui/Text';
 
 export const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.surface },

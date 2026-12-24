@@ -1,8 +1,18 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, TextInput, View } from 'react-native';
-import { AppText, Button, Chip, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import { ActivityIndicator, Image, Pressable, ScrollView, View } from 'react-native';
+import {
+  AppText,
+  TextInput,
+  Button,
+  Chip,
+  StatusBanner,
+  colors,
+  radius,
+  spacing,
+  touchTarget,
+} from '@/ui';
 import {
   COLOR_ORDER,
   FAVORITE_COLOR_OPTIONS,
