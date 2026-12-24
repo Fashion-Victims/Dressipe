@@ -17,8 +17,6 @@ export const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center' },
   card: { backgroundColor: colors.card, borderRadius: radius.card, padding: spacing.md, gap: spacing.bento },
   input: { ...typography.bodyLg, fontFamily, borderWidth: 1, borderColor: colors.outline, borderRadius: radius.full, padding: spacing.md, backgroundColor: colors.card, color: colors.ink, minHeight: 52 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.bento },
-  tile: { flexGrow: 1, flexBasis: '46%', minWidth: 145, maxWidth: 480 },
   badge: { alignSelf: 'flex-start', borderRadius: radius.full, backgroundColor: colors.tint, paddingHorizontal: 12, paddingVertical: 6 },
 });
 /** `aside` (tab screens only): the profile avatar, next to the title, on a page without top bar. */
@@ -50,18 +48,23 @@ export function Notice({ message, retry }: { message: string; retry?: () => void
 export function Loading({ label = 'Cargando…' }: { label?: string }) {
   return <View style={[styles.card, styles.row]}><ActivityIndicator color={colors.ink} /><Text accessibilityLiveRegion="polite" style={styles.body}>{label}</Text></View>;
 }
-export function Art({ asset, label, height = 220 }: { asset: AssetRef; label: string; height?: number }) {
+/** Private image URI of an asset; `failed` when it cannot be signed or loaded. */
+export function useAssetUri(asset?: AssetRef) {
   const [resolved, setResolved] = useState<{ key: string; uri?: string; failed?: boolean }>();
-  const { bucket, path } = asset;
+  const bucket = asset?.bucket; const path = asset?.path;
   const key = bucket + '/' + path;
-  useEffect(() => { let active = true;
+  useEffect(() => { if (!bucket || !path) return; let active = true;
     Promise.resolve().then(() => getDomainRuntime().domain.resolveAsset({ bucket, path }))
       .then((uri) => { if (active) setResolved({ key, uri }); }).catch(() => { if (active) setResolved({ key, failed: true }); });
     return () => { active = false; };
   }, [bucket, path, key]);
   const { uri, failed } = resolved?.key === key ? resolved : {};
+  return { uri, failed, onError: () => setResolved({ key, failed: true }) };
+}
+export function Art({ asset, label, height = 220 }: { asset: AssetRef; label: string; height?: number }) {
+  const { uri, failed, onError } = useAssetUri(asset);
   return <View style={{ height, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
-    {uri && !failed ? <Image source={{ uri }} accessibilityLabel={label} style={{ width: '100%', height: '100%' }} resizeMode="contain" onError={() => setResolved({ key, failed: true })} /> : failed ? <Text style={styles.small}>Imagen no disponible</Text> : <ActivityIndicator color={colors.ink} />}
+    {uri && !failed ? <Image source={{ uri }} accessibilityLabel={label} style={{ width: '100%', height: '100%' }} resizeMode="contain" onError={onError} /> : failed ? <Text style={styles.small}>Imagen no disponible</Text> : <ActivityIndicator color={colors.ink} />}
   </View>;
 }
 export function caught(error: unknown) { return errorMessage(error); }
