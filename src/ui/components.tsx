@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
   ActivityIndicator,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -261,10 +262,58 @@ export function StatusBanner({
   );
 }
 
+/**
+ * Round profile button of the tab headers (Stitch «Hoy», «Armario», «Inspiración», «Lookbook»):
+ * the avatar photo, or the initial, or a person icon. Navigation is passed in by the caller.
+ */
+export function ProfileAvatarButton({
+  name,
+  uri,
+  onPress,
+}: {
+  name?: string;
+  uri?: string;
+  onPress: () => void;
+}) {
+  const [failed, setFailed] = useState(false);
+  const initial = (name?.trim()[0] ?? '').toUpperCase();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Abrir perfil"
+      onPress={onPress}
+      style={styles.avatar}
+    >
+      {uri && !failed ? (
+        <Image
+          source={{ uri }}
+          accessibilityIgnoresInvertColors
+          style={styles.avatarImage}
+          onError={() => setFailed(true)}
+        />
+      ) : initial ? (
+        <AppText variant="titleMd">{initial}</AppText>
+      ) : (
+        <Ionicons name="person-outline" size={22} color={colors.ink} />
+      )}
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.card,
     padding: spacing.md,
   },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.full,
+    backgroundColor: colors.tint,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarImage: { width: '100%', height: '100%' },
 });

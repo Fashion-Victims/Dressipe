@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AssetRef } from '../../contracts/lookbook';
 import { errorMessage } from '../../contracts/lookbook';
 import { getDomainRuntime } from './runtime';
@@ -20,12 +21,15 @@ export const styles = StyleSheet.create({
   tile: { flexGrow: 1, flexBasis: '46%', minWidth: 145, maxWidth: 480 },
   badge: { alignSelf: 'flex-start', borderRadius: radius.full, backgroundColor: colors.tint, paddingHorizontal: 12, paddingVertical: 6 },
 });
-export function Page({ title, eyebrow, children }: { title: string; eyebrow: string; children: ReactNode }) {
+/** `aside` (tab screens only): the profile avatar, next to the title, on a page without top bar. */
+export function Page({ title, eyebrow, children, aside }: { title: string; eyebrow: string; children: ReactNode; aside?: ReactNode }) {
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   let mode = '';
   try { mode = getDomainRuntime().domain.mode; } catch { /* The screen shows the session error. */ }
-  return <ScrollView style={styles.page} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-    <Text style={styles.eyebrow}>{eyebrow}</Text><Text accessibilityRole="header" style={[styles.title, width >= 700 && { fontSize: 36, lineHeight: 44 }]}>{title}</Text>
+  const heading = <><Text style={styles.eyebrow}>{eyebrow}</Text><Text accessibilityRole="header" style={[styles.title, width >= 700 && { fontSize: 36, lineHeight: 44 }]}>{title}</Text></>;
+  return <ScrollView style={styles.page} contentContainerStyle={[styles.content, aside ? { paddingTop: insets.top + spacing.lg } : null]} keyboardShouldPersistTaps="handled">
+    {aside ? <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}><View style={{ flex: 1, gap: 2 }}>{heading}</View>{aside}</View> : heading}
     {mode === 'fixture' && <View style={styles.badge}><Text style={{ ...typography.bodySm, fontFamily, color: colors.ink }}>Demo · prendas e inspiración de ejemplo</Text></View>}
     {children}
   </ScrollView>;

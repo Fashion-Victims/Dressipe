@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Button,
   CategoryChips,
@@ -97,7 +98,12 @@ function AddGarmentFab() {
   );
 }
 
-export function WardrobeScreen() {
+/**
+ * `headerAside` is the profile avatar of the tab header, passed in by the route (the tab has no
+ * top bar, like «Hoy» in Stitch); without it the screen keeps its own layout.
+ */
+export function WardrobeScreen({ headerAside }: { headerAside?: ReactNode } = {}) {
+  const insets = useSafeAreaInsets();
   const wardrobe = useGarments();
   const [showFilters, setShowFilters] = useState(false);
   const isLoading = wardrobe.status === 'loading' && wardrobe.total === 0;
@@ -110,18 +116,22 @@ export function WardrobeScreen() {
       <ScrollView
         style={styles.page}
         // Extra room so the floating «+» never covers the last row of garments.
-        contentContainerStyle={[styles.content, tools ? { paddingBottom: 96 } : null]}
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + 24 },
+          tools ? { paddingBottom: 96 } : null,
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.inner}>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 16 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={styles.eyebrow}>Todo lo que ya tienes</Text>
               <Text accessibilityRole="header" style={styles.title}>
                 Mi armario
               </Text>
             </View>
-            {tools && <CountPill>{pluralItems(wardrobe.total)}</CountPill>}
+            {headerAside ?? (tools && <CountPill>{pluralItems(wardrobe.total)}</CountPill>)}
           </View>
 
           {wardrobe.mode === 'fixture' && <DemoBadge />}
