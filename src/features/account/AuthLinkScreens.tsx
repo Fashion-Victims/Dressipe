@@ -19,6 +19,7 @@ import { checkNewPassword, resolveAuthCallback, resolveResetStage } from './auth
 import { getAuthLinksRuntime } from './authLinksRuntime.ts';
 import { getAccountRuntime } from './runtime.ts';
 import { clearLinkFromAddressBar, useIncomingLinkParams } from './useIncomingLink.ts';
+import { t } from '../../i18n/translate';
 
 function Shell({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -70,7 +71,7 @@ function Field(props: {
           keyboardType={secret ? 'default' : 'email-address'}
           textContentType={secret ? 'newPassword' : 'emailAddress'}
           autoComplete={secret ? 'new-password' : 'email'}
-          placeholder={secret ? 'Mínimo 8 caracteres' : 'tu@email.com'}
+          placeholder={secret ? t('Mínimo 8 caracteres') : t('tu@email.com')}
           placeholderTextColor={colors.muted}
           style={{
             flex: 1,
@@ -88,7 +89,7 @@ function Field(props: {
         {secret && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            accessibilityLabel={visible ? t('Ocultar contraseña') : t('Mostrar contraseña')}
             onPress={() => setVisible((value) => !value)}
             style={{
               width: touchTarget,
@@ -132,7 +133,7 @@ function Verifying() {
       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
     >
       <ActivityIndicator color={colors.primary} />
-      <AppText variant="bodyMd">Comprobando el enlace…</AppText>
+      <AppText variant="bodyMd">{t('Comprobando el enlace…')}</AppText>
     </View>
   );
 }
@@ -180,32 +181,32 @@ export function AuthCallbackScreen() {
 
   if (!failure) {
     return (
-      <Shell title="Confirmando tu cuenta">
+      <Shell title={t('Confirmando tu cuenta')}>
         <Verifying />
       </Shell>
     );
   }
 
   return (
-    <Shell title="No hemos podido abrir el enlace">
-      <StatusBanner tone="error" title="Enlace no disponible" message={failure.message} />
+    <Shell title={t('No hemos podido abrir el enlace')}>
+      <StatusBanner tone="error" title={t('Enlace no disponible')} message={failure.message} />
       {resend === 'sent' ? (
         <StatusBanner
           tone="success"
-          title="Revisa tu correo"
-          message="Si hay una cuenta pendiente con ese email, te hemos enviado un enlace nuevo."
+          title={t('Revisa tu correo')}
+          message={t('Si hay una cuenta pendiente con ese email, te hemos enviado un enlace nuevo.')}
         />
       ) : (
         <>
           <AppText variant="bodySm" tone="muted">
-            ¿Querías confirmar tu cuenta? Escribe tu email y te enviamos otro enlace.
+            {t('¿Querías confirmar tu cuenta? Escribe tu email y te enviamos otro enlace.')}
           </AppText>
           <Field label="Email" value={email} onChangeText={setEmail} kind="email" />
           {resendError && (
-            <StatusBanner tone="error" title="No se ha enviado" message={resendError.message} />
+            <StatusBanner tone="error" title={t('No se ha enviado')} message={resendError.message} />
           )}
           <Button
-            label="Reenviar confirmación"
+            label={t('Reenviar confirmación')}
             onPress={() => void resendConfirmation()}
             loading={resend === 'sending'}
             disabled={resend === 'sending'}
@@ -214,10 +215,10 @@ export function AuthCallbackScreen() {
         </>
       )}
       <TextLink
-        label="He olvidado mi contraseña"
+        label={t('He olvidado mi contraseña')}
         onPress={() => router.replace(RESET_PASSWORD_PATH)}
       />
-      <TextLink label="Volver al inicio" onPress={() => router.replace('/welcome')} />
+      <TextLink label={t('Volver al inicio')} onPress={() => router.replace('/welcome')} />
     </Shell>
   );
 }
@@ -296,69 +297,69 @@ export function ResetPasswordScreen() {
   switch (view.stage) {
     case 'checking':
       return (
-        <Shell title="Recuperar contraseña">
+        <Shell title={t('Recuperar contraseña')}>
           <Verifying />
         </Shell>
       );
     case 'request':
       return (
-        <Shell title="Recuperar contraseña">
+        <Shell title={t('Recuperar contraseña')}>
           <AppText variant="bodySm" tone="muted">
-            Escribe tu email y te enviaremos un enlace para crear una contraseña nueva.
+            {t('Escribe tu email y te enviaremos un enlace para crear una contraseña nueva.')}
           </AppText>
           <Field label="Email" value={email} onChangeText={setEmail} kind="email" />
           {formError && (
-            <StatusBanner tone="error" title="No se ha enviado" message={formError.message} />
+            <StatusBanner tone="error" title={t('No se ha enviado')} message={formError.message} />
           )}
           <Button
-            label="Enviar enlace"
+            label={t('Enviar enlace')}
             onPress={() => void requestLink()}
             loading={busy}
             disabled={busy}
             fullWidth
           />
-          <TextLink label="Volver al inicio" onPress={() => router.replace('/welcome')} />
+          <TextLink label={t('Volver al inicio')} onPress={() => router.replace('/welcome')} />
         </Shell>
       );
     case 'sent':
       return (
-        <Shell title="Revisa tu correo">
+        <Shell title={t('Revisa tu correo')}>
           <StatusBanner
             tone="success"
-            title="Enlace enviado"
-            message="Si hay una cuenta con ese email, recibirás un enlace. Caduca en 1 hora y solo sirve una vez."
+            title={t('Enlace enviado')}
+            message={t('Si hay una cuenta con ese email, recibirás un enlace. Caduca en 1 hora y solo sirve una vez.')}
           />
           {view.demoUrl && (
             <Button
-              label="Abrir enlace de prueba (modo demo)"
+              label={t('Abrir enlace de prueba (modo demo)')}
               variant="secondary"
               onPress={() => router.replace(view.demoUrl as never)}
               fullWidth
             />
           )}
-          <TextLink label="Volver al inicio" onPress={() => router.replace('/welcome')} />
+          <TextLink label={t('Volver al inicio')} onPress={() => router.replace('/welcome')} />
         </Shell>
       );
     case 'set-password':
       return (
-        <Shell title="Nueva contraseña">
+        <Shell title={t('Nueva contraseña')}>
           <Field
-            label="Nueva contraseña"
+            label={t('Nueva contraseña')}
             value={password}
             onChangeText={setPassword}
             kind="new-password"
           />
           <Field
-            label="Repite la contraseña"
+            label={t('Repite la contraseña')}
             value={confirm}
             onChangeText={setConfirm}
             kind="new-password"
           />
           {formError && (
-            <StatusBanner tone="error" title="No se ha guardado" message={formError.message} />
+            <StatusBanner tone="error" title={t('No se ha guardado')} message={formError.message} />
           )}
           <Button
-            label="Guardar contraseña"
+            label={t('Guardar contraseña')}
             onPress={() => void savePassword()}
             loading={busy}
             disabled={busy}
@@ -368,26 +369,26 @@ export function ResetPasswordScreen() {
       );
     case 'done':
       return (
-        <Shell title="Contraseña actualizada">
+        <Shell title={t('Contraseña actualizada')}>
           <StatusBanner
             tone="success"
-            title="Listo"
-            message="Ya puedes iniciar sesión con tu nueva contraseña."
+            title={t('Listo')}
+            message={t('Ya puedes iniciar sesión con tu nueva contraseña.')}
           />
-          <Button label="Iniciar sesión" onPress={() => router.replace('/welcome')} fullWidth />
+          <Button label={t('Iniciar sesión')} onPress={() => router.replace('/welcome')} fullWidth />
         </Shell>
       );
     case 'error':
       return (
-        <Shell title="Recuperar contraseña">
+        <Shell title={t('Recuperar contraseña')}>
           <StatusBanner
             tone="error"
-            title="Enlace no disponible"
+            title={t('Enlace no disponible')}
             message={view.failure.message}
-            actionLabel="Pedir un enlace nuevo"
+            actionLabel={t('Pedir un enlace nuevo')}
             onAction={askAgain}
           />
-          <TextLink label="Volver al inicio" onPress={() => router.replace('/welcome')} />
+          <TextLink label={t('Volver al inicio')} onPress={() => router.replace('/welcome')} />
         </Shell>
       );
   }

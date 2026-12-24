@@ -20,9 +20,10 @@ import {
 } from './ui.tsx';
 import { useGarments } from './useGarments.ts';
 import { Text } from '../../ui/Text.tsx';
+import { t } from '../../i18n/translate';
 
 function pluralItems(total: number): string {
-  return total + (total === 1 ? ' prenda' : ' prendas');
+  return t(total === 1 ? '{count} prenda' : '{count} prendas', { count: total });
 }
 
 function FiltersButton({
@@ -38,7 +39,7 @@ function FiltersButton({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ expanded }}
-      accessibilityLabel={expanded ? 'Ocultar filtros' : 'Mostrar filtros'}
+      accessibilityLabel={expanded ? t('Ocultar filtros') : t('Mostrar filtros')}
       onPress={onPress}
       style={{
         minHeight: 48,
@@ -54,7 +55,7 @@ function FiltersButton({
     >
       <Ionicons name="options-outline" size={18} color={colors.onPrimary} />
       <Text style={{ color: colors.onPrimary, fontSize: 13, fontWeight: '600' }}>
-        Filtros{count > 0 ? ' · ' + count : ''}
+        {t('Filtros')}{count > 0 ? ' · ' + count : ''}
       </Text>
     </Pressable>
   );
@@ -71,7 +72,7 @@ function AddGarmentFab() {
     <Link href="/garments/new" asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Añadir prenda"
+        accessibilityLabel={t('Añadir prenda')}
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         style={{
@@ -127,9 +128,9 @@ export function WardrobeScreen({ headerAside }: { headerAside?: ReactNode } = {}
         <View style={styles.inner}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={styles.eyebrow}>Todo lo que ya tienes</Text>
+              <Text style={styles.eyebrow}>{t('Todo lo que ya tienes')}</Text>
               <Text accessibilityRole="header" style={styles.title}>
-                Mi armario
+                {t('Mi armario')}
               </Text>
             </View>
             {headerAside ?? (tools && <CountPill>{pluralItems(wardrobe.total)}</CountPill>)}
@@ -179,19 +180,19 @@ export function WardrobeScreen({ headerAside }: { headerAside?: ReactNode } = {}
                       gap: 12,
                     }}
                   >
-                    <Text style={styles.filterLabel}>Color y temporada</Text>
+                    <Text style={styles.filterLabel}>{t('Color y temporada')}</Text>
                     {wardrobe.hasFilters && (
-                      <Button label="Limpiar" onPress={wardrobe.clearFilters} secondary />
+                      <Button label={t('Limpiar')} onPress={wardrobe.clearFilters} secondary />
                     )}
                   </View>
                   <ValueChips
-                    title="Color"
+                    title={t('Color')}
                     values={wardrobe.facets.colors}
                     selected={wardrobe.filters.colors ?? []}
                     onToggle={wardrobe.toggleColor}
                   />
                   <ValueChips
-                    title="Temporada"
+                    title={t('Temporada')}
                     values={wardrobe.facets.seasons}
                     selected={wardrobe.filters.seasons ?? []}
                     onToggle={wardrobe.toggleSeason}
@@ -210,11 +211,11 @@ export function WardrobeScreen({ headerAside }: { headerAside?: ReactNode } = {}
               >
                 <Text style={styles.body}>
                   {wardrobe.hasFilters
-                    ? wardrobe.garments.length + ' de ' + pluralItems(wardrobe.total)
+                    ? wardrobe.garments.length + t(' de ') + pluralItems(wardrobe.total)
                     : pluralItems(wardrobe.total)}
                 </Text>
                 {wardrobe.filterCount > 1 && (
-                  <Text style={styles.small}>{wardrobe.filterCount} filtros activos</Text>
+                  <Text style={styles.small}>{wardrobe.filterCount} {t('filtros activos')}</Text>
                 )}
               </View>
 

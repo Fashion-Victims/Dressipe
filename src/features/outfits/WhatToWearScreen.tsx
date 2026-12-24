@@ -20,6 +20,7 @@ import {
   weatherTitle,
 } from './whatToWearModel.ts';
 import type { WeatherUiState, WhatToWearData } from './useWhatToWear.ts';
+import { t, tWord } from '../../i18n/translate';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -77,12 +78,12 @@ function SelectorChip({
 }
 
 function WeatherCard({ weather, city }: { weather: WeatherUiState; city: CityRef | null }) {
-  const cityName = cityLabel(city) ?? 'tu ciudad';
+  const cityName = cityLabel(city) ?? t('tu ciudad');
   const editButton = (
     <Link href="/profile" asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Editar tiempo y ubicación"
+        accessibilityLabel={t('Editar tiempo y ubicación')}
         style={styles.weatherEdit}
       >
         <Ionicons name="create-outline" size={18} color={colors.ink} />
@@ -91,26 +92,26 @@ function WeatherCard({ weather, city }: { weather: WeatherUiState; city: CityRef
   );
 
   let icon: IconName = 'cloudy';
-  let title = 'Tiempo';
+  let title = t('Tiempo');
   let detail = '';
 
   if (weather.status === 'no-city') {
-    title = 'Sin ciudad guardada';
-    detail = 'Añade tu ciudad para cargar el tiempo automáticamente.';
+    title = t('Sin ciudad guardada');
+    detail = t('Añade tu ciudad para cargar el tiempo automáticamente.');
   } else if (weather.status === 'loading') {
-    title = 'Cargando tiempo…';
-    detail = `Consultando el tiempo para ${cityName}.`;
+    title = t('Cargando tiempo…');
+    detail = t('Consultando el tiempo para ') + cityName + '.';
   } else if (weather.status === 'error') {
-    title = 'Tiempo no disponible';
-    detail = weather.message;
+    title = t('Tiempo no disponible');
+    detail = t(weather.message);
     if (weather.fallback) {
-      detail += ` Último dato: ${weatherSummary(weather.fallback.weather)} · ${formatObservedAt(weather.fallback.fetchedAt)}.`;
+      detail += ` ${t('Último dato: ')}${weatherSummary(weather.fallback.weather)} · ${formatObservedAt(weather.fallback.fetchedAt)}.`;
     }
   } else {
     icon = WEATHER_ICONS[weatherIcon(weather.weather)];
     title = `${Math.round(weather.weather.temperatureC)}°C · ${weatherTitle(weather.weather)}`;
     detail = `${cityLabel(weather.weather.city) ?? cityName} · ${weatherAdvice(weather.weather)}`;
-    if (weather.source === 'cache') detail += ` · último dato ${formatObservedAt(weather.fetchedAt)}`;
+    if (weather.source === 'cache') detail += t(' · último dato ') + formatObservedAt(weather.fetchedAt);
   }
 
   return (
@@ -160,11 +161,11 @@ export function WhatToWearScreenView({
         <View style={styles.headerRow}>
           <View style={styles.heading}>
             <AppText variant="bodyMd" tone="muted">
-              Con {data.readiness.totalReady}{' '}
-              {data.readiness.totalReady === 1 ? 'prenda lista' : 'prendas listas'} en tu armario
+              {t('Con')} {data.readiness.totalReady}{' '}
+              {data.readiness.totalReady === 1 ? t('prenda lista') : t('prendas listas')} {t('en tu armario')}
             </AppText>
             <AppText variant="displayLgMobile" accessibilityRole="header">
-              ¿Qué me pongo hoy?
+              {t('¿Qué me pongo hoy?')}
             </AppText>
           </View>
           {headerAside}
@@ -174,7 +175,7 @@ export function WhatToWearScreenView({
           <StatusBanner
             tone="info"
             title="Demo"
-            message="Datos de ejemplo para probar el flujo sin depender de otros módulos."
+            message={t('Datos de ejemplo para probar el flujo sin depender de otros módulos.')}
           />
         ) : null}
 
@@ -182,13 +183,13 @@ export function WhatToWearScreenView({
 
         <View style={styles.section}>
           <AppText variant="headlineMd" accessibilityRole="header">
-            Ocasión
+            {t('Ocasión')}
           </AppText>
           <View style={styles.chips}>
             {OCCASION_OPTIONS.map((option) => (
               <SelectorChip
                 key={option.value}
-                label={option.label}
+                label={tWord(option.label)}
                 icon={OCCASION_ICONS[option.value]}
                 selected={occasion === option.value}
                 onPress={() => setOccasion(option.value)}
@@ -200,17 +201,17 @@ export function WhatToWearScreenView({
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <AppText variant="headlineMd" accessibilityRole="header">
-              Ánimo
+              {t('Ánimo')}
             </AppText>
             <AppText variant="bodySm" tone="muted">
-              Opcional
+              {t('Opcional')}
             </AppText>
           </View>
           <View style={styles.chips}>
             {MOOD_OPTIONS.map((option) => (
               <SelectorChip
                 key={option.value}
-                label={option.label}
+                label={tWord(option.label)}
                 icon={MOOD_ICONS[option.value]}
                 selected={mood === option.value}
                 onPress={() => setMood(option.value)}
@@ -225,17 +226,17 @@ export function WhatToWearScreenView({
               tone={canSuggest ? 'warning' : 'error'}
               title={
                 data.readiness.totalReady === 0
-                  ? 'Armario vacío'
+                  ? t('Armario vacío')
                   : canSuggest
-                    ? 'Armario con pocas prendas'
-                    : 'Faltan prendas para combinar'
+                    ? t('Armario con pocas prendas')
+                    : t('Faltan prendas para combinar')
               }
               message={data.readiness.message ?? undefined}
             />
             <Link href="/garments/new" asChild>
               <Pressable accessibilityRole="button" style={styles.secondaryButton}>
                 <Ionicons name="add-outline" size={18} color={colors.ink} style={styles.ctaIcon} />
-                <AppText variant="labelMd">Añadir prenda</AppText>
+                <AppText variant="labelMd">{t('Añadir prenda')}</AppText>
               </Pressable>
             </Link>
           </View>
@@ -277,14 +278,14 @@ export function WhatToWearLoading() {
       ]}
     >
       <AppText variant="bodyMd" tone="muted">
-        Generador de looks
+        {t('Generador de looks')}
       </AppText>
       <AppText variant="displayLgMobile" accessibilityRole="header">
-        ¿Qué me pongo hoy?
+        {t('¿Qué me pongo hoy?')}
       </AppText>
       <Card tone="tint">
         <AppText variant="bodyMd" tone="muted">
-          Cargando tu armario y el tiempo…
+          {t('Cargando tu armario y el tiempo…')}
         </AppText>
       </Card>
     </View>
@@ -301,13 +302,13 @@ export function WhatToWearError({ message, onRetry }: { message: string; onRetry
       ]}
     >
       <AppText variant="displayLgMobile" accessibilityRole="header">
-        ¿Qué me pongo hoy?
+        {t('¿Qué me pongo hoy?')}
       </AppText>
       <StatusBanner
         tone="error"
-        title="No se ha podido cargar"
+        title={t('No se ha podido cargar')}
         message={message}
-        actionLabel="Reintentar"
+        actionLabel={t('Reintentar')}
         onAction={onRetry}
       />
     </View>

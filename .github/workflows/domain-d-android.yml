@@ -28,6 +28,8 @@ jobs:
       EXPO_PUBLIC_ACCOUNT_MODE: fixture
       EXPO_PUBLIC_WARDROBE_MODE: fixture
       EXPO_PUBLIC_DOMAIN_D_MODE: demo
+      # The Maestro flows look for the Spanish texts; the emulator is in English.
+      EXPO_PUBLIC_DEFAULT_LANGUAGE: es
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

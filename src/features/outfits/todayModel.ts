@@ -1,6 +1,7 @@
-import { describeWeather } from '../../contracts/weather/index.ts';
 import type { CityRef, WeatherRef } from '../../contracts/weather/index.ts';
 import type { GarmentRef, OutfitRef } from '../../contracts/outfits/index.ts';
+import { dateLocale, t } from '../../i18n/translate.ts';
+import { weatherText } from '../../i18n/weather.ts';
 
 type GarmentLike = {
   id: string;
@@ -21,15 +22,15 @@ export type TodayStats = {
 };
 
 export function greetingForHour(hour: number): string {
-  if (hour < 12) return 'Buenos días';
-  if (hour < 20) return 'Buenas tardes';
-  return 'Buenas noches';
+  if (hour < 12) return t('Buenos días');
+  if (hour < 20) return t('Buenas tardes');
+  return t('Buenas noches');
 }
 
 export function formatObservedAt(value: string): string {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return '';
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat(dateLocale(), {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
@@ -38,7 +39,7 @@ export function formatObservedAt(value: string): string {
 }
 
 export function weatherSummary(weather: WeatherRef): string {
-  return describeWeather(weather);
+  return weatherText(weather);
 }
 
 export function cityLabel(city: CityRef | null | undefined): string | null {

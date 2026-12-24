@@ -6,6 +6,7 @@ import type { SaveLookRequest } from '../../contracts/lookbook';
 import { getDomainRuntime, newRequestId } from './runtime';
 import { Button, caught, Loading, Notice, Page, styles } from './ui';
 import { Text, TextInput } from '../../ui/Text';
+import { t } from '../../i18n/translate';
 
 export function SaveLookSheet() {
   const { request } = useLocalSearchParams<{ request?: string }>();
@@ -21,13 +22,13 @@ export function SaveLookSheet() {
     try { const look = await getDomainRuntime().domain.saveLook({ ...input, name: finalName, idempotencyKey: key }); router.replace({ pathname: '/lookbook/[id]', params: { id: look.id } }); }
     catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
-  return <Page eyebrow="03 / GUÁRDALO" title="Un look para volver a ti.">
-    {!input ? <Notice message="Abre Guardar desde un outfit o desde Tu versión para seleccionar las prendas." /> :
-      <View style={styles.card}><Text style={styles.heading}>Ponle un nombre</Text><Text style={styles.body}>Encuéntralo cuando quieras repetir esa sensación.</Text>
-        <TextInput accessibilityLabel="Nombre del look" placeholder={suggestion || 'Por ejemplo: Un sábado sin planes'} value={name} onChangeText={setName} maxLength={80} style={styles.input} editable={!busy} />
-        <Button label="Guardar en mi lookbook" onPress={() => void save()} disabled={busy || !finalName} />
-        <Button label="Cancelar" onPress={() => router.back()} secondary disabled={busy} />
+  return <Page eyebrow={t('03 / GUÁRDALO')} title={t('Un look para volver a ti.')}>
+    {!input ? <Notice message={t('Abre Guardar desde un outfit o desde Tu versión para seleccionar las prendas.')} /> :
+      <View style={styles.card}><Text style={styles.heading}>{t('Ponle un nombre')}</Text><Text style={styles.body}>{t('Encuéntralo cuando quieras repetir esa sensación.')}</Text>
+        <TextInput accessibilityLabel={t('Nombre del look')} placeholder={suggestion || t('Por ejemplo: Un sábado sin planes')} value={name} onChangeText={setName} maxLength={80} style={styles.input} editable={!busy} />
+        <Button label={t('Guardar en mi lookbook')} onPress={() => void save()} disabled={busy || !finalName} />
+        <Button label={t('Cancelar')} onPress={() => router.back()} secondary disabled={busy} />
       </View>}
-    {busy && <Loading label="Guardando tu look…" />}{error && <Notice message={error} retry={() => void save()} />}
+    {busy && <Loading label={t('Guardando tu look…')} />}{error && <Notice message={error} retry={() => void save()} />}
   </Page>;
 }

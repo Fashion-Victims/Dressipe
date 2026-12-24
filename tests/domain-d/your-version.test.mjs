@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { COLLAGE_GAP, COLLAGE_HEIGHT, collageRows, garmentDetail, garmentTitle, similarity } from '../../src/features/inspiration/yourVersion.ts';
 
 const piece = { category: 'top', colors: ['blanco'], description: 'Camiseta blanca de corte relajado' };
@@ -44,7 +45,7 @@ test('the collage always fills the same height, whatever the number of garments'
 });
 
 test('saving and trying on stay available, and missing pieces never lead to a shop', () => {
-  const screen = readFileSync(new URL('../../src/features/inspiration/YourVersionScreen.tsx', import.meta.url), 'utf8');
+  const screen = plainSource(readFileSync(new URL('../../src/features/inspiration/YourVersionScreen.tsx', import.meta.url), 'utf8'));
   assert.match(screen, /label="Guardar mi versión"/);
   assert.match(screen, /label="Probar el outfit"/);
   assert.match(screen, /Aún no está en tu armario/);

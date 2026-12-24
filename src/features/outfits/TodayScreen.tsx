@@ -34,6 +34,7 @@ import {
   type TodayWeatherState,
 } from './todayModel.ts';
 import type { TodayData, TodayLook } from './useTodayScreen.ts';
+import { t, tWord } from '../../i18n/translate';
 
 const SHADOW = {
   shadowColor: colors.ink,
@@ -50,16 +51,16 @@ export function savedAgoLabel(createdAt: string | undefined, now: Date = new Dat
   if (Number.isNaN(saved.getTime())) return null;
   const startOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   const days = Math.max(0, Math.round((startOf(now) - startOf(saved)) / 86_400_000));
-  if (days === 0) return 'Guardado hoy';
-  if (days === 1) return 'Guardado ayer';
-  return 'Guardado hace ' + days + ' días';
+  if (days === 0) return t('Guardado hoy');
+  if (days === 1) return t('Guardado ayer');
+  return t('Guardado hace {days} días', { days });
 }
 
 /** Etiqueta corta de la temperatura, como «Mild» en la maqueta. */
 function temperatureChip(weather: Parameters<typeof isCold>[0]): string {
-  if (isCold(weather)) return 'Frío';
-  if (isWarm(weather)) return 'Calor';
-  return 'Templado';
+  if (isCold(weather)) return t('Frío');
+  if (isWarm(weather)) return t('Calor');
+  return t('Templado');
 }
 
 function Avatar({ name, uri }: { name?: string; uri?: string }) {
@@ -67,7 +68,7 @@ function Avatar({ name, uri }: { name?: string; uri?: string }) {
   const initial = (name?.trim()[0] ?? '').toUpperCase();
   return (
     <Link href="/profile" asChild>
-      <Pressable accessibilityRole="button" accessibilityLabel="Abrir perfil" style={styles.avatar}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('Abrir perfil')} style={styles.avatar}>
         {uri && !failed ? (
           <Image
             source={{ uri }}
@@ -96,13 +97,13 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
       <Link href="/profile" asChild>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Añadir ciudad en el perfil para ver el tiempo"
+          accessibilityLabel={t('Añadir ciudad en el perfil para ver el tiempo')}
           style={StyleSheet.flatten([styles.bento, styles.bentoWeather])}
         >
           {icon}
           <View style={{ gap: 2 }}>
-            <AppText variant="titleMd">Añade tu ciudad</AppText>
-            <AppText variant="bodySm" tone="muted">Para ver el tiempo de hoy</AppText>
+            <AppText variant="titleMd">{t('Añade tu ciudad')}</AppText>
+            <AppText variant="bodySm" tone="muted">{t('Para ver el tiempo de hoy')}</AppText>
           </View>
         </Pressable>
       </Link>
@@ -112,24 +113,24 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
     return (
       <View style={[styles.bento, styles.bentoWeather]}>
         {icon}
-        <AppText variant="bodySm" tone="muted">Cargando tiempo…</AppText>
+        <AppText variant="bodySm" tone="muted">{t('Cargando tiempo…')}</AppText>
       </View>
     );
   }
   if (weather.status === 'error') {
     const fallback = weather.fallback;
     return (
-      <View style={[styles.bento, styles.bentoWeather]} accessibilityLabel={'Tiempo no disponible. ' + weather.message}>
+      <View style={[styles.bento, styles.bentoWeather]} accessibilityLabel={t('Tiempo no disponible. ') + t(weather.message)}>
         {icon}
         {fallback ? (
           <View style={{ gap: 2 }}>
             <AppText variant="headlineLgMobile">{Math.round(fallback.weather.temperatureC)}°C</AppText>
-            <AppText variant="bodySm" tone="muted">Último dato {formatObservedAt(fallback.fetchedAt)}</AppText>
+            <AppText variant="bodySm" tone="muted">{t('Último dato')} {formatObservedAt(fallback.fetchedAt)}</AppText>
           </View>
         ) : (
           <View style={{ gap: 2 }}>
-            <AppText variant="titleMd">Tiempo no disponible</AppText>
-            <AppText variant="bodySm" tone="muted">Puedes elegir sin el tiempo.</AppText>
+            <AppText variant="titleMd">{t('Tiempo no disponible')}</AppText>
+            <AppText variant="bodySm" tone="muted">{t('Puedes elegir sin el tiempo.')}</AppText>
           </View>
         )}
       </View>
@@ -148,7 +149,7 @@ function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityNa
       <View style={{ gap: 2 }}>
         <AppText variant="headlineLgMobile">{Math.round(weather.weather.temperatureC)}°C</AppText>
         <AppText variant="bodySm" tone="muted" numberOfLines={2}>
-          {[city, weatherLabel(weather.weather.weatherCode)].filter(Boolean).join(' · ')}
+          {[city, t(weatherLabel(weather.weather.weatherCode))].filter(Boolean).join(' · ')}
           {weather.source === 'cache' ? ' · ' + formatObservedAt(weather.fetchedAt) : ''}
         </AppText>
       </View>
@@ -165,7 +166,7 @@ function RediscoveredCard({ count }: { count: number }) {
       <View style={{ gap: 2 }}>
         <AppText variant="headlineLgMobile">{count}</AppText>
         <AppText variant="bodySm" tone="muted">
-          {count === 1 ? 'prenda redescubierta' : 'prendas redescubiertas'}
+          {count === 1 ? t('prenda redescubierta') : t('prendas redescubiertas')}
         </AppText>
       </View>
     </View>
@@ -175,7 +176,7 @@ function RediscoveredCard({ count }: { count: number }) {
 function PrimaryAction({ emptyWardrobe }: { emptyWardrobe: boolean }) {
   // NativeWind ignores style callbacks on native; track pressed state explicitly.
   const [pressed, setPressed] = useState(false);
-  const label = emptyWardrobe ? 'Añade tu primera prenda' : '¿Qué me pongo hoy?';
+  const label = emptyWardrobe ? t('Añade tu primera prenda') : t('¿Qué me pongo hoy?');
   return (
     <Link href={emptyWardrobe ? '/garments/new' : '/what-to-wear'} asChild>
       <Pressable
@@ -207,11 +208,11 @@ function ForgottenSection({ garments, images }: { garments: GarmentRef[]; images
   return (
     <View style={styles.section}>
       <SectionHeader
-        title="Olvidado en tu armario"
+        title={t('Olvidado en tu armario')}
         aside={
           <Link href="/wardrobe" asChild>
-            <Pressable accessibilityRole="button" accessibilityLabel="Ver todo el armario" style={styles.seeAll}>
-              <AppText variant="labelMd" tone="muted">Ver todo</AppText>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Ver todo el armario')} style={styles.seeAll}>
+              <AppText variant="labelMd" tone="muted">{t('Ver todo')}</AppText>
             </Pressable>
           </Link>
         }
@@ -225,9 +226,9 @@ function ForgottenSection({ garments, images }: { garments: GarmentRef[]; images
         {garments.map((garment) => {
           const local = garmentAssets[garment.id];
           const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : images[garment.id];
-          const title = garment.name || capitalize(CATEGORY_LABELS[garment.category]);
+          const title = tWord(garment.name ?? '') || capitalize(tWord(CATEGORY_LABELS[garment.category]));
           const meta = [
-            garment.name ? capitalize(CATEGORY_LABELS[garment.category]) : '',
+            garment.name ? capitalize(tWord(CATEGORY_LABELS[garment.category])) : '',
             colorsLabel(garment.colors),
             garment.wornCount !== undefined ? wornCountLabel(garment.wornCount) : '',
           ]
@@ -241,14 +242,14 @@ function ForgottenSection({ garments, images }: { garments: GarmentRef[]; images
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={'Abrir detalle de ' + title}
+                accessibilityLabel={t('Abrir detalle de ') + title}
                 // Link asChild needs one flat style object on web (an array breaks the anchor).
                 style={StyleSheet.flatten([styles.forgottenCard, { minHeight: 44 }])}
               >
                 <View style={styles.forgottenImage}>
                   {local !== undefined || remote !== undefined ? (
                     <Image
-                      accessibilityLabel={'Imagen de ' + title}
+                      accessibilityLabel={t('Imagen de ') + title}
                       source={local !== undefined ? local : { uri: remote as string }}
                       style={styles.fill}
                       resizeMode="contain"
@@ -309,12 +310,12 @@ export function outfitSubtitle(
   pieces: number,
   withOccasion = true,
 ): string {
-  const occasion = withOccasion && outfit?.occasion ? capitalize(outfit.occasion) : '';
+  const occasion = withOccasion && outfit?.occasion ? capitalize(tWord(outfit.occasion)) : '';
   const wears = outfit?.wornCount ?? 0;
   return [
     occasion,
-    pieces + (pieces === 1 ? ' prenda de tu armario' : ' prendas de tu armario'),
-    wears === 1 ? '1 uso registrado' : wears + ' usos registrados',
+    t(pieces === 1 ? '1 prenda de tu armario' : '{count} prendas de tu armario', { count: pieces }),
+    t(wears === 1 ? '1 uso registrado' : '{count} usos registrados', { count: wears }),
   ]
     .filter(Boolean)
     .join(' · ');
@@ -324,12 +325,12 @@ export function outfitSubtitle(
 function GarmentPopover({ garment, label, image }: { garment: GarmentRef; label: string; image?: string }) {
   const local = garmentAssets[garment.id];
   const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : image;
-  const name = garment.name || capitalize(label);
+  const name = tWord(garment.name ?? '') || capitalize(label);
   return (
     <Link href={{ pathname: '/garments/[id]', params: { id: garment.id } }} asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={'Abrir detalle de ' + name}
+        accessibilityLabel={t('Abrir detalle de ') + name}
         // Link asChild needs one flat style object on web (an array breaks the anchor).
         style={StyleSheet.flatten([styles.popover, { minHeight: 44 }])}
       >
@@ -361,7 +362,7 @@ function LookCarouselCard({ data, look }: { data: TodayData; look: TodayLook }) 
   const source = look.outfitId ? data.outfits.find((outfit) => outfit.id === look.outfitId) : undefined;
   const labelFor = (garmentId: string, position: number) => {
     const garment = data.garments.find((item) => item.id === garmentId);
-    return garment ? CATEGORY_LABELS[garment.category] : 'Prenda ' + (position + 1);
+    return garment ? tWord(CATEGORY_LABELS[garment.category]) : t('Prenda ') + (position + 1);
   };
   const goTo = (next: number) => {
     setIndex(next);
@@ -373,11 +374,11 @@ function LookCarouselCard({ data, look }: { data: TodayData; look: TodayLook }) 
   return (
     <View style={styles.section}>
       <SectionHeader
-        title="Último look guardado"
+        title={t('Último look guardado')}
         aside={<AppText variant="bodySm" tone="muted">{savedAgoLabel(look.createdAt) ?? ''}</AppText>}
       />
       <View style={styles.lookCard}>
-        <HeroFrame href={{ pathname: '/lookbook/[id]', params: { id: look.id } }} actionLabel={'Ver look ' + look.name}>
+        <HeroFrame href={{ pathname: '/lookbook/[id]', params: { id: look.id } }} actionLabel={t('Ver look ') + look.name}>
           <View style={styles.fill} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
             {width > 0 ? (
               <ScrollView
@@ -403,7 +404,7 @@ function LookCarouselCard({ data, look }: { data: TodayData; look: TodayLook }) 
             <>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={'Ver prenda: ' + labelFor(currentGarment.id, index)}
+                accessibilityLabel={t('Ver prenda: ') + labelFor(currentGarment.id, index)}
                 accessibilityState={{ expanded: showPopover }}
                 onPress={() => setShowPopover((value) => !value)}
                 style={styles.hotspot}
@@ -422,7 +423,7 @@ function LookCarouselCard({ data, look }: { data: TodayData; look: TodayLook }) 
             <Pressable
               key={image.garmentId + position}
               accessibilityRole="tab"
-              accessibilityLabel={'Foto ' + (position + 1) + ' de ' + look.images.length}
+              accessibilityLabel={t('Foto ') + (position + 1) + t(' de ') + look.images.length}
               accessibilityState={{ selected: index === position }}
               hitSlop={10}
               onPress={() => goTo(position)}
@@ -437,7 +438,7 @@ function LookCarouselCard({ data, look }: { data: TodayData; look: TodayLook }) 
             <AppText variant="bodySm" tone="muted">{outfitSubtitle(source, look.images.length)}</AppText>
           </View>
           <View style={styles.readyChip}>
-            <AppText variant="labelSm">Prueba lista</AppText>
+            <AppText variant="labelSm">{t('Prueba lista')}</AppText>
           </View>
         </View>
       </View>
@@ -453,10 +454,10 @@ function LastLookCard({ data }: { data: TodayData }) {
   if (!outfit) {
     return (
       <View style={styles.section}>
-        <SectionHeader title="Último look guardado" />
+        <SectionHeader title={t('Último look guardado')} />
         <View style={[styles.lookCard, styles.emptyLook]}>
           <Ionicons name="sparkles-outline" size={28} color={colors.muted} />
-          <AppText variant="bodySm" tone="muted">Cuando guardes un look, aparecerá aquí.</AppText>
+          <AppText variant="bodySm" tone="muted">{t('Cuando guardes un look, aparecerá aquí.')}</AppText>
         </View>
       </View>
     );
@@ -468,12 +469,12 @@ function LastLookCard({ data }: { data: TodayData }) {
     cover && isDisplayableImagePath(cover.imagePath) ? cover.imagePath : data.lastLookCover;
   return (
     <View style={styles.section}>
-      <SectionHeader title="Último look guardado" />
+      <SectionHeader title={t('Último look guardado')} />
       <View style={styles.lookCard}>
-        <HeroFrame href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} actionLabel="Ver detalle del último look">
+        <HeroFrame href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} actionLabel={t('Ver detalle del último look')}>
           {localCover !== undefined || remoteCover !== undefined ? (
             <Image
-              accessibilityLabel="Imagen del último look"
+              accessibilityLabel={t('Imagen del último look')}
               source={localCover !== undefined ? localCover : { uri: remoteCover as string }}
               style={styles.fill}
               resizeMode="contain"
@@ -486,7 +487,7 @@ function LastLookCard({ data }: { data: TodayData }) {
         </HeroFrame>
         <View style={styles.lookFooter}>
           <View style={{ flex: 1, gap: 2 }}>
-            <AppText variant="titleMd">{outfit.occasion ? capitalize(outfit.occasion) : 'Look guardado'}</AppText>
+            <AppText variant="titleMd">{outfit.occasion ? capitalize(tWord(outfit.occasion)) : t('Look guardado')}</AppText>
             <AppText variant="bodySm" tone="muted">{outfitSubtitle(outfit, outfit.garmentIds.length, false)}</AppText>
           </View>
         </View>
@@ -499,26 +500,26 @@ function StatCard({ data }: { data: TodayData }) {
   const { stats } = data;
   return (
     <View style={styles.section}>
-      <SectionHeader title="Impacto real" />
+      <SectionHeader title={t('Impacto real')} />
       <View style={styles.statCard}>
         <View style={{ gap: 2 }}>
           <AppText variant="headlineLgMobile">{stats.totalWears}</AppText>
-          <AppText variant="bodySm" tone="muted">usos registrados en tus outfits</AppText>
+          <AppText variant="bodySm" tone="muted">{t('usos registrados en tus outfits')}</AppText>
         </View>
         <View style={styles.statRow}>
           <View style={styles.statPill}>
             <AppText variant="titleMd">{stats.outfits}</AppText>
-            <AppText variant="bodySm" tone="muted">outfits</AppText>
+            <AppText variant="bodySm" tone="muted">{t('outfits')}</AppText>
           </View>
           <View style={styles.statPill}>
             <AppText variant="titleMd">{data.wardrobeCount}</AppText>
-            <AppText variant="bodySm" tone="muted">prendas listas</AppText>
+            <AppText variant="bodySm" tone="muted">{t('prendas listas')}</AppText>
           </View>
         </View>
         {stats.mostWorn ? (
-          <AppText variant="bodySm" tone="muted">Más usado: {stats.mostWorn.outfit.occasion || 'Outfit'} ({stats.mostWorn.count} usos)</AppText>
+          <AppText variant="bodySm" tone="muted">{t('Más usado:')} {tWord(stats.mostWorn.outfit.occasion || 'Outfit')} ({t('{count} usos', { count: stats.mostWorn.count })})</AppText>
         ) : (
-          <AppText variant="bodySm" tone="muted">Aún no hay usos registrados. Cuando marques un look como usado, lo verás aquí.</AppText>
+          <AppText variant="bodySm" tone="muted">{t('Aún no hay usos registrados. Cuando marques un look como usado, lo verás aquí.')}</AppText>
         )}
       </View>
     </View>
@@ -530,7 +531,7 @@ function Greeting({ greeting, name, avatarUri }: { greeting: string; name?: stri
     <View style={styles.header}>
       <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="bodyMd" tone="muted">{greeting}{name ? `, ${name}` : ''}</AppText>
-        <AppText variant="displayLgMobile" accessibilityRole="header">Hoy</AppText>
+        <AppText variant="displayLgMobile" accessibilityRole="header">{t('Hoy')}</AppText>
       </View>
       <Avatar name={name} uri={avatarUri} />
     </View>
@@ -550,7 +551,7 @@ export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixtur
       <View style={styles.inner}>
         <Greeting greeting={greeting} name={name} avatarUri={data.profile?.avatarUri} />
 
-        {mode === 'fixture' ? <StatusBanner tone="info" title="Demo" message={'Datos de ejemplo. El modo real usa tu sesión y Open\u2011Meteo.'} /> : null}
+        {mode === 'fixture' ? <StatusBanner tone="info" title="Demo" message={t('Datos de ejemplo. El modo real usa tu sesión y Open‑Meteo.')} /> : null}
 
         <View style={styles.bentoRow}>
           <WeatherCard weather={data.weather} cityName={cityName} />
@@ -573,7 +574,7 @@ function StatePage({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.page, { paddingHorizontal: spacing.page, paddingTop: insets.top + spacing.lg, gap: spacing.md }]}>
-      <AppText variant="displayLgMobile" accessibilityRole="header">Hoy</AppText>
+      <AppText variant="displayLgMobile" accessibilityRole="header">{t('Hoy')}</AppText>
       {children}
     </View>
   );
@@ -582,7 +583,7 @@ function StatePage({ children }: { children: ReactNode }) {
 export function TodayLoading() {
   return (
     <StatePage>
-      <View style={styles.statCard}><AppText variant="bodyMd" tone="muted">Cargando tu portada…</AppText></View>
+      <View style={styles.statCard}><AppText variant="bodyMd" tone="muted">{t('Cargando tu portada…')}</AppText></View>
     </StatePage>
   );
 }
@@ -590,7 +591,7 @@ export function TodayLoading() {
 export function TodayError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <StatePage>
-      <StatusBanner tone="error" title="No se ha podido cargar" message={message} actionLabel="Reintentar" onAction={onRetry} />
+      <StatusBanner tone="error" title={t('No se ha podido cargar')} message={message} actionLabel={t('Reintentar')} onAction={onRetry} />
     </StatePage>
   );
 }

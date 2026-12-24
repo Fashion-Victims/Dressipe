@@ -46,7 +46,7 @@ const userId = '00000000-0000-4000-8000-000000000123';
 let look;
 try {
   browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 430, height: 932 } });
+  const page = await browser.newPage({ locale: 'es-ES', viewport: { width: 430, height: 932 } });
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.route('https://session-test.supabase.co/**', async (route) => {
     const request = route.request(),

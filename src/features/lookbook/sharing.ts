@@ -5,6 +5,7 @@ import { File, Paths } from 'expo-file-system';
 import { copyAsync } from 'expo-file-system/legacy';
 import * as Crypto from 'expo-crypto';
 import { DomainError } from '../../contracts/lookbook/index.ts';
+import { t } from '../../i18n/translate.ts';
 
 async function localImage(uri: string): Promise<{ uri: string; mimeType: string; cleanup: () => void }> {
   // Server and bundled assets preserve the extension corresponding to their validated MIME type.
@@ -31,7 +32,7 @@ export async function exportLookImage(uri: string, intent: 'share' | 'download')
     if (!['image/png', 'image/jpeg'].includes(blob.type) || blob.size > 4 * 1024 * 1024) throw new DomainError('INVALID_IMAGE', 'La imagen no es compatible.');
     const file = new globalThis.File([blob], 'dressipe-look.' + (blob.type === 'image/png' ? 'png' : 'jpg'), { type: blob.type });
     if (intent === 'share' && window.isSecureContext && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Mi look · Dressipe' }); return 'shared'; }
+      try { await navigator.share({ files: [file], title: t('Mi look · Dressipe') }); return 'shared'; }
       catch (error) { if (error instanceof Error && error.name === 'AbortError') return 'cancelled'; }
     }
     const objectUrl = URL.createObjectURL(blob);
@@ -40,7 +41,7 @@ export async function exportLookImage(uri: string, intent: 'share' | 'download')
   }
   const image = await localImage(uri);
   try {
-    if (intent === 'share' && await Sharing.isAvailableAsync()) { await Sharing.shareAsync(image.uri, { mimeType: image.mimeType, dialogTitle: 'Compartir mi look' }); return 'shared'; }
+    if (intent === 'share' && await Sharing.isAvailableAsync()) { await Sharing.shareAsync(image.uri, { mimeType: image.mimeType, dialogTitle: t('Compartir mi look') }); return 'shared'; }
     const permission = await MediaLibrary.requestPermissionsAsync(true);
     if (!permission.granted) throw new DomainError('PERMISSION_DENIED', 'Permite guardar fotos en los ajustes del dispositivo, o utiliza Compartir.');
     await MediaLibrary.Asset.create(image.uri); return 'downloaded';

@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
+  Chip,
   AppText,
   Button,
   Card,
@@ -34,6 +35,8 @@ import {
 } from './profileView.ts';
 import { ProfileAccountCard } from './ProfileAccountCard.tsx';
 import { useProfileScreen } from './useProfileScreen.ts';
+import { LANGUAGES, t } from '../../i18n/translate';
+import { changeLanguage, useLanguage } from '../../i18n/useLanguage';
 
 const icons = {
   back: require('../../../assets/account/profile/back.svg'),
@@ -148,7 +151,7 @@ function BodyPhotoThumb({ uri }: { uri?: string }) {
       {uri && !failed ? (
         <Image
           source={{ uri }}
-          accessibilityLabel="Tu foto de cuerpo actual"
+          accessibilityLabel={t('Tu foto de cuerpo actual')}
           accessibilityIgnoresInvertColors
           style={{ width: 56, height: 64 }}
           resizeMode="contain"
@@ -169,7 +172,7 @@ function PillButton({ label, onPress }: { label: string; onPress: () => void }) 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label + ' foto de cuerpo'}
+      accessibilityLabel={t('{action} foto de cuerpo', { action: label })}
       onPress={onPress}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
@@ -194,6 +197,8 @@ export function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const screen = useProfileScreen();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const language = useLanguage();
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [confirmText, setConfirmText] = useState('');
   const [confirmFocused, setConfirmFocused] = useState(false);
@@ -230,7 +235,7 @@ export function ProfileScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Volver"
+              accessibilityLabel={t('Volver')}
               onPress={() => router.back()}
               style={{
                 width: 44,
@@ -244,7 +249,7 @@ export function ProfileScreen() {
               <Icon name="back" />
             </Pressable>
             <AppText variant="labelMd" tone="muted" style={{ flex: 1, textAlign: 'center' }}>
-              Cuenta y ajustes
+              {t('Cuenta y ajustes')}
             </AppText>
             <View style={{ width: 44 }} />
           </View>
@@ -253,7 +258,7 @@ export function ProfileScreen() {
             <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <ActivityIndicator color={colors.primary} />
               <AppText variant="bodyMd" tone="muted">
-                Cargando tu perfil…
+                {t('Cargando tu perfil…')}
               </AppText>
             </Card>
           )}
@@ -262,13 +267,13 @@ export function ProfileScreen() {
             <>
               <StatusBanner
                 tone="error"
-                title="No hemos podido cargar tu perfil"
+                title={t('No hemos podido cargar tu perfil')}
                 message={screen.error.message}
               />
-              <Button label="Reintentar" onPress={() => void screen.retry()} variant="secondary" />
+              <Button label={t('Reintentar')} onPress={() => void screen.retry()} variant="secondary" />
               {screen.error.code === 'AUTH_REQUIRED' && (
                 <Button
-                  label="Iniciar sesión"
+                  label={t('Iniciar sesión')}
                   onPress={() => router.replace('/welcome')}
                   fullWidth
                 />
@@ -295,13 +300,13 @@ export function ProfileScreen() {
               >
                 <BodyPhotoThumb key={screen.bodyPhotoUri} uri={screen.bodyPhotoUri} />
                 <View style={{ flex: 1, gap: 2 }}>
-                  <AppText variant="titleMd">Tu foto de cuerpo</AppText>
+                  <AppText variant="titleMd">{t('Tu foto de cuerpo')}</AppText>
                   <AppText variant="bodySm" tone="muted">
                     {bodyPhotoLabel(screen.profile)}
                   </AppText>
                 </View>
                 <PillButton
-                  label={screen.profile.bodyPhotoPath ? 'Cambiar' : 'Añadir'}
+                  label={screen.profile.bodyPhotoPath ? t('Cambiar') : t('Añadir')}
                   onPress={() => router.push('/onboarding/body-photo')}
                 />
               </Card>
@@ -309,25 +314,41 @@ export function ProfileScreen() {
               <View style={{ gap: spacing.bento }}>
                 <RowCard
                   icon="style"
-                  title="Estilo y ciudad"
+                  title={t('Estilo y ciudad')}
                   subtitle={preferenceSummary(screen.profile)}
                   onPress={() => router.push('/onboarding/style')}
                 />
-                {/* No chevron: Spanish is the only language, so there is nothing to open. */}
-                <RowCard icon="language" title="Idioma" subtitle="Español" />
+                <RowCard
+                  icon="language"
+                  title={t('Idioma')}
+                  subtitle={LANGUAGES.find((item) => item.value === language)!.label}
+                  onPress={() => setLanguageOpen((open) => !open)}
+                />
+                {languageOpen && (
+                  <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+                    {LANGUAGES.map((item) => (
+                      <Chip
+                        key={item.value}
+                        label={item.label}
+                        selected={item.value === language}
+                        onPress={() => changeLanguage(item.value)}
+                      />
+                    ))}
+                  </View>
+                )}
               </View>
 
               <Card style={{ gap: spacing.sm }}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Privacidad"
-                  accessibilityHint={privacyOpen ? 'Oculta los detalles' : 'Muestra los detalles'}
+                  accessibilityLabel={t('Privacidad')}
+                  accessibilityHint={privacyOpen ? t('Oculta los detalles') : t('Muestra los detalles')}
                   accessibilityState={{ expanded: privacyOpen }}
                   onPress={() => setPrivacyOpen((open) => !open)}
                   style={{ minHeight: touchTarget, gap: 2 }}
                 >
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                    <AppText variant="titleMd">Privacidad</AppText>
+                    <AppText variant="titleMd">{t('Privacidad')}</AppText>
                     <MaterialIcons
                       name={privacyOpen ? 'expand-less' : 'expand-more'}
                       size={24}
@@ -335,18 +356,18 @@ export function ProfileScreen() {
                     />
                   </View>
                   <AppText variant="bodySm" tone="muted">
-                    {privacySummary}
+                    {t(privacySummary)}
                   </AppText>
                 </Pressable>
                 {privacyOpen &&
                   privacyDetails.map((point) => (
                     <AppText key={point} variant="bodySm" tone="muted">
-                      {point}
+                      {t(point)}
                     </AppText>
                   ))}
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Eliminar mi cuenta y mis datos"
+                  accessibilityLabel={t('Eliminar mi cuenta y mis datos')}
                   disabled={screen.busy === 'delete'}
                   onPress={openDeleteDialog}
                   style={{
@@ -362,7 +383,7 @@ export function ProfileScreen() {
                 >
                   <Icon name="delete" size={18} />
                   <AppText variant="labelMd" style={{ color: colors.error }}>
-                    Eliminar mi cuenta y mis datos
+                    {t('Eliminar mi cuenta y mis datos')}
                   </AppText>
                 </Pressable>
               </Card>
@@ -372,12 +393,12 @@ export function ProfileScreen() {
                 {screen.actionError && (
                   <StatusBanner
                     tone="error"
-                    title="No se ha podido completar"
+                    title={t('No se ha podido completar')}
                     message={screen.actionError}
                   />
                 )}
                 <Button
-                  label="Cerrar sesión"
+                  label={t('Cerrar sesión')}
                   variant="secondary"
                   onPress={() => void screen.logout()}
                   loading={screen.busy === 'logout'}
@@ -407,16 +428,15 @@ export function ProfileScreen() {
         >
           <Card style={{ width: '100%', maxWidth: 420, gap: spacing.md }}>
             <AppText variant="headlineMd" accessibilityRole="header">
-              ¿Eliminar tu cuenta?
+              {t('¿Eliminar tu cuenta?')}
             </AppText>
             <AppText variant="bodyMd" tone="muted">
-              Se borrarán tu cuenta, tu foto de cuerpo, tus prendas, outfits y looks. Esta acción no
-              se puede deshacer.
+              {t('Se borrarán tu cuenta, tu foto de cuerpo, tus prendas, outfits y looks. Esta acción no se puede deshacer.')}
             </AppText>
             <View style={{ gap: 6 }}>
-              <AppText variant="labelMd">Para confirmar, escribe {DELETE_CONFIRM_WORD}</AppText>
+              <AppText variant="labelMd">{t('Para confirmar, escribe')} {t(DELETE_CONFIRM_WORD)}</AppText>
               <TextInput
-                accessibilityLabel={'Escribe ' + DELETE_CONFIRM_WORD + ' para confirmar'}
+                accessibilityLabel={t('Escribe {word} para confirmar', { word: t(DELETE_CONFIRM_WORD) })}
                 value={confirmText}
                 onChangeText={setConfirmText}
                 onFocus={() => setConfirmFocused(true)}
@@ -424,7 +444,7 @@ export function ProfileScreen() {
                 autoCapitalize="characters"
                 autoCorrect={false}
                 autoComplete="off"
-                placeholder={DELETE_CONFIRM_WORD}
+                placeholder={t(DELETE_CONFIRM_WORD)}
                 placeholderTextColor={colors.muted}
                 style={{
                   minHeight: 48,
@@ -441,7 +461,7 @@ export function ProfileScreen() {
             </View>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Eliminar definitivamente"
+              accessibilityLabel={t('Eliminar definitivamente')}
               accessibilityState={{ disabled: !canDelete }}
               disabled={!canDelete}
               onPress={() => {
@@ -458,10 +478,10 @@ export function ProfileScreen() {
               }}
             >
               <AppText variant="labelLg" style={{ color: colors.card }}>
-                Eliminar definitivamente
+                {t('Eliminar definitivamente')}
               </AppText>
             </Pressable>
-            <Button label="Cancelar" variant="secondary" onPress={closeDeleteDialog} fullWidth />
+            <Button label={t('Cancelar')} variant="secondary" onPress={closeDeleteDialog} fullWidth />
           </Card>
         </View>
       </Modal>

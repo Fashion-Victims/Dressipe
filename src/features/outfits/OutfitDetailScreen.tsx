@@ -30,6 +30,7 @@ import {
   type ReplacementOption,
 } from './outfitDetailModel.ts';
 import type { OutfitDetailState } from './useOutfitDetail.ts';
+import { t, tWord } from '../../i18n/translate';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type ReadyState = Extract<OutfitDetailState, { status: 'ready' }>;
@@ -70,7 +71,7 @@ function GarmentThumb({
     <View style={[styles.thumb, { width: size, height: size }]}>
       {hasImage ? (
         <Image
-          accessibilityLabel="Imagen de la prenda"
+          accessibilityLabel={t('Imagen de la prenda')}
           source={local !== undefined ? local : { uri: remote as string }}
           style={styles.thumbImage}
           resizeMode="contain"
@@ -92,7 +93,7 @@ function BackButton() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Volver"
+      accessibilityLabel={t('Volver')}
       onPress={goBack}
       style={styles.backButton}
     >
@@ -106,7 +107,7 @@ function Heading({ state }: { state: ReadyState }) {
   return (
     <View style={styles.heading}>
       <AppText variant="bodyMd" tone="muted">
-        {view.occasion} · {wornCountLabel(view.wornCount)}
+        {tWord(view.occasion)} · {wornCountLabel(view.wornCount)}
       </AppText>
       <AppText variant="displayLgMobile" accessibilityRole="header">
         {view.title}
@@ -140,7 +141,7 @@ function PieceRow({
       ]
         .filter(Boolean)
         .join(' · ')
-    : 'Ya no está en tu armario';
+    : t('Ya no está en tu armario');
   return (
     <View style={styles.pieceGroup}>
       <View style={styles.pieceRow}>
@@ -160,7 +161,7 @@ function PieceRow({
           {piece.archived ? (
             <View style={styles.archivedBadge}>
               <AppText variant="labelSm" tone="muted">
-                Archivada · solo se muestra
+                {t('Archivada · solo se muestra')}
               </AppText>
             </View>
           ) : null}
@@ -170,25 +171,25 @@ function PieceRow({
         <View style={styles.pieceActions}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={'Probar ' + displayName}
+            accessibilityLabel={t('Probar ') + displayName}
             accessibilityState={{ disabled }}
             disabled={disabled}
             onPress={onTryon}
             style={styles.tryButton}
           >
             <Ionicons name="person-outline" size={18} color={colors.ink} />
-            <AppText variant="labelMd">Probar</AppText>
+            <AppText variant="labelMd">{t('Probar')}</AppText>
           </Pressable>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={'Cambiar ' + piece.label}
+            accessibilityLabel={t('Cambiar ') + piece.label}
             accessibilityState={{ disabled: !canOpen, expanded: active }}
             disabled={!canOpen}
             onPress={onPress}
             style={[styles.changeButton, active ? styles.changeButtonActive : null]}
           >
             <Ionicons name="swap-horizontal-outline" size={18} color={colors.ink} />
-            <AppText variant="labelMd">Cambiar</AppText>
+            <AppText variant="labelMd">{t('Cambiar')}</AppText>
           </Pressable>
         </View>
       ) : null}
@@ -216,14 +217,14 @@ function ReplacementPanel({
     <Card tone="tint" style={styles.panel}>
       <View style={styles.panelHeader}>
         <View style={styles.panelHeaderText}>
-          <AppText variant="titleMd">Cambiar {piece.label}</AppText>
+          <AppText variant="titleMd">{t('Cambiar')} {piece.label}</AppText>
           <AppText variant="bodySm" tone="muted">
-            Elige otra prenda de la misma categoría de tu armario.
+            {t('Elige otra prenda de la misma categoría de tu armario.')}
           </AppText>
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Cerrar cambio de prenda"
+          accessibilityLabel={t('Cerrar cambio de prenda')}
           accessibilityState={{ disabled: busy }}
           disabled={busy}
           onPress={onCancel}
@@ -236,12 +237,12 @@ function ReplacementPanel({
       {options.length === 0 ? (
         <View style={styles.panelEmpty}>
           <AppText variant="bodySm" tone="muted">
-            No tienes otras prendas de esta categoría disponibles en tu armario.
+            {t('No tienes otras prendas de esta categoría disponibles en tu armario.')}
           </AppText>
           <Link href="/garments/new" asChild>
             <Pressable accessibilityRole="button" style={styles.secondaryButton}>
               <Ionicons name="add-outline" size={18} color={colors.ink} />
-              <AppText variant="labelMd">Añadir prenda</AppText>
+              <AppText variant="labelMd">{t('Añadir prenda')}</AppText>
             </Pressable>
           </Link>
         </View>
@@ -253,7 +254,7 @@ function ReplacementPanel({
               <Pressable
                 key={option.id}
                 accessibilityRole="button"
-                accessibilityLabel={'Usar ' + option.label + ' ' + colorsLabel(option.colors)}
+                accessibilityLabel={t('Usar ') + option.label + ' ' + colorsLabel(option.colors)}
                 accessibilityState={{ disabled: busy, busy: saving }}
                 disabled={busy}
                 onPress={() => onChoose(option)}
@@ -320,7 +321,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
     } else {
       setNotice({
         tone: 'error',
-        title: 'No se ha podido abrir la prueba virtual',
+        title: t('No se ha podido abrir la prueba virtual'),
         message: result.message,
       });
     }
@@ -337,7 +338,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
     } else {
       setNotice({
         tone: 'info',
-        title: 'No se ha podido enviar al lookbook',
+        title: t('No se ha podido enviar al lookbook'),
         message: result.message,
       });
     }
@@ -350,12 +351,12 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
     const result = await state.markWorn();
     setActionBusy(null);
     if (result.ok) {
-      setNotice({ tone: 'success', title: 'Me lo he puesto', message: result.message });
+      setNotice({ tone: 'success', title: t('Me lo he puesto'), message: result.message });
     } else {
       setNotice({
         tone: 'error',
-        title: 'No se ha podido registrar el uso',
-        message: result.message + ' Puedes reintentar; no se sumará dos veces.',
+        title: t('No se ha podido registrar el uso'),
+        message: t(result.message) + t(' Puedes reintentar; no se sumará dos veces.'),
       });
     }
   }
@@ -370,14 +371,14 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
       setChangingId(null);
       setNotice({
         tone: 'success',
-        title: 'Prenda cambiada',
+        title: t('Prenda cambiada'),
         message:
-          'Las próximas propuestas usarán la nueva prenda. Tu historial de usos no cambia.',
+          t('Las próximas propuestas usarán la nueva prenda. Tu historial de usos no cambia.'),
       });
     } else {
       setNotice({
         tone: 'error',
-        title: 'No se ha podido cambiar la prenda',
+        title: t('No se ha podido cambiar la prenda'),
         message: result.message,
       });
     }
@@ -396,7 +397,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
           <StatusBanner
             tone="info"
             title="Demo"
-            message="Datos de ejemplo para probar el flujo sin depender de otros módulos."
+            message={t('Datos de ejemplo para probar el flujo sin depender de otros módulos.')}
           />
         ) : null}
 
@@ -405,24 +406,24 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
             tone={notice.tone}
             title={notice.title}
             message={notice.message}
-            actionLabel="Cerrar"
+            actionLabel={t('Cerrar')}
             onAction={() => setNotice(null)}
           />
         ) : null}
 
         <Card style={styles.explanation}>
-          <AppText variant="labelMd">Por qué funciona</AppText>
+          <AppText variant="labelMd">{t('Por qué funciona')}</AppText>
           <AppText variant="bodyMd" tone="muted">
             {view.explanation}
           </AppText>
           <View style={styles.feedbackRow}>
             <AppText variant="bodySm" tone="muted">
-              ¿Qué te parece?
+              {t('¿Qué te parece?')}
             </AppText>
             <View style={styles.feedbackButtons}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Me gusta este look"
+                accessibilityLabel={t('Me gusta este look')}
                 accessibilityState={{ selected: feedback === 'like' }}
                 onPress={() => setFeedback((current) => (current === 'like' ? null : 'like'))}
                 style={[styles.feedbackButton, feedback === 'like' ? styles.feedbackButtonActive : null]}
@@ -435,7 +436,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="No me gusta este look"
+                accessibilityLabel={t('No me gusta este look')}
                 accessibilityState={{ selected: feedback === 'dislike' }}
                 onPress={() => setFeedback((current) => (current === 'dislike' ? null : 'dislike'))}
                 style={[styles.feedbackButton, feedback === 'dislike' ? styles.feedbackButtonActive : null]}
@@ -451,8 +452,8 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
           {feedback ? (
             <AppText variant="bodySm" tone="muted">
               {feedback === 'like'
-                ? '¡Gracias! Usaremos esta valoración para afinar tus propuestas.'
-                : 'Gracias por avisar: probaremos otras combinaciones.'}
+                ? t('¡Gracias! Usaremos esta valoración para afinar tus propuestas.')
+                : t('Gracias por avisar: probaremos otras combinaciones.')}
             </AppText>
           ) : null}
         </Card>
@@ -460,23 +461,23 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
         {view.hasArchived ? (
           <StatusBanner
             tone="info"
-            title="Este look incluye prendas archivadas"
-            message="Se muestran para conservar tu historial. Puedes cambiarlas por otras de tu armario; no se usarán en nuevas combinaciones."
+            title={t('Este look incluye prendas archivadas')}
+            message={t('Se muestran para conservar tu historial. Puedes cambiarlas por otras de tu armario; no se usarán en nuevas combinaciones.')}
           />
         ) : null}
 
         {view.missingIds.length > 0 ? (
           <StatusBanner
             tone="warning"
-            title="Algunas prendas ya no están disponibles"
-            message="No aparecen en tu armario actual, pero se conservan en el historial del outfit."
+            title={t('Algunas prendas ya no están disponibles')}
+            message={t('No aparecen en tu armario actual, pero se conservan en el historial del outfit.')}
           />
         ) : null}
 
         <View style={styles.sectionHeader}>
-          <AppText variant="titleMd">En este look</AppText>
+          <AppText variant="titleMd">{t('En este look')}</AppText>
           <AppText variant="labelSm" tone="muted">
-            {view.garments.length} {view.garments.length === 1 ? 'prenda' : 'prendas'}
+            {view.garments.length} {view.garments.length === 1 ? t('prenda') : t('prendas')}
           </AppText>
         </View>
 
@@ -510,7 +511,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
 
         <View style={styles.actions}>
           <Button
-            label="Probar"
+            label={t('Probar')}
             icon="person-outline"
             fullWidth
             loading={actionBusy === 'probar'}
@@ -520,7 +521,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
           <View style={styles.actionRow}>
             <View style={styles.actionFlex}>
               <Button
-                label="Guardar"
+                label={t('Guardar')}
                 variant="secondary"
                 icon="bookmark-outline"
                 fullWidth
@@ -531,7 +532,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
             </View>
             <View style={styles.actionFlex}>
               <Button
-                label="Me lo he puesto"
+                label={t('Me lo he puesto')}
                 variant="secondary"
                 icon="checkmark-circle-outline"
                 fullWidth
@@ -542,8 +543,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
             </View>
           </View>
           <AppText variant="bodySm" tone="muted" style={styles.actionsHint}>
-            «Probar» abre el probador virtual con este outfit; «Guardar» envía el look al
-            lookbook. «Me lo he puesto» suma un uso a tu historial.
+            {t('«Probar» abre el probador virtual con este outfit; «Guardar» envía el look al lookbook. «Me lo he puesto» suma un uso a tu historial.')}
           </AppText>
         </View>
       </View>
@@ -560,15 +560,15 @@ export function OutfitDetailLoading() {
         </View>
         <View style={styles.heading}>
           <AppText variant="bodyMd" tone="muted">
-            Tu look
+            {t('Tu look')}
           </AppText>
           <AppText variant="displayLgMobile" accessibilityRole="header">
-            Detalle de outfit
+            {t('Detalle de outfit')}
           </AppText>
         </View>
         <Card tone="tint" style={styles.loadingCard}>
           <ActivityIndicator color={colors.ink} />
-          <AppText variant="titleMd">Abriendo tu look…</AppText>
+          <AppText variant="titleMd">{t('Abriendo tu look…')}</AppText>
         </Card>
         {[1, 2].map((slot) => (
           <Card key={slot} style={styles.skeletonCard}>
@@ -599,9 +599,9 @@ export function OutfitDetailLoadError({
         </View>
         <StatusBanner
           tone="error"
-          title="No se ha podido cargar el outfit"
+          title={t('No se ha podido cargar el outfit')}
           message={message}
-          actionLabel="Reintentar"
+          actionLabel={t('Reintentar')}
           onAction={onRetry}
         />
       </View>

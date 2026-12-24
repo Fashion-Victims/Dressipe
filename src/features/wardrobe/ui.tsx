@@ -15,6 +15,7 @@ import { localDemoImage } from './demoAssets.ts';
 import { getWardrobeRuntime } from './runtime.ts';
 import { colors } from './theme.ts';
 import { Text, TextInput } from '../../ui/Text.tsx';
+import { t, tWord } from '../../i18n/translate';
 
 export { colors } from './theme.ts';
 
@@ -110,7 +111,7 @@ export function DemoBadge() {
   return (
     <View style={styles.pill}>
       <Text style={{ color: colors.ink, fontSize: 13, fontWeight: '500' }}>
-        Demo · prendas de ejemplo
+        {t('Demo · prendas de ejemplo')}
       </Text>
     </View>
   );
@@ -274,8 +275,8 @@ export function SearchField({
       >
         <Ionicons name="search" size={20} color={colors.muted} />
         <TextInput
-          accessibilityLabel="Buscar prendas"
-          placeholder="Buscar prendas, colores…"
+          accessibilityLabel={t('Buscar prendas')}
+          placeholder={t('Buscar prendas, colores…')}
           placeholderTextColor={colors.muted}
           value={value}
           onChangeText={onChangeText}
@@ -289,7 +290,7 @@ export function SearchField({
         {value.length > 0 && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Borrar búsqueda"
+            accessibilityLabel={t('Borrar búsqueda')}
             onPress={() => onChangeText('')}
             style={{
               width: 44,
@@ -338,16 +339,16 @@ export function CategoryChips({
       showsHorizontalScrollIndicator={false}
       style={{ width: '100%' }}
       contentContainerStyle={styles.chipRow}
-      accessibilityLabel="Categorías"
+      accessibilityLabel={t('Categorías')}
     >
-      <Chip label="Todas" selected={!selected} onPress={() => onSelect(undefined)} />
+      <Chip label={t('Todas')} selected={!selected} onPress={() => onSelect(undefined)} />
       {categories.map((category) => (
         <Chip
           key={category}
-          label={CATEGORY_LABELS[category]}
+          label={tWord(CATEGORY_LABELS[category])}
           selected={selected === category}
           onPress={() => onSelect(category)}
-          accessibilityLabel={'Categoría: ' + CATEGORY_LABELS[category]}
+          accessibilityLabel={t('Categoría: ') + tWord(CATEGORY_LABELS[category])}
         />
       ))}
     </ScrollView>
@@ -371,10 +372,10 @@ export function ValueChips({
       {values.map((value) => (
         <Chip
           key={value}
-          label={value}
+          label={tWord(value)}
           selected={selected.includes(value)}
           onPress={() => onToggle(value)}
-          accessibilityLabel={title + ': ' + value}
+          accessibilityLabel={title + ': ' + tWord(value)}
         />
       ))}
     </FilterSection>
@@ -410,7 +411,7 @@ export function GarmentPhoto({ garment, height }: { garment: GarmentRef; height:
     <View style={[styles.photoWrap, { height }]}>
       {season && (
         <View
-          accessibilityLabel={'Temporada: ' + season}
+          accessibilityLabel={t('Temporada: ') + tWord(season)}
           style={{
             position: 'absolute',
             top: 8,
@@ -433,12 +434,12 @@ export function GarmentPhoto({ garment, height }: { garment: GarmentRef; height:
               backgroundColor: seasonAccent(season),
             }}
           />
-          <Text style={{ color: colors.ink, fontSize: 11, fontWeight: '500' }}>{season}</Text>
+          <Text style={{ color: colors.ink, fontSize: 11, fontWeight: '500' }}>{tWord(season)}</Text>
         </View>
       )}
       {source && !failed ? (
         <Image
-          accessibilityLabel={'Foto de ' + (garment.name ?? CATEGORY_LABELS[garment.category])}
+          accessibilityLabel={t('Foto de ') + tWord(garment.name ?? CATEGORY_LABELS[garment.category])}
           source={source}
           style={styles.photo}
           resizeMode="contain"
@@ -447,7 +448,7 @@ export function GarmentPhoto({ garment, height }: { garment: GarmentRef; height:
       ) : (
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Ionicons name="image-outline" size={26} color={colors.muted} />
-          <Text style={styles.small}>{failed ? 'Imagen no disponible' : 'Cargando…'}</Text>
+          <Text style={styles.small}>{failed ? t('Imagen no disponible') : t('Cargando…')}</Text>
         </View>
       )}
     </View>
@@ -458,7 +459,7 @@ function ColorSwatches({ garment }: { garment: GarmentRef }) {
   if (garment.colors.length === 0) return null;
   return (
     <View
-      accessibilityLabel={'Colores: ' + garment.colors.join(', ')}
+      accessibilityLabel={t('Colores: ') + garment.colors.map(tWord).join(', ')}
       style={{ flexDirection: 'row', gap: 4 }}
     >
       {garment.colors.slice(0, 4).map((colorName) => (
@@ -479,14 +480,14 @@ function ColorSwatches({ garment }: { garment: GarmentRef }) {
 }
 
 export function GarmentCard({ garment }: { garment: GarmentRef }) {
-  const title = garment.name ?? CATEGORY_LABELS[garment.category];
+  const title = tWord(garment.name ?? CATEGORY_LABELS[garment.category]);
   const [pressed, setPressed] = useState(false);
   return (
     <Link href={{ pathname: '/garments/[id]', params: { id: garment.id } }} asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={title + ', ' + CATEGORY_LABELS[garment.category]}
-        accessibilityHint="Abre el detalle de la prenda"
+        accessibilityLabel={title + ', ' + tWord(CATEGORY_LABELS[garment.category])}
+        accessibilityHint={t('Abre el detalle de la prenda')}
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         style={{
@@ -510,8 +511,8 @@ export function GarmentCard({ garment }: { garment: GarmentRef }) {
             {title}
           </Text>
           <Text numberOfLines={1} style={styles.small}>
-            {CATEGORY_LABELS[garment.category]}
-            {garment.colors.length > 0 ? ' · ' + garment.colors.join(', ') : ''}
+            {tWord(CATEGORY_LABELS[garment.category])}
+            {garment.colors.length > 0 ? ' · ' + garment.colors.map(tWord).join(', ') : ''}
           </Text>
         </View>
       </Pressable>
@@ -544,7 +545,7 @@ export function LoadingState() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <ActivityIndicator color={colors.onPrimary} />
         <Text accessibilityLiveRegion="polite" style={styles.body}>
-          Cargando tu armario…
+          {t('Cargando tu armario…')}
         </Text>
       </View>
       <View style={{ flexDirection: 'row', gap: 12 }}>
@@ -569,7 +570,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry: () 
         {message}
       </Text>
       <View style={{ alignItems: 'flex-start' }}>
-        <Button label="Reintentar" onPress={onRetry} secondary />
+        <Button label={t('Reintentar')} onPress={onRetry} secondary />
       </View>
     </View>
   );
@@ -594,12 +595,12 @@ export function EmptyWardrobe() {
         accessibilityRole="header"
         style={{ color: colors.ink, fontSize: 20, fontWeight: '700' }}
       >
-        Tu armario está vacío
+        {t('Tu armario está vacío')}
       </Text>
       <Text style={[styles.body, { textAlign: 'center', maxWidth: 420 }]}>
-        Añade las prendas que ya tienes para descubrir combinaciones con tu propio estilo.
+        {t('Añade las prendas que ya tienes para descubrir combinaciones con tu propio estilo.')}
       </Text>
-      <LinkButton label="Añade tu primera prenda" href="/garments/new" />
+      <LinkButton label={t('Añade tu primera prenda')} href="/garments/new" />
     </View>
   );
 }
@@ -609,12 +610,12 @@ export function NoResults({ onClear }: { onClear: () => void }) {
     <View style={[styles.card, { alignItems: 'center', paddingVertical: 32, gap: 12 }]}>
       <Ionicons name="search-outline" size={32} color={colors.muted} />
       <Text style={{ color: colors.ink, fontSize: 18, fontWeight: '700', textAlign: 'center' }}>
-        Ninguna prenda coincide con los filtros
+        {t('Ninguna prenda coincide con los filtros')}
       </Text>
       <Text style={[styles.body, { textAlign: 'center', maxWidth: 420 }]}>
-        Prueba con otra categoría, color o temporada.
+        {t('Prueba con otra categoría, color o temporada.')}
       </Text>
-      <Button label="Limpiar filtros" onPress={onClear} secondary />
+      <Button label={t('Limpiar filtros')} onPress={onClear} secondary />
     </View>
   );
 }
