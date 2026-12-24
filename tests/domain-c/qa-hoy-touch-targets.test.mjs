@@ -3,11 +3,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 
-const screen = readFileSync(
+const screen = plainSource(readFileSync(
   new URL('../../src/features/outfits/TodayScreen.tsx', import.meta.url),
   'utf8',
-);
+));
 
 function section(from, to) {
   const start = screen.indexOf(from);

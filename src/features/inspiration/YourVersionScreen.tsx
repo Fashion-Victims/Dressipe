@@ -11,7 +11,8 @@ import { Button, caught, Loading, Notice, styles, useAssetUri } from '../lookboo
 import { colors, radius, spacing, touchTarget, typography } from '../../ui/theme';
 import { Text } from '../../ui/Text';
 import { outfitFromMatch, replaceMatch } from './matching';
-import { COLLAGE_GAP, COLLAGE_HEIGHT, HIGH_SIMILARITY, collageRows, garmentDetail, garmentTitle, similarity } from './yourVersion';
+import { COLLAGE_GAP, COLLAGE_HEIGHT, HIGH_SIMILARITY, collageRows, garmentDetail, garmentTitle, pieceLabel, similarity } from './yourVersion';
+import { t } from '../../i18n/translate';
 
 const backIcon = require('../../../assets/inspiration/back.svg');
 const hangerIcon = require('../../../assets/inspiration/hanger.svg');
@@ -23,7 +24,7 @@ const assetOf = (garment: GarmentRef): AssetRef => garment.asset ?? { bucket: 'g
  */
 function Picture({ asset, label, fill = false }: { asset: AssetRef; label: string; fill?: boolean }) {
   const { uri, failed, onError } = useAssetUri(asset);
-  if (failed) return <MaterialIcons name="checkroom" size={22} color={colors.muted} accessibilityLabel="Imagen no disponible" />;
+  if (failed) return <MaterialIcons name="checkroom" size={22} color={colors.muted} accessibilityLabel={t('Imagen no disponible')} />;
   if (!uri) return <ActivityIndicator color={colors.ink} />;
   return <>
     {fill && <Image source={{ uri }} accessible={false} aria-hidden style={s.backdrop} resizeMode="stretch" />}
@@ -35,17 +36,17 @@ function Comparison({ inspiration, garments }: { inspiration: InspirationRef; ga
   return <View style={s.comparison}>
     <View style={[s.side, { backgroundColor: colors.card }]}>
       <View style={s.reference}>
-        <Picture asset={inspiration.asset} label="Look de inspiración" />
-        <View style={[s.tag, s.referenceTag]}><Text style={s.tagText}>Inspiración</Text></View>
+        <Picture asset={inspiration.asset} label={t('Look de inspiración')} />
+        <View style={[s.tag, s.referenceTag]}><Text style={s.tagText}>{t('Inspiración')}</Text></View>
       </View>
     </View>
     <View style={[s.side, { backgroundColor: colors.tint, gap: spacing.xs }]}>
-      <View style={[s.tag, { backgroundColor: colors.primary, marginLeft: spacing.xs }]}><Text style={s.tagText}>Tu armario</Text></View>
+      <View style={[s.tag, { backgroundColor: colors.primary, marginLeft: spacing.xs }]}><Text style={s.tagText}>{t('Tu armario')}</Text></View>
       <View style={{ height: COLLAGE_HEIGHT, gap: COLLAGE_GAP }}>
         {collageRows(garments).map((row) => <View key={row.items[0].id} style={{ flexDirection: 'row', gap: COLLAGE_GAP, height: row.height }}>
-          {row.items.map((garment) => <View key={garment.id} style={s.tile}><Picture asset={assetOf(garment)} label={'En tu versión: ' + garmentTitle(garment)} fill /></View>)}
+          {row.items.map((garment) => <View key={garment.id} style={s.tile}><Picture asset={assetOf(garment)} label={t('En tu versión: ') + garmentTitle(garment)} fill /></View>)}
         </View>)}
-        {garments.length === 0 && <View style={s.emptyCollage}><Text style={[styles.small, { textAlign: 'center' }]}>Sin coincidencias todavía</Text></View>}
+        {garments.length === 0 && <View style={s.emptyCollage}><Text style={[styles.small, { textAlign: 'center' }]}>{t('Sin coincidencias todavía')}</Text></View>}
       </View>
     </View>
   </View>;
@@ -57,13 +58,13 @@ function MatchedRow({ match, garment, onChange }: { match: Match; garment: Garme
   const [pressed, setPressed] = useState(false);
   return <Pressable disabled={!onChange} onPress={onChange} onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}
     accessibilityRole={onChange ? 'button' : undefined}
-    accessibilityLabel={(onChange ? 'Cambiar ' + match.piece.description.toLowerCase() + '. Ahora: ' : '') + title + ', ' + detail + ', ' + percent + ' % similar'}
+    accessibilityLabel={(onChange ? t('Cambiar {piece}. Ahora: ', { piece: pieceLabel(match.piece).toLowerCase() }) : '') + title + ', ' + detail + ', ' + percent + t(' % similar')}
     style={[s.row, { backgroundColor: colors.card, opacity: pressed ? 0.85 : 1 }]}>
     <View style={[s.thumb, { backgroundColor: colors.surface }]}><Picture asset={assetOf(garment)} label="" fill /></View>
     <View style={s.rowText}><Text style={s.rowTitle}>{title}</Text><Text style={styles.small}>{detail}</Text></View>
     <View style={s.percent}>
       <View style={[s.dot, { backgroundColor: percent >= HIGH_SIMILARITY ? colors.jasmineGreen : colors.bajaBlue }]} />
-      <Text style={s.tagText}>{percent} % similar</Text>
+      <Text style={s.tagText}>{percent} {t('% similar')}</Text>
     </View>
     {onChange && <MaterialIcons name="swap-horiz" size={20} color={colors.muted} />}
   </Pressable>;
@@ -94,7 +95,7 @@ export default function YourVersionScreen() {
         router.push({ pathname: '/tryon/[id]', params: { id: outfit.id } });
       } else {
         const assets = draft.garmentIds.flatMap((garmentId) => { const g = garments.find((x) => x.id === garmentId); return g ? [assetOf(g)] : []; });
-        router.push({ pathname: '/lookbook/save', params: { request: JSON.stringify({ garmentIds: draft.garmentIds, assets, imagePaths: assets.map((a) => a.path), suggestedName: 'Mi versión' }) } });
+        router.push({ pathname: '/lookbook/save', params: { request: JSON.stringify({ garmentIds: draft.garmentIds, assets, imagePaths: assets.map((a) => a.path), suggestedName: t('Mi versión') }) } });
       }
     } catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
@@ -121,45 +122,45 @@ export default function YourVersionScreen() {
 
   return <ScrollView style={styles.page} contentContainerStyle={[s.content, { paddingTop: insets.top + spacing.bento, paddingBottom: Math.max(insets.bottom + spacing.sm, spacing.lg) }]}>
     <View style={s.header}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={() => { if (router.canGoBack()) router.back(); else router.replace('/inspiration'); }} style={s.back}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('Volver')} onPress={() => { if (router.canGoBack()) router.back(); else router.replace('/inspiration'); }} style={s.back}>
         <ExpoImage source={backIcon} style={{ width: 20, height: 20 }} />
       </Pressable>
-      <Text style={s.headerTitle}>Inspiración</Text>
+      <Text style={s.headerTitle}>{t('Inspiración')}</Text>
       <View style={{ width: touchTarget }} />
     </View>
     <View style={{ gap: 2 }}>
-      <Text style={styles.eyebrow}>Con prendas de tu armario</Text>
-      <Text accessibilityRole="header" style={styles.title}>Tu versión</Text>
+      <Text style={styles.eyebrow}>{t('Con prendas de tu armario')}</Text>
+      <Text accessibilityRole="header" style={styles.title}>{t('Tu versión')}</Text>
     </View>
-    {demo && <View style={styles.badge}><Text style={[styles.small, { color: colors.ink }]}>Demo · prendas e inspiración de ejemplo</Text></View>}
+    {demo && <View style={styles.badge}><Text style={[styles.small, { color: colors.ink }]}>{t('Demo · prendas e inspiración de ejemplo')}</Text></View>}
     {busy && <Loading />}{error !== '' && <Notice message={error} retry={() => { setBusy(true); setError(''); setRevision((n) => n + 1); }} />}
     {inspiration?.id === id && match && <>
       <Comparison inspiration={inspiration} garments={found.map((item) => item.garment)} />
       <View style={{ gap: spacing.sm }}>
         <View style={s.sectionTitle}>
-          <Text accessibilityRole="header" style={styles.heading}>Prendas que encajan</Text>
-          <Text style={styles.small}>{found.length} de {match.matches.length} encontradas</Text>
+          <Text accessibilityRole="header" style={styles.heading}>{t('Prendas que encajan')}</Text>
+          <Text style={styles.small}>{t('{found} de {total} encontradas', { found: found.length, total: match.matches.length })}</Text>
         </View>
         {found.map((item) => <MatchedRow key={item.index} match={item.match} garment={item.garment} onChange={busy ? undefined : change(item.index)} />)}
         {found.length === 0 && <View style={styles.card}>
-          <Text style={styles.body}>Todavía no encontramos coincidencias. Añade alguna prenda de estas categorías o prueba otra inspiración.</Text>
-          <Button label="Ir a mi armario" onPress={() => router.push('/wardrobe')} secondary />
+          <Text style={styles.body}>{t('Todavía no encontramos coincidencias. Añade alguna prenda de estas categorías o prueba otra inspiración.')}</Text>
+          <Button label={t('Ir a mi armario')} onPress={() => router.push('/wardrobe')} secondary />
         </View>}
-        {found.length > 0 && <Text style={styles.small}>Similitud según el tipo de prenda y el color.{inspiration.mode === 'real' ? ' Descripción hecha con IA.' : ''}</Text>}
+        {found.length > 0 && <Text style={styles.small}>{t('Similitud según el tipo de prenda y el color.')}{inspiration.mode === 'real' ? t(' Descripción hecha con IA.') : ''}</Text>}
       </View>
       {missing.length > 0 && <View style={{ gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={s.rowTitle}>{missing.length === 1 ? 'Prenda que falta' : 'Prendas que faltan'}</Text>
+        <Text accessibilityRole="header" style={s.rowTitle}>{missing.length === 1 ? t('Prenda que falta') : t('Prendas que faltan')}</Text>
         {missing.map((item, index) => <View key={index} style={[s.row, s.missing]}>
           <View style={[s.thumb, { backgroundColor: colors.card }]}><ExpoImage source={hangerIcon} style={{ width: 22, height: 22 }} /></View>
-          <View style={s.rowText}><Text style={[s.rowTitle, { color: colors.muted }]}>{item.piece.description}</Text><Text style={styles.small}>Aún no está en tu armario</Text></View>
+          <View style={s.rowText}><Text style={[s.rowTitle, { color: colors.muted }]}>{pieceLabel(item.piece)}</Text><Text style={styles.small}>{t('Aún no está en tu armario')}</Text></View>
         </View>)}
       </View>}
       <View style={s.footer}>
         <View style={s.actions}>
-          <View style={{ flex: 1 }}><Button label="Guardar mi versión" onPress={() => void navigate('save')} disabled={busy || found.length === 0} compact /></View>
-          <View style={{ flex: 1 }}><Button label="Probar el outfit" onPress={() => void navigate('tryon')} disabled={busy || found.length === 0} secondary compact /></View>
+          <View style={{ flex: 1 }}><Button label={t('Guardar mi versión')} onPress={() => void navigate('save')} disabled={busy || found.length === 0} compact /></View>
+          <View style={{ flex: 1 }}><Button label={t('Probar el outfit')} onPress={() => void navigate('tryon')} disabled={busy || found.length === 0} secondary compact /></View>
         </View>
-        {demo && <Text style={[styles.small, { textAlign: 'center' }]}>La prueba virtual aún no está disponible en esta demo.</Text>}
+        {demo && <Text style={[styles.small, { textAlign: 'center' }]}>{t('La prueba virtual aún no está disponible en esta demo.')}</Text>}
       </View>
     </>}
   </ScrollView>;

@@ -1,4 +1,5 @@
-import { CATEGORIES, isGarmentVisible } from '../../contracts/wardrobe/index.ts';
+import { tWord } from '../../i18n/translate.ts';
+import { CATEGORIES, CATEGORY_LABELS, isGarmentVisible } from '../../contracts/wardrobe/index.ts';
 import type { Category, GarmentFilter, GarmentRef } from '../../contracts/wardrobe/index.ts';
 
 export type GarmentFacets = {
@@ -23,6 +24,8 @@ function matchesQuery(garment: GarmentRef, query: string): boolean {
       ...garment.colors,
       ...garment.seasons,
       ...garment.styleTags,
+      // The words shown on screen, when the app is in English.
+      ...[garment.name ?? '', CATEGORY_LABELS[garment.category], ...garment.colors, ...garment.seasons, ...garment.styleTags].map(tWord),
     ].join(' '),
   );
   return haystack.includes(needle);

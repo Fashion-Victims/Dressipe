@@ -3,9 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { FULL_CROP, MAX_SIDE, MIN_CROP, cropPixels, dragCrop, fitImage, fitLongestSide } from '../../src/features/inspiration/captureCrop.ts';
 
-const source = (file) => readFileSync(new URL('../../src/features/inspiration/' + file, import.meta.url), 'utf8');
+const source = (file) => plainSource(readFileSync(new URL('../../src/features/inspiration/' + file, import.meta.url), 'utf8'));
 const near = (actual, expected) => {
   for (const key of Object.keys(expected)) assert.ok(Math.abs(actual[key] - expected[key]) < 1e-9, key + ': ' + actual[key]);
 };

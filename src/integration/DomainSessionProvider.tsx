@@ -8,6 +8,7 @@ import { configureWardrobeSession } from '../features/wardrobe/runtime.ts';
 import { configureDomainD } from '../features/lookbook/runtime.ts';
 import { createLiveDomains, storedDomainSession } from './liveDomains.ts';
 import { Text } from '../ui/Text';
+import { t } from '../i18n/translate';
 
 function LiveSessionProvider({ children }: PropsWithChildren) {
   const [identity, setIdentity] = useState<string | null>(null);
@@ -61,18 +62,18 @@ function LiveSessionProvider({ children }: PropsWithChildren) {
   if (failed)
     return (
       <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}>
-        <Text>No hemos podido recuperar tu sesión.</Text>
+        <Text>{t('No hemos podido recuperar tu sesión.')}</Text>
         <Pressable
           accessibilityRole="button"
           onPress={() => setAttempt((n) => n + 1)}
           style={{ padding: 16 }}
         >
-          <Text>Reintentar</Text>
+          <Text>{t('Reintentar')}</Text>
         </Pressable>
       </View>
     );
   if (identity === null)
-    return <ActivityIndicator accessibilityLabel="Recuperando tu sesión" style={{ flex: 1 }} />;
+    return <ActivityIndicator accessibilityLabel={t('Recuperando tu sesión')} style={{ flex: 1 }} />;
   return <Fragment key={identity}>{children}</Fragment>;
 }
 

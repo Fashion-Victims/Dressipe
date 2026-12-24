@@ -6,6 +6,7 @@ import { errorMessage } from '../../contracts/lookbook';
 import { getDomainRuntime } from './runtime';
 import { colors, fontFamily, radius, spacing, typography } from '../../ui/theme';
 import { Text } from '../../ui/Text';
+import { t } from '../../i18n/translate';
 
 export const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.surface },
@@ -29,7 +30,7 @@ export function Page({ title, eyebrow, children, aside }: { title: string; eyebr
   const heading = <><Text style={styles.eyebrow}>{eyebrow}</Text><Text accessibilityRole="header" style={[styles.title, width >= 700 && { fontSize: 36, lineHeight: 44 }]}>{title}</Text></>;
   return <ScrollView style={styles.page} contentContainerStyle={[styles.content, aside ? { paddingTop: insets.top + spacing.lg } : null]} keyboardShouldPersistTaps="handled">
     {aside ? <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}><View style={{ flex: 1, gap: 2 }}>{heading}</View>{aside}</View> : heading}
-    {mode === 'fixture' && <View style={styles.badge}><Text style={{ ...typography.bodySm, fontFamily, color: colors.ink }}>Demo · prendas e inspiración de ejemplo</Text></View>}
+    {mode === 'fixture' && <View style={styles.badge}><Text style={{ ...typography.bodySm, fontFamily, color: colors.ink }}>{t('Demo · prendas e inspiración de ejemplo')}</Text></View>}
     {children}
   </ScrollView>;
 }
@@ -45,9 +46,9 @@ export function Button({ label, onPress, disabled = false, secondary = false, co
   </Pressable>;
 }
 export function Notice({ message, retry }: { message: string; retry?: () => void }) {
-  return <View style={[styles.card, { backgroundColor: colors.errorBg }]}><Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ ...typography.bodyMd, fontFamily, color: colors.error }}>{message}</Text>{retry && <Button label="Reintentar" onPress={retry} secondary />}</View>;
+  return <View style={[styles.card, { backgroundColor: colors.errorBg }]}><Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ ...typography.bodyMd, fontFamily, color: colors.error }}>{t(message)}</Text>{retry && <Button label={t('Reintentar')} onPress={retry} secondary />}</View>;
 }
-export function Loading({ label = 'Cargando…' }: { label?: string }) {
+export function Loading({ label = t('Cargando…') }: { label?: string }) {
   return <View style={[styles.card, styles.row]}><ActivityIndicator color={colors.ink} /><Text accessibilityLiveRegion="polite" style={styles.body}>{label}</Text></View>;
 }
 /** Private image URI of an asset; `failed` when it cannot be signed or loaded. */
@@ -66,7 +67,7 @@ export function useAssetUri(asset?: AssetRef) {
 export function Art({ asset, label, height = 220 }: { asset: AssetRef; label: string; height?: number }) {
   const { uri, failed, onError } = useAssetUri(asset);
   return <View style={{ height, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
-    {uri && !failed ? <Image source={{ uri }} accessibilityLabel={label} style={{ width: '100%', height: '100%' }} resizeMode="contain" onError={onError} /> : failed ? <Text style={styles.small}>Imagen no disponible</Text> : <ActivityIndicator color={colors.ink} />}
+    {uri && !failed ? <Image source={{ uri }} accessibilityLabel={label} style={{ width: '100%', height: '100%' }} resizeMode="contain" onError={onError} /> : failed ? <Text style={styles.small}>{t('Imagen no disponible')}</Text> : <ActivityIndicator color={colors.ink} />}
   </View>;
 }
 export function caught(error: unknown) { return errorMessage(error); }

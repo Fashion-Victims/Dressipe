@@ -34,6 +34,7 @@ import {
   type CitySearch,
   type StyleDraft,
 } from './styleOnboarding.ts';
+import { t, tWord } from '../../i18n/translate';
 
 const styleImages: Record<StyleId, number> = {
   casual: require('../../../assets/account/onboarding-style/casual.jpeg'),
@@ -159,7 +160,7 @@ function CityOption({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={'Elegir ' + cityLabel(city)}
+      accessibilityLabel={t('Elegir ') + cityLabel(city)}
       onPress={onPress}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
@@ -264,7 +265,7 @@ export function StyleScreen() {
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Volver"
+                accessibilityLabel={t('Volver')}
                 onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))}
                 style={{
                   width: touchTarget,
@@ -278,11 +279,11 @@ export function StyleScreen() {
                 <MaterialIcons name="arrow-back" size={20} color={colors.ink} />
               </Pressable>
               <AppText variant="labelMd" tone="muted">
-                Paso 2 de 3
+                {t('Paso 2 de 3')}
               </AppText>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Saltar este paso"
+                accessibilityLabel={t('Saltar este paso')}
                 onPress={() => router.push(STYLE_NEXT_ROUTE as never)}
                 style={{
                   minHeight: touchTarget,
@@ -291,13 +292,13 @@ export function StyleScreen() {
                 }}
               >
                 <AppText variant="labelMd" tone="muted" style={{ textDecorationLine: 'underline' }}>
-                  Saltar
+                  {t('Saltar')}
                 </AppText>
               </Pressable>
             </View>
             <View
               accessibilityRole="progressbar"
-              accessibilityLabel="Paso 2 de 3 del registro"
+              accessibilityLabel={t('Paso 2 de 3 del registro')}
               accessibilityValue={{ min: 0, max: 100, now: 66 }}
               style={{
                 height: 6,
@@ -319,22 +320,22 @@ export function StyleScreen() {
 
           <View style={{ gap: spacing.xs }}>
             <AppText variant="bodyMd" tone="muted">
-              Cuéntanos qué va contigo
+              {t('Cuéntanos qué va contigo')}
             </AppText>
             <AppText variant="displayLgMobile" accessibilityRole="header">
-              Tu estilo
+              {t('Tu estilo')}
             </AppText>
           </View>
 
           <View
-            accessibilityLabel="Elige tus estilos"
+            accessibilityLabel={t('Elige tus estilos')}
             style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.bento }}
           >
             {gridStyles.map((option) => (
               <StyleCard
                 key={option.id}
                 id={option.id}
-                label={option.label}
+                label={tWord(option.label)}
                 selected={draft.styles.includes(option.id)}
                 onPress={() =>
                   setDraft((current) => ({
@@ -346,8 +347,8 @@ export function StyleScreen() {
             ))}
             <StyleCard
               id={wideStyle.id}
-              label={wideStyle.label}
-              hint={wideStyle.hint}
+              label={tWord(wideStyle.label)}
+              hint={wideStyle.hint && t(wideStyle.hint)}
               wide
               selected={draft.styles.includes(wideStyle.id)}
               onPress={() =>
@@ -361,13 +362,13 @@ export function StyleScreen() {
 
           <View style={{ gap: spacing.sm }}>
             <AppText variant="titleMd" accessibilityRole="header">
-              Colores favoritos
+              {t('Colores favoritos')}
             </AppText>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               {FAVORITE_COLOR_OPTIONS.map((option) => (
                 <Chip
                   key={option.id}
-                  label={option.label}
+                  label={tWord(option.label)}
                   swatch={option.swatch}
                   selected={draft.colors.includes(option.id)}
                   onPress={() =>
@@ -389,9 +390,9 @@ export function StyleScreen() {
                 justifyContent: 'space-between',
               }}
             >
-              <AppText variant="titleMd">Tu ciudad</AppText>
+              <AppText variant="titleMd">{t('Tu ciudad')}</AppText>
               <AppText variant="bodySm" tone="muted">
-                Para outfits según el tiempo
+                {t('Para outfits según el tiempo')}
               </AppText>
             </View>
             <View
@@ -409,7 +410,7 @@ export function StyleScreen() {
             >
               <MaterialIcons name="location-on" size={20} color={colors.muted} />
               <TextInput
-                accessibilityLabel="Tu ciudad"
+                accessibilityLabel={t('Tu ciudad')}
                 value={draft.cityQuery}
                 onChangeText={(text) => {
                   setDraft((current) => typeCity(current, text));
@@ -417,7 +418,7 @@ export function StyleScreen() {
                 }}
                 onFocus={() => setCityFocused(true)}
                 onBlur={() => setCityFocused(false)}
-                placeholder="Escribe tu ciudad"
+                placeholder={t('Escribe tu ciudad')}
                 placeholderTextColor={colors.muted}
                 autoCorrect={false}
                 autoComplete="off"
@@ -437,7 +438,7 @@ export function StyleScreen() {
 
             {!draft.city && search.status === 'results' && search.cities.length > 0 && (
               <View
-                accessibilityLabel="Resultados de ciudades"
+                accessibilityLabel={t('Resultados de ciudades')}
                 style={{
                   borderRadius: radius.md,
                   backgroundColor: colors.card,
@@ -462,16 +463,16 @@ export function StyleScreen() {
               !searching && (
                 <View accessibilityLiveRegion="polite">
                   <AppText variant="bodySm" tone="muted">
-                    No encontramos esa ciudad. Revisa cómo se escribe.
+                    {t('No encontramos esa ciudad. Revisa cómo se escribe.')}
                   </AppText>
                 </View>
               )}
             {search.status === 'error' && (
               <StatusBanner
                 tone="warning"
-                title="No hemos podido buscar la ciudad"
+                title={t('No hemos podido buscar la ciudad')}
                 message={search.failure.message}
-                actionLabel="Reintentar"
+                actionLabel={t('Reintentar')}
                 onAction={() => runSearch(draft.cityQuery)}
               />
             )}
@@ -480,10 +481,10 @@ export function StyleScreen() {
 
         <View style={{ gap: spacing.bento, paddingTop: spacing.sm }}>
           {failure && (
-            <StatusBanner tone="error" title="No se ha guardado" message={failure.message} />
+            <StatusBanner tone="error" title={t('No se ha guardado')} message={failure.message} />
           )}
           <Button
-            label="Continuar"
+            label={t('Continuar')}
             onPress={() => void submit()}
             loading={saving}
             disabled={saving}

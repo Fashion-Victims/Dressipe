@@ -24,6 +24,7 @@ import {
   type PhotoSource,
 } from './bodyPhotoImage.ts';
 import { getBodyCheck, getProfileRuntime } from './onboardingRuntime.ts';
+import { t } from '../../i18n/translate';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -137,10 +138,10 @@ function Viewfinder({
   const status = photoStatus(draft);
   const label =
     status === 'picked'
-      ? 'Foto elegida, lista para guardar'
+      ? t('Foto elegida, lista para guardar')
       : status === 'saved'
-        ? 'Ya tienes una foto guardada'
-        : 'Guía de pose: ponte recta dentro del marco';
+        ? t('Ya tienes una foto guardada')
+        : t('Guía de pose: ponte recta dentro del marco');
   return (
     <View
       accessible
@@ -171,7 +172,7 @@ function Viewfinder({
           <View accessibilityLiveRegion="polite" style={{ alignItems: 'center', gap: spacing.sm }}>
             <ActivityIndicator color={colors.ink} />
             <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
-              Comprobando que se te ve de la cabeza a los pies…
+              {t('Comprobando que se te ve de la cabeza a los pies…')}
             </AppText>
           </View>
         ) : busy ? (
@@ -187,7 +188,7 @@ function Viewfinder({
           <>
             <MaterialIcons name="verified-user" size={56} color={colors.ink} />
             <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
-              Tu foto está guardada en privado. Puedes cambiarla o borrarla.
+              {t('Tu foto está guardada en privado. Puedes cambiarla o borrarla.')}
             </AppText>
           </>
         ) : (
@@ -199,7 +200,7 @@ function Viewfinder({
               style={{ opacity: 0.65 }}
             />
             <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
-              Ponte recta dentro del marco
+              {t('Ponte recta dentro del marco')}
             </AppText>
           </>
         )}
@@ -335,7 +336,7 @@ export function BodyPhotoScreen() {
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Volver"
+                accessibilityLabel={t('Volver')}
                 onPress={() =>
                   router.canGoBack()
                     ? router.back()
@@ -353,13 +354,13 @@ export function BodyPhotoScreen() {
                 <MaterialIcons name="arrow-back" size={20} color={colors.ink} />
               </Pressable>
               <AppText variant="labelMd" tone="muted">
-                Paso 3 de 3
+                {t('Paso 3 de 3')}
               </AppText>
               <View style={{ width: touchTarget }} />
             </View>
             <View
               accessibilityRole="progressbar"
-              accessibilityLabel="Paso 3 de 3 del registro"
+              accessibilityLabel={t('Paso 3 de 3 del registro')}
               accessibilityValue={{ min: 0, max: 100, now: 100 }}
               style={{
                 height: 6,
@@ -381,10 +382,10 @@ export function BodyPhotoScreen() {
 
           <View style={{ gap: spacing.xs }}>
             <AppText variant="bodyMd" tone="muted">
-              Prepara el probador virtual
+              {t('Prepara el probador virtual')}
             </AppText>
             <AppText variant="displayLgMobile" accessibilityRole="header">
-              Tu foto para el probador
+              {t('Tu foto para el probador')}
             </AppText>
           </View>
 
@@ -393,7 +394,7 @@ export function BodyPhotoScreen() {
           {status !== 'empty' && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={status === 'picked' ? 'Descartar esta foto' : 'Borrar mi foto'}
+              accessibilityLabel={status === 'picked' ? t('Descartar esta foto') : t('Borrar mi foto')}
               disabled={busy}
               onPress={() => void remove()}
               style={{
@@ -408,13 +409,13 @@ export function BodyPhotoScreen() {
             >
               <MaterialIcons name="delete-outline" size={18} color={colors.error} />
               <AppText variant="labelMd" style={{ color: colors.error }}>
-                {status === 'picked' ? 'Descartar foto' : 'Borrar foto'}
+                {status === 'picked' ? t('Descartar foto') : t('Borrar foto')}
               </AppText>
             </Pressable>
           )}
 
           <View
-            accessibilityLabel="Consejos para la foto"
+            accessibilityLabel={t('Consejos para la foto')}
             style={{ flexDirection: 'row', gap: spacing.bento }}
           >
             {TIPS.map((tip) => (
@@ -442,7 +443,7 @@ export function BodyPhotoScreen() {
                   <MaterialIcons name={tip.icon} size={18} color={colors.ink} />
                 </View>
                 <AppText variant="labelSm" style={{ textAlign: 'center' }}>
-                  {tip.label}
+                  {t(tip.label)}
                 </AppText>
               </View>
             ))}
@@ -452,26 +453,26 @@ export function BodyPhotoScreen() {
             <StatusBanner
               tone="error"
               title={
-                photoFailure.code === 'INVALID_PHOTO' ? 'Esta foto no sirve' : 'No ha funcionado'
+                photoFailure.code === 'INVALID_PHOTO' ? t('Esta foto no sirve') : t('No ha funcionado')
               }
               message={photoFailure.message}
-              actionLabel={pendingPhoto ? 'Reintentar' : undefined}
+              actionLabel={pendingPhoto ? t('Reintentar') : undefined}
               onAction={pendingPhoto ? () => void check(pendingPhoto) : undefined}
             />
           )}
-          {notice && <StatusBanner tone="success" title="Hecho" message={notice} />}
+          {notice && <StatusBanner tone="success" title={t('Hecho')} message={notice} />}
 
           <View style={{ gap: spacing.bento }}>
             <ActionButton
               dark
               icon="photo-camera"
-              label={status === 'empty' ? 'Hacer foto' : 'Hacer otra foto'}
+              label={status === 'empty' ? t('Hacer foto') : t('Hacer otra foto')}
               disabled={busy}
               onPress={() => void choose('camera')}
             />
             <ActionButton
               icon="photo-library"
-              label="Subir de la galería"
+              label={t('Subir de la galería')}
               disabled={busy}
               onPress={() => void choose('library')}
             />
@@ -479,14 +480,14 @@ export function BodyPhotoScreen() {
 
           <View style={{ gap: spacing.xs, paddingTop: spacing.xs }}>
             <ConsentCheck
-              label="Tengo 18 años o más"
+              label={t('Tengo 18 años o más')}
               checked={draft.adultConfirmed}
               onToggle={() =>
                 setDraft((current) => ({ ...current, adultConfirmed: !current.adultConfirmed }))
               }
             />
             <ConsentCheck
-              label="Acepto que mi foto se use para el probador virtual"
+              label={t('Acepto que mi foto se use para el probador virtual')}
               checked={draft.photoConsent}
               onToggle={() =>
                 setDraft((current) => ({ ...current, photoConsent: !current.photoConsent }))
@@ -499,7 +500,7 @@ export function BodyPhotoScreen() {
               style={{ minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' }}
             >
               <AppText variant="labelMd" tone="muted" style={{ textDecorationLine: 'underline' }}>
-                Política de privacidad
+                {t('Política de privacidad')}
               </AppText>
             </Pressable>
             {privacyOpen && (
@@ -512,13 +513,13 @@ export function BodyPhotoScreen() {
                 }}
               >
                 <AppText variant="bodySm">
-                  Tu foto se guarda en un espacio privado al que solo puedes acceder tú.
+                  {t('Tu foto se guarda en un espacio privado al que solo puedes acceder tú.')}
                 </AppText>
                 <AppText variant="bodySm">
-                  Solo se usa para crear tus pruebas de ropa en el probador virtual.
+                  {t('Solo se usa para crear tus pruebas de ropa en el probador virtual.')}
                 </AppText>
                 <AppText variant="bodySm">
-                  Puedes borrarla aquí cuando quieras. Si borras tu cuenta, se borra también.
+                  {t('Puedes borrarla aquí cuando quieras. Si borras tu cuenta, se borra también.')}
                 </AppText>
               </View>
             )}
@@ -529,14 +530,14 @@ export function BodyPhotoScreen() {
           {saveFailure && (
             <StatusBanner
               tone="error"
-              title="No se ha guardado"
+              title={t('No se ha guardado')}
               message={saveFailure.message}
-              actionLabel={saveFailure.retryable ? 'Reintentar' : undefined}
+              actionLabel={saveFailure.retryable ? t('Reintentar') : undefined}
               onAction={saveFailure.retryable ? () => void finish() : undefined}
             />
           )}
           <Button
-            label="Terminar"
+            label={t('Terminar')}
             onPress={() => void finish()}
             loading={saving}
             disabled={!ready || busy}
@@ -544,12 +545,12 @@ export function BodyPhotoScreen() {
           />
           {!ready && (
             <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
-              Marca las dos casillas para terminar.
+              {t('Marca las dos casillas para terminar.')}
             </AppText>
           )}
           {ready && status === 'empty' && (
             <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
-              Puedes terminar sin foto y añadirla más tarde.
+              {t('Puedes terminar sin foto y añadirla más tarde.')}
             </AppText>
           )}
         </View>

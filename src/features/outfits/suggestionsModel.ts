@@ -11,6 +11,7 @@ import {
   MOOD_OPTIONS,
   OCCASION_OPTIONS,
 } from './whatToWearModel.ts';
+import { t, tWord } from '../../i18n/translate.ts';
 
 /** US-10.3: la pantalla de propuestas muestra como máximo 3 looks. */
 export const MAX_PROPOSALS = DEFAULT_SUGGESTION_LIMIT;
@@ -203,7 +204,10 @@ export function lookTitle(index: number, garments: Pick<GarmentRef, 'colors'>[])
   return (
     base +
     ' · ' +
-    colors.map((color, position) => (position === 0 ? capitalize(color) : color.toLowerCase())).join(' y ')
+    colors
+      .map(tWord)
+      .map((color, position) => (position === 0 ? capitalize(color) : color.toLowerCase()))
+      .join(t(' y '))
   );
 }
 
@@ -211,7 +215,7 @@ function garmentView(garment: GarmentRef): SuggestionGarmentView {
   const view: SuggestionGarmentView = {
     id: garment.id,
     category: garment.category,
-    label: CATEGORY_LABELS[garment.category],
+    label: tWord(CATEGORY_LABELS[garment.category]),
     colors: [...(garment.colors ?? [])],
   };
   if (garment.imagePath) view.imagePath = garment.imagePath;
@@ -240,14 +244,14 @@ export function buildSuggestionCards(
     const index = cards.length;
     const explanation =
       suggestion.explanation.trim() ||
-      'Para ' + context.occasionLabel + ': ' +
-        pieces.map((piece) => CATEGORY_LABELS[piece.category]).join(', ') + '.';
+      t('Para ') + tWord(context.occasionLabel) + ': ' +
+        pieces.map((piece) => tWord(CATEGORY_LABELS[piece.category])).join(', ') + '.';
     cards.push({
       key: suggestionSignature(suggestion) || 'look-' + (index + 1),
       index,
       title: lookTitle(index, pieces),
-      occasion: context.occasionLabel,
-      mood: context.moodLabel,
+      occasion: tWord(context.occasionLabel),
+      mood: tWord(context.moodLabel),
       explanation,
       garmentIds: pieces.map((piece) => piece.id),
       garments: pieces.map(garmentView),
@@ -263,24 +267,24 @@ export function insufficientCopy(
 ): { title: string; message: string } {
   if (reason === 'empty') {
     return {
-      title: 'Armario vacío',
+      title: t('Armario vacío'),
       message:
         message?.trim() ||
-        'Tu armario está vacío. Añade prendas para poder generar propuestas.',
+        t('Tu armario está vacío. Añade prendas para poder generar propuestas.'),
     };
   }
   if (reason === 'missing-base') {
     return {
-      title: 'Faltan prendas para combinar',
+      title: t('Faltan prendas para combinar'),
       message:
         message?.trim() ||
-        'Te faltan prendas base para combinar. Añade una parte de arriba y una parte de abajo, o un vestido.',
+        t('Te faltan prendas base para combinar. Añade una parte de arriba y una parte de abajo, o un vestido.'),
     };
   }
   return {
-    title: 'No hay suficientes prendas para formar 3 looks',
+    title: t('No hay suficientes prendas para formar 3 looks'),
     message:
       message?.trim() ||
-      'No hay suficientes prendas para formar tres looks. Añade más prendas a tu armario y vuelve a intentarlo.',
+      t('No hay suficientes prendas para formar tres looks. Añade más prendas a tu armario y vuelve a intentarlo.'),
   };
 }

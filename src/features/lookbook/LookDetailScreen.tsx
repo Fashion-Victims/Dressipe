@@ -7,6 +7,7 @@ import { getDomainRuntime } from './runtime';
 import { exportLookImage } from './sharing';
 import { Art, Button, caught, Loading, Notice, Page, styles } from './ui';
 import { Text } from '../../ui/Text';
+import { t } from '../../i18n/translate';
 
 export default function LookDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,20 +22,20 @@ export default function LookDetailScreen() {
   }, [id, revision]);
   async function perform(intent: 'share' | 'download') {
     if (!look?.assets[selected]) return; setBusy(true); setError(''); setMessage('');
-    try { const uri = await getDomainRuntime().domain.resolveAsset(look.assets[selected]); const status = await exportLookImage(uri, intent); setMessage(status === 'shared' ? 'Se han abierto las opciones para compartir.' : status === 'downloaded' ? 'Imagen descargada.' : 'Has cancelado el envío.'); }
+    try { const uri = await getDomainRuntime().domain.resolveAsset(look.assets[selected]); const status = await exportLookImage(uri, intent); setMessage(status === 'shared' ? t('Se han abierto las opciones para compartir.') : status === 'downloaded' ? t('Imagen descargada.') : t('Has cancelado el envío.')); }
     catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
   function exportImage(intent: 'share' | 'download') { withPhotoConsent(look?.assets[selected], () => void perform(intent)); }
-  return <Page eyebrow="TU LOOKBOOK" title={look?.name ?? 'Tu look'}>
+  return <Page eyebrow={t('TU LOOKBOOK')} title={look?.name ?? t('Tu look')}>
     {busy && <Loading />}{error && <Notice message={error} retry={() => { setBusy(true); setError(''); setRevision((n) => n + 1); }} />}
     {look?.id === id && <View style={styles.card}>
-      {look.assets[selected] ? <Art asset={look.assets[selected]} label={look.name} height={350} /> : <Text style={styles.body}>Las prendas siguen guardadas; este look no tiene una imagen disponible.</Text>}
-      {look.assets.length > 1 && <View style={styles.row}>{look.assets.map((_, i) => <Button key={i} label={'Imagen ' + (i + 1)} onPress={() => setSelected(i)} secondary={selected !== i} />)}</View>}
-      <Text style={styles.body}>{look.garmentIds.length} prendas de tu armario</Text>
-      <Text style={styles.small}>Compartir y descargar utiliza la imagen seleccionada. Tus originales siguen siendo privados.</Text>
-      <Button label="Compartir imagen" onPress={() => exportImage('share')} disabled={busy || !look.assets.length} />
-      <Button label="Descargar imagen" onPress={() => exportImage('download')} disabled={busy || !look.assets.length} secondary />
-      <Button label="Volver al armario" onPress={() => router.replace('/wardrobe')} secondary />
+      {look.assets[selected] ? <Art asset={look.assets[selected]} label={look.name} height={350} /> : <Text style={styles.body}>{t('Las prendas siguen guardadas; este look no tiene una imagen disponible.')}</Text>}
+      {look.assets.length > 1 && <View style={styles.row}>{look.assets.map((_, i) => <Button key={i} label={t('Imagen ') + (i + 1)} onPress={() => setSelected(i)} secondary={selected !== i} />)}</View>}
+      <Text style={styles.body}>{look.garmentIds.length} {t('prendas de tu armario')}</Text>
+      <Text style={styles.small}>{t('Compartir y descargar utiliza la imagen seleccionada. Tus originales siguen siendo privados.')}</Text>
+      <Button label={t('Compartir imagen')} onPress={() => exportImage('share')} disabled={busy || !look.assets.length} />
+      <Button label={t('Descargar imagen')} onPress={() => exportImage('download')} disabled={busy || !look.assets.length} secondary />
+      <Button label={t('Volver al armario')} onPress={() => router.replace('/wardrobe')} secondary />
       {!!message && <Text accessibilityLiveRegion="polite" style={styles.body}>{message}</Text>}
     </View>}
   </Page>;

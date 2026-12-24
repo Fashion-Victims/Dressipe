@@ -19,6 +19,7 @@ import {
   weatherIcon,
   weatherTitle,
 } from './whatToWearModel.ts';
+import { t, tWord } from '../../i18n/translate';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type ReadyState = Extract<SuggestionsScreenState, { status: 'ready' }>;
@@ -53,7 +54,7 @@ function GarmentThumb({ garment, uri }: { garment: SuggestionGarmentView; uri?: 
     <View style={styles.thumb}>
       {hasImage ? (
         <Image
-          accessibilityLabel={'Imagen de ' + garment.label}
+          accessibilityLabel={t('Imagen de ') + garment.label}
           source={local !== undefined ? local : { uri: remote as string }}
           style={styles.thumbImage}
           resizeMode="contain"
@@ -68,7 +69,7 @@ function GarmentThumb({ garment, uri }: { garment: SuggestionGarmentView; uri?: 
 
 function GarmentRow({ garment, uri }: { garment: SuggestionGarmentView; uri?: string }) {
   const detail = garment.colors.length
-    ? garment.colors.map(capitalize).join(', ')
+    ? garment.colors.map((color) => capitalize(tWord(color))).join(', ')
     : garment.label;
   return (
     <View style={styles.garmentRow}>
@@ -92,34 +93,34 @@ function WeatherLine({
   weather: WeatherUiState;
   city: Parameters<typeof cityLabel>[0];
 }) {
-  const cityName = cityLabel(city) ?? 'tu ciudad';
+  const cityName = cityLabel(city) ?? t('tu ciudad');
   let icon: IconName = 'cloudy-outline';
-  let title = 'Tiempo';
+  let title = t('Tiempo');
   let detail = '';
 
   if (weather.status === 'no-city') {
-    title = 'Sin ciudad guardada';
-    detail = 'Las propuestas se basan en la ocasión y en tu armario.';
+    title = t('Sin ciudad guardada');
+    detail = t('Las propuestas se basan en la ocasión y en tu armario.');
   } else if (weather.status === 'loading') {
-    title = 'Cargando tiempo…';
-    detail = 'Consultando el tiempo para ' + cityName + '.';
+    title = t('Cargando tiempo…');
+    detail = t('Consultando el tiempo para ') + cityName + '.';
   } else if (weather.status === 'error') {
-    title = 'Tiempo no disponible';
-    detail = 'Las propuestas se basan en la ocasión y en tu armario.';
+    title = t('Tiempo no disponible');
+    detail = t('Las propuestas se basan en la ocasión y en tu armario.');
     if (weather.fallback) {
       detail =
-        'Último dato: ' +
+        t('Último dato: ') +
         Math.round(weather.fallback.weather.temperatureC) +
         '°C · ' +
         weatherTitle(weather.fallback.weather) +
-        '. Las propuestas pueden no reflejarlo.';
+        t('. Las propuestas pueden no reflejarlo.');
     }
   } else {
     icon = WEATHER_ICONS[weatherIcon(weather.weather)];
     title = Math.round(weather.weather.temperatureC) + '°C · ' + weatherTitle(weather.weather);
     detail =
       (cityLabel(weather.weather.city) ?? cityName) + ' · ' + weatherAdvice(weather.weather);
-    if (weather.source === 'cache') detail += ' · último dato ' + formatObservedAt(weather.fetchedAt);
+    if (weather.source === 'cache') detail += t(' · último dato ') + formatObservedAt(weather.fetchedAt);
   }
 
   return (
@@ -143,13 +144,13 @@ function ScreenHeading({ state }: { state: ReadyState }) {
   return (
     <View style={styles.heading}>
       <AppText variant="bodyMd" tone="muted">
-        Generador de looks
+        {t('Generador de looks')}
       </AppText>
       <AppText variant="displayLgMobile" accessibilityRole="header">
-        Tus propuestas
+        {t('Tus propuestas')}
       </AppText>
       <AppText variant="bodyMd" tone="muted">
-        Ocasión: {state.context.occasion.label} · Ánimo: {state.context.mood.label}
+        {t('Ocasión:')} {tWord(state.context.occasion.label)} {t('· Ánimo:')} {tWord(state.context.mood.label)}
       </AppText>
     </View>
   );
@@ -191,7 +192,7 @@ function LookCard({
       </View>
 
       <View style={styles.why}>
-        <AppText variant="labelMd">Por qué funciona</AppText>
+        <AppText variant="labelMd">{t('Por qué funciona')}</AppText>
         <AppText variant="bodySm" tone="muted">
           {card.explanation}
         </AppText>
@@ -199,7 +200,7 @@ function LookCard({
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={'Ver outfit: ' + card.title}
+        accessibilityLabel={t('Ver outfit: ') + card.title}
         accessibilityState={{ disabled, busy: saving }}
         disabled={disabled}
         onPress={() => onSelect(card)}
@@ -211,7 +212,7 @@ function LookCard({
           <Ionicons name="eye-outline" size={20} color={colors.onPrimary} />
         )}
         <AppText variant="labelLg" tone="onPrimary">
-          {saving ? 'Guardando…' : 'Ver outfit'}
+          {saving ? t('Guardando…') : t('Ver outfit')}
         </AppText>
       </Pressable>
     </Card>
@@ -287,7 +288,7 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
           <StatusBanner
             tone="info"
             title="Demo"
-            message="Datos de ejemplo para probar el flujo sin depender de otros módulos."
+            message={t('Datos de ejemplo para probar el flujo sin depender de otros módulos.')}
           />
         ) : null}
 
@@ -301,17 +302,17 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
               message={insufficient.message}
             />
             <View style={styles.footerLinks}>
-              <LinkButton label="Añadir prenda" href="/garments/new" primary icon="add-outline" />
+              <LinkButton label={t('Añadir prenda')} href="/garments/new" primary icon="add-outline" />
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Actualizar propuestas"
+                accessibilityLabel={t('Actualizar propuestas')}
                 onPress={state.retry}
                 style={styles.secondaryButton}
               >
                 <Ionicons name="refresh" size={18} color={colors.ink} />
-                <AppText variant="labelMd">Actualizar propuestas</AppText>
+                <AppText variant="labelMd">{t('Actualizar propuestas')}</AppText>
               </Pressable>
-              <LinkButton label="Cambiar ocasión" href="/what-to-wear" />
+              <LinkButton label={t('Cambiar ocasión')} href="/what-to-wear" />
             </View>
           </View>
         ) : null}
@@ -320,16 +321,16 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
           <View style={styles.sectionGap}>
             <StatusBanner
               tone="error"
-              title="No se han podido generar propuestas"
+              title={t('No se han podido generar propuestas')}
               message={outcome.message}
-              actionLabel={regenerating ? undefined : 'Reintentar'}
+              actionLabel={regenerating ? undefined : t('Reintentar')}
               onAction={regenerating ? undefined : state.regenerate}
             />
             {regenerating ? (
               <View style={styles.inlineLoading}>
                 <ActivityIndicator color={colors.ink} />
                 <AppText variant="bodySm" tone="muted">
-                  Reintentando…
+                  {t('Reintentando…')}
                 </AppText>
               </View>
             ) : null}
@@ -341,18 +342,19 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
             {outcome.source === 'fallback' ? (
               <StatusBanner
                 tone="warning"
-                title="Propuestas de respaldo"
+                title={t('Propuestas de respaldo')}
                 message={
-                  'La IA no está disponible ahora mismo. Te mostramos combinaciones creadas con tu armario' +
-                  (fallbackHasWeather ? ' y el tiempo.' : ' y la ocasión.') +
-                  ' Puedes pulsar Regenerar para intentarlo de nuevo.'
+                  (fallbackHasWeather
+                    ? t('La IA no está disponible ahora mismo. Te mostramos combinaciones creadas con tu armario y el tiempo.')
+                    : t('La IA no está disponible ahora mismo. Te mostramos combinaciones creadas con tu armario y la ocasión.')) +
+                  t(' Puedes pulsar Regenerar para intentarlo de nuevo.')
                 }
               />
             ) : null}
             {saveError ? (
               <StatusBanner
                 tone="error"
-                title="No se ha podido guardar el outfit"
+                title={t('No se ha podido guardar el outfit')}
                 message={saveError}
               />
             ) : null}
@@ -369,7 +371,7 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
             {allLooksShown ? (
               <StatusBanner
                 tone="info"
-                title="No hay más combinaciones"
+                title={t('No hay más combinaciones')}
                 message={allLooksShownCopy(possibleLooks)}
               />
             ) : null}
@@ -377,13 +379,13 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
         ) : null}
 
         {allLooksShown ? (
-          <LinkButton label="Añadir prenda" href="/garments/new" primary icon="add-outline" />
+          <LinkButton label={t('Añadir prenda')} href="/garments/new" primary icon="add-outline" />
         ) : null}
 
         {outcome.status === 'ready' && !allLooksShown ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Regenerar propuestas"
+            accessibilityLabel={t('Regenerar propuestas')}
             accessibilityState={{ disabled: regenerating, busy: regenerating }}
             disabled={regenerating}
             onPress={state.regenerate}
@@ -395,15 +397,15 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
               <Ionicons name="refresh" size={20} color={colors.onPrimary} />
             )}
             <AppText variant="labelLg" tone="onPrimary">
-              {regenerating ? 'Regenerando…' : 'Regenerar'}
+              {regenerating ? t('Regenerando…') : t('Regenerar')}
             </AppText>
           </Pressable>
         ) : null}
 
         {outcome.status !== 'insufficient' ? (
           <View style={styles.footerLinks}>
-            <LinkButton label="Cambiar ocasión" href="/what-to-wear" />
-            {allLooksShown ? null : <LinkButton label="Añadir prenda" href="/garments/new" />}
+            <LinkButton label={t('Cambiar ocasión')} href="/what-to-wear" />
+            {allLooksShown ? null : <LinkButton label={t('Añadir prenda')} href="/garments/new" />}
           </View>
         ) : null}
       </View>
@@ -417,20 +419,20 @@ export function SuggestionsLoading({ looks }: { looks?: number }) {
       <View style={[styles.inner, { gap: spacing.lg }]}>
         <View style={styles.heading}>
           <AppText variant="bodyMd" tone="muted">
-            Generador de looks
+            {t('Generador de looks')}
           </AppText>
           <AppText variant="displayLgMobile" accessibilityRole="header">
-            Tus propuestas
+            {t('Tus propuestas')}
           </AppText>
         </View>
         <Card tone="tint" style={styles.loadingCard}>
           <ActivityIndicator color={colors.ink} />
           {/* Sin el armario cargado aún no se promete ningún número de looks. */}
           <AppText variant="titleMd">
-            {looks !== undefined ? creatingLooksCopy(looks) : 'Preparando tus looks…'}
+            {looks !== undefined ? creatingLooksCopy(looks) : t('Preparando tus looks…')}
           </AppText>
           <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
-            Combinamos las prendas de tu armario con la ocasión y el tiempo.
+            {t('Combinamos las prendas de tu armario con la ocasión y el tiempo.')}
           </AppText>
         </Card>
         {looks !== undefined
@@ -459,17 +461,17 @@ export function SuggestionsLoadError({
       <View style={[styles.inner, { gap: spacing.lg }]}>
         <View style={styles.heading}>
           <AppText variant="bodyMd" tone="muted">
-            Generador de looks
+            {t('Generador de looks')}
           </AppText>
           <AppText variant="displayLgMobile" accessibilityRole="header">
-            Tus propuestas
+            {t('Tus propuestas')}
           </AppText>
         </View>
         <StatusBanner
           tone="error"
-          title="No se han podido cargar tus datos"
+          title={t('No se han podido cargar tus datos')}
           message={message}
-          actionLabel="Reintentar"
+          actionLabel={t('Reintentar')}
           onAction={onRetry}
         />
       </View>

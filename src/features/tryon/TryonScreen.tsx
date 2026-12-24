@@ -40,6 +40,7 @@ import {
   type TryonPill,
 } from './tryonPills.ts';
 import { useTryonSession } from './useTryonSession.ts';
+import { t } from '../../i18n/translate';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 const STAGE_HEIGHT = 520;
@@ -155,7 +156,7 @@ function AiBadge() {
         ...SHADOW,
       }}
     >
-      <AppText variant="labelSm">Hecho con IA</AppText>
+      <AppText variant="labelSm">{t('Hecho con IA')}</AppText>
     </View>
   );
 }
@@ -215,21 +216,21 @@ function Pill({
   const text = disabled ? colors.muted : colors.ink;
   const status =
     pill.state === 'creating'
-      ? 'creando'
+      ? t('creando')
       : pill.state === 'ready'
-        ? 'lista'
+        ? t('lista')
         : pill.state === 'idle'
-          ? 'sin probar'
+          ? t('sin probar')
           : pill.state === 'rejected'
-            ? 'rechazada'
+            ? t('rechazada')
             : pill.state === 'error'
-              ? 'no ha funcionado'
-              : 'no se puede probar';
+              ? t('no ha funcionado')
+              : t('no se puede probar');
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={name + ', ' + status}
-      accessibilityHint={disabled ? pill.message : undefined}
+      accessibilityHint={disabled && pill.message ? t(pill.message) : undefined}
       accessibilityState={{ selected, disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -264,7 +265,7 @@ function Pill({
             paddingVertical: 2,
           }}
         >
-          <AppText variant="labelSm">Probar</AppText>
+          <AppText variant="labelSm">{t('Probar')}</AppText>
         </View>
       )}
       {(pill.state === 'rejected' || pill.state === 'error') && (
@@ -272,7 +273,7 @@ function Pill({
       )}
       {disabled && (
         <AppText variant="labelSm" tone="muted">
-          No se puede probar
+          {t('No se puede probar')}
         </AppText>
       )}
     </Pressable>
@@ -287,7 +288,7 @@ function ProgressRing({ value }: { value: number }) {
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityLabel="Progreso de la prueba"
+      accessibilityLabel={t('Progreso de la prueba')}
       accessibilityValue={{ min: 0, max: 100, now: value }}
       style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
     >
@@ -357,10 +358,10 @@ function CreatingStage({ backdrop, progress }: { backdrop?: ImageSource; progres
           accessibilityRole="header"
           style={{ textAlign: 'center' }}
         >
-          Creando tu prueba
+          {t('Creando tu prueba')}
         </AppText>
         <AppText tone="muted" style={{ textAlign: 'center' }}>
-          Unos 30 segundos por prenda. Puedes seguir mirando tu armario.
+          {t('Unos 30 segundos por prenda. Puedes seguir mirando tu armario.')}
         </AppText>
       </View>
     </View>
@@ -475,7 +476,7 @@ function ResultPage({
         <Image
           source={source}
           accessibilityLabel={
-            showBefore ? 'Tu foto sin la prenda' : 'Prueba virtual con ' + name.toLowerCase()
+            showBefore ? t('Tu foto sin la prenda') : t('Prueba virtual con ') + name.toLowerCase()
           }
           style={{ width: '100%', height: '100%' }}
           resizeMode="cover"
@@ -489,7 +490,7 @@ function ResultPage({
       {!showBefore && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={'Ver ' + name}
+          accessibilityLabel={t('Ver ') + name}
           accessibilityState={{ expanded: open }}
           onPress={() => setOpen((value) => !value)}
           style={{
@@ -549,7 +550,7 @@ function ResultPage({
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={'Ver detalles de ' + name.toLowerCase()}
+            accessibilityLabel={t('Ver detalles de ') + name.toLowerCase()}
             hitSlop={(touchTarget - 32) / 2}
             onPress={() => router.push({ pathname: '/garments/[id]', params: { id: garment.id } })}
             style={{
@@ -625,7 +626,7 @@ function ResultCarousel({
           showsHorizontalScrollIndicator={false}
           onMomentumScrollEnd={settle}
           onScrollEndDrag={settle}
-          accessibilityLabel="Resultados de la prueba: desliza para ver cada prenda"
+          accessibilityLabel={t('Resultados de la prueba: desliza para ver cada prenda')}
         >
           {pills.map((pill) => (
             <ResultPage
@@ -643,19 +644,19 @@ function ResultCarousel({
         <View style={{ position: 'absolute', right: 14, bottom: 16, gap: spacing.sm }}>
           <FloatingAction
             icon="download"
-            label="Descargar imagen de la prueba"
+            label={t('Descargar imagen de la prueba')}
             disabled={exporting}
             onPress={() => onExport('download')}
           />
           <FloatingAction
             icon="share"
-            label="Compartir imagen de la prueba"
+            label={t('Compartir imagen de la prueba')}
             disabled={exporting}
             onPress={() => onExport('share')}
           />
           <FloatingAction
             icon="favorite"
-            label="Guardar en el lookbook"
+            label={t('Guardar en el lookbook')}
             disabled={!canSave}
             onPress={onSave}
           />
@@ -694,7 +695,7 @@ function BeforeAfter({ value, onChange }: { value: boolean; onChange: (before: b
   return (
     <View
       accessibilityRole="radiogroup"
-      accessibilityLabel="Comparar antes y después"
+      accessibilityLabel={t('Comparar antes y después')}
       style={{
         flexDirection: 'row',
         borderRadius: radius.full,
@@ -705,8 +706,8 @@ function BeforeAfter({ value, onChange }: { value: boolean; onChange: (before: b
       }}
     >
       {[
-        { label: 'Antes', before: true },
-        { label: 'Después', before: false },
+        { label: t('Antes'), before: true },
+        { label: t('Después'), before: false },
       ].map((option) => {
         const active = option.before === value;
         return (
@@ -804,8 +805,8 @@ export function TryonScreen() {
       return (
         <MessageStage
           icon="checkroom"
-          title="Este outfit no tiene prendas"
-          message="Añade prendas al outfit para probártelas."
+          title={t('Este outfit no tiene prendas')}
+          message={t('Añade prendas al outfit para probártelas.')}
         />
       );
     }
@@ -839,14 +840,14 @@ export function TryonScreen() {
         <MessageStage
           icon={selected.state === 'rejected' ? 'block' : 'cloud-off'}
           title={
-            selected.state === 'rejected' ? 'Esta prenda no ha funcionado' : 'No ha funcionado'
+            selected.state === 'rejected' ? t('Esta prenda no ha funcionado') : t('No ha funcionado')
           }
           message={selected.message}
           actionLabel={
             selected.canRetry
-              ? 'Reintentar'
+              ? t('Reintentar')
               : selected.tryon?.errorCode === 'PERSON_PHOTO_REJECTED'
-                ? 'Cambiar mi foto'
+                ? t('Cambiar mi foto')
                 : undefined
           }
           onAction={() =>
@@ -860,15 +861,15 @@ export function TryonScreen() {
     }
     if (selected.state === 'unavailable') {
       return (
-        <MessageStage icon="do-not-disturb" title="No se puede probar" message={selected.message} />
+        <MessageStage icon="do-not-disturb" title={t('No se puede probar')} message={selected.message} />
       );
     }
     return (
       <MessageStage
         icon="auto-awesome"
-        title={'¿Cómo te queda ' + garmentLabel(selectedGarment).toLowerCase() + '?'}
-        message="Crearemos una imagen tuya con esta prenda. Tarda unos 30 segundos."
-        actionLabel="Probar esta prenda"
+        title={t('¿Cómo te queda {garment}?', { garment: garmentLabel(selectedGarment).toLowerCase() })}
+        message={t('Crearemos una imagen tuya con esta prenda. Tarda unos 30 segundos.')}
+        actionLabel={t('Probar esta prenda')}
         onAction={() => void session.tryGarment(selected.garmentId)}
         busy={session.busy}
       />
@@ -891,12 +892,12 @@ export function TryonScreen() {
         <View
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
         >
-          <CircleButton icon="arrow-back" label="Volver" onPress={goBack} />
+          <CircleButton icon="arrow-back" label={t('Volver')} onPress={goBack} />
           {showingResult && before !== undefined ? (
             <BeforeAfter value={showBefore} onChange={setShowBefore} />
           ) : (
             <AppText variant="labelMd" accessibilityRole="header">
-              Probador virtual
+              {t('Probador virtual')}
             </AppText>
           )}
           <View style={{ width: touchTarget }} />
@@ -905,22 +906,22 @@ export function TryonScreen() {
         {session.loadError ? (
           <StatusBanner
             tone="error"
-            title="No hemos podido abrir el probador"
+            title={t('No hemos podido abrir el probador')}
             message={session.loadError.message}
-            actionLabel={session.loadError.retryable ? 'Reintentar' : undefined}
+            actionLabel={session.loadError.retryable ? t('Reintentar') : undefined}
             onAction={session.reload}
           />
         ) : !session.loaded ? (
           <View style={{ height: STAGE_HEIGHT, alignItems: 'center', justifyContent: 'center' }}>
             <ActivityIndicator color={colors.ink} />
-            <AppText tone="muted">Preparando tu probador…</AppText>
+            <AppText tone="muted">{t('Preparando tu probador…')}</AppText>
           </View>
         ) : (
           <>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              accessibilityLabel="Prendas del outfit"
+              accessibilityLabel={t('Prendas del outfit')}
               contentContainerStyle={{ gap: spacing.sm, paddingVertical: 2 }}
             >
               {session.pills.map((pill) => (
@@ -940,9 +941,9 @@ export function TryonScreen() {
             {session.actionError && (
               <StatusBanner
                 tone="error"
-                title="No hemos podido crear la prueba"
+                title={t('No hemos podido crear la prueba')}
                 message={session.actionError.message}
-                actionLabel={actionNeedsProfile ? 'Ir a mi foto' : 'Cerrar'}
+                actionLabel={actionNeedsProfile ? t('Ir a mi foto') : t('Cerrar')}
                 onAction={
                   actionNeedsProfile
                     ? () => router.push('/onboarding/body-photo')
@@ -955,25 +956,25 @@ export function TryonScreen() {
 
             {showingResult && (
               <AppText variant="labelSm" tone="muted" style={{ textAlign: 'center' }}>
-                {RESULT_DISCLAIMER}
+                {t(RESULT_DISCLAIMER)}
               </AppText>
             )}
 
             {notice && (
-              <StatusBanner tone="warning" title="Imagen sin guardar" message={notice.message} />
+              <StatusBanner tone="warning" title={t('Imagen sin guardar')} message={notice.message} />
             )}
 
             <View style={{ gap: spacing.sm }}>
               {showingResult ? (
                 <>
                   <Button
-                    label="Guardar en el lookbook"
+                    label={t('Guardar en el lookbook')}
                     fullWidth
                     disabled={!saveRoute}
                     onPress={openSave}
                   />
                   <Button
-                    label="Probar otra prenda"
+                    label={t('Probar otra prenda')}
                     variant="secondary"
                     fullWidth
                     onPress={goBack}
@@ -981,7 +982,7 @@ export function TryonScreen() {
                 </>
               ) : selected?.state === 'creating' ? (
                 <Button
-                  label="Seguir viendo el armario"
+                  label={t('Seguir viendo el armario')}
                   variant="secondary"
                   fullWidth
                   onPress={() => router.push('/wardrobe')}

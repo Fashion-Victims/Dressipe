@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 import { AppText, colors, radius, spacing, touchTarget } from '@/ui';
 import { toastDuration, type ToastTone } from './exportImage.ts';
+import { t } from '../../i18n/translate';
 
 export type ToastNotice = { id: number; tone: ToastTone; message: string };
 
@@ -63,11 +64,11 @@ export function Toast({ notice, onClose }: { notice?: ToastNotice; onClose: () =
           color={error ? colors.errorBg : colors.primary}
         />
         <AppText variant="labelMd" style={{ color: colors.card, flexShrink: 1 }}>
-          {notice.message}
+          {t(notice.message)}
         </AppText>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Cerrar aviso"
+          accessibilityLabel={t('Cerrar aviso')}
           hitSlop={(touchTarget - 28) / 2}
           onPress={onClose}
           style={{ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' }}
