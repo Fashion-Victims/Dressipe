@@ -38,6 +38,12 @@ export function demoAvatarUri(path: string): string | undefined {
   return demoAvatarUris.get(path);
 }
 
+/** Same for the body photo. The seeded demo photo has no file, so the profile shows the icon. */
+const demoBodyPhotoUris = new Map<string, string>();
+export function demoBodyPhotoUri(path: string): string | undefined {
+  return demoBodyPhotoUris.get(path);
+}
+
 const clone = <T>(value: T): T => structuredClone(value);
 
 export function createMockProfile(options: MockProfileOptions = {}): ProfilePort & {
@@ -123,7 +129,12 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
       const safe = parseBodyPhotoUpload(photo);
       const path = bodyPhotoPathFor(before.userId, safe.mimeType, now().toISOString());
       storedPhotos.add(path);
-      if (before.bodyPhotoPath) storedPhotos.delete(before.bodyPhotoPath);
+      demoBodyPhotoUris.set(path, safe.uri);
+      const old = before.bodyPhotoPath;
+      if (old && old !== path) {
+        storedPhotos.delete(old);
+        demoBodyPhotoUris.delete(old);
+      }
       return clone(
         store(
           parseProfile(
@@ -136,7 +147,10 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
 
     async deleteBodyPhoto() {
       const before = await current();
-      if (before.bodyPhotoPath) storedPhotos.delete(before.bodyPhotoPath);
+      if (before.bodyPhotoPath) {
+        storedPhotos.delete(before.bodyPhotoPath);
+        demoBodyPhotoUris.delete(before.bodyPhotoPath);
+      }
       return clone(store({ ...before, bodyPhotoPath: null, bodyPhotoAsset: null }));
     },
 
@@ -168,6 +182,7 @@ export function createMockProfile(options: MockProfileOptions = {}): ProfilePort
     async deleteAccount() {
       const before = await current();
       if (before.avatarAsset) demoAvatarUris.delete(before.avatarAsset.path);
+      if (before.bodyPhotoPath) demoBodyPhotoUris.delete(before.bodyPhotoPath);
       storedAvatars.clear();
       storedPhotos.clear();
       profiles.delete(activeUserId);
