@@ -14,6 +14,7 @@ import { ProviderError } from './a-tryon-clothsy.mjs';
 
 const STATUS = {
   AUTH_REQUIRED: 401,
+  FORBIDDEN_ASSET: 403,
   ORIGIN_DENIED: 403,
   FORBIDDEN: 403,
   DEMO_READONLY: 403,
@@ -36,6 +37,18 @@ const PUBLIC_COLUMNS = [
   'garment_x',
   'garment_y',
 ];
+/** A private storage path must belong to the user folder and be a plain relative path. */
+function ownedPath(path, userId) {
+  return (
+    typeof path === 'string' &&
+    path.startsWith(userId + '/') &&
+    path.length > userId.length + 1 &&
+    !path.includes('..') &&
+    !/[\\%?#]/.test(path) &&
+    !/^[a-z][a-z0-9+.-]*:\/\//i.test(path)
+  );
+}
+
 const PROVIDER_TTL_MS = 24 * 60 * 60 * 1000;
 /** A job not started or not finished after this is shown as a retryable timeout. */
 export const TRYON_TIMEOUT_MS = 3 * 60 * 1000;
@@ -126,7 +139,13 @@ export function createTryonHandler({
     return body[0];
   }
 
-  async function readObject(bucket, path) {
+  async function readObject(bucket, path, ownerId) {
+    if (
+      !['body-photos', 'garment-images', 'tryon-images'].includes(bucket) ||
+      !ownedPath(path, ownerId)
+    ) {
+      throw new ProviderError('final', 'FORBIDDEN_ASSET', 'FORBIDDEN_ASSET');
+    }
     const response = await fetcher(
       base +
         '/storage/v1/object/' +
@@ -158,10 +177,13 @@ export function createTryonHandler({
   }
 
   /** Upload one of our private images to the provider (free on Clothsy). */
-  async function providerImage(bucket, path) {
+  async function providerImage(bucket, path, ownerId) {
+    if (!ownedPath(path, ownerId)) {
+      throw new ProviderError('final', 'FORBIDDEN_ASSET', 'FORBIDDEN_ASSET');
+    }
     const source = { bucket, path };
     if (!provider.live) return provider.uploadImage({ source });
-    const image = await readObject(bucket, path);
+    const image = await readObject(bucket, path, ownerId);
     return provider.uploadImage({ ...image, source, name: path.split('/').pop() });
   }
 
@@ -170,7 +192,7 @@ export function createTryonHandler({
     try {
       // Body photo once per request, then the garment (uploads are free on Clothsy).
       const person = await personImageId();
-      const garmentImageId = await providerImage('garment-images', garment.image_path);
+      const garmentImageId = await providerImage('garment-images', garment.image_path, row.user_id);
       const { jobId } = await provider.start({
         personImageId: person,
         garmentImageId,
@@ -226,7 +248,7 @@ export function createTryonHandler({
     try {
       let image;
       if (outcome.source) {
-        image = await readObject(outcome.source.bucket, outcome.source.path);
+        image = await readObject(outcome.source.bucket, outcome.source.path, row.user_id);
       } else {
         const response = await fetcher(outcome.resultUrl, { signal: AbortSignal.timeout(20000) });
         if (!response.ok) throw new Error('RESULT_DOWNLOAD_' + response.status);
@@ -381,6 +403,9 @@ export function createTryonHandler({
           'Esta prenda no se puede probar virtualmente.',
         );
       }
+      if (!ownedPath(garment.image_path, userId)) {
+        throw new DomainError('FORBIDDEN_ASSET', 'No se ha podido leer esta prenda.');
+      }
     }
 
     const started = await rest('/rest/v1/rpc/a_start_tryons', {
@@ -412,7 +437,8 @@ export function createTryonHandler({
     }
 
     let personId;
-    const personImageId = () => (personId ??= providerImage('body-photos', me.body_photo_path));
+    const personImageId = () =>
+      (personId ??= providerImage('body-photos', me.body_photo_path, userId));
     const rows = [];
     for (const row of started.body) {
       rows.push(
@@ -444,7 +470,7 @@ export function createTryonHandler({
       return startJob(
         row,
         garment,
-        () => (personId ??= providerImage('body-photos', row.body_photo_path)),
+        () => (personId ??= providerImage('body-photos', row.body_photo_path, row.user_id)),
       );
     }
     return advance(row);
