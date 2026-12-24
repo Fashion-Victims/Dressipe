@@ -17,11 +17,18 @@ const backIcon = require('../../../assets/inspiration/back.svg');
 const hangerIcon = require('../../../assets/inspiration/hanger.svg');
 const assetOf = (garment: GarmentRef): AssetRef => garment.asset ?? { bucket: 'garment-images', path: garment.imagePath };
 
-function Picture({ asset, label }: { asset: AssetRef; label: string }) {
+/**
+ * Whole photo, never cut. With `fill`, the space around it takes the tone of the photo background (its
+ * corner, enlarged): garment photos come square or 3:4 and would leave white bands in the collage.
+ */
+function Picture({ asset, label, fill = false }: { asset: AssetRef; label: string; fill?: boolean }) {
   const { uri, failed, onError } = useAssetUri(asset);
   if (failed) return <MaterialIcons name="checkroom" size={22} color={colors.muted} accessibilityLabel="Imagen no disponible" />;
   if (!uri) return <ActivityIndicator color={colors.ink} />;
-  return <Image source={{ uri }} accessibilityLabel={label} style={s.picture} resizeMode="contain" onError={onError} />;
+  return <>
+    {fill && <Image source={{ uri }} accessible={false} aria-hidden style={s.backdrop} resizeMode="stretch" />}
+    <Image source={{ uri }} accessibilityLabel={label} style={s.picture} resizeMode="contain" onError={onError} />
+  </>;
 }
 
 function Comparison({ inspiration, garments }: { inspiration: InspirationRef; garments: GarmentRef[] }) {
@@ -36,7 +43,7 @@ function Comparison({ inspiration, garments }: { inspiration: InspirationRef; ga
       <View style={[s.tag, { backgroundColor: colors.primary, marginLeft: spacing.xs }]}><Text style={s.tagText}>Tu armario</Text></View>
       <View style={{ height: COLLAGE_HEIGHT, gap: COLLAGE_GAP }}>
         {collageRows(garments).map((row) => <View key={row.items[0].id} style={{ flexDirection: 'row', gap: COLLAGE_GAP, height: row.height }}>
-          {row.items.map((garment) => <View key={garment.id} style={s.tile}><Picture asset={assetOf(garment)} label={'En tu versión: ' + garmentTitle(garment)} /></View>)}
+          {row.items.map((garment) => <View key={garment.id} style={s.tile}><Picture asset={assetOf(garment)} label={'En tu versión: ' + garmentTitle(garment)} fill /></View>)}
         </View>)}
         {garments.length === 0 && <View style={s.emptyCollage}><Text style={[styles.small, { textAlign: 'center' }]}>Sin coincidencias todavía</Text></View>}
       </View>
@@ -52,7 +59,7 @@ function MatchedRow({ match, garment, onChange }: { match: Match; garment: Garme
     accessibilityRole={onChange ? 'button' : undefined}
     accessibilityLabel={(onChange ? 'Cambiar ' + match.piece.description.toLowerCase() + '. Ahora: ' : '') + title + ', ' + detail + ', ' + percent + ' % similar'}
     style={[s.row, { backgroundColor: colors.card, opacity: pressed ? 0.85 : 1 }]}>
-    <View style={[s.thumb, { backgroundColor: colors.surface }]}><Picture asset={assetOf(garment)} label="" /></View>
+    <View style={[s.thumb, { backgroundColor: colors.surface }]}><Picture asset={assetOf(garment)} label="" fill /></View>
     <View style={s.rowText}><Text style={s.rowTitle}>{title}</Text><Text style={styles.small}>{detail}</Text></View>
     <View style={s.percent}>
       <View style={[s.dot, { backgroundColor: percent >= HIGH_SIMILARITY ? colors.jasmineGreen : colors.bajaBlue }]} />
@@ -169,13 +176,14 @@ const s = StyleSheet.create({
   tag: { alignSelf: 'flex-start', borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 2, backgroundColor: colors.card },
   referenceTag: { position: 'absolute', left: spacing.sm, top: spacing.sm },
   tagText: { ...typography.labelSm, color: colors.ink },
-  tile: { flex: 1, minWidth: 0, height: '100%', padding: 6, borderRadius: radius.sm, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
+  tile: { flex: 1, minWidth: 0, height: '100%', borderRadius: radius.default, overflow: 'hidden', backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
   emptyCollage: { height: COLLAGE_HEIGHT, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: colors.card, justifyContent: 'center' },
   picture: { width: '100%', height: '100%' },
+  backdrop: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', transformOrigin: 'top left', transform: [{ scale: 30 }] },
   sectionTitle: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.bento, padding: 10, borderRadius: radius.card },
   missing: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.outline, backgroundColor: colors.surface },
-  thumb: { width: 48, height: 48, padding: 6, borderRadius: radius.lg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  thumb: { width: 48, height: 48, borderRadius: radius.lg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   rowText: { flex: 1, minWidth: 0 },
   rowTitle: { ...typography.titleMd, color: colors.ink },
   percent: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.bento, paddingVertical: spacing.xs, borderRadius: radius.full, backgroundColor: colors.tint },
