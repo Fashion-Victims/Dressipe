@@ -26,6 +26,7 @@ export async function latestLookFromLookbook(
     id: latest.id,
     name: latest.name,
     ...(latest.outfitId ? { outfitId: latest.outfitId } : {}),
+    createdAt: latest.createdAt,
     images: images.filter((image): image is { garmentId: string; uri: string } => image !== null),
   };
 }
