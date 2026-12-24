@@ -26,16 +26,15 @@ name: Domain D installed preview - fixture journey
     element: Explorar el ejemplo
 - tapOn: Explorar el ejemplo
 - scrollUntilVisible:
-    element: 3 de 4
-- assertVisible: 3 de 4
+    element: 3 de 4 encontradas
+- assertVisible: 3 de 4 encontradas
 - scrollUntilVisible:
     element: Cambiar camiseta.*
 - tapOn: Cambiar camiseta.*
-- assertVisible: Tu prenda · verde
+- assertVisible: Camiseta verde
 - takeScreenshot: android-evidence/02-replace
 - scrollUntilVisible:
     element: Guardar mi versión
-    direction: UP
 - tapOn: Guardar mi versión
 - assertVisible: Guardar look
 - tapOn: Nombre del look

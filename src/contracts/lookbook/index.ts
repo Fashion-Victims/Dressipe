@@ -2,7 +2,7 @@ export const CATEGORIES = ['top', 'bottom', 'dress', 'outerwear', 'shoes', 'bag'
 export type Category = typeof CATEGORIES[number];
 export type AssetRef = { bucket: string; path: string };
 export type GarmentRef = {
-  id: string; userId: string; imagePath: string; category: Category;
+  id: string; userId: string; imagePath: string; category: Category; name?: string;
   colors: string[]; seasons: string[]; styleTags: string[]; tryonable: boolean;
   status: 'pending' | 'ready' | 'error'; archived?: boolean; asset?: AssetRef;
 };

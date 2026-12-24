@@ -16,10 +16,13 @@ test('domain D: inspiration, matching, replacing, saving, refresh and web downlo
   await expect(page.locator('img').first()).toHaveJSProperty('naturalWidth', 640);
   await capture(13,'inspiration','Bring a reference outfit or explore an explicitly labelled fixture.');
   await page.getByRole('button',{name:'Explorar el ejemplo',exact:true}).click();
-  await expect(page.getByText('3 de 4',{exact:true})).toBeVisible();
-  await expect(page.getByText('Te falta esta pieza. Puedes continuar con las que tienes.')).toBeVisible();
+  await expect(page.getByText('3 de 4 encontradas',{exact:true})).toBeVisible();
+  await expect(page.getByText('Aún no está en tu armario',{exact:true})).toBeVisible();
+  await expect(page.getByText('Bolso pequeño de tono arena')).toBeVisible();
+  await expect(page.getByText('95 % similar',{exact:true}).first()).toBeVisible();
   await page.getByRole('button',{name:/Cambiar camiseta/}).click();
-  await expect(page.getByText('Tu prenda · verde',{exact:true})).toBeVisible();
+  await expect(page.getByText('Camiseta verde',{exact:true})).toBeVisible();
+  await expect(page.getByText('60 % similar',{exact:true})).toBeVisible();
   await capture(14,'your-version','Match owned clothing, replace a piece and identify missing categories without shopping.');
   await page.getByRole('button',{name:'Guardar mi versión',exact:true}).click();
   await page.getByRole('textbox',{name:'Nombre del look'}).fill('Un sábado sin planes');
@@ -68,7 +71,19 @@ test('capture fallback accepts an original image without pretending that demo an
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Subir una captura', exact: true }).click();
   await (await chooser).setFiles('assets/domain-d/inspiration.png');
-  await expect(page.getByText('Captura seleccionada: inspiration.png', { exact: true })).toBeVisible();
+  // Drag the bottom right corner to the middle: the preview must keep the proportions of the crop.
+  await expect(page.getByText('Recorta la captura')).toBeVisible();
+  const corner = await page.getByTestId('crop-bottomRight').boundingBox();
+  const frame = await page.getByTestId('crop-frame').boundingBox();
+  const start = { x: corner.x + corner.width / 2, y: corner.y + corner.height / 2 };
+  await page.mouse.move(start.x, start.y); await page.mouse.down();
+  await page.mouse.move(start.x - 20, start.y, { steps: 4 });
+  await page.mouse.move(start.x - frame.width / 2, start.y, { steps: 8 }); await page.mouse.up();
+  await page.getByRole('button', { name: 'Usar imagen', exact: true }).click();
+  await expect(page.getByText('Captura lista para analizar.', { exact: true })).toBeVisible();
+  const preview = page.getByLabel('Vista previa de la captura seleccionada').locator('img');
+  const ratio = await preview.evaluate(async (img) => { await img.decode(); return img.naturalWidth / img.naturalHeight; }, undefined, { timeout: 5000 });
+  expect(ratio).toBeGreaterThan(0.45 * frame.width / frame.height); expect(ratio).toBeLessThan(0.55 * frame.width / frame.height);
   await page.getByRole('button', { name: 'Crear mi versión', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('El análisis de tus imágenes no está disponible en esta demo');
   await expect(page).toHaveURL(/\/inspiration$/);

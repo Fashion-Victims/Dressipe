@@ -37,7 +37,9 @@ La función domain-d verifica el token con Auth, conserva el JWT en las consulta
 
 Variables de servidor: SUPABASE_URL, SUPABASE_ANON_KEY (inyectadas por Supabase), D_AI_API_KEY, D_AI_MODEL, D_AI_BASE_URL opcional y D_ALLOWED_ORIGINS (orígenes HTTPS exactos separados por comas). La clave administrativa no es necesaria. D_AI_MODEL debe admitir imagen y salida JSON compatible; no se ha consumido ninguna cuota durante estas pruebas.
 
-El matching usa IA cuando está disponible y valida todos los IDs y categorías. Ante fallo, emplea la regla transparente de categoría/color con prendas propias activas. La etiqueta del resultado distingue ambos casos.
+El matching usa IA cuando está disponible y valida todos los IDs y categorías. Ante fallo, emplea la regla transparente de categoría/color con prendas propias activas. «Tu versión» muestra la similitud de cada prenda, calculada en la app por categoría, color y tipo de prenda.
+
+Al subir una captura se abre un recorte propio (`CropCapture.tsx`): el de iOS solo permite un cuadrado y cortaría un look de cuerpo entero. El marco empieza en la imagen completa, así que recortar es opcional.
 
 ## Verificación y límites
 
