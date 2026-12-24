@@ -52,8 +52,8 @@ function screenOptionsFor(tab: (typeof TABS)[number]): ScreenOptions {
     ),
   };
   if (tab.name === 'today') {
-    // «Hoy» solo en el contenido de la pantalla (como en la maqueta).
-    options.headerTitle = () => null;
+    // Como en la maqueta: sin barra superior; saludo, «Hoy» y avatar van dentro de la pantalla.
+    options.headerShown = false;
   }
   if (tab.name === 'what-to-wear') {
     // La maqueta no lleva «¿Qué me pongo?» arriba: flecha atrás + «Generador de looks».

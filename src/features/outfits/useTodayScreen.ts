@@ -7,6 +7,7 @@ import { createFixtureOutfits } from './mock.ts';
 import { createFixtureWeather } from '../../lib/weather/mock.ts';
 import {
   computeTodayStats,
+  forgottenGarments,
   outfitCoverGarmentId,
   pickLastLook,
   type TodayWeatherState,
@@ -17,6 +18,8 @@ export type TodayProfile = {
   userId: string;
   name?: string;
   city: CityRef | null;
+  /** Foto de perfil ya resuelta (URL firmada en live); sin ella se muestra la inicial. */
+  avatarUri?: string;
 };
 
 /**
@@ -27,6 +30,8 @@ export type TodayLook = {
   id: string;
   name: string;
   outfitId?: string;
+  /** Fecha de guardado, para «Guardado hace…». */
+  createdAt?: string;
   images: { garmentId: string; uri: string }[];
 };
 
@@ -41,6 +46,8 @@ export type TodayData = {
   lastLookCover?: string;
   /** Último look del lookbook; `null` si no hay o si D no responde. */
   latestLook: TodayLook | null;
+  /** URLs mostrables (firmadas) de las prendas del último look y de las «olvidadas». */
+  garmentImages: Record<string, string>;
   wardrobeCount: number;
 };
 
@@ -163,6 +170,12 @@ export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
     deps.latestLook ? deps.latestLook().catch(() => null) : Promise.resolve(null),
     resolveCover(deps, lastLook, garments),
   ]);
+  // Fotos de las prendas del último look (tarjeta flotante) y de las «olvidadas».
+  const lookIds = new Set(latestLook?.images.map((image) => image.garmentId) ?? []);
+  const garmentImages = await resolveGarmentImages(deps, [
+    ...garments.filter((garment) => lookIds.has(garment.id)),
+    ...forgottenGarments(garments, outfits),
+  ]);
   const wardrobeGarments = visibleGarments(garments);
   return {
     profile,
@@ -173,8 +186,24 @@ export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
     lastLook,
     ...(lastLookCover ? { lastLookCover } : {}),
     latestLook,
+    garmentImages,
     wardrobeCount: wardrobeGarments.length,
   };
+}
+
+/** Firma (como mucho 12) fotos de prendas con ruta de Storage; una que falla se omite. */
+async function resolveGarmentImages(
+  deps: TodayDeps,
+  garments: GarmentRef[],
+): Promise<Record<string, string>> {
+  const resolver = deps.resolveGarmentImage;
+  if (!resolver) return {};
+  const pending = garments
+    .filter((garment) => !isDisplayableImagePath(garment.imagePath))
+    .slice(0, 12)
+    .map(async (garment) => [garment.id, await resolver(garment).catch(() => undefined)] as const);
+  const entries = await Promise.all(pending);
+  return Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => !!entry[1]));
 }
 
 async function resolveCover(
