@@ -2,12 +2,13 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Image as ExpoImage } from 'expo-image';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import type { AssetRef, LookRef } from '../../contracts/lookbook';
 import { colors, fontFamily, radius, spacing, touchTarget, typography } from '../../ui/theme';
 import { COLLAGE_GAP, TRYON_HEIGHT, collageTileHeight, isTryonLook, lookDate, piecesLabel } from './lookbookLayout';
 import type { LookRow } from './lookbookLayout';
 import { useAssetUri } from './ui';
+import { Text } from '../../ui/Text';
 
 const SHARE = 36;
 const shareIcon = require('../../../assets/lookbook/share.svg');

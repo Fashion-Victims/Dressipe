@@ -1,10 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { CATEGORY_LABELS } from '../../contracts/wardrobe/index.ts';
 import { colors, GarmentPhoto, seasonAccent, styles, swatchColor } from './ui.tsx';
 import { useGarmentDetail } from './useGarmentDetail.ts';
+import { Text } from '../../ui/Text.tsx';
 
 function wornLabel(count: number): string {
   if (count === 0) return 'Sin usos todavía';

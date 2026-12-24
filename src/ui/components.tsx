@@ -5,7 +5,6 @@ import {
   Image,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type StyleProp,
   type TextStyle,
@@ -13,6 +12,7 @@ import {
 } from 'react-native';
 import { colors, fontFamily, radius, spacing, touchTarget, typography } from './theme.ts';
 import type { TypographyVariant } from './theme.ts';
+import { Text } from './Text.tsx';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type TextTone = 'ink' | 'muted' | 'onPrimary' | 'error' | 'warning' | 'success';

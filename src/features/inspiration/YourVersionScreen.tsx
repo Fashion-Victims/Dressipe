@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import type { GarmentRef, InspirationRef, MatchResult } from '../../contracts/lookbook';
 import { getDomainRuntime } from '../lookbook/runtime';
 import { Art, Button, caught, Loading, Notice, Page, styles } from '../lookbook/ui';
 import { outfitFromMatch, replaceMatch } from './matching';
+import { Text } from '../../ui/Text';
 
 export default function YourVersionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();

@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { Image, Platform, Text, TextInput, View } from 'react-native';
+import { Image, Platform, View } from 'react-native';
 import { DomainError } from '../../contracts/lookbook';
 import type { ImageInput } from '../../contracts/lookbook';
 import { getDomainRuntime } from '../lookbook/runtime';
 import { Art, Button, caught, Loading, Notice, Page, styles } from '../lookbook/ui';
 import { fixtureInspiration } from './fixtures';
+import { Text, TextInput } from '../../ui/Text';
 
 /** The illustrated example only exists in demo mode: the live service has no fixture to analyse. */
 function isDemo() {

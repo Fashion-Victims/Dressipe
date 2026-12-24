@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import {
   colors,
   fontFamily,
+  fontForWeight,
   radius,
   spacing,
   touchTarget,
@@ -41,7 +42,35 @@ test('tokens match the Stitch design system', () => {
   assert.equal(typography.headlineMd.fontSize, 20);
   assert.equal(typography.bodyMd.fontSize, 14);
   assert.equal(typography.labelMd.fontSize, 13);
-  assert.equal(fontFamily, undefined);
+  assert.equal(fontFamily, 'Lato-Regular');
+});
+
+test('Lato: up to medium is Regular and from semibold is Bold, as in Figma', () => {
+  for (const weight of [undefined, 'normal', '400', '500', 500]) {
+    assert.equal(fontForWeight(weight), 'Lato-Regular');
+  }
+  for (const weight of ['600', '700', 'bold', 700]) {
+    assert.equal(fontForWeight(weight), 'Lato-Bold');
+  }
+});
+
+test('screens use the Lato Text and TextInput, not the React Native ones', () => {
+  const root = new URL('../../src/', import.meta.url);
+  // Text.tsx wraps the native ones; the profile input sets the font token itself.
+  const allowed = [
+    'ui/Text.tsx',
+    'components/placeholder-screen.tsx',
+    'features/account/ProfileScreen.tsx',
+  ];
+  const offenders = readdirSync(root, { recursive: true })
+    .filter((file) => file.endsWith('.tsx') && !allowed.includes(file))
+    .filter((file) => {
+      const native = /import \{([^}]*)\} from 'react-native';/.exec(
+        readFileSync(new URL(file, root), 'utf8'),
+      );
+      return native && /\bText(Input)?\b(?! as)/.test(native[1].replace(/type \w+/g, ''));
+    });
+  assert.deepEqual(offenders, []);
 });
 
 test('every token text pair meets WCAG AA', () => {

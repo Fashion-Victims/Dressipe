@@ -6,7 +6,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  Text,
   View,
 } from 'react-native';
 import type { ComponentProps } from 'react';
@@ -14,6 +13,7 @@ import { INTAKE_COPY } from './intakeMachine.ts';
 import { getWardrobeRuntime } from './runtime.ts';
 import { colors, DemoBadge, styles } from './ui.tsx';
 import { useAddGarment } from './useAddGarment.ts';
+import { Text } from '../../ui/Text.tsx';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 

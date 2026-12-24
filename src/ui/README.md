@@ -40,6 +40,8 @@ fuente de verdad.
 - `StatusBanner`: estados `info | success | warning | error` con icono + texto (nunca solo color),
   `alert` en error/aviso y `liveRegion` para anuncios.
 - `AppText`: variantes tipográficas y tonos semánticos.
+- `Text` y `TextInput`: sustituyen a los de React Native y aplican **Lato** (`assets/fonts/`, cargada en
+  `src/app/_layout.tsx`). Hasta peso 500 usan Regular y desde 600, Bold, como en Figma.
 
 ## Accesibilidad
 
@@ -50,8 +52,6 @@ fuente de verdad.
 
 ## Desviaciones conocidas
 
-- **Lato** no se empaqueta; se usa la sans del sistema (`fontFamily = undefined`). El resto de
-  tokens coincide con Stitch.
 - La comparación visual se apoya en las capturas reales de
   [`docs/project/evidence/domain-b/`](../../docs/project/evidence/domain-b/REVIEW.md); no se declara
   una auditoría con lector de pantalla todavía.

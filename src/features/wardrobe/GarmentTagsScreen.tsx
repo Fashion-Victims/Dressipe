@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import {
   CATEGORIES,
   CATEGORY_LABELS,
@@ -10,6 +10,7 @@ import {
 } from '../../contracts/wardrobe/index.ts';
 import { Chip, colors, GarmentPhoto, seasonAccent, styles, swatchColor } from './ui.tsx';
 import { useGarmentTags } from './useGarmentTags.ts';
+import { Text } from '../../ui/Text.tsx';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

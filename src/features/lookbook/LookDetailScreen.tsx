@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import type { LookRef } from '../../contracts/lookbook';
 import { withPhotoConsent } from './photoConsent';
 import { getDomainRuntime } from './runtime';
 import { exportLookImage } from './sharing';
 import { Art, Button, caught, Loading, Notice, Page, styles } from './ui';
+import { Text } from '../../ui/Text';
 
 export default function LookDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();

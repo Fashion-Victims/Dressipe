@@ -7,8 +7,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native';
 import { CATEGORY_LABELS } from '../../contracts/wardrobe/index.ts';
@@ -16,6 +14,7 @@ import type { Category, GarmentRef } from '../../contracts/wardrobe/index.ts';
 import { localDemoImage } from './demoAssets.ts';
 import { getWardrobeRuntime } from './runtime.ts';
 import { colors } from './theme.ts';
+import { Text, TextInput } from '../../ui/Text.tsx';
 
 export { colors } from './theme.ts';
 

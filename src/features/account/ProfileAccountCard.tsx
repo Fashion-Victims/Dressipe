@@ -4,8 +4,8 @@
  */
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useState } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, TextInput, View } from 'react-native';
-import { AppText, Button, Card, colors, radius, spacing, touchTarget } from '@/ui';
+import { ActivityIndicator, Image, Modal, Pressable, View } from 'react-native';
+import { AppText, TextInput, Button, Card, colors, radius, spacing, touchTarget } from '@/ui';
 import { DISPLAY_NAME_MAX } from '../../contracts/account/index.ts';
 import { cameraAvailable, type PhotoSource } from './bodyPhotoImage.ts';
 import { avatarInitials } from './profileView.ts';
