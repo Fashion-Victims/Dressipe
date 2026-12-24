@@ -1,4 +1,6 @@
+/** Profile of the Figma prototype (GWk0pP2q8E0lZ5l1wbmMY7, 1:1581). */
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Image as ExpoImage } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import {
@@ -11,7 +13,17 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
+import {
+  AppText,
+  Button,
+  Card,
+  StatusBanner,
+  colors,
+  fontFamily,
+  radius,
+  spacing,
+  touchTarget,
+} from '@/ui';
 import {
   DELETE_CONFIRM_WORD,
   PRIVACY_POINTS,
@@ -23,21 +35,16 @@ import {
 import { ProfileAccountCard } from './ProfileAccountCard.tsx';
 import { useProfileScreen } from './useProfileScreen.ts';
 
-function IconCircle({ icon }: { icon: 'style' | 'language' | 'accessibility-new' | 'person' }) {
-  return (
-    <View
-      style={{
-        width: 40,
-        height: 40,
-        borderRadius: radius.full,
-        backgroundColor: colors.surface,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <MaterialIcons name={icon} size={20} color={colors.onPrimary} />
-    </View>
-  );
+const icons = {
+  back: require('../../../assets/account/profile/back.svg'),
+  style: require('../../../assets/account/profile/style.svg'),
+  language: require('../../../assets/account/profile/language.svg'),
+  chevron: require('../../../assets/account/profile/chevron.svg'),
+  delete: require('../../../assets/account/profile/delete.svg'),
+};
+
+function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: number }) {
+  return <ExpoImage source={icons[name]} style={{ width: size, height: size }} />;
 }
 
 function RowCard({
@@ -54,15 +61,26 @@ function RowCard({
   const content = (
     <>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.bento, flex: 1 }}>
-        <IconCircle icon={icon} />
-        <View style={{ flex: 1, gap: 1 }}>
+        <View
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: radius.full,
+            backgroundColor: colors.surface,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Icon name={icon} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="titleMd">{title}</AppText>
           <AppText variant="bodySm" tone="muted">
             {subtitle}
           </AppText>
         </View>
       </View>
-      {onPress && <MaterialIcons name="chevron-right" size={22} color={colors.muted} />}
+      {onPress && <Icon name="chevron" />}
     </>
   );
   if (!onPress) {
@@ -118,9 +136,9 @@ function BodyPhotoThumb({ uri }: { uri?: string }) {
   return (
     <View
       style={{
-        width: 96,
-        height: 128,
-        borderRadius: radius.md,
+        width: 56,
+        height: 64,
+        borderRadius: radius.lg,
         backgroundColor: colors.card,
         overflow: 'hidden',
         alignItems: 'center',
@@ -132,14 +150,42 @@ function BodyPhotoThumb({ uri }: { uri?: string }) {
           source={{ uri }}
           accessibilityLabel="Tu foto de cuerpo actual"
           accessibilityIgnoresInvertColors
-          style={{ width: 96, height: 128 }}
+          style={{ width: 56, height: 64 }}
           resizeMode="contain"
           onError={() => setFailed(true)}
         />
       ) : (
-        <MaterialIcons name="accessibility-new" size={32} color={colors.onPrimary} />
+        <MaterialIcons name="accessibility-new" size={28} color={colors.onPrimary} />
       )}
     </View>
+  );
+}
+
+const [privacySummary, ...privacyDetails] = PRIVACY_POINTS;
+
+/** Small white pill of the photo card. The touch area is taller than the pill (44 px). */
+function PillButton({ label, onPress }: { label: string; onPress: () => void }) {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label + ' foto de cuerpo'}
+      onPress={onPress}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={{ minHeight: touchTarget, justifyContent: 'center', opacity: pressed ? 0.7 : 1 }}
+    >
+      <View
+        style={{
+          borderRadius: radius.full,
+          backgroundColor: colors.card,
+          paddingHorizontal: spacing.md,
+          paddingVertical: spacing.sm,
+        }}
+      >
+        <AppText variant="labelMd">{label}</AppText>
+      </View>
+    </Pressable>
   );
 }
 
@@ -166,9 +212,10 @@ export function ProfileScreen() {
       <ScrollView
         style={{ flex: 1, backgroundColor: colors.surface }}
         contentContainerStyle={{
+          flexGrow: 1,
           padding: spacing.page,
           paddingTop: insets.top + spacing.bento,
-          paddingBottom: spacing.section,
+          paddingBottom: Math.max(insets.bottom + spacing.sm, spacing.lg),
         }}
       >
         <View
@@ -176,6 +223,7 @@ export function ProfileScreen() {
             width: '100%',
             maxWidth: 720,
             alignSelf: 'center',
+            flexGrow: 1,
             gap: spacing.md,
           }}
         >
@@ -193,7 +241,7 @@ export function ProfileScreen() {
                 justifyContent: 'center',
               }}
             >
-              <MaterialIcons name="arrow-back" size={22} color={colors.onPrimary} />
+              <Icon name="back" />
             </Pressable>
             <AppText variant="labelMd" tone="muted" style={{ flex: 1, textAlign: 'center' }}>
               Cuenta y ajustes
@@ -243,31 +291,31 @@ export function ProfileScreen() {
 
               <Card
                 tone="tint"
-                style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.bento }}
               >
                 <BodyPhotoThumb key={screen.bodyPhotoUri} uri={screen.bodyPhotoUri} />
-                <View style={{ flex: 1, gap: spacing.sm, alignItems: 'flex-start' }}>
-                  <View style={{ gap: 2 }}>
-                    <AppText variant="titleMd">Tu foto de cuerpo</AppText>
-                    <AppText variant="bodySm" tone="muted">
-                      {bodyPhotoLabel(screen.profile)}
-                    </AppText>
-                  </View>
-                  <Button
-                    label={screen.profile.bodyPhotoPath ? 'Cambiar' : 'Añadir'}
-                    variant="secondary"
-                    onPress={() => router.push('/onboarding/body-photo')}
-                  />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="titleMd">Tu foto de cuerpo</AppText>
+                  <AppText variant="bodySm" tone="muted">
+                    {bodyPhotoLabel(screen.profile)}
+                  </AppText>
                 </View>
+                <PillButton
+                  label={screen.profile.bodyPhotoPath ? 'Cambiar' : 'Añadir'}
+                  onPress={() => router.push('/onboarding/body-photo')}
+                />
               </Card>
 
-              <RowCard
-                icon="style"
-                title="Estilo y ciudad"
-                subtitle={preferenceSummary(screen.profile)}
-                onPress={() => router.push('/onboarding/style')}
-              />
-              <RowCard icon="language" title="Idioma" subtitle="Español" />
+              <View style={{ gap: spacing.bento }}>
+                <RowCard
+                  icon="style"
+                  title="Estilo y ciudad"
+                  subtitle={preferenceSummary(screen.profile)}
+                  onPress={() => router.push('/onboarding/style')}
+                />
+                {/* No chevron: Spanish is the only language, so there is nothing to open. */}
+                <RowCard icon="language" title="Idioma" subtitle="Español" />
+              </View>
 
               <Card style={{ gap: spacing.sm }}>
                 <Pressable
@@ -276,22 +324,22 @@ export function ProfileScreen() {
                   accessibilityHint={privacyOpen ? 'Oculta los detalles' : 'Muestra los detalles'}
                   accessibilityState={{ expanded: privacyOpen }}
                   onPress={() => setPrivacyOpen((open) => !open)}
-                  style={{
-                    minHeight: touchTarget,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
+                  style={{ minHeight: touchTarget, gap: 2 }}
                 >
-                  <AppText variant="titleMd">Privacidad</AppText>
-                  <MaterialIcons
-                    name={privacyOpen ? 'expand-less' : 'expand-more'}
-                    size={24}
-                    color={colors.ink}
-                  />
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <AppText variant="titleMd">Privacidad</AppText>
+                    <MaterialIcons
+                      name={privacyOpen ? 'expand-less' : 'expand-more'}
+                      size={24}
+                      color={colors.muted}
+                    />
+                  </View>
+                  <AppText variant="bodySm" tone="muted">
+                    {privacySummary}
+                  </AppText>
                 </Pressable>
                 {privacyOpen &&
-                  PRIVACY_POINTS.map((point) => (
+                  privacyDetails.map((point) => (
                     <AppText key={point} variant="bodySm" tone="muted">
                       {point}
                     </AppText>
@@ -304,7 +352,7 @@ export function ProfileScreen() {
                   style={{
                     minHeight: touchTarget,
                     borderRadius: radius.full,
-                    backgroundColor: colors.errorBg,
+                    backgroundColor: colors.surface,
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexDirection: 'row',
@@ -312,29 +360,31 @@ export function ProfileScreen() {
                     opacity: screen.busy === 'delete' ? 0.55 : 1,
                   }}
                 >
-                  <MaterialIcons name="delete-outline" size={20} color={colors.error} />
+                  <Icon name="delete" size={18} />
                   <AppText variant="labelMd" style={{ color: colors.error }}>
                     Eliminar mi cuenta y mis datos
                   </AppText>
                 </Pressable>
               </Card>
 
-              {screen.actionError && (
-                <StatusBanner
-                  tone="error"
-                  title="No se ha podido completar"
-                  message={screen.actionError}
+              {/* Pinned to the bottom when the content is shorter than the screen. */}
+              <View style={{ marginTop: 'auto', paddingTop: spacing.xs, gap: spacing.md }}>
+                {screen.actionError && (
+                  <StatusBanner
+                    tone="error"
+                    title="No se ha podido completar"
+                    message={screen.actionError}
+                  />
+                )}
+                <Button
+                  label="Cerrar sesión"
+                  variant="secondary"
+                  onPress={() => void screen.logout()}
+                  loading={screen.busy === 'logout'}
+                  disabled={screen.busy !== null}
+                  fullWidth
                 />
-              )}
-
-              <Button
-                label="Cerrar sesión"
-                variant="secondary"
-                onPress={() => void screen.logout()}
-                loading={screen.busy === 'logout'}
-                disabled={screen.busy !== null}
-                fullWidth
-              />
+              </View>
             </>
           )}
         </View>
@@ -384,6 +434,7 @@ export function ProfileScreen() {
                   paddingHorizontal: spacing.md,
                   backgroundColor: colors.card,
                   color: colors.ink,
+                  fontFamily,
                   fontSize: 15,
                 }}
               />
