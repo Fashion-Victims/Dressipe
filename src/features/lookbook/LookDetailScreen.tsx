@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Alert, Platform, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import type { LookRef } from '../../contracts/lookbook';
+import { withPhotoConsent } from './photoConsent';
 import { getDomainRuntime } from './runtime';
 import { exportLookImage } from './sharing';
 import { Art, Button, caught, Loading, Notice, Page, styles } from './ui';
@@ -22,13 +23,7 @@ export default function LookDetailScreen() {
     try { const uri = await getDomainRuntime().domain.resolveAsset(look.assets[selected]); const status = await exportLookImage(uri, intent); setMessage(status === 'shared' ? 'Se han abierto las opciones para compartir.' : status === 'downloaded' ? 'Imagen descargada.' : 'Has cancelado el envío.'); }
     catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
-  function exportImage(intent: 'share' | 'download') {
-    if (look?.assets[selected]?.bucket === 'body-photos') {
-      const note = 'Esta imagen incluye tu foto corporal. ¿Quieres continuar?';
-      if (Platform.OS === 'web') { if (window.confirm(note)) void perform(intent); }
-      else Alert.alert('Foto personal', note, [{ text: 'Cancelar', style: 'cancel' }, { text: 'Continuar', onPress: () => void perform(intent) }]);
-    } else void perform(intent);
-  }
+  function exportImage(intent: 'share' | 'download') { withPhotoConsent(look?.assets[selected], () => void perform(intent)); }
   return <Page eyebrow="TU LOOKBOOK" title={look?.name ?? 'Tu look'}>
     {busy && <Loading />}{error && <Notice message={error} retry={() => { setBusy(true); setError(''); setRevision((n) => n + 1); }} />}
     {look?.id === id && <View style={styles.card}>
