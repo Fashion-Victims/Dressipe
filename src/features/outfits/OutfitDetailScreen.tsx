@@ -52,16 +52,19 @@ function GarmentThumb({
   id,
   category,
   imagePath,
+  uri,
   size = 64,
 }: {
   id: string;
   category: DetailGarment['category'];
   imagePath?: string;
+  /** URL firmada de la integración cuando `imagePath` es una ruta privada de Storage. */
+  uri?: string;
   size?: number;
 }) {
   const [failed, setFailed] = useState(false);
   const local = garmentAssets[id];
-  const remote = isDisplayableImagePath(imagePath) ? imagePath : undefined;
+  const remote = isDisplayableImagePath(imagePath) ? imagePath : uri;
   const hasImage = !failed && (local !== undefined || remote !== undefined);
   return (
     <View style={[styles.thumb, { width: size, height: size }]}>
@@ -116,12 +119,14 @@ function PieceRow({
   piece,
   disabled,
   active,
+  images,
   onTryon,
   onPress,
 }: {
   piece: DetailGarment;
   disabled: boolean;
   active: boolean;
+  images: Record<string, string>;
   onTryon: () => void;
   onPress: () => void;
 }) {
@@ -139,7 +144,12 @@ function PieceRow({
   return (
     <View style={styles.pieceGroup}>
       <View style={styles.pieceRow}>
-        <GarmentThumb id={piece.id} category={piece.category} imagePath={piece.imagePath} />
+        <GarmentThumb
+          id={piece.id}
+          category={piece.category}
+          imagePath={piece.imagePath}
+          uri={images[piece.id]}
+        />
         <View style={styles.pieceText}>
           <AppText variant="labelMd" numberOfLines={1}>
             {piece.present ? displayName : piece.label}
@@ -189,12 +199,14 @@ function PieceRow({
 function ReplacementPanel({
   piece,
   options,
+  images,
   busyId,
   onChoose,
   onCancel,
 }: {
   piece: DetailGarment;
   options: ReplacementOption[];
+  images: Record<string, string>;
   busyId: string | null;
   onChoose: (option: ReplacementOption) => void;
   onCancel: () => void;
@@ -251,6 +263,7 @@ function ReplacementPanel({
                   id={option.id}
                   category={option.category}
                   imagePath={option.imagePath}
+                  uri={images[option.id]}
                   size={52}
                 />
                 <View style={styles.optionText}>
@@ -474,6 +487,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
                 piece={piece}
                 disabled={busyId !== null || actionBusy !== null}
                 active={changingId === piece.id}
+                images={state.garmentImages}
                 onTryon={() => void handleTryon()}
                 onPress={() => {
                   setNotice(null);
@@ -484,6 +498,7 @@ export function OutfitDetailView({ state }: { state: ReadyState }) {
                 <ReplacementPanel
                   piece={changingPiece}
                   options={options}
+                  images={state.garmentImages}
                   busyId={busyId}
                   onChoose={(option) => void chooseReplacement(option)}
                   onCancel={() => setChangingId(null)}

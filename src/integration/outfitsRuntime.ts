@@ -23,6 +23,7 @@ import type { SuggestionsDeps } from '../features/outfits/useSuggestionsScreen.t
 import type { WhatToWearDeps } from '../features/outfits/useWhatToWear.ts';
 import { getWardrobeRuntime } from '../features/wardrobe/runtime.ts';
 import { createWeatherService } from '../lib/weather/index.ts';
+import { resolveGarmentImage } from './garmentImage.ts';
 
 type OwnProfile = { userId: string; city: CityRef | null };
 
@@ -105,6 +106,7 @@ export function createSuggestionsDeps(): SuggestionsDeps | undefined {
     ...liveBase(outfits),
     suggestOutfits: (request) => outfits.outfits.suggestOutfits(request),
     saveOutfit: (draft) => outfits.outfits.saveOutfit(draft),
+    resolveGarmentImage,
   };
 }
 
@@ -118,6 +120,7 @@ export function createOutfitDetailDeps(): OutfitDetailDeps | undefined {
     getOutfit: (id) => outfits.outfits.getOutfit(id),
     replaceGarment: (request) => outfits.outfits.replaceGarment(request),
     markOutfitWorn: (request) => outfits.outfits.markOutfitWorn(request),
+    resolveGarmentImage,
     ...createRouteHandoffPorts(),
   };
 }

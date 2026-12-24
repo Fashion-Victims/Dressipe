@@ -234,27 +234,38 @@ function ForgottenSection({ garments, images }: { garments: GarmentRef[]; images
             .filter(Boolean)
             .join(' · ');
           return (
-            <View key={garment.id} style={styles.forgottenCard}>
-              <View style={styles.forgottenImage}>
-                {local !== undefined || remote !== undefined ? (
-                  <Image
-                    accessibilityLabel={'Imagen de ' + title}
-                    source={local !== undefined ? local : { uri: remote as string }}
-                    style={styles.fill}
-                    resizeMode="contain"
-                  />
-                ) : (
-                  <Ionicons name="shirt-outline" size={28} color={colors.muted} />
-                )}
-              </View>
-              <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                <View style={styles.dotActive} />
-              </View>
-              <View style={styles.cardText}>
-                <AppText variant="titleMd" numberOfLines={1}>{title}</AppText>
-                <AppText variant="bodySm" tone="muted" numberOfLines={2}>{meta}</AppText>
-              </View>
-            </View>
+            <Link
+              key={garment.id}
+              href={{ pathname: '/garments/[id]', params: { id: garment.id } }}
+              asChild
+            >
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={'Abrir detalle de ' + title}
+                // Link asChild needs one flat style object on web (an array breaks the anchor).
+                style={StyleSheet.flatten([styles.forgottenCard, { minHeight: 44 }])}
+              >
+                <View style={styles.forgottenImage}>
+                  {local !== undefined || remote !== undefined ? (
+                    <Image
+                      accessibilityLabel={'Imagen de ' + title}
+                      source={local !== undefined ? local : { uri: remote as string }}
+                      style={styles.fill}
+                      resizeMode="contain"
+                    />
+                  ) : (
+                    <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+                  )}
+                </View>
+                <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  <View style={styles.dotActive} />
+                </View>
+                <View style={styles.cardText}>
+                  <AppText variant="titleMd" numberOfLines={1}>{title}</AppText>
+                  <AppText variant="bodySm" tone="muted" numberOfLines={2}>{meta}</AppText>
+                </View>
+              </Pressable>
+            </Link>
           );
         })}
       </ScrollView>
@@ -315,24 +326,30 @@ function GarmentPopover({ garment, label, image }: { garment: GarmentRef; label:
   const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : image;
   const name = garment.name || capitalize(label);
   return (
-    <View style={styles.popover}>
-      <View style={styles.popoverThumb}>
-        {local !== undefined || remote !== undefined ? (
-          <Image source={local !== undefined ? local : { uri: remote as string }} style={styles.fill} resizeMode="contain" accessibilityIgnoresInvertColors />
-        ) : (
-          <Ionicons name="shirt-outline" size={18} color={colors.muted} />
-        )}
-      </View>
-      <View style={{ flex: 1, minWidth: 0 }}>
-        <AppText variant="labelMd" numberOfLines={1}>{name}</AppText>
-        <AppText variant="labelSm" tone="muted">{wornCountLabel(garment.wornCount ?? 0)}</AppText>
-      </View>
-      <Link href={{ pathname: '/garments/[id]', params: { id: garment.id } }} asChild>
-        <Pressable accessibilityRole="button" accessibilityLabel={'Abrir detalle de ' + name} style={styles.popoverArrow}>
+    <Link href={{ pathname: '/garments/[id]', params: { id: garment.id } }} asChild>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={'Abrir detalle de ' + name}
+        // Link asChild needs one flat style object on web (an array breaks the anchor).
+        style={StyleSheet.flatten([styles.popover, { minHeight: 44 }])}
+      >
+        <View style={styles.popoverThumb}>
+          {local !== undefined || remote !== undefined ? (
+            <Image source={local !== undefined ? local : { uri: remote as string }} style={styles.fill} resizeMode="contain" accessibilityIgnoresInvertColors />
+          ) : (
+            <Ionicons name="shirt-outline" size={18} color={colors.muted} />
+          )}
+        </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <AppText variant="labelMd" numberOfLines={1}>{name}</AppText>
+          <AppText variant="labelSm" tone="muted">{wornCountLabel(garment.wornCount ?? 0)}</AppText>
+        </View>
+        {/* Solo icono: toda la tarjeta es la zona táctil. */}
+        <View style={styles.popoverArrow} pointerEvents="none">
           <MaterialIcons name="arrow-forward" size={16} color={colors.ink} />
-        </Pressable>
-      </Link>
-    </View>
+        </View>
+      </Pressable>
+    </Link>
   );
 }
 

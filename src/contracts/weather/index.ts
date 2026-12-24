@@ -208,8 +208,12 @@ export function isRainy(weather: WeatherRef): boolean {
   return weather.precipitationMm > 0.2 || RAIN_CODES.has(weather.weatherCode);
 }
 
+/**
+ * Frío por debajo de 16 °C: entre 16 y 24 °C es templado y por encima de 24, calor.
+ * Umbral subido de 12 a 16 (QA 24/12): a 15 °C hace falta abrigo, no «Templado».
+ */
 export function isCold(weather: WeatherRef): boolean {
-  return weather.temperatureC < 12;
+  return weather.temperatureC < 16;
 }
 
 export function isWarm(weather: WeatherRef): boolean {

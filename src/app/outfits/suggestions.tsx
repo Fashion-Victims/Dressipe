@@ -13,7 +13,7 @@ export default function SuggestionsScreen() {
   // En live: propuestas con las prendas reales de la usuaria, nunca con las de ejemplo.
   const deps = useMemo(() => createSuggestionsDeps(), []);
   const state = useSuggestionsScreen(deps, params);
-  if (state.status === 'loading') return <SuggestionsLoading />;
+  if (state.status === 'loading') return <SuggestionsLoading looks={state.looks} />;
   if (state.status === 'error') {
     return <SuggestionsLoadError message={state.message} onRetry={state.retry} />;
   }
