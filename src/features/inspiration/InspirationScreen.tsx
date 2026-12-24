@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { Text, TextInput, View } from 'react-native';
@@ -8,7 +8,7 @@ import { getDomainRuntime } from '../lookbook/runtime';
 import { Art, Button, caught, Loading, Notice, Page, styles } from '../lookbook/ui';
 import { fixtureInspiration } from './fixtures';
 
-export default function InspirationScreen() {
+export default function InspirationScreen({ headerAside }: { headerAside?: ReactNode } = {}) {
   const [url, setUrl] = useState(''); const [image, setImage] = useState<ImageInput>();
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   async function pickImage() {
@@ -29,7 +29,7 @@ export default function InspirationScreen() {
       router.push({ pathname: '/your-version/[id]', params: { id: inspiration.id } });
     } catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
-  return <Page eyebrow="01 / INSPÍRATE" title="Un look que te gusta. Un armario que ya tienes.">
+  return <Page eyebrow="Combina la inspiración con tu armario" title="Un look que te gusta. Un armario que ya tienes." aside={headerAside}>
     <Text style={styles.body}>Convierte una idea en tu propia combinación. Empieza con un enlace o una captura del look.</Text>
     <View style={styles.card}>
       <Text style={styles.heading}>Trae tu inspiración</Text><Text style={styles.small}>Enlace de Pinterest o de una página pública</Text>

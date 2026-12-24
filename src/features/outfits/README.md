@@ -136,7 +136,9 @@ abrirse sin parámetros (cae a `casual` / `comodo`). La pantalla:
   armario insuficiente. Las funciones `loadSuggestionsContext`, `requestSuggestions`,
   `loadSuggestionsScreenData` y `saveSuggestionCard` se prueban sin montar React.
 - `src/features/outfits/SuggestionsScreen.tsx` y `src/app/outfits/suggestions.tsx`: estado de
-  carga («Creando tus 3 looks…» con tarjetas esqueleto), tarjetas de look con miniatura, categoría,
+  carga («Creando tus N looks…» con N tarjetas esqueleto, o «Creando tu look…» si solo cabe uno;
+  N lo calcula `maxLooksFor` sobre el armario propio, y sin el armario aún no se promete ningún
+  número), tarjetas de look con miniatura, categoría,
   colores, explicación («Por qué funciona») y acción «Ver outfit». Al pulsar «Ver outfit» se guarda
   la propuesta con `saveOutfit` y se navega a `/outfits/[id]` con el id devuelto. «Regenerar» vuelve
   a pedir propuestas; si el motor determinista devuelve exactamente las mismas, rota su orden para
@@ -144,7 +146,10 @@ abrirse sin parámetros (cae a `casual` / `comodo`). La pantalla:
   «Regenerando…» mientras dura la petición.
 - `src/features/outfits/demoAssets.ts`: miniaturas estáticas de las prendas demo de C; si una
   prenda no tiene miniatura local se usa `imagePath` cuando es una URI pública/local y, si no, un
-  marcador por categoría. Las propuestas del mock ya solo usan prendas de la usuaria de la sesión.
+  marcador por categoría. En live `imagePath` es una ruta privada de Storage, así que
+  `src/integration/garmentImage.ts` la firma (bucket `garment-images`) y la vista la recibe como
+  `uri` a través de `resolveGarmentImages`. Las propuestas del mock ya solo usan prendas de la
+  usuaria de la sesión.
 
 Pruebas aisladas (sin red, credenciales ni créditos IA): `tests/domain-c/suggestions.model.test.mjs`
 y `tests/domain-c/suggestions.screen.test.mjs`.

@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
-import { useState, type ComponentProps } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Card, StatusBanner, colors, radius, spacing } from '@/ui';
 import type { CityRef } from '../../contracts/weather/index.ts';
 import {
@@ -11,6 +12,8 @@ import {
   OCCASION_OPTIONS,
   cityLabel,
   formatObservedAt,
+  generateLooksLabel,
+  possibleLookCount,
   weatherAdvice,
   weatherIcon,
   weatherSummary,
@@ -128,22 +131,43 @@ function WeatherCard({ weather, city }: { weather: WeatherUiState; city: CityRef
   );
 }
 
-export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mode: 'fixture' | 'live' }) {
+/**
+ * `headerAside` is the profile avatar of the tab header, passed in by the route: the «Probador»
+ * tab has no top bar, like «Hoy», so the screen adds the safe-area top padding itself.
+ */
+export function WhatToWearScreenView({
+  data,
+  mode,
+  headerAside,
+}: {
+  data: WhatToWearData;
+  mode: 'fixture' | 'live';
+  headerAside?: ReactNode;
+}) {
+  const insets = useSafeAreaInsets();
   const [occasion, setOccasion] = useState(DEFAULT_OCCASION);
   const [mood, setMood] = useState(DEFAULT_MOOD);
   const canSuggest = data.readiness.hasMinimum;
+  const looksLabel = generateLooksLabel(possibleLookCount(data.garments));
   const showWarning = data.readiness.message !== null;
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.page}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.lg }]}
+    >
       <View style={styles.inner}>
-        <View style={styles.heading}>
-          <AppText variant="bodyMd" tone="muted">
-            Con {data.readiness.totalReady} {data.readiness.totalReady === 1 ? 'prenda lista' : 'prendas listas'} en tu armario
-          </AppText>
-          <AppText variant="displayLgMobile" accessibilityRole="header">
-            ¿Qué me pongo hoy?
-          </AppText>
+        <View style={styles.headerRow}>
+          <View style={styles.heading}>
+            <AppText variant="bodyMd" tone="muted">
+              Con {data.readiness.totalReady}{' '}
+              {data.readiness.totalReady === 1 ? 'prenda lista' : 'prendas listas'} en tu armario
+            </AppText>
+            <AppText variant="displayLgMobile" accessibilityRole="header">
+              ¿Qué me pongo hoy?
+            </AppText>
+          </View>
+          {headerAside}
         </View>
 
         {mode === 'fixture' ? (
@@ -234,7 +258,7 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
               style={styles.ctaIcon}
             />
             <AppText variant="labelLg" tone="onPrimary">
-              Generar 3 looks
+              {looksLabel}
             </AppText>
           </Pressable>
         </Link>
@@ -244,8 +268,14 @@ export function WhatToWearScreenView({ data, mode }: { data: WhatToWearData; mod
 }
 
 export function WhatToWearLoading() {
+  const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
+    <View
+      style={[
+        styles.page,
+        { padding: spacing.page, paddingTop: insets.top + spacing.lg, gap: spacing.md },
+      ]}
+    >
       <AppText variant="bodyMd" tone="muted">
         Generador de looks
       </AppText>
@@ -262,8 +292,14 @@ export function WhatToWearLoading() {
 }
 
 export function WhatToWearError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
+    <View
+      style={[
+        styles.page,
+        { padding: spacing.page, paddingTop: insets.top + spacing.lg, gap: spacing.md },
+      ]}
+    >
       <AppText variant="displayLgMobile" accessibilityRole="header">
         ¿Qué me pongo hoy?
       </AppText>
@@ -282,7 +318,8 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.surface },
   content: { padding: spacing.page, paddingBottom: spacing.section },
   inner: { width: '100%', maxWidth: 840, alignSelf: 'center', gap: spacing.lg },
-  heading: { gap: spacing.xs },
+  headerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  heading: { flex: 1, gap: spacing.xs },
   section: { gap: spacing.bento },
   sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
@@ -313,7 +350,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   weatherBody: { flex: 1, gap: 2 },
-  weatherEdit: { width: 44, height: 44, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  weatherEdit: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   warning: { gap: spacing.sm },
   primaryButton: {
     minHeight: 54,

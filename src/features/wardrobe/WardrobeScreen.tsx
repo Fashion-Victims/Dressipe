@@ -1,6 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react';
+import { Link } from 'expo-router';
+import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Button,
   CategoryChips,
@@ -57,7 +59,51 @@ function FiltersButton({
   );
 }
 
-export function WardrobeScreen() {
+/**
+ * Stitch `my_closet`: round «+» button (56 px, charcoal) to add garments one after another
+ * without going back to «Hoy». Floats over the grid when the wardrobe has garments; the
+ * empty state already has its own «Añade tu primera prenda».
+ */
+function AddGarmentFab() {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Link href="/garments/new" asChild>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Añadir prenda"
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        style={{
+          position: 'absolute',
+          right: 20,
+          bottom: 20,
+          width: 56,
+          height: 56,
+          borderRadius: 28,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: colors.ink,
+          opacity: pressed ? 0.85 : 1,
+          transform: [{ scale: pressed ? 0.95 : 1 }],
+          shadowColor: colors.ink,
+          shadowOpacity: 0.18,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: 8 },
+          elevation: 6,
+        }}
+      >
+        <Ionicons name="add" size={28} color="#FFFFFF" />
+      </Pressable>
+    </Link>
+  );
+}
+
+/**
+ * `headerAside` is the profile avatar of the tab header, passed in by the route (the tab has no
+ * top bar, like «Hoy» in Stitch); without it the screen keeps its own layout.
+ */
+export function WardrobeScreen({ headerAside }: { headerAside?: ReactNode } = {}) {
+  const insets = useSafeAreaInsets();
   const wardrobe = useGarments();
   const [showFilters, setShowFilters] = useState(false);
   const isLoading = wardrobe.status === 'loading' && wardrobe.total === 0;
@@ -66,117 +112,125 @@ export function WardrobeScreen() {
   const hasFilterOptions = wardrobe.facets.colors.length > 0 || wardrobe.facets.seasons.length > 0;
 
   return (
-    <ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
-    >
-      <View style={styles.inner}>
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 16 }}>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={styles.eyebrow}>Todo lo que ya tienes</Text>
-            <Text accessibilityRole="header" style={styles.title}>
-              Mi armario
-            </Text>
-          </View>
-          {tools && <CountPill>{pluralItems(wardrobe.total)}</CountPill>}
-        </View>
-
-        {wardrobe.mode === 'fixture' && <DemoBadge />}
-
-        {isLoading && <LoadingState />}
-
-        {showError && wardrobe.total === 0 && (
-          <ErrorState message={wardrobe.error!.message} onRetry={wardrobe.retry} />
-        )}
-
-        {!isLoading && wardrobe.total === 0 && wardrobe.status !== 'error' && <EmptyWardrobe />}
-
-        {tools && (
-          <>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <View style={{ flex: 1 }}>
-                <SearchField
-                  value={wardrobe.filters.query ?? ''}
-                  onChangeText={wardrobe.setSearch}
-                />
-              </View>
-              {hasFilterOptions && (
-                <FiltersButton
-                  expanded={showFilters}
-                  count={wardrobe.filterCount}
-                  onPress={() => setShowFilters((value) => !value)}
-                />
-              )}
-            </View>
-
-            <CategoryChips
-              categories={wardrobe.facets.categories}
-              selected={wardrobe.filters.category}
-              onSelect={wardrobe.setCategory}
-            />
-
-            {hasFilterOptions && showFilters && (
-              <View style={styles.card}>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                  }}
-                >
-                  <Text style={styles.filterLabel}>Color y temporada</Text>
-                  {wardrobe.hasFilters && (
-                    <Button label="Limpiar" onPress={wardrobe.clearFilters} secondary />
-                  )}
-                </View>
-                <ValueChips
-                  title="Color"
-                  values={wardrobe.facets.colors}
-                  selected={wardrobe.filters.colors ?? []}
-                  onToggle={wardrobe.toggleColor}
-                />
-                <ValueChips
-                  title="Temporada"
-                  values={wardrobe.facets.seasons}
-                  selected={wardrobe.filters.seasons ?? []}
-                  onToggle={wardrobe.toggleSeason}
-                />
-              </View>
-            )}
-
-            <View
-              style={{
-                flexDirection: 'row',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 8,
-              }}
-            >
-              <Text style={styles.body}>
-                {wardrobe.hasFilters
-                  ? wardrobe.garments.length + ' de ' + pluralItems(wardrobe.total)
-                  : pluralItems(wardrobe.total)}
+    <View style={{ flex: 1 }}>
+      <ScrollView
+        style={styles.page}
+        // Extra room so the floating «+» never covers the last row of garments.
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + 24 },
+          tools ? { paddingBottom: 96 } : null,
+        ]}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.inner}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={styles.eyebrow}>Todo lo que ya tienes</Text>
+              <Text accessibilityRole="header" style={styles.title}>
+                Mi armario
               </Text>
-              {wardrobe.filterCount > 1 && (
-                <Text style={styles.small}>{wardrobe.filterCount} filtros activos</Text>
-              )}
             </View>
+            {headerAside ?? (tools && <CountPill>{pluralItems(wardrobe.total)}</CountPill>)}
+          </View>
 
-            {showError && wardrobe.total > 0 && (
-              <ErrorState message={wardrobe.error!.message} onRetry={wardrobe.retry} />
-            )}
+          {wardrobe.mode === 'fixture' && <DemoBadge />}
 
-            {wardrobe.isFilteredEmpty ? (
-              <NoResults onClear={wardrobe.clearFilters} />
-            ) : (
-              <GarmentGrid garments={wardrobe.garments} />
-            )}
-          </>
-        )}
-      </View>
-    </ScrollView>
+          {isLoading && <LoadingState />}
+
+          {showError && wardrobe.total === 0 && (
+            <ErrorState message={wardrobe.error!.message} onRetry={wardrobe.retry} />
+          )}
+
+          {!isLoading && wardrobe.total === 0 && wardrobe.status !== 'error' && <EmptyWardrobe />}
+
+          {tools && (
+            <>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <View style={{ flex: 1 }}>
+                  <SearchField
+                    value={wardrobe.filters.query ?? ''}
+                    onChangeText={wardrobe.setSearch}
+                  />
+                </View>
+                {hasFilterOptions && (
+                  <FiltersButton
+                    expanded={showFilters}
+                    count={wardrobe.filterCount}
+                    onPress={() => setShowFilters((value) => !value)}
+                  />
+                )}
+              </View>
+
+              <CategoryChips
+                categories={wardrobe.facets.categories}
+                selected={wardrobe.filters.category}
+                onSelect={wardrobe.setCategory}
+              />
+
+              {hasFilterOptions && showFilters && (
+                <View style={styles.card}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 12,
+                    }}
+                  >
+                    <Text style={styles.filterLabel}>Color y temporada</Text>
+                    {wardrobe.hasFilters && (
+                      <Button label="Limpiar" onPress={wardrobe.clearFilters} secondary />
+                    )}
+                  </View>
+                  <ValueChips
+                    title="Color"
+                    values={wardrobe.facets.colors}
+                    selected={wardrobe.filters.colors ?? []}
+                    onToggle={wardrobe.toggleColor}
+                  />
+                  <ValueChips
+                    title="Temporada"
+                    values={wardrobe.facets.seasons}
+                    selected={wardrobe.filters.seasons ?? []}
+                    onToggle={wardrobe.toggleSeason}
+                  />
+                </View>
+              )}
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 8,
+                }}
+              >
+                <Text style={styles.body}>
+                  {wardrobe.hasFilters
+                    ? wardrobe.garments.length + ' de ' + pluralItems(wardrobe.total)
+                    : pluralItems(wardrobe.total)}
+                </Text>
+                {wardrobe.filterCount > 1 && (
+                  <Text style={styles.small}>{wardrobe.filterCount} filtros activos</Text>
+                )}
+              </View>
+
+              {showError && wardrobe.total > 0 && (
+                <ErrorState message={wardrobe.error!.message} onRetry={wardrobe.retry} />
+              )}
+
+              {wardrobe.isFilteredEmpty ? (
+                <NoResults onClear={wardrobe.clearFilters} />
+              ) : (
+                <GarmentGrid garments={wardrobe.garments} />
+              )}
+            </>
+          )}
+        </View>
+      </ScrollView>
+      {tools && <AddGarmentFab />}
+    </View>
   );
 }

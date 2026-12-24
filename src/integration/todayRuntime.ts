@@ -10,8 +10,11 @@ import { getProfileRuntime } from '../features/account/onboardingRuntime.ts';
 import { getAccountRuntime } from '../features/account/runtime.ts';
 import { displayNameFor } from '../features/account/profileView.ts';
 import { getWardrobeRuntime } from '../features/wardrobe/runtime.ts';
+import { getDomainRuntime } from '../features/lookbook/runtime.ts';
 import { createOutfitsRuntime } from '../features/outfits/runtime.ts';
-import type { TodayDeps, TodayProfile } from '../features/outfits/useTodayScreen.ts';
+import type { TodayDeps, TodayLook, TodayProfile } from '../features/outfits/useTodayScreen.ts';
+import { latestLookFromLookbook } from './todayLook.ts';
+import { resolveGarmentImage } from './garmentImage.ts';
 import { createWeatherService } from '../lib/weather/index.ts';
 
 function activeSession(): Promise<Session | null> {
@@ -45,12 +48,18 @@ export function createTodayDeps(): TodayDeps {
     async loadProfile(): Promise<TodayProfile | null> {
       const active = await activeSession();
       if (!active) return null;
-      const profile = await getProfileRuntime().profile.getProfile();
+      const runtime = getProfileRuntime();
+      const profile = await runtime.profile.getProfile();
+      // Foto privada: URL firmada en live; si falla, la portada muestra la inicial.
+      const avatarUri = profile.avatarAsset
+        ? await runtime.avatarUri(profile.avatarAsset).catch(() => undefined)
+        : undefined;
       // Nombre elegido en el registro; si aún no hay, se deriva del email.
       return {
         userId: active.userId,
         name: displayNameFor(profile, active.email),
         city: profile.city,
+        ...(avatarUri ? { avatarUri } : {}),
       };
     },
     async listGarments(): Promise<GarmentRef[]> {
@@ -62,5 +71,15 @@ export function createTodayDeps(): TodayDeps {
       if (!(await activeSession())) return [];
       return outfits.outfits.listOutfits();
     },
+    // En modo demo la card sigue mostrando el último outfit de ejemplo.
+    ...(outfits.mode === 'live'
+      ? {
+          async latestLook(): Promise<TodayLook | null> {
+            if (!(await activeSession())) return null;
+            return latestLookFromLookbook(getDomainRuntime().domain);
+          },
+          resolveGarmentImage,
+        }
+      : {}),
   };
 }

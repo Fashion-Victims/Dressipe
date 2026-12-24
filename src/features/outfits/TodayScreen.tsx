@@ -1,9 +1,23 @@
+// Portada «Hoy» (pantalla 4): misma estructura que la maqueta de Stitch `today/code.html`.
+// Cabecera (saludo + «Hoy» + avatar) · fila bento 7/5 (tiempo + redescubiertas) · botón grande
+// «¿Qué me pongo hoy?» · «Olvidado en tu armario» · «Último look guardado» · «Impacto real».
 import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Link } from 'expo-router';
-import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { AppText, Card, StatusBanner, colors, radius, spacing } from '@/ui';
-import { CATEGORY_LABELS, type GarmentRef } from '../../contracts/outfits/index.ts';
+import { useRef, useState, type ReactNode } from 'react';
+import {
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppText, StatusBanner, colors, radius, spacing } from '@/ui';
+import { CATEGORY_LABELS, type GarmentRef, type OutfitRef } from '../../contracts/outfits/index.ts';
+import { isCold, isWarm, weatherLabel } from '../../contracts/weather/index.ts';
 import { garmentAssets } from './outfitDetailAssets.ts';
 import {
   capitalize,
@@ -17,210 +31,200 @@ import {
   forgottenGarments,
   greetingForHour,
   outfitCoverGarmentId,
-  weatherSummary,
   type TodayWeatherState,
 } from './todayModel.ts';
-import type { TodayData } from './useTodayScreen.ts';
+import type { TodayData, TodayLook } from './useTodayScreen.ts';
 
-function CtaLink({ label, href, primary = true }: { label: string; href: '/what-to-wear' | '/garments/new' | '/profile'; primary?: boolean }) {
-  // NativeWind ignores style callbacks on native; track pressed state explicitly.
-  const [pressed, setPressed] = useState(false);
+const SHADOW = {
+  shadowColor: colors.ink,
+  shadowOpacity: 0.08,
+  shadowRadius: 24,
+  shadowOffset: { width: 0, height: 8 },
+  elevation: 3,
+} as const;
+
+/** «Guardado hoy», «Guardado ayer» o «Guardado hace 3 días». */
+export function savedAgoLabel(createdAt: string | undefined, now: Date = new Date()): string | null {
+  if (!createdAt) return null;
+  const saved = new Date(createdAt);
+  if (Number.isNaN(saved.getTime())) return null;
+  const startOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  const days = Math.max(0, Math.round((startOf(now) - startOf(saved)) / 86_400_000));
+  if (days === 0) return 'Guardado hoy';
+  if (days === 1) return 'Guardado ayer';
+  return 'Guardado hace ' + days + ' días';
+}
+
+/** Etiqueta corta de la temperatura, como «Mild» en la maqueta. */
+function temperatureChip(weather: Parameters<typeof isCold>[0]): string {
+  if (isCold(weather)) return 'Frío';
+  if (isWarm(weather)) return 'Calor';
+  return 'Templado';
+}
+
+function Avatar({ name, uri }: { name?: string; uri?: string }) {
+  const [failed, setFailed] = useState(false);
+  const initial = (name?.trim()[0] ?? '').toUpperCase();
   return (
-    <Link href={href} asChild>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        onPressIn={() => setPressed(true)}
-        onPressOut={() => setPressed(false)}
-        style={{
-          minHeight: 48,
-          paddingHorizontal: 22,
-          paddingVertical: 12,
-          borderRadius: 999,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: primary ? colors.primary : colors.card,
-          borderWidth: 1.5,
-          borderColor: primary ? colors.primary : colors.outlineVariant,
-          opacity: pressed ? 0.85 : 1,
-          alignSelf: 'flex-start',
-        }}
-      >
-        <AppText variant="labelMd" tone={primary ? 'onPrimary' : 'ink'}>{label}</AppText>
+    <Link href="/profile" asChild>
+      <Pressable accessibilityRole="button" accessibilityLabel="Abrir perfil" style={styles.avatar}>
+        {uri && !failed ? (
+          <Image
+            source={{ uri }}
+            accessibilityIgnoresInvertColors
+            style={styles.avatarImage}
+            onError={() => setFailed(true)}
+          />
+        ) : initial ? (
+          <AppText variant="titleMd">{initial}</AppText>
+        ) : (
+          <Ionicons name="person-outline" size={22} color={colors.ink} />
+        )}
       </Pressable>
     </Link>
   );
 }
 
 function WeatherCard({ weather, cityName }: { weather: TodayWeatherState; cityName: string | null }) {
+  const icon = (
+    <View style={styles.iconBubble}>
+      <MaterialCommunityIcons name="weather-partly-cloudy" size={20} color={colors.ink} />
+    </View>
+  );
   if (weather.status === 'no-city') {
     return (
-      <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-        <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
-        <AppText variant="titleMd">Sin ciudad guardada</AppText>
-        <AppText variant="bodySm" tone="muted">Añade tu ciudad en el perfil para ver el tiempo real y afinar las propuestas.</AppText>
-        <CtaLink label="Añadir ciudad" href="/profile" />
-      </Card>
+      <Link href="/profile" asChild>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Añadir ciudad en el perfil para ver el tiempo"
+          style={StyleSheet.flatten([styles.bento, styles.bentoWeather])}
+        >
+          {icon}
+          <View style={{ gap: 2 }}>
+            <AppText variant="titleMd">Añade tu ciudad</AppText>
+            <AppText variant="bodySm" tone="muted">Para ver el tiempo de hoy</AppText>
+          </View>
+        </Pressable>
+      </Link>
     );
   }
   if (weather.status === 'loading') {
     return (
-      <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-        <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
-        <AppText variant="titleMd">Cargando tiempo…</AppText>
-        <AppText variant="bodySm" tone="muted">Consultando el tiempo para {cityName ?? 'tu ciudad'}.</AppText>
-      </Card>
+      <View style={[styles.bento, styles.bentoWeather]}>
+        {icon}
+        <AppText variant="bodySm" tone="muted">Cargando tiempo…</AppText>
+      </View>
     );
   }
   if (weather.status === 'error') {
     const fallback = weather.fallback;
     return (
-      <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-        <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
-        <AppText variant="titleMd">Tiempo no disponible</AppText>
-        <AppText variant="bodySm" tone="muted">{weather.message}</AppText>
+      <View style={[styles.bento, styles.bentoWeather]} accessibilityLabel={'Tiempo no disponible. ' + weather.message}>
+        {icon}
         {fallback ? (
           <View style={{ gap: 2 }}>
-            <AppText variant="bodyMd">{weatherSummary(fallback.weather)}</AppText>
-            <AppText variant="bodySm" tone="muted">Último dato: {formatObservedAt(fallback.fetchedAt)}</AppText>
+            <AppText variant="headlineLgMobile">{Math.round(fallback.weather.temperatureC)}°C</AppText>
+            <AppText variant="bodySm" tone="muted">Último dato {formatObservedAt(fallback.fetchedAt)}</AppText>
           </View>
         ) : (
-          <AppText variant="bodySm" tone="muted">Puedes seguir eligiendo qué ponerte sin el dato de tiempo.</AppText>
+          <View style={{ gap: 2 }}>
+            <AppText variant="titleMd">Tiempo no disponible</AppText>
+            <AppText variant="bodySm" tone="muted">Puedes elegir sin el tiempo.</AppText>
+          </View>
         )}
-      </Card>
+      </View>
     );
   }
+  const city = weather.weather.city?.name ?? cityName;
   return (
-    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <AppText variant="labelMd" tone="muted">Tiempo de hoy</AppText>
-          <AppText variant="headlineMd">{Math.round(weather.weather.temperatureC)}°C</AppText>
-          <AppText variant="bodyMd">{weatherSummary(weather.weather)}</AppText>
-          <AppText variant="bodySm" tone="muted">
-            {cityLabel(weather.weather.city) ?? cityName}
-            {weather.source === 'cache' ? ` · último dato ${formatObservedAt(weather.fetchedAt)}` : ''}
-          </AppText>
-        </View>
-        <View style={styles.weatherIcon}>
-          <Ionicons name="partly-sunny-outline" size={28} color={colors.onPrimary} />
+    <View style={[styles.bento, styles.bentoWeather]}>
+      <View style={styles.bentoTop}>
+        {icon}
+        <View style={styles.tempChip}>
+          <View style={styles.tempDot} />
+          <AppText variant="labelSm" tone="muted">{temperatureChip(weather.weather)}</AppText>
         </View>
       </View>
-    </Card>
-  );
-}
-
-function LastLookCard({ data }: { data: TodayData }) {
-  const outfit = data.lastLook;
-  const coverId = outfitCoverGarmentId(outfit);
-  const cover = coverId ? data.garments.find((garment) => garment.id === coverId) : undefined;
-  const localCover = coverId ? garmentAssets[coverId] : undefined;
-  const remoteCover =
-    cover && isDisplayableImagePath(cover.imagePath) ? cover.imagePath : undefined;
-  return (
-    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-      <AppText variant="labelMd" tone="muted">Último look</AppText>
-      {outfit ? (
-        <>
-          <View style={[styles.thumb, styles.thumbEmpty]}>
-            {localCover !== undefined || remoteCover !== undefined ? (
-              <Image
-                accessibilityLabel="Imagen del último look"
-                source={localCover !== undefined ? localCover : { uri: remoteCover as string }}
-                style={styles.thumbImage}
-                resizeMode="cover"
-              />
-            ) : (
-              <Ionicons name="shirt-outline" size={28} color={colors.muted} />
-            )}
-          </View>
-          <AppText variant="titleMd">{outfit.occasion || 'Look guardado'}</AppText>
-          <AppText variant="bodySm" tone="muted">{outfit.garmentIds.length} prendas · {outfit.wornCount ?? 0} usos registrados</AppText>
-          <Link href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} asChild>
-            <Pressable accessibilityRole="button" style={styles.inlineLink}>
-              <AppText variant="labelMd" tone="onPrimary">Ver detalle</AppText>
-              <Ionicons name="chevron-forward" size={16} color={colors.onPrimary} />
-            </Pressable>
-          </Link>
-        </>
-      ) : (
-        <>
-          <View style={[styles.thumb, styles.thumbEmpty]}>
-            <Ionicons name="sparkles-outline" size={28} color={colors.muted} />
-          </View>
-          <AppText variant="bodySm" tone="muted">Cuando guardes un outfit, aparecerá aquí.</AppText>
-        </>
-      )}
-    </Card>
-  );
-}
-
-function StatCard({ data }: { data: TodayData }) {
-  const { stats } = data;
-  return (
-    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-      <AppText variant="labelMd" tone="muted">Impacto real</AppText>
-      <AppText variant="headlineMd">{stats.totalWears}</AppText>
-      <AppText variant="bodySm" tone="muted">usos registrados en tus outfits</AppText>
-      <View style={styles.statRow}>
-        <View style={styles.statPill}>
-          <AppText variant="titleMd">{stats.outfits}</AppText>
-          <AppText variant="bodySm" tone="muted">outfits</AppText>
-        </View>
-        <View style={styles.statPill}>
-          <AppText variant="titleMd">{data.wardrobeCount}</AppText>
-          <AppText variant="bodySm" tone="muted">prendas listas</AppText>
-        </View>
+      <View style={{ gap: 2 }}>
+        <AppText variant="headlineLgMobile">{Math.round(weather.weather.temperatureC)}°C</AppText>
+        <AppText variant="bodySm" tone="muted" numberOfLines={2}>
+          {[city, weatherLabel(weather.weather.weatherCode)].filter(Boolean).join(' · ')}
+          {weather.source === 'cache' ? ' · ' + formatObservedAt(weather.fetchedAt) : ''}
+        </AppText>
       </View>
-      {stats.mostWorn ? (
-        <AppText variant="bodySm" tone="muted">Más usado: {stats.mostWorn.outfit.occasion || 'Outfit'} ({stats.mostWorn.count} usos)</AppText>
-      ) : (
-        <AppText variant="bodySm" tone="muted">Aún no hay usos registrados. Cuando marques un look como usado, lo verás aquí.</AppText>
-      )}
-    </Card>
+    </View>
   );
 }
 
 function RediscoveredCard({ count }: { count: number }) {
   return (
-    <Card style={{ gap: spacing.sm, flex: 1, minWidth: 260 }}>
-      <View style={styles.rediscoveredIcon}>
-        <Ionicons name="leaf-outline" size={24} color={colors.ink} />
+    <View style={[styles.bento, styles.bentoStat]}>
+      <View style={[styles.iconBubble, { backgroundColor: colors.card }]}>
+        <MaterialIcons name="eco" size={20} color={colors.jasmineGreen} />
       </View>
-      <AppText variant="headlineMd">{count}</AppText>
-      <AppText variant="bodySm" tone="muted">
-        {count === 0
-          ? 'Nada olvidado: todo tu armario se usa en tus looks.'
-          : count === 1
-            ? 'prenda redescubierta en tu armario'
-            : 'prendas redescubiertas en tu armario'}
-      </AppText>
-    </Card>
+      <View style={{ gap: 2 }}>
+        <AppText variant="headlineLgMobile">{count}</AppText>
+        <AppText variant="bodySm" tone="muted">
+          {count === 1 ? 'prenda redescubierta' : 'prendas redescubiertas'}
+        </AppText>
+      </View>
+    </View>
   );
 }
 
-function ForgottenSection({ garments }: { garments: GarmentRef[] }) {
+function PrimaryAction({ emptyWardrobe }: { emptyWardrobe: boolean }) {
+  // NativeWind ignores style callbacks on native; track pressed state explicitly.
+  const [pressed, setPressed] = useState(false);
+  const label = emptyWardrobe ? 'Añade tu primera prenda' : '¿Qué me pongo hoy?';
+  return (
+    <Link href={emptyWardrobe ? '/garments/new' : '/what-to-wear'} asChild>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        // Link asChild needs one flat style object on web (an array breaks the anchor).
+        style={StyleSheet.flatten([styles.primaryAction, { opacity: pressed ? 0.9 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] }])}
+      >
+        <MaterialIcons name={emptyWardrobe ? 'add' : 'auto-awesome'} size={20} color={colors.onPrimary} />
+        <AppText variant="labelLg" tone="onPrimary">{label}</AppText>
+      </Pressable>
+    </Link>
+  );
+}
+
+function SectionHeader({ title, aside }: { title: string; aside?: ReactNode }) {
+  return (
+    <View style={styles.sectionHeader}>
+      <AppText variant="headlineMd" accessibilityRole="header">{title}</AppText>
+      {aside}
+    </View>
+  );
+}
+
+function ForgottenSection({ garments, images }: { garments: GarmentRef[]; images: Record<string, string> }) {
   if (garments.length === 0) return null;
   return (
     <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <AppText variant="headlineMd" accessibilityRole="header">
-          Olvidado en tu armario
-        </AppText>
-        <Link href="/wardrobe" asChild>
-          <Pressable accessibilityRole="button" accessibilityLabel="Ver todo el armario" style={styles.seeAll}>
-            <AppText variant="labelMd" tone="muted">Ver todo</AppText>
-          </Pressable>
-        </Link>
-      </View>
+      <SectionHeader
+        title="Olvidado en tu armario"
+        aside={
+          <Link href="/wardrobe" asChild>
+            <Pressable accessibilityRole="button" accessibilityLabel="Ver todo el armario" style={styles.seeAll}>
+              <AppText variant="labelMd" tone="muted">Ver todo</AppText>
+            </Pressable>
+          </Link>
+        }
+      />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
+        style={styles.bleed}
         contentContainerStyle={styles.hScroll}
       >
         {garments.map((garment) => {
           const local = garmentAssets[garment.id];
-          const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : undefined;
+          const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : images[garment.id];
           const title = garment.name || capitalize(CATEGORY_LABELS[garment.category]);
           const meta = [
             garment.name ? capitalize(CATEGORY_LABELS[garment.category]) : '',
@@ -230,26 +234,38 @@ function ForgottenSection({ garments }: { garments: GarmentRef[] }) {
             .filter(Boolean)
             .join(' · ');
           return (
-            <Card key={garment.id} style={styles.forgottenCard}>
-              <View style={styles.forgottenImage}>
-                {local !== undefined || remote !== undefined ? (
-                  <Image
-                    accessibilityLabel={'Imagen de ' + title}
-                    source={local !== undefined ? local : { uri: remote as string }}
-                    style={styles.forgottenImageFile}
-                    resizeMode="contain"
-                  />
-                ) : (
-                  <Ionicons name="shirt-outline" size={28} color={colors.muted} />
-                )}
-              </View>
-              <AppText variant="labelMd" numberOfLines={1}>
-                {title}
-              </AppText>
-              <AppText variant="bodySm" tone="muted" numberOfLines={2}>
-                {meta}
-              </AppText>
-            </Card>
+            <Link
+              key={garment.id}
+              href={{ pathname: '/garments/[id]', params: { id: garment.id } }}
+              asChild
+            >
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={'Abrir detalle de ' + title}
+                // Link asChild needs one flat style object on web (an array breaks the anchor).
+                style={StyleSheet.flatten([styles.forgottenCard, { minHeight: 44 }])}
+              >
+                <View style={styles.forgottenImage}>
+                  {local !== undefined || remote !== undefined ? (
+                    <Image
+                      accessibilityLabel={'Imagen de ' + title}
+                      source={local !== undefined ? local : { uri: remote as string }}
+                      style={styles.fill}
+                      resizeMode="contain"
+                    />
+                  ) : (
+                    <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+                  )}
+                </View>
+                <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  <View style={styles.dotActive} />
+                </View>
+                <View style={styles.cardText}>
+                  <AppText variant="titleMd" numberOfLines={1}>{title}</AppText>
+                  <AppText variant="bodySm" tone="muted" numberOfLines={2}>{meta}</AppText>
+                </View>
+              </Pressable>
+            </Link>
           );
         })}
       </ScrollView>
@@ -257,7 +273,272 @@ function ForgottenSection({ garments }: { garments: GarmentRef[] }) {
   );
 }
 
+/** Imagen grande con la esquina recortada que sostiene el botón redondo (como el corazón de la maqueta). */
+function HeroFrame({
+  children,
+  href,
+  actionLabel,
+}: {
+  children: ReactNode;
+  href: { pathname: '/lookbook/[id]' | '/outfits/[id]'; params: { id: string } };
+  actionLabel: string;
+}) {
+  return (
+    <View style={styles.hero}>
+      {children}
+      <View style={styles.cutout}>
+        {/* Esquinas cóncavas de la maqueta: un anillo blanco recortado a 24 × 24. */}
+        <View style={[styles.concave, { right: 0, top: -24 }]} pointerEvents="none">
+          <View style={styles.concaveRing} />
+        </View>
+        <View style={[styles.concave, { left: -24, bottom: 0 }]} pointerEvents="none">
+          <View style={styles.concaveRing} />
+        </View>
+        <Link href={href} asChild>
+          <Pressable accessibilityRole="button" accessibilityLabel={actionLabel} style={styles.heroButton}>
+            <MaterialIcons name="favorite" size={20} color={colors.card} />
+          </Pressable>
+        </Link>
+      </View>
+    </View>
+  );
+}
+
+export function outfitSubtitle(
+  outfit: OutfitRef | undefined,
+  pieces: number,
+  withOccasion = true,
+): string {
+  const occasion = withOccasion && outfit?.occasion ? capitalize(outfit.occasion) : '';
+  const wears = outfit?.wornCount ?? 0;
+  return [
+    occasion,
+    pieces + (pieces === 1 ? ' prenda de tu armario' : ' prendas de tu armario'),
+    wears === 1 ? '1 uso registrado' : wears + ' usos registrados',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** Tarjeta flotante de la maqueta: miniatura, nombre, usos y flecha al detalle de la prenda. */
+function GarmentPopover({ garment, label, image }: { garment: GarmentRef; label: string; image?: string }) {
+  const local = garmentAssets[garment.id];
+  const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : image;
+  const name = garment.name || capitalize(label);
+  return (
+    <Link href={{ pathname: '/garments/[id]', params: { id: garment.id } }} asChild>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={'Abrir detalle de ' + name}
+        // Link asChild needs one flat style object on web (an array breaks the anchor).
+        style={StyleSheet.flatten([styles.popover, { minHeight: 44 }])}
+      >
+        <View style={styles.popoverThumb}>
+          {local !== undefined || remote !== undefined ? (
+            <Image source={local !== undefined ? local : { uri: remote as string }} style={styles.fill} resizeMode="contain" accessibilityIgnoresInvertColors />
+          ) : (
+            <Ionicons name="shirt-outline" size={18} color={colors.muted} />
+          )}
+        </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <AppText variant="labelMd" numberOfLines={1}>{name}</AppText>
+          <AppText variant="labelSm" tone="muted">{wornCountLabel(garment.wornCount ?? 0)}</AppText>
+        </View>
+        {/* Solo icono: toda la tarjeta es la zona táctil. */}
+        <View style={styles.popoverArrow} pointerEvents="none">
+          <MaterialIcons name="arrow-forward" size={16} color={colors.ink} />
+        </View>
+      </Pressable>
+    </Link>
+  );
+}
+
+/** Último look del lookbook: una imagen por prenda probada, deslizable, con la prenda visible en la tarjeta flotante. */
+function LookCarouselCard({ data, look }: { data: TodayData; look: TodayLook }) {
+  const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState(0);
+  const scroller = useRef<ScrollViewInstance>(null);
+  const source = look.outfitId ? data.outfits.find((outfit) => outfit.id === look.outfitId) : undefined;
+  const labelFor = (garmentId: string, position: number) => {
+    const garment = data.garments.find((item) => item.id === garmentId);
+    return garment ? CATEGORY_LABELS[garment.category] : 'Prenda ' + (position + 1);
+  };
+  const goTo = (next: number) => {
+    setIndex(next);
+    scroller.current?.scrollTo({ x: next * width, animated: true });
+  };
+  const [showPopover, setShowPopover] = useState(true);
+  const current = look.images[Math.min(index, look.images.length - 1)];
+  const currentGarment = current ? data.garments.find((item) => item.id === current.garmentId) : undefined;
+  return (
+    <View style={styles.section}>
+      <SectionHeader
+        title="Último look guardado"
+        aside={<AppText variant="bodySm" tone="muted">{savedAgoLabel(look.createdAt) ?? ''}</AppText>}
+      />
+      <View style={styles.lookCard}>
+        <HeroFrame href={{ pathname: '/lookbook/[id]', params: { id: look.id } }} actionLabel={'Ver look ' + look.name}>
+          <View style={styles.fill} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+            {width > 0 ? (
+              <ScrollView
+                ref={scroller}
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                onMomentumScrollEnd={(event) => setIndex(Math.round(event.nativeEvent.contentOffset.x / width))}
+              >
+                {look.images.map((image, position) => (
+                  <Image
+                    key={image.garmentId + position}
+                    accessibilityLabel={look.name + ': ' + labelFor(image.garmentId, position)}
+                    source={{ uri: image.uri }}
+                    style={{ width, height: '100%' }}
+                    resizeMode="cover"
+                  />
+                ))}
+              </ScrollView>
+            ) : null}
+          </View>
+          {currentGarment ? (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={'Ver prenda: ' + labelFor(currentGarment.id, index)}
+                accessibilityState={{ expanded: showPopover }}
+                onPress={() => setShowPopover((value) => !value)}
+                style={styles.hotspot}
+              >
+                <View style={styles.hotspotDot} />
+              </Pressable>
+              {showPopover ? (
+                <GarmentPopover garment={currentGarment} label={labelFor(currentGarment.id, index)} image={data.garmentImages?.[currentGarment.id]} />
+              ) : null}
+            </>
+          ) : null}
+        </HeroFrame>
+        {/* Un punto por foto del look: el activo es la barra larga; tocar uno salta a esa foto. */}
+        <View style={styles.dots} accessibilityRole="tablist">
+          {look.images.map((image, position) => (
+            <Pressable
+              key={image.garmentId + position}
+              accessibilityRole="tab"
+              accessibilityLabel={'Foto ' + (position + 1) + ' de ' + look.images.length}
+              accessibilityState={{ selected: index === position }}
+              hitSlop={10}
+              onPress={() => goTo(position)}
+            >
+              <View style={index === position ? styles.dotActive : styles.dot} />
+            </Pressable>
+          ))}
+        </View>
+        <View style={styles.lookFooter}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <AppText variant="titleMd" numberOfLines={1}>{look.name}</AppText>
+            <AppText variant="bodySm" tone="muted">{outfitSubtitle(source, look.images.length)}</AppText>
+          </View>
+          <View style={styles.readyChip}>
+            <AppText variant="labelSm">Prueba lista</AppText>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function LastLookCard({ data }: { data: TodayData }) {
+  if (data.latestLook && data.latestLook.images.length > 0) {
+    return <LookCarouselCard data={data} look={data.latestLook} />;
+  }
+  const outfit = data.lastLook;
+  if (!outfit) {
+    return (
+      <View style={styles.section}>
+        <SectionHeader title="Último look guardado" />
+        <View style={[styles.lookCard, styles.emptyLook]}>
+          <Ionicons name="sparkles-outline" size={28} color={colors.muted} />
+          <AppText variant="bodySm" tone="muted">Cuando guardes un look, aparecerá aquí.</AppText>
+        </View>
+      </View>
+    );
+  }
+  const coverId = outfitCoverGarmentId(outfit);
+  const cover = coverId ? data.garments.find((garment) => garment.id === coverId) : undefined;
+  const localCover = coverId ? garmentAssets[coverId] : undefined;
+  const remoteCover =
+    cover && isDisplayableImagePath(cover.imagePath) ? cover.imagePath : data.lastLookCover;
+  return (
+    <View style={styles.section}>
+      <SectionHeader title="Último look guardado" />
+      <View style={styles.lookCard}>
+        <HeroFrame href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} actionLabel="Ver detalle del último look">
+          {localCover !== undefined || remoteCover !== undefined ? (
+            <Image
+              accessibilityLabel="Imagen del último look"
+              source={localCover !== undefined ? localCover : { uri: remoteCover as string }}
+              style={styles.fill}
+              resizeMode="contain"
+            />
+          ) : (
+            <View style={[styles.fill, styles.center]}>
+              <Ionicons name="shirt-outline" size={28} color={colors.muted} />
+            </View>
+          )}
+        </HeroFrame>
+        <View style={styles.lookFooter}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <AppText variant="titleMd">{outfit.occasion ? capitalize(outfit.occasion) : 'Look guardado'}</AppText>
+            <AppText variant="bodySm" tone="muted">{outfitSubtitle(outfit, outfit.garmentIds.length, false)}</AppText>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function StatCard({ data }: { data: TodayData }) {
+  const { stats } = data;
+  return (
+    <View style={styles.section}>
+      <SectionHeader title="Impacto real" />
+      <View style={styles.statCard}>
+        <View style={{ gap: 2 }}>
+          <AppText variant="headlineLgMobile">{stats.totalWears}</AppText>
+          <AppText variant="bodySm" tone="muted">usos registrados en tus outfits</AppText>
+        </View>
+        <View style={styles.statRow}>
+          <View style={styles.statPill}>
+            <AppText variant="titleMd">{stats.outfits}</AppText>
+            <AppText variant="bodySm" tone="muted">outfits</AppText>
+          </View>
+          <View style={styles.statPill}>
+            <AppText variant="titleMd">{data.wardrobeCount}</AppText>
+            <AppText variant="bodySm" tone="muted">prendas listas</AppText>
+          </View>
+        </View>
+        {stats.mostWorn ? (
+          <AppText variant="bodySm" tone="muted">Más usado: {stats.mostWorn.outfit.occasion || 'Outfit'} ({stats.mostWorn.count} usos)</AppText>
+        ) : (
+          <AppText variant="bodySm" tone="muted">Aún no hay usos registrados. Cuando marques un look como usado, lo verás aquí.</AppText>
+        )}
+      </View>
+    </View>
+  );
+}
+
+function Greeting({ greeting, name, avatarUri }: { greeting: string; name?: string; avatarUri?: string }) {
+  return (
+    <View style={styles.header}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <AppText variant="bodyMd" tone="muted">{greeting}{name ? `, ${name}` : ''}</AppText>
+        <AppText variant="displayLgMobile" accessibilityRole="header">Hoy</AppText>
+      </View>
+      <Avatar name={name} uri={avatarUri} />
+    </View>
+  );
+}
+
 export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixture' | 'live' }) {
+  const insets = useSafeAreaInsets();
   const greeting = greetingForHour(new Date().getHours());
   const name = data.profile?.name;
   const cityName = cityLabel(data.profile?.city);
@@ -265,113 +546,234 @@ export function TodayScreenView({ data, mode }: { data: TodayData; mode: 'fixtur
   const forgotten = forgottenGarments(data.garments, data.outfits);
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.page} contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.lg }]}>
       <View style={styles.inner}>
-        <View style={{ gap: 4 }}>
-          <AppText variant="bodyMd" tone="muted">{greeting}{name ? `, ${name}` : ''}</AppText>
-          <AppText variant="headlineMd" accessibilityRole="header">¿Qué me pongo hoy?</AppText>
-          {cityName ? <AppText variant="bodySm" tone="muted">{cityName}</AppText> : null}
-        </View>
+        <Greeting greeting={greeting} name={name} avatarUri={data.profile?.avatarUri} />
 
         {mode === 'fixture' ? <StatusBanner tone="info" title="Demo" message={'Datos de ejemplo. El modo real usa tu sesión y Open\u2011Meteo.'} /> : null}
 
-        <View style={styles.row}>
+        <View style={styles.bentoRow}>
           <WeatherCard weather={data.weather} cityName={cityName} />
           <RediscoveredCard count={forgotten.length} />
         </View>
 
-        <Card style={styles.ctaCard}>
-          <View style={{ flex: 1, gap: spacing.xs }}>
-            <AppText variant="labelMd" tone="muted">¿Qué me pongo?</AppText>
-            <AppText variant="titleMd">Una propuesta para hoy</AppText>
-            <AppText variant="bodySm" tone="muted">
-              {emptyWardrobe
-                ? 'Primero añade alguna prenda para poder combinar looks.'
-                : 'Elige ocasión y te proponemos combinaciones con tu armario.'}
-            </AppText>
-          </View>
-          <View style={{ gap: spacing.sm, alignItems: 'flex-start' }}>
-            <CtaLink label={emptyWardrobe ? 'Añadir prenda' : '¿Qué me pongo?'} href={emptyWardrobe ? '/garments/new' : '/what-to-wear'} />
-            {!emptyWardrobe ? (
-              <Link href="/garments/new" asChild>
-                <Pressable accessibilityRole="button" style={styles.inlineLink}>
-                  <AppText variant="labelMd" tone="onPrimary">Añadir prenda</AppText>
-                </Pressable>
-              </Link>
-            ) : null}
-          </View>
-        </Card>
+        <PrimaryAction emptyWardrobe={emptyWardrobe} />
 
-        <ForgottenSection garments={forgotten} />
+        <ForgottenSection garments={forgotten} images={data.garmentImages ?? {}} />
 
-        <View style={styles.row}>
-          <LastLookCard data={data} />
-          <StatCard data={data} />
-        </View>
+        <LastLookCard data={data} />
+
+        <StatCard data={data} />
       </View>
     </ScrollView>
   );
 }
 
+function StatePage({ children }: { children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.page, { paddingHorizontal: spacing.page, paddingTop: insets.top + spacing.lg, gap: spacing.md }]}>
+      <AppText variant="displayLgMobile" accessibilityRole="header">Hoy</AppText>
+      {children}
+    </View>
+  );
+}
+
 export function TodayLoading() {
   return (
-    <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
-      <AppText variant="headlineMd">¿Qué me pongo hoy?</AppText>
-      <Card><AppText variant="bodyMd" tone="muted">Cargando tu portada…</AppText></Card>
-    </View>
+    <StatePage>
+      <View style={styles.statCard}><AppText variant="bodyMd" tone="muted">Cargando tu portada…</AppText></View>
+    </StatePage>
   );
 }
 
 export function TodayError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <View style={[styles.page, { padding: spacing.page, gap: spacing.md }]}>
-      <AppText variant="headlineMd">¿Qué me pongo hoy?</AppText>
+    <StatePage>
       <StatusBanner tone="error" title="No se ha podido cargar" message={message} actionLabel="Reintentar" onAction={onRetry} />
-    </View>
+    </StatePage>
   );
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.surface },
-  content: { padding: spacing.page, paddingBottom: 48 },
-  inner: { width: '100%', maxWidth: 840, alignSelf: 'center', gap: spacing.md },
-  ctaCard: { gap: spacing.md, backgroundColor: colors.tint },
-  row: { flexDirection: 'row', gap: spacing.bento, flexWrap: 'wrap' },
+  content: { paddingHorizontal: spacing.page, paddingBottom: spacing.xl },
+  inner: { width: '100%', maxWidth: 448, alignSelf: 'center', gap: spacing.lg },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.full,
+    backgroundColor: colors.tint,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarImage: { width: '100%', height: '100%' },
+  bentoRow: { flexDirection: 'row', gap: spacing.bento, alignItems: 'stretch' },
+  bento: {
+    borderRadius: radius.card,
+    padding: spacing.md,
+    gap: spacing.sm,
+    justifyContent: 'space-between',
+    minHeight: 128,
+  },
+  bentoWeather: { flex: 7, backgroundColor: colors.card },
+  bentoStat: { flex: 5, backgroundColor: colors.tint },
+  bentoTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  iconBubble: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.full,
+    backgroundColor: colors.tint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tempChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderRadius: radius.full,
+    backgroundColor: colors.surface,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  tempDot: { width: 6, height: 6, borderRadius: radius.full, backgroundColor: colors.summerSun },
+  primaryAction: {
+    minHeight: 48,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    borderRadius: radius.full,
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 16,
+  },
   section: { gap: spacing.bento },
-  sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: spacing.sm },
   seeAll: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.xs },
-  hScroll: { gap: spacing.bento, paddingRight: spacing.page },
-  forgottenCard: { width: 176, gap: spacing.sm },
+  bleed: { marginHorizontal: -spacing.page },
+  hScroll: { gap: spacing.bento, paddingHorizontal: spacing.page, paddingBottom: spacing.xs },
+  forgottenCard: {
+    width: 176,
+    borderRadius: radius.card,
+    backgroundColor: colors.card,
+    padding: 14,
+    gap: spacing.sm,
+  },
   forgottenImage: {
     width: '100%',
-    height: 120,
-    borderRadius: radius.sm,
+    height: 128,
+    borderRadius: radius.lg,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+    padding: spacing.sm,
   },
-  forgottenImageFile: { width: '100%', height: '100%' },
-  rediscoveredIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.full,
-    backgroundColor: colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
+  cardText: { gap: 2, paddingHorizontal: spacing.xs },
+  fill: { width: '100%', height: '100%' },
+  center: { alignItems: 'center', justifyContent: 'center' },
+  lookCard: { borderRadius: radius.card, backgroundColor: colors.card, padding: 14, gap: spacing.bento },
+  emptyLook: { alignItems: 'center', justifyContent: 'center', minHeight: 160 },
+  hero: {
+    height: 288,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    backgroundColor: colors.tint,
   },
-  weatherIcon: {
+  cutout: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
     width: 56,
     height: 56,
-    borderRadius: radius.full,
     backgroundColor: colors.card,
+    borderTopLeftRadius: radius.card,
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+  },
+  concave: { position: 'absolute', width: 24, height: 24, overflow: 'hidden' },
+  concaveRing: {
+    // Centro en la esquina superior izquierda: transparente hasta 24 px, blanco hasta 36 px.
+    position: 'absolute',
+    top: -36,
+    left: -36,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    borderWidth: 12,
+    borderColor: colors.card,
+  },
+  hotspot: {
+    position: 'absolute',
+    top: '36%',
+    left: '44%',
+    width: 28,
+    height: 28,
+    borderRadius: radius.full,
+    backgroundColor: 'rgba(255,255,255,0.85)',
+    borderWidth: 2,
+    borderColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...SHADOW,
+  },
+  hotspotDot: { width: 10, height: 10, borderRadius: radius.full, backgroundColor: colors.ink },
+  popover: {
+    position: 'absolute',
+    top: 16,
+    right: 12,
+    width: 224,
+    maxWidth: '90%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 10,
+    borderRadius: radius.lg,
+    backgroundColor: colors.card,
+    ...SHADOW,
+  },
+  popoverThumb: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.sm,
+    backgroundColor: colors.surface,
+    overflow: 'hidden',
+    padding: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  thumb: { width: '100%', height: 140, borderRadius: radius.md, backgroundColor: colors.surface },
-  thumbEmpty: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  thumbImage: { width: '100%', height: '100%' },
-  inlineLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
+  popoverArrow: {
+    width: 28,
+    height: 28,
+    borderRadius: radius.full,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
+  dotActive: { width: 12, height: 4, borderRadius: radius.full, backgroundColor: colors.ink },
+  dot: { width: 4, height: 4, borderRadius: radius.full, backgroundColor: colors.outline },
+  heroButton: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.full,
+    backgroundColor: colors.ink,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...SHADOW,
+  },
+  lookFooter: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.xs },
+  readyChip: {
+    borderRadius: radius.full,
+    backgroundColor: colors.tint,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+  },
+  statCard: { borderRadius: radius.card, backgroundColor: colors.card, padding: spacing.md, gap: spacing.sm },
   statRow: { flexDirection: 'row', gap: spacing.lg },
   statPill: { gap: 2 },
 });

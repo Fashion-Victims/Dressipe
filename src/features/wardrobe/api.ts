@@ -24,6 +24,7 @@ import type {
 } from '../../contracts/wardrobe/index.ts';
 import type { UploadGarmentImageInput, WardrobePort } from '../../contracts/wardrobe/ports.ts';
 import { filterGarments } from './filter.ts';
+import { base64ToBytes, looksLikeJpeg } from './imagePlan.ts';
 
 const COLUMNS =
   'id,user_id,name,image_path,category,colors,seasons,style_tags,tryonable,status,archived,created_at';
@@ -281,13 +282,40 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
       ) {
         throw new DomainError('INVALID_IMAGE', 'El formato de la imagen no es válido.');
       }
-      let blob: Blob;
-      try {
-        blob = await readImage(input.uri);
-      } catch {
-        throw new DomainError('INVALID_IMAGE', 'No hemos podido leer la imagen. Prueba con otra.');
+      const unreadable = () =>
+        new DomainError('INVALID_IMAGE', 'No hemos podido leer la imagen. Prueba con otra.');
+      // Expo Go: upload the bytes the image processing already has. Re-reading the file URI
+      // with fetch can return a «File not found» text body that would be stored as the photo.
+      let body: Blob | ArrayBuffer;
+      let bytes: number;
+      if (input.base64) {
+        let decoded: Uint8Array;
+        try {
+          decoded = base64ToBytes(input.base64);
+        } catch {
+          throw unreadable();
+        }
+        if (!looksLikeJpeg(decoded)) throw unreadable();
+        body = decoded.buffer.slice(
+          decoded.byteOffset,
+          decoded.byteOffset + decoded.byteLength,
+        ) as ArrayBuffer;
+        bytes = decoded.byteLength;
+      } else {
+        let blob: Blob;
+        try {
+          blob = await readImage(input.uri);
+        } catch {
+          throw unreadable();
+        }
+        // Never store an empty file or an error page as a garment photo.
+        if (blob.size === 0 || (blob.type !== '' && !blob.type.startsWith('image/'))) {
+          throw unreadable();
+        }
+        body = blob;
+        bytes = blob.size;
       }
-      if (blob.size > MAX_GARMENT_IMAGE_BYTES) {
+      if (bytes > MAX_GARMENT_IMAGE_BYTES) {
         throw new DomainError('IMAGE_TOO_LARGE', 'La imagen supera el límite de 4 MB.');
       }
       const path = session.userId + '/' + input.id + '.jpg';
@@ -296,7 +324,7 @@ export function createSupabaseWardrobe(options: SupabaseWardrobeOptions): Wardro
         {
           method: 'POST',
           headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
-          body: blob,
+          body,
         },
         uploadTimeoutMs,
       );

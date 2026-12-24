@@ -21,8 +21,28 @@ export type TaggingAction =
   | { type: 'saved'; garment: GarmentRef }
   | { type: 'saveFail'; error: Failure };
 
+/**
+ * Categories Clothsy can dress. «Prueba virtual» is no longer a switch: every wearable garment
+ * can be tried on, and shoes, bags and accessories never can (same rule as the AI prompt).
+ */
+const TRYONABLE_CATEGORIES: readonly GarmentTags['category'][] = [
+  'top',
+  'bottom',
+  'dress',
+  'outerwear',
+];
+
+export function tryonableFor(category: GarmentTags['category']): boolean {
+  return TRYONABLE_CATEGORIES.includes(category);
+}
+
+/** Tags as saved: `tryonable` always follows the category. */
+export function withDerivedTryonable(tags: GarmentTags): GarmentTags {
+  return { ...tags, tryonable: tryonableFor(tags.category) };
+}
+
 export function emptyTags(category: GarmentTags['category'] = 'top'): GarmentTags {
-  return { category, colors: [], seasons: [], styleTags: [], tryonable: false };
+  return { category, colors: [], seasons: [], styleTags: [], tryonable: tryonableFor(category) };
 }
 
 export function tagsFromGarment(garment: GarmentRef): GarmentTags {

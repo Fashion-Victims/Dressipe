@@ -39,7 +39,12 @@ test('C screens expose loading/error/empty semantics', () => {
   assert.match(source('TodayScreen.tsx'), /No se ha podido cargar/);
   assert.match(source('WhatToWearScreen.tsx'), /Cargando tu armario/);
   assert.match(source('WhatToWearScreen.tsx'), /No se ha podido cargar/);
-  assert.match(source('SuggestionsScreen.tsx'), /Creando tus 3 looks/);
+  assert.match(source('SuggestionsScreen.tsx'), /creatingLooksCopy\(looks\)/);
+  assert.doesNotMatch(
+    source('SuggestionsScreen.tsx'),
+    /Creando tus 3 looks/,
+    'loading copy must not promise 3 looks when the wardrobe allows fewer',
+  );
   assert.match(source('SuggestionsScreen.tsx'), /No se ha podido cargar tus datos|No se ha podido guardar el outfit/);
   assert.match(source('OutfitDetailScreen.tsx'), /Abriendo tu look|Detalle de outfit/);
   assert.match(source('OutfitDetailScreen.tsx'), /No se ha podido cargar el outfit/);

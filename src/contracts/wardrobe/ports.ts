@@ -17,6 +17,11 @@ export type UploadGarmentImageInput = {
   uri: string;
   mimeType: string;
   size: number;
+  /**
+   * JPEG bytes in base64. On Expo Go `fetch(fileUri)` can answer «File not found», and that
+   * text was being stored as the photo (14 bytes). When present, these bytes are uploaded.
+   */
+  base64?: string;
 };
 
 export interface WardrobeReadPort {

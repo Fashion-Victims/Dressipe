@@ -76,7 +76,8 @@ autentica a la usuaria, lee su prenda por `id + user_id` (RLS), firma la imagen 
 proveedor de visión y devuelve un JSON validado con `category`, `colors`, `seasons`, `styleTags` y
 `tryonable`. La usuaria revisa/edita y guarda; entonces la prenda pasa a `ready` y aparece en el
 armario. Si la IA falla o devuelve datos inválidos se muestra el formulario manual y el badge «Hecho
-con IA» no aparece.
+con IA» no aparece. `tryonable` no se edita: al guardar se deduce de la categoría (arriba, abajo,
+vestido y abrigo sí; calzado, bolso y accesorio no), también con el formulario manual.
 
 - El handler y el proveedor se prueban con dobles: no requieren clave ni créditos de IA en CI.
 - El prompt pide solo JSON con `subject` (`single_garment` / `no_garment` / `multiple_garments`),

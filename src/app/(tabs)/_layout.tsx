@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link, Tabs, useRouter } from 'expo-router';
+import { Link, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable } from 'react-native';
 
@@ -10,10 +10,13 @@ const TABS: { name: string; title: string; icon: IconName }[] = [
   { name: 'today', title: 'Hoy', icon: 'sunny-outline' },
   { name: 'wardrobe', title: 'Armario', icon: 'shirt-outline' },
   // Etiqueta corta: «¿Qué me pongo?» se cortaba en la barra de pestañas.
-  { name: 'what-to-wear', title: 'Me pongo', icon: 'sparkles-outline' },
+  { name: 'what-to-wear', title: 'Probador', icon: 'sparkles-outline' },
   { name: 'inspiration', title: 'Inspiración', icon: 'images-outline' },
   { name: 'lookbook', title: 'Lookbook', icon: 'bookmark-outline' },
 ];
+
+/** Pestañas con la cabecera de «Hoy» dentro de la pantalla (las cinco de la barra de abajo). */
+const TAB_HEADER_SCREENS = ['today', 'wardrobe', 'what-to-wear', 'inspiration', 'lookbook'];
 
 function ProfileButton() {
   return (
@@ -25,24 +28,6 @@ function ProfileButton() {
   );
 }
 
-function BackButton() {
-  const router = useRouter();
-  function goBack() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/today');
-  }
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Volver"
-      onPress={goBack}
-      style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: 'center' }}
-    >
-      <Ionicons name="arrow-back" size={20} color="#0f172a" />
-    </Pressable>
-  );
-}
-
 function screenOptionsFor(tab: (typeof TABS)[number]): ScreenOptions {
   const options: ScreenOptions = {
     title: tab.title,
@@ -51,14 +36,10 @@ function screenOptionsFor(tab: (typeof TABS)[number]): ScreenOptions {
       <Ionicons name={tab.icon} size={size} color={color as string} />
     ),
   };
-  if (tab.name === 'today') {
-    // «Hoy» solo en el contenido de la pantalla (como en la maqueta).
-    options.headerTitle = () => null;
-  }
-  if (tab.name === 'what-to-wear') {
-    // La maqueta no lleva «¿Qué me pongo?» arriba: flecha atrás + «Generador de looks».
-    options.title = 'Generador de looks';
-    options.headerLeft = () => <BackButton />;
+  if (TAB_HEADER_SCREENS.includes(tab.name)) {
+    // Como en Stitch: sin barra superior; el texto pequeño, el título y el avatar del perfil
+    // van dentro de la pantalla (Hoy, Armario, Probador, Inspiración y Lookbook).
+    options.headerShown = false;
   }
   return options;
 }
