@@ -33,7 +33,8 @@ persistencia real, recuperación de contraseña y redirects de auth son #11/#12.
 - El borrado de cuenta usa `ProfilePort.deleteAccount()`: funciona en el mock (demo) y en live llama a
   la Edge Function `delete-account`, que **aún debe implementarse/desplegarse** en #72. El cierre de
   sesión sí es real (Auth local + Supabase).
-- La miniatura de la foto de cuerpo es un placeholder; el onboarding ya sube/borra la foto real.
+- La card «Tu foto de cuerpo» enseña la foto entera con URL firmada (1 h) y se actualiza al volver a
+  la pantalla. Si no hay foto o no carga, sale un icono.
 
 ## Modo real (Supabase)
 

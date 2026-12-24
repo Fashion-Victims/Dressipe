@@ -1,7 +1,15 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Modal,
+  Pressable,
+  ScrollView,
+  TextInput,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Button, Card, StatusBanner, colors, radius, spacing, touchTarget } from '@/ui';
 import {
@@ -101,6 +109,37 @@ function PressableRow({
     >
       {children}
     </Pressable>
+  );
+}
+
+/** Whole body photo (`contain`, never cropped). Icon when there is none or it cannot be loaded. */
+function BodyPhotoThumb({ uri }: { uri?: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <View
+      style={{
+        width: 96,
+        height: 128,
+        borderRadius: radius.md,
+        backgroundColor: colors.card,
+        overflow: 'hidden',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      {uri && !failed ? (
+        <Image
+          source={{ uri }}
+          accessibilityLabel="Tu foto de cuerpo actual"
+          accessibilityIgnoresInvertColors
+          style={{ width: 96, height: 128 }}
+          resizeMode="contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <MaterialIcons name="accessibility-new" size={32} color={colors.onPrimary} />
+      )}
+    </View>
   );
 }
 
@@ -206,29 +245,20 @@ export function ProfileScreen() {
                 tone="tint"
                 style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
               >
-                <View
-                  style={{
-                    width: 52,
-                    height: 64,
-                    borderRadius: radius.md,
-                    backgroundColor: colors.card,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <MaterialIcons name="accessibility-new" size={26} color={colors.onPrimary} />
+                <BodyPhotoThumb key={screen.bodyPhotoUri} uri={screen.bodyPhotoUri} />
+                <View style={{ flex: 1, gap: spacing.sm, alignItems: 'flex-start' }}>
+                  <View style={{ gap: 2 }}>
+                    <AppText variant="titleMd">Tu foto de cuerpo</AppText>
+                    <AppText variant="bodySm" tone="muted">
+                      {bodyPhotoLabel(screen.profile)}
+                    </AppText>
+                  </View>
+                  <Button
+                    label={screen.profile.bodyPhotoPath ? 'Cambiar' : 'Añadir'}
+                    variant="secondary"
+                    onPress={() => router.push('/onboarding/body-photo')}
+                  />
                 </View>
-                <View style={{ flex: 1, gap: 2 }}>
-                  <AppText variant="titleMd">Tu foto de cuerpo</AppText>
-                  <AppText variant="bodySm" tone="muted">
-                    {bodyPhotoLabel(screen.profile)}
-                  </AppText>
-                </View>
-                <Button
-                  label={screen.profile.bodyPhotoPath ? 'Cambiar' : 'Añadir'}
-                  variant="secondary"
-                  onPress={() => router.push('/onboarding/body-photo')}
-                />
               </Card>
 
               <RowCard

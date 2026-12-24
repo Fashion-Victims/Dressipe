@@ -133,7 +133,7 @@ El estado no depende solo del color: el botón de borrado lleva icono y texto, y
 - Textos en castellano; la maqueta está en inglés («Account & settings»).
 - Foto de perfil privada (bucket `avatars`) con iniciales si no hay; el subtítulo es el email (no hay
   contador de prendas en A). El nombre se elige en el alta y se edita con el lápiz (no está en Stitch).
-- La tarjeta de la foto muestra un icono y «Foto añadida», no la miniatura ni «Updated 3 weeks ago».
+- La tarjeta de la foto muestra la foto entera y «Foto añadida», sin «Updated 3 weeks ago».
 - «Idioma» no es pulsable: solo hay castellano (propuesta de inglés pendiente del equipo).
 - Privacidad plegable y botón «Eliminar mi cuenta y mis datos» (Stitch: «Delete my photo and data»):
   borra la cuenta completa, como pide US-16.
