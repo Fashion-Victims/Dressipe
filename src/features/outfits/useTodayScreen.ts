@@ -5,6 +5,7 @@ import type { CityRef, WeatherRef } from '../../contracts/weather/index.ts';
 import { fixtureCities, fixtureGarments } from './fixtures.ts';
 import { createFixtureOutfits } from './mock.ts';
 import { createFixtureWeather } from '../../lib/weather/mock.ts';
+import { resolveGarmentImages } from './garmentImages.ts';
 import {
   computeTodayStats,
   forgottenGarments,
@@ -172,7 +173,7 @@ export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
   ]);
   // Fotos de las prendas del último look (tarjeta flotante) y de las «olvidadas».
   const lookIds = new Set(latestLook?.images.map((image) => image.garmentId) ?? []);
-  const garmentImages = await resolveGarmentImages(deps, [
+  const garmentImages = await resolveGarmentImages(deps.resolveGarmentImage, [
     ...garments.filter((garment) => lookIds.has(garment.id)),
     ...forgottenGarments(garments, outfits),
   ]);
@@ -189,21 +190,6 @@ export async function loadTodayData(deps: TodayDeps): Promise<TodayData> {
     garmentImages,
     wardrobeCount: wardrobeGarments.length,
   };
-}
-
-/** Firma (como mucho 12) fotos de prendas con ruta de Storage; una que falla se omite. */
-async function resolveGarmentImages(
-  deps: TodayDeps,
-  garments: GarmentRef[],
-): Promise<Record<string, string>> {
-  const resolver = deps.resolveGarmentImage;
-  if (!resolver) return {};
-  const pending = garments
-    .filter((garment) => !isDisplayableImagePath(garment.imagePath))
-    .slice(0, 12)
-    .map(async (garment) => [garment.id, await resolver(garment).catch(() => undefined)] as const);
-  const entries = await Promise.all(pending);
-  return Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => !!entry[1]));
 }
 
 async function resolveCover(

@@ -98,6 +98,11 @@ export function allLooksShownCopy(possible: number): string {
   );
 }
 
+/** Carga de propuestas: nunca promete más looks de los que el armario permite. */
+export function creatingLooksCopy(looks: number): string {
+  return looks === 1 ? 'Creando tu look…' : 'Creando tus ' + looks + ' looks…';
+}
+
 export const OCCASION_OPTIONS: { value: string; label: string }[] = [
   { value: 'trabajo', label: 'Trabajo' },
   { value: 'cita', label: 'Cita' },

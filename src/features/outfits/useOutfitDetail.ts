@@ -14,6 +14,7 @@ import type {
   TryonRequestPort,
 } from '../../contracts/outfits/ports.ts';
 import { fixtureCities, fixtureGarments } from './fixtures.ts';
+import { resolveGarmentImages } from './garmentImages.ts';
 import { createFakeSaveLookRequests, createFakeTryonRequests } from './doubles.ts';
 import { requestTryonForOutfit, saveOutfitAsLook } from './handoff.ts';
 import { createFixtureOutfits } from './mock.ts';
@@ -46,6 +47,8 @@ export type OutfitDetailDeps = {
   tryonPort: TryonRequestPort;
   /** Receptor local de D para SaveLookRequest; en vivo apunta al puerto público de D. */
   saveLookPort: SaveLookRequestPort;
+  /** URL mostrable de una prenda cuya imagen es una ruta de Storage (B la firma). */
+  resolveGarmentImage?: (garment: GarmentRef) => Promise<string | undefined>;
   now?: () => number;
   newWearKey?: (outfitId: string) => string;
 };
@@ -54,6 +57,8 @@ export type OutfitDetailData = {
   outfit: OutfitRef;
   /** Catálogo propio (incluye archivadas para poder mostrarlas en el detalle). */
   garments: GarmentRef[];
+  /** URLs mostrables (firmadas en live) de las prendas del outfit; vacías en fixture. */
+  garmentImages: Record<string, string>;
   view: OutfitDetailView;
 };
 
@@ -88,6 +93,7 @@ export type OutfitDetailState =
       mode: OutfitsMode;
       outfit: OutfitRef;
       garments: GarmentRef[];
+      garmentImages: Record<string, string>;
       view: OutfitDetailView;
       retry: () => void;
       changeGarment: (fromGarmentId: string, toGarmentId: string) => Promise<ChangeGarmentResult>;
@@ -143,7 +149,9 @@ export async function loadOutfitDetailData(
   }
   const [outfit, catalog] = await Promise.all([deps.getOutfit(id), deps.listGarments()]);
   const garments = ownGarments(catalog, outfit.userId);
-  return { outfit, garments, view: buildOutfitDetailView(outfit, garments) };
+  // En live las rutas de Storage se firman aquí (puerto opcional); en fixture no hay firmado.
+  const garmentImages = await resolveGarmentImages(deps.resolveGarmentImage, garments);
+  return { outfit, garments, garmentImages, view: buildOutfitDetailView(outfit, garments) };
 }
 
 /**
@@ -364,6 +372,7 @@ export function useOutfitDetail(
     mode: resolved.mode,
     outfit: loaded.data.outfit,
     garments: loaded.data.garments,
+    garmentImages: loaded.data.garmentImages,
     view: loaded.data.view,
     retry,
     changeGarment,

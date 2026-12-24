@@ -12,6 +12,7 @@ import type { WeatherUiState } from './useWhatToWear.ts';
 import {
   allLooksShownCopy,
   cityLabel,
+  creatingLooksCopy,
   formatObservedAt,
   possibleLookCount,
   weatherAdvice,
@@ -42,10 +43,11 @@ function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function GarmentThumb({ garment }: { garment: SuggestionGarmentView }) {
+function GarmentThumb({ garment, uri }: { garment: SuggestionGarmentView; uri?: string }) {
   const [failed, setFailed] = useState(false);
   const local = garmentAssets[garment.id];
-  const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : undefined;
+  // En live `imagePath` es una ruta privada: manda la URL firmada de la integración.
+  const remote = isDisplayableImagePath(garment.imagePath) ? garment.imagePath : uri;
   const hasImage = !failed && (local !== undefined || remote !== undefined);
   return (
     <View style={styles.thumb}>
@@ -64,13 +66,13 @@ function GarmentThumb({ garment }: { garment: SuggestionGarmentView }) {
   );
 }
 
-function GarmentRow({ garment }: { garment: SuggestionGarmentView }) {
+function GarmentRow({ garment, uri }: { garment: SuggestionGarmentView; uri?: string }) {
   const detail = garment.colors.length
     ? garment.colors.map(capitalize).join(', ')
     : garment.label;
   return (
     <View style={styles.garmentRow}>
-      <GarmentThumb garment={garment} />
+      <GarmentThumb garment={garment} uri={uri} />
       <View style={styles.garmentText}>
         <AppText variant="labelSm" tone="muted">
           {garment.label}
@@ -157,11 +159,13 @@ function LookCard({
   card,
   saving,
   disabled,
+  images,
   onSelect,
 }: {
   card: SuggestionCard;
   saving: boolean;
   disabled: boolean;
+  images: Record<string, string>;
   onSelect: (card: SuggestionCard) => void;
 }) {
   return (
@@ -182,7 +186,7 @@ function LookCard({
 
       <View style={styles.garmentList}>
         {card.garments.map((garment) => (
-          <GarmentRow key={garment.id} garment={garment} />
+          <GarmentRow key={garment.id} garment={garment} uri={images[garment.id]} />
         ))}
       </View>
 
@@ -358,6 +362,7 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
                 card={card}
                 saving={savingKey === card.key}
                 disabled={savingKey !== null || regenerating}
+                images={state.garmentImages}
                 onSelect={selectCard}
               />
             ))}
@@ -406,7 +411,7 @@ export function SuggestionsScreenView({ state }: { state: ReadyState }) {
   );
 }
 
-export function SuggestionsLoading() {
+export function SuggestionsLoading({ looks }: { looks?: number }) {
   return (
     <View style={[styles.page, { padding: spacing.page }]}>
       <View style={[styles.inner, { gap: spacing.lg }]}>
@@ -420,18 +425,23 @@ export function SuggestionsLoading() {
         </View>
         <Card tone="tint" style={styles.loadingCard}>
           <ActivityIndicator color={colors.ink} />
-          <AppText variant="titleMd">Creando tus 3 looks…</AppText>
+          {/* Sin el armario cargado aún no se promete ningún número de looks. */}
+          <AppText variant="titleMd">
+            {looks !== undefined ? creatingLooksCopy(looks) : 'Preparando tus looks…'}
+          </AppText>
           <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center' }}>
             Combinamos las prendas de tu armario con la ocasión y el tiempo.
           </AppText>
         </Card>
-        {[1, 2, 3].map((slot) => (
-          <Card key={slot} style={styles.skeletonCard}>
-            <View style={styles.skeletonBadge} />
-            <View style={styles.skeletonLine} />
-            <View style={[styles.skeletonLine, styles.skeletonLineShort]} />
-          </Card>
-        ))}
+        {looks !== undefined
+          ? Array.from({ length: looks }, (_, slot) => (
+              <Card key={slot} style={styles.skeletonCard}>
+                <View style={styles.skeletonBadge} />
+                <View style={styles.skeletonLine} />
+                <View style={[styles.skeletonLine, styles.skeletonLineShort]} />
+              </Card>
+            ))
+          : null}
       </View>
     </View>
   );
