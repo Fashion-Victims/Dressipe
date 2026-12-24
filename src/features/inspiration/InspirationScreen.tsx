@@ -1,11 +1,14 @@
 import { useState, type ReactNode } from 'react';
 import { router } from 'expo-router';
-import * as ImagePicker from 'expo-image-picker';
-import { Image, Platform, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { DomainError } from '../../contracts/lookbook';
 import type { ImageInput } from '../../contracts/lookbook';
 import { getDomainRuntime } from '../lookbook/runtime';
 import { Art, Button, caught, Loading, Notice, Page, styles } from '../lookbook/ui';
+import { cropCapture, pickCapture } from './captureImage';
+import type { Capture } from './captureImage';
+import { CropCapture } from './CropCapture';
+import type { Crop } from './captureCrop';
 import { fixtureInspiration } from './fixtures';
 import { Text, TextInput } from '../../ui/Text';
 
@@ -16,17 +19,16 @@ function isDemo() {
 
 export default function InspirationScreen({ headerAside }: { headerAside?: ReactNode } = {}) {
   const [url, setUrl] = useState(''); const [image, setImage] = useState<ImageInput>(); const [preview, setPreview] = useState('');
+  const [capture, setCapture] = useState<Capture | null>(null);
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
-  // Cropping is optional: on iOS the system crop is always square and would cut a full-body look.
-  async function pickImage(crop = false) {
+  async function pickImage() {
     setError('');
-    try {
-      const selected = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.8, allowsMultipleSelection: false, allowsEditing: crop });
-      if (selected.canceled) return;
-      const asset = selected.assets[0];
-      if (!asset.base64 || !['image/png', 'image/jpeg'].includes(asset.mimeType ?? '') || asset.base64.length * 0.75 > 4 * 1024 * 1024) throw new DomainError('INVALID_IMAGE', 'Elige una imagen JPG o PNG de hasta 4 MB.');
-      setImage({ base64: asset.base64, mimeType: asset.mimeType!, fileName: asset.fileName ?? 'inspiracion.jpg' }); setPreview(asset.uri); setUrl('');
-    } catch (e) { setError(caught(e)); }
+    try { setCapture(await pickCapture()); } catch (e) { setError(caught(e)); }
+  }
+  async function takeCrop(crop: Crop) {
+    if (!capture) return;
+    const cropped = await cropCapture(capture, crop);
+    setImage(cropped.image); setPreview(cropped.uri); setUrl(''); setCapture(null);
   }
   async function analyze(fixture = false) {
     setBusy(true); setError('');
@@ -41,12 +43,10 @@ export default function InspirationScreen({ headerAside }: { headerAside?: React
     <View style={styles.card}>
       <Text style={styles.heading}>Trae tu inspiración</Text><Text style={styles.small}>Enlace de Pinterest o de una página pública</Text>
       <TextInput accessibilityLabel="Enlace de inspiración" placeholder="https://…" value={url} onChangeText={(value) => { setUrl(value); setImage(undefined); }} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={styles.input} editable={!busy} />
-      <Text style={styles.small}>Si una página no permite leer su imagen, utiliza una captura. JPG o PNG, hasta 4 MB.</Text>
+      <Text style={styles.small}>Si una página no permite leer su imagen, utiliza una captura. Podrás recortarla para quedarte con una sola prenda.</Text>
       <Button label={image ? 'Cambiar captura seleccionada' : 'Subir una captura'} onPress={() => void pickImage()} disabled={busy} secondary />
-      {Platform.OS !== 'web' && <><Button label="Recortar una prenda" onPress={() => void pickImage(true)} disabled={busy} secondary />
-        <Text style={styles.small}>¿Solo te interesa una prenda? Elige la foto y recorta esa parte.</Text></>}
       {image && <><Image source={{ uri: preview }} accessibilityLabel="Vista previa de la captura seleccionada" style={{ width: '100%', height: 240 }} resizeMode="contain" />
-        <Text style={styles.body}>Captura seleccionada: {image.fileName}</Text></>}
+        <Text style={styles.small}>Captura lista para analizar.</Text></>}
       <Button label="Crear mi versión" onPress={() => void analyze()} disabled={busy || (!url.trim() && !image)} />
     </View>
     {busy && <Loading label="Estamos identificando las prendas del look…" />}{error && <Notice message={error} />}
@@ -56,5 +56,6 @@ export default function InspirationScreen({ headerAside }: { headerAside?: React
       <Text style={styles.small}>Ejemplo ilustrado. La demo no analiza tus imágenes ni consume créditos de IA.</Text>
       <Button label="Explorar el ejemplo" onPress={() => void analyze(true)} disabled={busy} secondary />
     </View>}
+    {capture && <CropCapture capture={capture} onCancel={() => setCapture(null)} onUse={takeCrop} />}
   </Page>;
 }

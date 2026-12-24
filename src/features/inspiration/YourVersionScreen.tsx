@@ -1,14 +1,77 @@
+/** «Tu versión» of the Figma prototype (GWk0pP2q8E0lZ5l1wbmMY7, 1:1389). */
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Image as ExpoImage } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { View } from 'react-native';
-import type { GarmentRef, InspirationRef, MatchResult } from '../../contracts/lookbook';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import type { AssetRef, GarmentRef, InspirationRef, Match, MatchResult } from '../../contracts/lookbook';
 import { getDomainRuntime } from '../lookbook/runtime';
-import { Art, Button, caught, Loading, Notice, Page, styles } from '../lookbook/ui';
-import { outfitFromMatch, replaceMatch } from './matching';
+import { Button, caught, Loading, Notice, styles, useAssetUri } from '../lookbook/ui';
+import { colors, radius, spacing, touchTarget, typography } from '../../ui/theme';
 import { Text } from '../../ui/Text';
+import { outfitFromMatch, replaceMatch } from './matching';
+import { COLLAGE_GAP, COLLAGE_HEIGHT, HIGH_SIMILARITY, collageRows, garmentDetail, garmentTitle, similarity } from './yourVersion';
+
+const backIcon = require('../../../assets/inspiration/back.svg');
+const hangerIcon = require('../../../assets/inspiration/hanger.svg');
+const assetOf = (garment: GarmentRef): AssetRef => garment.asset ?? { bucket: 'garment-images', path: garment.imagePath };
+
+/**
+ * Whole photo, never cut. With `fill`, the space around it takes the tone of the photo background (its
+ * corner, enlarged): garment photos come square or 3:4 and would leave white bands in the collage.
+ */
+function Picture({ asset, label, fill = false }: { asset: AssetRef; label: string; fill?: boolean }) {
+  const { uri, failed, onError } = useAssetUri(asset);
+  if (failed) return <MaterialIcons name="checkroom" size={22} color={colors.muted} accessibilityLabel="Imagen no disponible" />;
+  if (!uri) return <ActivityIndicator color={colors.ink} />;
+  return <>
+    {fill && <Image source={{ uri }} accessible={false} aria-hidden style={s.backdrop} resizeMode="stretch" />}
+    <Image source={{ uri }} accessibilityLabel={label} style={s.picture} resizeMode="contain" onError={onError} />
+  </>;
+}
+
+function Comparison({ inspiration, garments }: { inspiration: InspirationRef; garments: GarmentRef[] }) {
+  return <View style={s.comparison}>
+    <View style={[s.side, { backgroundColor: colors.card }]}>
+      <View style={s.reference}>
+        <Picture asset={inspiration.asset} label="Look de inspiración" />
+        <View style={[s.tag, s.referenceTag]}><Text style={s.tagText}>Inspiración</Text></View>
+      </View>
+    </View>
+    <View style={[s.side, { backgroundColor: colors.tint, gap: spacing.xs }]}>
+      <View style={[s.tag, { backgroundColor: colors.primary, marginLeft: spacing.xs }]}><Text style={s.tagText}>Tu armario</Text></View>
+      <View style={{ height: COLLAGE_HEIGHT, gap: COLLAGE_GAP }}>
+        {collageRows(garments).map((row) => <View key={row.items[0].id} style={{ flexDirection: 'row', gap: COLLAGE_GAP, height: row.height }}>
+          {row.items.map((garment) => <View key={garment.id} style={s.tile}><Picture asset={assetOf(garment)} label={'En tu versión: ' + garmentTitle(garment)} fill /></View>)}
+        </View>)}
+        {garments.length === 0 && <View style={s.emptyCollage}><Text style={[styles.small, { textAlign: 'center' }]}>Sin coincidencias todavía</Text></View>}
+      </View>
+    </View>
+  </View>;
+}
+
+/** A garment of the wardrobe. Tapping it moves to the next one of the same category, if there is any. */
+function MatchedRow({ match, garment, onChange }: { match: Match; garment: GarmentRef; onChange?: () => void }) {
+  const percent = similarity(match.piece, garment); const title = garmentTitle(garment); const detail = garmentDetail(garment);
+  const [pressed, setPressed] = useState(false);
+  return <Pressable disabled={!onChange} onPress={onChange} onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}
+    accessibilityRole={onChange ? 'button' : undefined}
+    accessibilityLabel={(onChange ? 'Cambiar ' + match.piece.description.toLowerCase() + '. Ahora: ' : '') + title + ', ' + detail + ', ' + percent + ' % similar'}
+    style={[s.row, { backgroundColor: colors.card, opacity: pressed ? 0.85 : 1 }]}>
+    <View style={[s.thumb, { backgroundColor: colors.surface }]}><Picture asset={assetOf(garment)} label="" fill /></View>
+    <View style={s.rowText}><Text style={s.rowTitle}>{title}</Text><Text style={styles.small}>{detail}</Text></View>
+    <View style={s.percent}>
+      <View style={[s.dot, { backgroundColor: percent >= HIGH_SIMILARITY ? colors.jasmineGreen : colors.bajaBlue }]} />
+      <Text style={s.tagText}>{percent} % similar</Text>
+    </View>
+    {onChange && <MaterialIcons name="swap-horiz" size={20} color={colors.muted} />}
+  </Pressable>;
+}
 
 export default function YourVersionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const insets = useSafeAreaInsets();
   const [inspiration, setInspiration] = useState<InspirationRef>(); const [garments, setGarments] = useState<GarmentRef[]>([]);
   const [match, setMatch] = useState<MatchResult>(); const [error, setError] = useState(''); const [busy, setBusy] = useState(true);
   const [revision, setRevision] = useState(0);
@@ -30,41 +93,101 @@ export default function YourVersionScreen() {
         const outfit = await r.outfits.saveOutfit(draft);
         router.push({ pathname: '/tryon/[id]', params: { id: outfit.id } });
       } else {
-        const assets = draft.garmentIds.flatMap((id) => { const g = garments.find((x) => x.id === id); return g ? [g.asset ?? { bucket: 'garment-images', path: g.imagePath }] : []; });
+        const assets = draft.garmentIds.flatMap((garmentId) => { const g = garments.find((x) => x.id === garmentId); return g ? [assetOf(g)] : []; });
         router.push({ pathname: '/lookbook/save', params: { request: JSON.stringify({ garmentIds: draft.garmentIds, assets, imagePaths: assets.map((a) => a.path), suggestedName: 'Mi versión' }) } });
       }
     } catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
-  const count = match?.matches.filter((m) => m.garmentId).length ?? 0;
-  const selectedGarments = match?.matches.flatMap((m) => {
+  /** Next free garment of the same category, or undefined when there is no other. */
+  function change(index: number) {
+    if (!match) return undefined;
+    const current = match.matches[index];
+    const options = garments.filter((g) => g.category === current.piece.category && !g.archived && g.status === 'ready' && !match.matches.some((x, i) => i !== index && x.garmentId === g.id));
+    if (options.length < 2) return undefined;
+    return () => {
+      try {
+        const next = options[(options.findIndex((g) => g.id === current.garmentId) + 1) % options.length];
+        setMatch(replaceMatch(match, index, next.id, garments, getDomainRuntime().domain.userId));
+      } catch (e) { setError(caught(e)); }
+    };
+  }
+  let demo = false;
+  try { demo = getDomainRuntime().domain.mode === 'fixture'; } catch { /* The screen shows the session error. */ }
+  const found = match?.matches.flatMap((m, index) => {
     const garment = garments.find((g) => g.id === m.garmentId);
-    return garment ? [garment] : [];
+    return garment ? [{ match: m, garment, index }] : [];
   }) ?? [];
-  return <Page eyebrow="02 / REINTERPRETA" title="Tu versión. Tu estilo.">
-    <Text style={styles.body}>No necesitas copiarlo todo. Empieza por lo que ya tienes y cambia las piezas a tu manera.</Text>
-    {busy && <Loading />}{error && <Notice message={error} retry={() => { setBusy(true); setError(''); setRevision((n) => n + 1); }} />}
+  const missing = match?.matches.filter((m) => !garments.some((g) => g.id === m.garmentId)) ?? [];
+
+  return <ScrollView style={styles.page} contentContainerStyle={[s.content, { paddingTop: insets.top + spacing.bento, paddingBottom: Math.max(insets.bottom + spacing.sm, spacing.lg) }]}>
+    <View style={s.header}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={() => { if (router.canGoBack()) router.back(); else router.replace('/inspiration'); }} style={s.back}>
+        <ExpoImage source={backIcon} style={{ width: 20, height: 20 }} />
+      </Pressable>
+      <Text style={s.headerTitle}>Inspiración</Text>
+      <View style={{ width: touchTarget }} />
+    </View>
+    <View style={{ gap: 2 }}>
+      <Text style={styles.eyebrow}>Con prendas de tu armario</Text>
+      <Text accessibilityRole="header" style={styles.title}>Tu versión</Text>
+    </View>
+    {demo && <View style={styles.badge}><Text style={[styles.small, { color: colors.ink }]}>Demo · prendas e inspiración de ejemplo</Text></View>}
+    {busy && <Loading />}{error !== '' && <Notice message={error} retry={() => { setBusy(true); setError(''); setRevision((n) => n + 1); }} />}
     {inspiration?.id === id && match && <>
-      <View style={{ flexDirection: 'row', gap: 12, alignItems: 'stretch' }}>
-        <View style={[styles.card, { flex: 1, minWidth: 0, padding: 10 }]}><Text style={styles.small}>La inspiración</Text><Art asset={inspiration.asset} label="Look de inspiración" height={240} /><Text style={styles.small}>{inspiration.mode === 'fixture' ? 'Descripción de ejemplo' : 'Hecho con IA · revisa la descripción'}</Text></View>
-        <View style={[styles.card, { flex: 1, minWidth: 0, padding: 10 }]}><Text style={styles.small}>Tu versión</Text>
-          {selectedGarments.map((garment) => <Art key={garment.id} asset={garment.asset ?? { bucket: 'garment-images', path: garment.imagePath }} label={'Prenda de tu versión: ' + garment.category} height={Math.max(64, 240 / selectedGarments.length - 12)} />)}
-          {count === 0 && <Text style={styles.small}>Sin coincidencias todavía</Text>}
+      <Comparison inspiration={inspiration} garments={found.map((item) => item.garment)} />
+      <View style={{ gap: spacing.sm }}>
+        <View style={s.sectionTitle}>
+          <Text accessibilityRole="header" style={styles.heading}>Prendas que encajan</Text>
+          <Text style={styles.small}>{found.length} de {match.matches.length} encontradas</Text>
         </View>
+        {found.map((item) => <MatchedRow key={item.index} match={item.match} garment={item.garment} onChange={busy ? undefined : change(item.index)} />)}
+        {found.length === 0 && <View style={styles.card}>
+          <Text style={styles.body}>Todavía no encontramos coincidencias. Añade alguna prenda de estas categorías o prueba otra inspiración.</Text>
+          <Button label="Ir a mi armario" onPress={() => router.push('/wardrobe')} secondary />
+        </View>}
+        {found.length > 0 && <Text style={styles.small}>Similitud según el tipo de prenda y el color.{inspiration.mode === 'real' ? ' Descripción hecha con IA.' : ''}</Text>}
       </View>
-      <View style={styles.card}><Text style={styles.heading}>En tu armario</Text><Text style={styles.title}>{count} de {match.matches.length}</Text><Text style={styles.body}>piezas para reinterpretar este look</Text><Text style={styles.small}>{match.explanation}</Text>
-        {count === 0 && <><Text style={styles.body}>Todavía no encontramos coincidencias. Añade alguna prenda de estas categorías o prueba otra inspiración.</Text><Button label="Ir a mi armario" onPress={() => router.push('/wardrobe')} secondary /></>}
-        <Button label="Guardar mi versión" onPress={() => void navigate('save')} disabled={busy || count === 0} />
-        <Button label="Probar el outfit" onPress={() => void navigate('tryon')} disabled={busy || count === 0} secondary />
-        {getDomainRuntime().domain.mode === 'fixture' && <Text style={styles.small}>La prueba virtual aún no está disponible en esta demo.</Text>}
+      {missing.length > 0 && <View style={{ gap: spacing.sm }}>
+        <Text accessibilityRole="header" style={s.rowTitle}>{missing.length === 1 ? 'Prenda que falta' : 'Prendas que faltan'}</Text>
+        {missing.map((item, index) => <View key={index} style={[s.row, s.missing]}>
+          <View style={[s.thumb, { backgroundColor: colors.card }]}><ExpoImage source={hangerIcon} style={{ width: 22, height: 22 }} /></View>
+          <View style={s.rowText}><Text style={[s.rowTitle, { color: colors.muted }]}>{item.piece.description}</Text><Text style={styles.small}>Aún no está en tu armario</Text></View>
+        </View>)}
+      </View>}
+      <View style={s.footer}>
+        <View style={s.actions}>
+          <View style={{ flex: 1 }}><Button label="Guardar mi versión" onPress={() => void navigate('save')} disabled={busy || found.length === 0} compact /></View>
+          <View style={{ flex: 1 }}><Button label="Probar el outfit" onPress={() => void navigate('tryon')} disabled={busy || found.length === 0} secondary compact /></View>
+        </View>
+        {demo && <Text style={[styles.small, { textAlign: 'center' }]}>La prueba virtual aún no está disponible en esta demo.</Text>}
       </View>
-      {match.matches.map((m, index) => {
-        const garment = garments.find((g) => g.id === m.garmentId);
-        const alternatives = garments.filter((g) => g.category === m.piece.category && !g.archived && g.status === 'ready' && !match.matches.some((x, i) => i !== index && x.garmentId === g.id));
-        return <View key={index} style={styles.card}><Text style={styles.heading}>{m.piece.description}</Text>
-          {garment ? <><Art asset={garment.asset ?? { bucket: 'garment-images', path: garment.imagePath }} label={m.piece.description + ' de tu armario'} height={160} /><Text style={styles.body}>Tu prenda · {garment.colors.join(', ')}</Text></> : <Text style={styles.body}>Te falta esta pieza. Puedes continuar con las que tienes.</Text>}
-          {alternatives.length > 1 && <Button label={'Cambiar ' + m.piece.description.toLowerCase()} secondary disabled={busy} onPress={() => { try { const next = alternatives[(alternatives.findIndex((g) => g.id === m.garmentId) + 1) % alternatives.length]; setMatch(replaceMatch(match, index, next.id, garments, getDomainRuntime().domain.userId)); } catch (e) { setError(caught(e)); } }} />}
-        </View>;
-      })}
     </>}
-  </Page>;
+  </ScrollView>;
 }
+
+const s = StyleSheet.create({
+  content: { flexGrow: 1, width: '100%', maxWidth: 720, alignSelf: 'center', paddingHorizontal: spacing.page, gap: spacing.md },
+  header: { flexDirection: 'row', alignItems: 'center' },
+  back: { width: touchTarget, height: touchTarget, borderRadius: radius.full, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
+  headerTitle: { ...typography.labelMd, color: colors.muted, flex: 1, textAlign: 'center' },
+  comparison: { flexDirection: 'row', gap: spacing.bento },
+  side: { flex: 1, minWidth: 0, padding: 10, borderRadius: radius.card },
+  reference: { height: 208, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  tag: { alignSelf: 'flex-start', borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 2, backgroundColor: colors.card },
+  referenceTag: { position: 'absolute', left: spacing.sm, top: spacing.sm },
+  tagText: { ...typography.labelSm, color: colors.ink },
+  tile: { flex: 1, minWidth: 0, height: '100%', borderRadius: radius.default, overflow: 'hidden', backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
+  emptyCollage: { height: COLLAGE_HEIGHT, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: colors.card, justifyContent: 'center' },
+  picture: { width: '100%', height: '100%' },
+  backdrop: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', transformOrigin: 'top left', transform: [{ scale: 30 }] },
+  sectionTitle: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: spacing.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.bento, padding: 10, borderRadius: radius.card },
+  missing: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.outline, backgroundColor: colors.surface },
+  thumb: { width: 48, height: 48, borderRadius: radius.lg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  rowText: { flex: 1, minWidth: 0 },
+  rowTitle: { ...typography.titleMd, color: colors.ink },
+  percent: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.bento, paddingVertical: spacing.xs, borderRadius: radius.full, backgroundColor: colors.tint },
+  dot: { width: 6, height: 6, borderRadius: radius.full },
+  footer: { marginTop: 'auto', paddingTop: spacing.xs, gap: spacing.bento },
+  actions: { flexDirection: 'row', gap: spacing.sm },
+});

@@ -17,8 +17,7 @@ Las imágenes remotas de Google del export redirigen a inicio de sesión y no ca
 
 ## Diferencias y límites que permanecen explícitos
 
-- Lato no está empaquetada en el kit común: se usa la fuente del sistema, igual que los otros componentes. Es una desviación registrada en `src/ui/README.md`.
-- D presenta textos en castellano y una insignia de demo. No copia los cuatro looks, porcentajes de similitud ni contadores mensuales del mockup como si fueran datos reales.
+- D presenta textos en castellano y una insignia de demo. No copia los cuatro looks ni los datos del mockup como si fueran reales. El porcentaje de similitud de «Tu versión» se calcula en `src/features/inspiration/yourVersion.ts` (categoría 45, color 35, tipo de prenda 15; máximo 95) y no procede de la IA.
 - La portada conserva un ejemplo ilustrado y las validaciones de URL/captura. El historial de inspiraciones del mockup no forma parte del puerto v1.1 disponible; la colección persistente es Lookbook.
 - La navegación global pertenece a A y los tokens compartidos a B; esta corrección los consume sin reemplazar sus módulos.
 - No se declara equivalencia píxel a píxel, revisión con lector de pantalla ni validación de fotos reales. El cotejo final de la experiencia integrada se conserva en #83.

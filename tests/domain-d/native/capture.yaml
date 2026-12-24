@@ -28,6 +28,14 @@ name: Domain D Android capture picker and honest demo fallback
 - tapOn:
     id: '.*:id/icon_thumbnail'
     index: 0
+- extendedWaitUntil:
+    visible: Recorta la captura
+    timeout: 20000
+- takeScreenshot: android-evidence/08-crop
+- tapOn: Usar imagen
+- extendedWaitUntil:
+    notVisible: Recorta la captura
+    timeout: 20000
 - scrollUntilVisible:
     element: Cambiar captura seleccionada
 - assertVisible: Cambiar captura seleccionada

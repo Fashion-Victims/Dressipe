@@ -11,7 +11,6 @@ MAX_SCROLLS = 6
 ACTIONS = {
     'Subir una captura': 'capture',
     'Cambiar captura seleccionada': 'capture',
-    'Recortar una prenda': 'crop',
     'Crear mi versión': 'create',
 }
 

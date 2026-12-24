@@ -8,10 +8,10 @@ export const fixtureAssets = {
   alternate: require('../../../assets/domain-d/alternate.png'),
 };
 export const fixtureWardrobe: GarmentRef[] = [
-  { id: 'demo-garment-top-001', category: 'top', colors: ['blanco'], imagePath: DEMO_USER + '/top.png' },
-  { id: 'demo-garment-bottom-001', category: 'bottom', colors: ['azul'], imagePath: DEMO_USER + '/bottom.png' },
-  { id: 'demo-garment-shoes-001', category: 'shoes', colors: ['blanco'], imagePath: DEMO_USER + '/shoes.png' },
-  { id: 'demo-garment-top-002', category: 'top', colors: ['verde'], imagePath: DEMO_USER + '/alternate.png' },
+  { id: 'demo-garment-top-001', category: 'top', name: 'Camiseta blanca', colors: ['blanco'], imagePath: DEMO_USER + '/top.png' },
+  { id: 'demo-garment-bottom-001', category: 'bottom', name: 'Vaquero recto', colors: ['azul'], imagePath: DEMO_USER + '/bottom.png' },
+  { id: 'demo-garment-shoes-001', category: 'shoes', name: 'Zapatillas blancas', colors: ['blanco'], imagePath: DEMO_USER + '/shoes.png' },
+  { id: 'demo-garment-top-002', category: 'top', name: 'Camiseta verde', colors: ['verde'], imagePath: DEMO_USER + '/alternate.png' },
 ].map((g) => ({ ...g, category: g.category as GarmentRef['category'], userId: DEMO_USER, seasons: ['primavera'], styleTags: ['casual'], tryonable: ['top', 'bottom'].includes(g.category), status: 'ready', asset: { bucket: 'garment-images', path: g.imagePath } }));
 export const fixtureInspiration: InspirationRef = {
   id: 'demo-inspiration-001', userId: DEMO_USER, asset: { bucket: 'inspiration-images', path: DEMO_USER + '/inspiration.png' },
