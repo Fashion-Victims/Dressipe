@@ -127,7 +127,14 @@ test('the screen follows the Stitch structure in order', () => {
 
 test('«Hoy» has no top bar (avatar lives in the screen) and the tab bar keeps its 5 tabs', () => {
   const layout = read('app/(tabs)/_layout.tsx');
-  assert.match(layout, /if \(tab\.name === 'today'\) \{[^}]*options\.headerShown = false;/);
+  assert.match(
+    layout,
+    /TAB_HEADER_SCREENS = \['today', 'wardrobe', 'what-to-wear', 'inspiration', 'lookbook'\]/,
+  );
+  assert.match(
+    layout,
+    /if \(TAB_HEADER_SCREENS\.includes\(tab\.name\)\) \{[^}]*options\.headerShown = false;/,
+  );
   for (const name of ['today', 'wardrobe', 'what-to-wear', 'inspiration', 'lookbook']) {
     assert.match(layout, new RegExp("name: '" + name + "'"));
   }
