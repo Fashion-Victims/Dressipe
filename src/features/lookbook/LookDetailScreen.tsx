@@ -21,7 +21,13 @@ export default function LookDetailScreen() {
   }, [id, revision]);
   async function perform(intent: 'share' | 'download') {
     if (!look?.assets[selected]) return; setBusy(true); setError(''); setMessage('');
-    try { const uri = await getDomainRuntime().domain.resolveAsset(look.assets[selected]); const status = await exportLookImage(uri, intent); setMessage(status === 'shared' ? 'Se han abierto las opciones para compartir.' : status === 'downloaded' ? 'Imagen descargada.' : 'Has cancelado el envío.'); }
+    try {
+      const { domain } = getDomainRuntime();
+      const asset = look.assets[selected];
+      const uri = await domain.resolveAsset(asset);
+      // Android drawable names have no extension. The demo try-on is always a JPEG.
+      const status = await exportLookImage(uri, intent, domain.mode === 'fixture' && asset.bucket === 'tryon-images');
+      setMessage(status === 'shared' ? 'Se han abierto las opciones para compartir.' : status === 'downloaded' ? 'Imagen descargada.' : 'Has cancelado el envío.'); }
     catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
   function exportImage(intent: 'share' | 'download') { withPhotoConsent(look?.assets[selected], () => void perform(intent)); }
