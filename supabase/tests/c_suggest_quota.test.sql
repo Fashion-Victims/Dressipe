@@ -70,6 +70,7 @@ select throws_ok(
 select throws_ok(
   $$ insert into public.suggest_requests (user_id) values ('11111111-1111-4111-8111-111111111111') $$,
   '42501',
+  null,
   'La app no escribe en la tabla directamente'
 );
 
