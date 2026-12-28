@@ -29,12 +29,13 @@ Petición `POST`:
 }
 ```
 
-`source` es `ai` o `fallback`. En fallback, `fallbackReason` contiene `AI_TIMEOUT`, `AI_UNAVAILABLE`, `INVALID_AI_RESPONSE` o `AI_NOT_CONFIGURED`. El error `INSUFFICIENT_WARDROBE` se devuelve cuando no hay prendas propias y activas suficientes.
+`source` es `ai` o `fallback`. En fallback, `fallbackReason` contiene `AI_TIMEOUT`, `AI_UNAVAILABLE`, `INVALID_AI_RESPONSE` o `AI_NOT_CONFIGURED`. El error `INSUFFICIENT_WARDROBE` se devuelve cuando no hay prendas propias y activas suficientes. Superado el tope de propuestas, la función responde `429` con `QUOTA_EXCEEDED` (no gasta una llamada a la IA).
 
 ## Seguridad y autonomía
 
 - El `user_id` se obtiene de `/auth/v1/user` con el token Bearer; nunca se confía en un `userId` del cliente.
 - El armario se consulta con RLS y `user_id=eq.<sesión>`, `status=eq.ready`, `archived=eq.false`.
+- **Cupo por usuaria**: antes de llamar a la IA se ejecuta `public.c_suggest_quota` (`20261228120000_c_suggest_quota.sql`), que registra la petición en `suggest_requests` y levanta `QUOTA_EXCEEDED` al llegar a **30 propuestas en 24 h**. La usuaria demo no consume cupo y, si la RPC aún no está desplegada o falla, la función sigue sin tope (fail-open) para no dejar a nadie sin propuestas.
 - La validación rechaza IDs ajenos, archivados, pendientes, repetidos, imposibles de combinar y campos inesperados; nunca sustituye una prenda inventada.
 - El perfil y el tiempo entran como puertos inyectados; esta función no importa módulos internos de A ni de B.
 - Sin `C_AI_API_KEY`, con timeout o con JSON inválido se usa el motor determinista local. Las pruebas no gastan créditos ni llaman a proveedores reales.
@@ -52,6 +53,7 @@ Petición `POST`:
 
 ```sh
 npm run test:domain-c   # tests/domain-c/suggest-function.test.mjs usa fetcher/IA/tiempo falsos
+npm run test:rls        # supabase/tests/c_suggest_quota.test.sql (tope, demo y ventana de 24 h)
 npm run test:contracts
 npm run check:project
 npm run check:migrations

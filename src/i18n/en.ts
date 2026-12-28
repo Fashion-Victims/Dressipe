@@ -228,6 +228,7 @@ export const en: Record<string, string> = {
   'Guardar': 'Save',
   'Guardar contraseña': 'Save password',
   'Guardar en el lookbook': 'Save to lookbook',
+  'Guardar la prueba en el lookbook': 'Save the try-on to the lookbook',
   'Guardar en mi armario': 'Save to my wardrobe',
   'Guardar en mi lookbook': 'Save to my lookbook',
   'Guardar look': 'Save look',

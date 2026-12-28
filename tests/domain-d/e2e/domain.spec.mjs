@@ -103,3 +103,36 @@ test('Try first persists the OutfitDraft and navigates with its returned outfit 
   expect(saved.garmentIds).toHaveLength(3);
   expect(new Set(saved.garmentIds).size).toBe(3);
 });
+
+test('inspiration → demo try-on → saved photo survives reload and downloads as JPEG', async ({ page }) => {
+  await page.goto('/inspiration');
+  await page.getByRole('button', { name: 'Explorar el ejemplo', exact: true }).click();
+  await page.getByRole('button', { name: 'Probar el outfit', exact: true }).click();
+  await page.getByRole('button', { name: 'Guardar en el lookbook', exact: true }).click({ timeout: 20000 });
+  await page.getByRole('textbox', { name: 'Nombre del look' }).fill('Prueba del domingo');
+  await page.getByRole('button', { name: 'Guardar en mi lookbook', exact: true }).click();
+  const heading = page.getByRole('heading', { name: 'Prueba del domingo', exact: true });
+  await expect(heading).toBeVisible();
+  await page.reload();
+  await expect(heading).toBeVisible();
+  await expect.poll(() => page.locator('img').first().evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Descargar imagen', exact: true }).click();
+  expect((await download).suggestedFilename()).toBe('dressipe-look.jpg');
+  await expect(page.getByText('Imagen no disponible')).toHaveCount(0);
+});
+
+test('outfit detail hands both garment images to the Lookbook', async ({ page }) => {
+  await page.goto('/outfits/demo-outfit-001');
+  await page.getByRole('button', { name: 'Guardar', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Nombre del look' }).fill('Conjunto del armario');
+  await page.getByRole('button', { name: 'Guardar en mi lookbook', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Conjunto del armario' })).toBeVisible();
+  for (const index of [1, 2]) {
+    await page.getByRole('button', { name: 'Imagen ' + index, exact: true }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Descargar imagen', exact: true }).click();
+    expect((await download).suggestedFilename()).toBe('dressipe-look.png');
+    await expect(page.getByText('Imagen no disponible')).toHaveCount(0);
+  }
+});

@@ -574,7 +574,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.full,
     borderWidth: 1.5,
-    borderColor: colors.outlineVariant,
+    borderColor: colors.controlBorder,
     backgroundColor: colors.card,
     alignSelf: 'flex-start',
   },

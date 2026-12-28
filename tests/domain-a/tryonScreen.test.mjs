@@ -1,6 +1,8 @@
 /** US-12 (#23, #20): screen helpers, live lookups and the SaveLookRequest handed to D. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { createSupabaseLookups } from '../../src/features/tryon/lookups.ts';
 import { parseSaveLook } from '../../src/contracts/lookbook/index.ts';
 import { createFakeLookSaver } from '../../src/features/tryon/doubles.ts';
@@ -212,4 +214,18 @@ test('#24 demo: the blouse is rejected once, «Reintentar» then gives a ready t
   [pill] = buildPills(blouse, [rejected, ready], completeProfile.userId);
   assert.equal(pill.state, 'ready');
   assert.notEqual(second.id, first.id, 'a retry is a new try-on');
+});
+
+test('every literal accessible label on the try-on screen is unique', () => {
+  // Two controls with the same accessible name (the floating save over the result
+  // carousel and the full-width save below it) broke Playwright strict mode in
+  // tests/domain-d/e2e/domain.spec.mjs and read as duplicates for screen readers.
+  const screen = plainSource(readFileSync(new URL('../../src/features/tryon/TryonScreen.tsx', import.meta.url), 'utf8'));
+  const labels = [...screen.matchAll(/\b(?:label|accessibilityLabel)="([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(labels.length >= 10, 'expected literal labels, found ' + labels.length);
+  const seen = new Set();
+  for (const label of labels) {
+    assert.ok(!seen.has(label), 'duplicate accessible label: "' + label + '"');
+    seen.add(label);
+  }
 });

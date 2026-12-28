@@ -20,6 +20,7 @@ function statusFor(error) {
     if (['FORBIDDEN', 'ORIGIN_DENIED'].includes(error.code)) return 403;
     if (['INSUFFICIENT_WARDROBE', 'NOT_FOUND'].includes(error.code)) return 422;
     if (['INVALID_INPUT', 'INVALID_DATA'].includes(error.code)) return 400;
+    if (error.code === 'QUOTA_EXCEEDED') return 429;
     if (error.code === 'CONFIGURATION') return 503;
   }
   return 502;
@@ -190,6 +191,39 @@ export function createSuggestOutfitsHandler({
             weather = undefined;
           }
         }
+      }
+
+      // M2 · tope de propuestas por usuaria en 24 h (20261228120000_c_suggest_quota.sql).
+      // Solo se consume cupo cuando hay prendas válidas y se va a llamar a la IA. Si la RPC
+      // todavía no está en el proyecto alojado o falla, se sigue sin tope (fail-open) para
+      // no dejar a nadie sin propuestas por un problema de despliegue.
+      async function quotaReached() {
+        let response;
+        try {
+          response = await fetcher(base + '/rest/v1/rpc/c_suggest_quota', {
+            method: 'POST',
+            headers: {
+              apikey: publishableKey,
+              Authorization: token,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ p_user_id: userId }),
+            signal: AbortSignal.timeout(15000),
+          });
+        } catch {
+          return false;
+        }
+        if (response.ok) return false;
+        const body = await response.json().catch(() => null);
+        return typeof body?.message === 'string' && body.message.includes('QUOTA_EXCEEDED');
+      }
+
+      if (await quotaReached()) {
+        throw new DomainError(
+          'QUOTA_EXCEEDED',
+          'Has llegado al límite de propuestas de hoy. Vuelve mañana.',
+          false,
+        );
       }
 
       const input = {

@@ -46,12 +46,22 @@ function createFetcher({
   garments = ownReadyRows,
   profile = { user_id: DEMO_USER, style_tags: ['casual'], city },
   userId = DEMO_USER,
+  quota = 'ok',
+  quotaLog = [],
 } = {}) {
-  return async (input) => {
+  return async (input, init = {}) => {
     const url = String(input);
     if (url.includes('/auth/v1/user')) return jsonResponse({ id: userId });
     if (url.includes('/rest/v1/profiles')) return jsonResponse(profile ? [profile] : []);
     if (url.includes('/rest/v1/garments')) return jsonResponse(garments);
+    if (url.includes('/rest/v1/rpc/c_suggest_quota')) {
+      quotaLog.push(init.body ? JSON.parse(init.body) : null);
+      if (quota === 'exceeded') {
+        return jsonResponse({ code: 'P0001', message: 'QUOTA_EXCEEDED' }, 400);
+      }
+      if (quota === 'broken') throw new Error('la RPC de cupo no responde');
+      return jsonResponse({ rows: 1 });
+    }
     throw new Error('Fetch no esperado: ' + url);
   };
 }
@@ -192,6 +202,51 @@ test('armario vacío responde INSUFFICIENT_WARDROBE y no llama a la IA', async (
   assert.equal(payload.ok, false);
   assert.equal(payload.error.code, 'INSUFFICIENT_WARDROBE');
   assert.equal(aiCalls, 0);
+});
+
+test('el cupo se consume con el id de la usuaria antes de llamar a la IA', async () => {
+  const quotaLog = [];
+  const handler = createHandler({
+    ai: aiProviderFor(validAiContent()),
+    fetcher: createFetcher({ quotaLog }),
+  });
+  const response = await handler(post({ occasion: 'Casual', city, limit: 3 }));
+  const payload = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(payload.data.source, 'ai');
+  assert.deepEqual(quotaLog, [{ p_user_id: DEMO_USER }]);
+});
+
+test('cupo agotado: responde 429 QUOTA_EXCEEDED sin llamar a la IA', async () => {
+  const calls = [];
+  const handler = createHandler({
+    fetcher: createFetcher({ quota: 'exceeded' }),
+    ai: aiProviderFor(validAiContent(), calls),
+  });
+  const response = await handler(post({ occasion: 'Casual', city, limit: 3 }));
+  const payload = await response.json();
+
+  assert.equal(response.status, 429);
+  assert.equal(payload.ok, false);
+  assert.equal(payload.error.code, 'QUOTA_EXCEEDED');
+  assert.equal(payload.error.retryable, false);
+  assert.equal(calls.length, 0, 'con el tope agotado no se gasta una llamada a la IA');
+});
+
+test('si la RPC de cupo falla, las propuestas siguen funcionando', async () => {
+  const calls = [];
+  const handler = createHandler({
+    fetcher: createFetcher({ quota: 'broken' }),
+    ai: aiProviderFor(validAiContent(), calls),
+  });
+  const response = await handler(post({ occasion: 'Casual', city, limit: 3 }));
+  const payload = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(payload.ok, true);
+  assert.equal(payload.data.source, 'ai');
+  assert.equal(calls.length, 1, 'un fallo de despliegue del tope no deja sin propuestas');
 });
 
 test('sin sesión u origen denegado se rechaza antes de leer datos', async () => {

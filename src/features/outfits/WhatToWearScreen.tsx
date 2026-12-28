@@ -58,6 +58,7 @@ function SelectorChip({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ selected }}
       onPress={onPress}
       style={[styles.chip, selected ? styles.chipSelected : styles.chipIdle]}
@@ -234,7 +235,11 @@ export function WhatToWearScreenView({
               message={data.readiness.message ?? undefined}
             />
             <Link href="/garments/new" asChild>
-              <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('Añadir prenda')}
+                style={styles.secondaryButton}
+              >
                 <Ionicons name="add-outline" size={18} color={colors.ink} style={styles.ctaIcon} />
                 <AppText variant="labelMd">{t('Añadir prenda')}</AppText>
               </Pressable>
@@ -245,6 +250,7 @@ export function WhatToWearScreenView({
         <Link href={{ pathname: '/outfits/suggestions', params: { occasion, mood } }} asChild>
           <Pressable
             accessibilityRole="button"
+            accessibilityLabel={looksLabel}
             accessibilityState={{ disabled: !canSuggest }}
             disabled={!canSuggest}
             style={StyleSheet.flatten([
@@ -335,7 +341,7 @@ const styles = StyleSheet.create({
   },
   chipIcon: { marginRight: 2 },
   chipSelected: { backgroundColor: colors.primary },
-  chipIdle: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.outlineVariant },
+  chipIdle: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.controlBorder },
   weatherCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -380,7 +386,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.full,
     borderWidth: 1.5,
-    borderColor: colors.outlineVariant,
+    borderColor: colors.controlBorder,
     backgroundColor: colors.card,
   },
   ctaIcon: { marginRight: 2 },
