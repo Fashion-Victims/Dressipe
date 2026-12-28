@@ -62,7 +62,9 @@ test('screens use the Lato Text and TextInput, not the React Native ones', () =>
     'components/placeholder-screen.tsx',
     'features/account/ProfileScreen.tsx',
   ];
+  // readdirSync returns OS separators; the allowlist is written with '/'.
   const offenders = readdirSync(root, { recursive: true })
+    .map((file) => String(file).replaceAll('\\', '/'))
     .filter((file) => file.endsWith('.tsx') && !allowed.includes(file))
     .filter((file) => {
       const native = /import \{([^}]*)\} from 'react-native';/.exec(
