@@ -91,8 +91,16 @@ tiempo no disponible, armario vacío y seguridad, usando `fetcher`, IA y tiempo 
 credenciales ni créditos IA. El contrato y las variables de entorno están en
 `supabase/functions/suggest-outfits/README.md`.
 
+Cada propuesta consume además un **cupo de 30 por usuaria y ventana de 24 h**: antes de llamar a
+la IA la función ejecuta `public.c_suggest_quota` (`20261228120000_c_suggest_quota.sql`), que
+registra la petición en `suggest_requests` y levanta `QUOTA_EXCEEDED` (429) al llegar al tope. La
+usuaria demo no consume cupo y, si la RPC aún no está desplegada o falla, se sigue sin tope
+(fail-open). El tope se prueba en `supabase/tests/c_suggest_quota.test.sql` (pgTAP) y en los tres
+tests nuevos de `tests/domain-c/suggest-function.test.mjs`.
+
 ```sh
 npm run test:domain-c    # incluye suggest-function.test.mjs
+npm run test:rls         # supabase/tests/c_suggest_quota.test.sql
 npm run check:migrations
 npm run check:project
 ```
