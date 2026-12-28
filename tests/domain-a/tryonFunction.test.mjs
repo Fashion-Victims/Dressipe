@@ -321,6 +321,40 @@ test('POST rejects missing session, consent, body photo, foreign or non-tryonabl
   }
 });
 
+test('garment rows outside the owner folder are rejected before storage or provider reads', async () => {
+  for (const bad of [
+    BOB + '/private.png',
+    ALICE + '/../' + BOB + '/private.png',
+    'https://evil.example/garment.png',
+    ALICE + '/bad%2e%2e/private.png',
+  ]) {
+    const w = world({
+      garments: [
+        {
+          id: TOP,
+          user_id: ALICE,
+          name: 'Camiseta',
+          image_path: bad,
+          category: 'top',
+          tryonable: true,
+          status: 'ready',
+          archived: false,
+        },
+      ],
+    });
+    const result = await read(await w.handler()(post({ garmentIds: [TOP] })));
+    assert.equal(result.status, 403, bad);
+    assert.equal(result.body.error.code, 'FORBIDDEN_ASSET', bad);
+    assert.equal(w.state.clothsy.starts.length, 0, bad);
+    assert.equal(w.state.rpcArgs, undefined, bad + ' must not reserve credits');
+    assert.equal(
+      w.calls.some((call) => call.url.startsWith(SB + '/storage/v1/object/')),
+      false,
+      bad + ' must not read storage with service_role',
+    );
+  }
+});
+
 test('quota and demo errors from a_start_tryons map to clear codes', async () => {
   const quota = world({
     rpc: () => json({ code: 'P0001', message: 'QUOTA_EXCEEDED' }, 400),
