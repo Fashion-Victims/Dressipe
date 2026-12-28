@@ -239,7 +239,11 @@ function ReplacementPanel({
             No tienes otras prendas de esta categoría disponibles en tu armario.
           </AppText>
           <Link href="/garments/new" asChild>
-            <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Añadir prenda"
+              style={styles.secondaryButton}
+            >
               <Ionicons name="add-outline" size={18} color={colors.ink} />
               <AppText variant="labelMd">Añadir prenda</AppText>
             </Pressable>
@@ -638,7 +642,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: colors.outlineVariant,
+    borderColor: colors.controlBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -689,7 +693,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.bento,
     borderRadius: radius.full,
     borderWidth: 1.5,
-    borderColor: colors.outlineVariant,
+    borderColor: colors.controlBorder,
     backgroundColor: colors.card,
   },
   changeButtonActive: { backgroundColor: colors.tint, borderColor: colors.primary },
@@ -724,7 +728,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.full,
     borderWidth: 1.5,
-    borderColor: colors.outlineVariant,
+    borderColor: colors.controlBorder,
     backgroundColor: colors.card,
     alignSelf: 'flex-start',
   },
