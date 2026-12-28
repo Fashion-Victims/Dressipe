@@ -4,10 +4,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { isCold, isWarm } from '../../src/contracts/weather/index.ts';
 import { weatherAdvice, weatherIcon } from '../../src/features/outfits/whatToWearModel.ts';
 
-const read = (path) => readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8');
+const read = (path) => plainSource(readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8'));
 
 const weather = (temperatureC, overrides = {}) => ({
   city: { name: 'Barcelona', latitude: 41.38, longitude: 2.16, countryCode: 'ES' },

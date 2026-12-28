@@ -1,7 +1,9 @@
 import type { GarmentRef } from '../../contracts/outfits/index.ts';
 import { isGarmentAvailable } from '../../contracts/outfits/index.ts';
-import { describeWeather, isCold, isRainy, isWarm, weatherLabel } from '../../contracts/weather/index.ts';
+import { isCold, isRainy, isWarm, weatherLabel } from '../../contracts/weather/index.ts';
 import type { CityRef, WeatherRef } from '../../contracts/weather/index.ts';
+import { dateLocale, t } from '../../i18n/translate.ts';
+import { weatherText } from '../../i18n/weather.ts';
 
 export type WardrobeReadiness = {
   totalReady: number;
@@ -37,7 +39,7 @@ export function validateWardrobeForSuggestions(garments: GarmentRef[]): Wardrobe
       totalReady: 0,
       hasMinimum: false,
       missing,
-      message: 'Tu armario está vacío. Añade prendas para poder generar propuestas.',
+      message: t('Tu armario está vacío. Añade prendas para poder generar propuestas.'),
     };
   }
 
@@ -47,19 +49,22 @@ export function validateWardrobeForSuggestions(garments: GarmentRef[]): Wardrobe
       hasMinimum: false,
       missing,
       message:
-        'Te faltan prendas base para combinar. Añade una parte de arriba y una parte de abajo, o un vestido.',
+        t('Te faltan prendas base para combinar. Añade una parte de arriba y una parte de abajo, o un vestido.'),
     };
   }
 
   if (ready.length < MIN_READY || missing.length > 0) {
     const detail = missing.includes('shoes')
-      ? ' Tienes pocas prendas; añadir calzado mejorará las propuestas.'
-      : ' Tienes pocas prendas; cuantas más añadas, mejores serán las propuestas.';
+      ? t(' Tienes pocas prendas; añadir calzado mejorará las propuestas.')
+      : t(' Tienes pocas prendas; cuantas más añadas, mejores serán las propuestas.');
     return {
       totalReady: ready.length,
       hasMinimum: true,
       missing,
-      message: `Tienes ${ready.length} ${ready.length === 1 ? 'prenda lista' : 'prendas listas'}.${detail}`,
+      message:
+        t(ready.length === 1 ? 'Tienes 1 prenda lista.' : 'Tienes {count} prendas listas.', {
+          count: ready.length,
+        }) + detail,
     };
   }
 
@@ -85,22 +90,22 @@ export function possibleLookCount(garments: GarmentRef[]): number {
 /** Button copy on «¿Qué me pongo?»: never promises more looks than the wardrobe allows. */
 export function generateLooksLabel(possible: number, max = 3): string {
   const looks = Math.min(Math.max(possible, 1), max);
-  return looks === 1 ? 'Generar 1 look' : 'Generar ' + looks + ' looks';
+  return looks === 1 ? t('Generar 1 look') : t('Generar {looks} looks', { looks });
 }
 
 /** Shown when every possible combination is already on screen. */
 export function allLooksShownCopy(possible: number): string {
   return (
     (possible === 1
-      ? 'Con tus prendas solo hay 1 combinación posible.'
-      : 'Con tus prendas solo hay ' + possible + ' combinaciones posibles.') +
-    ' Añade más prendas para ver más looks.'
+      ? t('Con tus prendas solo hay 1 combinación posible.')
+      : t('Con tus prendas solo hay {possible} combinaciones posibles.', { possible })) +
+    t(' Añade más prendas para ver más looks.')
   );
 }
 
 /** Carga de propuestas: nunca promete más looks de los que el armario permite. */
 export function creatingLooksCopy(looks: number): string {
-  return looks === 1 ? 'Creando tu look…' : 'Creando tus ' + looks + ' looks…';
+  return looks === 1 ? t('Creando tu look…') : t('Creando tus {looks} looks…', { looks });
 }
 
 export const OCCASION_OPTIONS: { value: string; label: string }[] = [
@@ -123,7 +128,7 @@ export const DEFAULT_MOOD = 'comodo';
 export function formatObservedAt(value: string): string {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return '';
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat(dateLocale(), {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
@@ -132,18 +137,18 @@ export function formatObservedAt(value: string): string {
 }
 
 export function weatherSummary(weather: WeatherRef): string {
-  return describeWeather(weather);
+  return weatherText(weather);
 }
 
 export function weatherTitle(weather: WeatherRef): string {
-  return weatherLabel(weather.weatherCode);
+  return t(weatherLabel(weather.weatherCode));
 }
 
 export function weatherAdvice(weather: WeatherRef): string {
-  if (isRainy(weather)) return 'Lleva una capa impermeable';
-  if (isCold(weather)) return 'Abrígate con capas ligeras';
-  if (isWarm(weather)) return 'Elige telas ligeras y transpirables';
-  return 'Capas ligeras recomendadas';
+  if (isRainy(weather)) return t('Lleva una capa impermeable');
+  if (isCold(weather)) return t('Abrígate con capas ligeras');
+  if (isWarm(weather)) return t('Elige telas ligeras y transpirables');
+  return t('Capas ligeras recomendadas');
 }
 
 export function weatherIcon(weather: WeatherRef): 'sunny' | 'rainy' | 'cloudy' {

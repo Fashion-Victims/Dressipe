@@ -13,6 +13,7 @@ import {
 import { colors, fontFamily, radius, spacing, touchTarget, typography } from './theme.ts';
 import type { TypographyVariant } from './theme.ts';
 import { Text } from './Text.tsx';
+import { t } from '../i18n/translate';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type TextTone = 'ink' | 'muted' | 'onPrimary' | 'error' | 'warning' | 'success';
@@ -224,6 +225,7 @@ const BANNER: Record<BannerTone, { background: string; foreground: string; icon:
   error: { background: colors.errorBg, foreground: colors.error, icon: 'alert-circle-outline' },
 };
 
+/** The texts are translated here: error messages come in Spanish from the models and contracts. */
 export function StatusBanner({
   tone,
   title,
@@ -247,15 +249,15 @@ export function StatusBanner({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
         <Ionicons name={palette.icon} size={22} color={palette.foreground} />
         <Text style={[typography.titleMd, { color: colors.ink, fontFamily, flex: 1 }]}>
-          {title}
+          {t(title)}
         </Text>
       </View>
       {message && (
-        <Text style={[typography.bodySm, { color: colors.muted, fontFamily }]}>{message}</Text>
+        <Text style={[typography.bodySm, { color: colors.muted, fontFamily }]}>{t(message)}</Text>
       )}
       {actionLabel && onAction && (
         <View style={{ alignItems: 'flex-start' }}>
-          <Button label={actionLabel} onPress={onAction} variant="secondary" />
+          <Button label={t(actionLabel)} onPress={onAction} variant="secondary" />
         </View>
       )}
     </View>
@@ -280,7 +282,7 @@ export function ProfileAvatarButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Abrir perfil"
+      accessibilityLabel={t('Abrir perfil')}
       onPress={onPress}
       style={styles.avatar}
     >

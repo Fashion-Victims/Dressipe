@@ -9,6 +9,7 @@ import { COLLAGE_GAP, TRYON_HEIGHT, collageTileHeight, isTryonLook, lookDate, pi
 import type { LookRow } from './lookbookLayout';
 import { useAssetUri } from './ui';
 import { Text } from '../../ui/Text';
+import { t } from '../../i18n/translate';
 
 const SHARE = 36;
 const shareIcon = require('../../../assets/lookbook/share.svg');
@@ -43,12 +44,12 @@ function CardShell({ look, style, shareStyle, children, onOpen, onShare, sharing
   const [active, setActive] = useState(false);
   const sharing = sharingId === look.id;
   return <View style={s.shell}>
-    <Pressable accessibilityRole="button" accessibilityLabel={'Ver ' + look.name} onPress={() => onOpen(look)}
+    <Pressable accessibilityRole="button" accessibilityLabel={t('Ver ') + look.name} onPress={() => onOpen(look)}
       onFocus={() => setActive(true)} onBlur={() => setActive(false)} style={[s.card, style, active && s.focused]}>
       {children}
     </Pressable>
     <View style={[s.shareSlot, shareStyle]} pointerEvents="box-none">
-      <Pressable accessibilityRole="button" accessibilityLabel={'Compartir ' + look.name} accessibilityState={{ disabled: !!sharingId, busy: sharing }}
+      <Pressable accessibilityRole="button" accessibilityLabel={t('Compartir ') + look.name} accessibilityState={{ disabled: !!sharingId, busy: sharing }}
         disabled={!!sharingId || !look.assets.length} hitSlop={(touchTarget - SHARE) / 2} onPress={() => onShare(look)}
         style={[s.share, !look.assets.length && { opacity: 0.45 }]}>
         {sharing ? <ActivityIndicator size="small" color={colors.card} /> : <ExpoImage source={shareIcon} style={s.shareIcon} />}
@@ -91,7 +92,7 @@ function WideCard({ look, ...actions }: CardActions & { look: LookRef }) {
       : look.assets.slice(0, 2).map((asset, i) => <View key={i} style={s.thumb}><Photo asset={asset} fit="contain" /></View>)}
     <View style={s.wideText}>
       <Text style={s.nameBig} numberOfLines={2}>{look.name}</Text>
-      <Text style={s.detail} numberOfLines={1}>{date + ' · ' + (tryon ? 'Probado' : piecesLabel(look.garmentIds.length))}</Text>
+      <Text style={s.detail} numberOfLines={1}>{date + ' · ' + (tryon ? t('Probado') : piecesLabel(look.garmentIds.length))}</Text>
     </View>
   </CardShell>;
 }

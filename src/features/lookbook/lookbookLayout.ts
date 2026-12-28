@@ -1,4 +1,5 @@
 import type { LookRef } from '../../contracts/lookbook/index.ts';
+import { dateLocale, t } from '../../i18n/translate.ts';
 
 /**
  * Bento grid of the Figma «Lookbook» (1:1495): one tall try-on next to two small outfit cards, then
@@ -60,12 +61,12 @@ export function garmentsThisMonth(looks: LookRef[], now: Date): number {
 }
 
 export function piecesLabel(count: number): string {
-  return count + (count === 1 ? ' prenda' : ' prendas');
+  return t(count === 1 ? '{count} prenda' : '{count} prendas', { count });
 }
 
 /** «4 dic»; the year is added only when it is not the current one. */
 export function lookDate(createdAt: string, now: Date): string {
   const date = new Date(createdAt);
   const year = date.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' as const };
-  return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', ...year });
+  return date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', ...year });
 }

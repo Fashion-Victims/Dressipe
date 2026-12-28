@@ -3,6 +3,9 @@ import { Link, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable } from 'react-native';
 import { fonts } from '../../ui/theme';
+import { LanguageScreen } from '../../i18n/LanguageScreen';
+import { t } from '../../i18n/translate';
+import { useT } from '../../i18n/useLanguage';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type ScreenOptions = ComponentProps<typeof Tabs.Screen>['options'];
@@ -22,17 +25,17 @@ const TAB_HEADER_SCREENS = ['today', 'wardrobe', 'what-to-wear', 'inspiration', 
 function ProfileButton() {
   return (
     <Link href="/profile" asChild>
-      <Pressable accessibilityRole="button" accessibilityLabel="Abrir perfil" className="px-4">
+      <Pressable accessibilityRole="button" accessibilityLabel={t('Abrir perfil')} className="px-4">
         <Ionicons name="person-circle-outline" size={28} color="#0f172a" />
       </Pressable>
     </Link>
   );
 }
 
-function screenOptionsFor(tab: (typeof TABS)[number]): ScreenOptions {
+function screenOptionsFor(tab: (typeof TABS)[number], title: string): ScreenOptions {
   const options: ScreenOptions = {
-    title: tab.title,
-    tabBarLabel: tab.title,
+    title,
+    tabBarLabel: title,
     tabBarIcon: ({ color, size }) => (
       <Ionicons name={tab.icon} size={size} color={color as string} />
     ),
@@ -46,8 +49,10 @@ function screenOptionsFor(tab: (typeof TABS)[number]): ScreenOptions {
 }
 
 export default function TabLayout() {
+  const translate = useT();
   return (
     <Tabs
+      screenLayout={({ children }) => <LanguageScreen>{children}</LanguageScreen>}
       screenOptions={{
         headerRight: () => <ProfileButton />,
         // The default 28 px icon box leaves 10 px for the label and cuts the descenders of «Hoy».
@@ -56,7 +61,7 @@ export default function TabLayout() {
       }}
     >
       {TABS.map((tab) => (
-        <Tabs.Screen key={tab.name} name={tab.name} options={screenOptionsFor(tab)} />
+        <Tabs.Screen key={tab.name} name={tab.name} options={screenOptionsFor(tab, translate(tab.title))} />
       ))}
     </Tabs>
   );

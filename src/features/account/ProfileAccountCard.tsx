@@ -9,6 +9,7 @@ import { AppText, TextInput, Button, Card, colors, radius, spacing, touchTarget 
 import { DISPLAY_NAME_MAX } from '../../contracts/account/index.ts';
 import { cameraAvailable, type PhotoSource } from './bodyPhotoImage.ts';
 import { avatarInitials } from './profileView.ts';
+import { t } from '../../i18n/translate';
 
 const AVATAR = 64;
 
@@ -131,7 +132,7 @@ export function ProfileAccountCard({
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={hasAvatar ? 'Cambiar foto de perfil' : 'Añadir foto de perfil'}
+            accessibilityLabel={hasAvatar ? t('Cambiar foto de perfil') : t('Añadir foto de perfil')}
             disabled={busy === 'avatar'}
             onPress={() => setSheetOpen(true)}
           >
@@ -167,7 +168,7 @@ export function ProfileAccountCard({
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Editar nombre"
+                accessibilityLabel={t('Editar nombre')}
                 onPress={startEditing}
                 style={{
                   width: touchTarget,
@@ -186,10 +187,10 @@ export function ProfileAccountCard({
           {editing && (
             <View style={{ flex: 1, gap: 6 }}>
               <AppText variant="labelMd" tone="muted">
-                Tu nombre
+                {t('Tu nombre')}
               </AppText>
               <TextInput
-                accessibilityLabel="Tu nombre"
+                accessibilityLabel={t('Tu nombre')}
                 value={draft}
                 onChangeText={setDraft}
                 onFocus={() => setFocused(true)}
@@ -219,7 +220,7 @@ export function ProfileAccountCard({
           <View style={{ flexDirection: 'row', gap: spacing.sm }}>
             <View style={{ flex: 1 }}>
               <Button
-                label="Cancelar"
+                label={t('Cancelar')}
                 variant="secondary"
                 onPress={() => setEditing(false)}
                 disabled={busy === 'name'}
@@ -228,7 +229,7 @@ export function ProfileAccountCard({
             </View>
             <View style={{ flex: 1 }}>
               <Button
-                label="Guardar"
+                label={t('Guardar')}
                 onPress={() => void save()}
                 loading={busy === 'name'}
                 disabled={busy === 'name' || draft.trim() === ''}
@@ -247,7 +248,7 @@ export function ProfileAccountCard({
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Cerrar"
+          accessibilityLabel={t('Cerrar')}
           onPress={() => setSheetOpen(false)}
           style={{ flex: 1, backgroundColor: 'rgba(30,42,43,0.35)' }}
         />
@@ -262,33 +263,33 @@ export function ProfileAccountCard({
           }}
         >
           <AppText variant="headlineMd" accessibilityRole="header">
-            Foto de perfil
+            {t('Foto de perfil')}
           </AppText>
           <AppText variant="bodySm" tone="muted">
-            Es privada: solo la ves tú. Se borra si eliminas tu cuenta.
+            {t('Es privada: solo la ves tú. Se borra si eliminas tu cuenta.')}
           </AppText>
           <SheetOption
             icon="photo-library"
-            label="Elegir de la galería"
+            label={t('Elegir de la galería')}
             onPress={() => choose(() => onChangeAvatar('library'))}
           />
           {cameraAvailable && (
             <SheetOption
               icon="photo-camera"
-              label="Hacer una foto"
+              label={t('Hacer una foto')}
               onPress={() => choose(() => onChangeAvatar('camera'))}
             />
           )}
           {hasAvatar && (
             <SheetOption
               icon="delete-outline"
-              label="Quitar foto"
+              label={t('Quitar foto')}
               danger
               onPress={() => choose(onRemoveAvatar)}
             />
           )}
           <Button
-            label="Cancelar"
+            label={t('Cancelar')}
             variant="secondary"
             onPress={() => setSheetOpen(false)}
             fullWidth

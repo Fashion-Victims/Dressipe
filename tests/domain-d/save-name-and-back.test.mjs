@@ -3,9 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 
 const source = (file) =>
-  readFileSync(new URL('../../src/features/lookbook/' + file, import.meta.url), 'utf8');
+  plainSource(readFileSync(new URL('../../src/features/lookbook/' + file, import.meta.url), 'utf8'));
 
 test('the look name starts empty, shows the suggestion in grey and keeps it if left empty', () => {
   const sheet = source('SaveLookSheet.tsx');

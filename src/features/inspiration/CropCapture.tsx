@@ -8,6 +8,7 @@ import { Text } from '../../ui/Text';
 import { dragCrop, fitImage, FULL_CROP } from './captureCrop';
 import type { Crop, Handle } from './captureCrop';
 import type { Capture } from './captureImage';
+import { t } from '../../i18n/translate';
 
 const HANDLE = 44;
 const CORNERS = ['topLeft', 'topRight', 'bottomLeft', 'bottomRight'] as const;
@@ -43,11 +44,11 @@ export function CropCapture({ capture, onCancel, onUse }: { capture: Capture; on
 
   return <Modal visible animationType="slide" onRequestClose={onCancel}>
     <View style={[s.page, { paddingTop: insets.top + spacing.md, paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
-      <Text accessibilityRole="header" style={styles.heading}>Recorta la captura</Text>
-      <Text style={styles.small}>Mueve las esquinas para quedarte con una prenda, o usa la imagen entera.</Text>
+      <Text accessibilityRole="header" style={styles.heading}>{t('Recorta la captura')}</Text>
+      <Text style={styles.small}>{t('Mueve las esquinas para quedarte con una prenda, o usa la imagen entera.')}</Text>
       <View style={s.stage} onLayout={({ nativeEvent }) => setStage(nativeEvent.layout)}>
         {stage.width > 0 && <>
-          <Image source={{ uri: capture.uri }} accessibilityLabel="Captura que vas a recortar" style={{ position: 'absolute', left, top, width: image.width, height: image.height }} />
+          <Image source={{ uri: capture.uri }} accessibilityLabel={t('Captura que vas a recortar')} style={{ position: 'absolute', left, top, width: image.width, height: image.height }} />
           <View pointerEvents="none" style={[s.shade, { left, top, width: image.width, height: frame.top - top }]} />
           <View pointerEvents="none" style={[s.shade, { left, top: frame.top + frame.height, width: image.width, height: top + image.height - frame.top - frame.height }]} />
           <View pointerEvents="none" style={[s.shade, { left, top: frame.top, width: frame.left - left, height: frame.height }]} />
@@ -60,8 +61,8 @@ export function CropCapture({ capture, onCancel, onUse }: { capture: Capture; on
         </>}
       </View>
       {error !== '' && <Notice message={error} />}
-      <Button label={busy ? 'Preparando la imagen…' : 'Usar imagen'} onPress={() => void use()} disabled={busy} />
-      <Button label="Cancelar" onPress={onCancel} disabled={busy} secondary />
+      <Button label={busy ? t('Preparando la imagen…') : t('Usar imagen')} onPress={() => void use()} disabled={busy} />
+      <Button label={t('Cancelar')} onPress={onCancel} disabled={busy} secondary />
     </View>
   </Modal>;
 }

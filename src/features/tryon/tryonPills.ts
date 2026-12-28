@@ -4,6 +4,7 @@
  */
 import { TRYON_PROVIDER_TTL_MS, canTryOn, isTryonCategory } from '../../contracts/tryon/index.ts';
 import type { GarmentPoint, TryonGarment, TryonRef } from '../../contracts/tryon/index.ts';
+import { t, tWord } from '../../i18n/translate.ts';
 
 export type PillState = 'unavailable' | 'idle' | 'creating' | 'ready' | 'rejected' | 'error';
 
@@ -36,13 +37,13 @@ export const PILL_MESSAGES: Record<PillState, string> = {
 /** Why a garment cannot be tried on, in Spanish. */
 export function unavailableReason(garment: TryonGarment, userId: string): string | undefined {
   if (canTryOn(garment, userId)) return undefined;
-  if (garment.userId !== userId) return 'Esta prenda no es tuya.';
+  if (garment.userId !== userId) return t('Esta prenda no es tuya.');
   if (!isTryonCategory(garment.category)) {
-    return 'El calzado, los bolsos y los accesorios no se pueden probar virtualmente.';
+    return t('El calzado, los bolsos y los accesorios no se pueden probar virtualmente.');
   }
-  if (garment.archived) return 'Esta prenda está archivada.';
-  if (garment.status !== 'ready') return 'Esta prenda aún se está procesando.';
-  return 'Esta prenda no se puede probar virtualmente.';
+  if (garment.archived) return t('Esta prenda está archivada.');
+  if (garment.status !== 'ready') return t('Esta prenda aún se está procesando.');
+  return t('Esta prenda no se puede probar virtualmente.');
 }
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -166,8 +167,8 @@ export function expiryNotice(tryon: TryonRef, now: number): ExpiryNotice | undef
   return {
     hoursLeft,
     message:
-      'No hemos podido guardar esta imagen en tu cuenta. Lo seguimos intentando; ' +
-      (hoursLeft === 1 ? 'caduca en menos de 1 hora.' : 'caduca en ' + hoursLeft + ' horas.'),
+      t('No hemos podido guardar esta imagen en tu cuenta. Lo seguimos intentando; ') +
+      (hoursLeft === 1 ? t('caduca en menos de 1 hora.') : t('caduca en {hours} horas.', { hours: hoursLeft })),
   };
 }
 
@@ -184,11 +185,11 @@ const CATEGORY_NAMES: Record<string, string> = {
 };
 
 export function categoryLabel(category: string): string {
-  return CATEGORY_NAMES[category] ?? 'Prenda';
+  return tWord(CATEGORY_NAMES[category] ?? 'Prenda');
 }
 
 export function garmentLabel(garment: { name?: string; category: string }): string {
-  return garment.name?.trim() || categoryLabel(garment.category);
+  return tWord(garment.name?.trim() ?? '') || categoryLabel(garment.category);
 }
 
 /**

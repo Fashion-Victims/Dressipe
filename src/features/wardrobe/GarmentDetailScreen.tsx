@@ -6,19 +6,20 @@ import { CATEGORY_LABELS } from '../../contracts/wardrobe/index.ts';
 import { colors, GarmentPhoto, seasonAccent, styles, swatchColor } from './ui.tsx';
 import { useGarmentDetail } from './useGarmentDetail.ts';
 import { Text } from '../../ui/Text.tsx';
+import { dateLocale, t, tWord } from '../../i18n/translate';
 
 function wornLabel(count: number): string {
-  if (count === 0) return 'Sin usos todavía';
-  if (count === 1) return 'Usada 1 vez';
-  return 'Usada ' + count + ' veces';
+  if (count === 0) return t('Sin usos todavía');
+  if (count === 1) return t('Usada 1 vez');
+  return t('Usada {count} veces', { count });
 }
 
 function formatDate(value?: string): string {
-  if (!value) return 'Todavía no';
+  if (!value) return t('Todavía no');
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   try {
-    return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    return date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
   } catch {
     return value.slice(0, 10);
   }
@@ -89,13 +90,13 @@ function OutfitCard({
 }: {
   outfit: { id: string; occasion?: string; explanation?: string; garmentIds: string[] };
 }) {
-  const title = outfit.occasion ?? 'Outfit';
+  const title = tWord(outfit.occasion ?? 'Outfit');
   const [pressed, setPressed] = useState(false);
   return (
     <Link href={{ pathname: '/outfits/[id]', params: { id: outfit.id } }} asChild>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={'Abrir outfit ' + title}
+        accessibilityLabel={t('Abrir outfit ') + title}
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         style={{
@@ -123,7 +124,7 @@ function OutfitCard({
             {title}
           </Text>
           <Text numberOfLines={1} style={styles.small}>
-            {outfit.garmentIds.length} piezas
+            {outfit.garmentIds.length} {t('piezas')}
           </Text>
         </View>
       </Pressable>
@@ -143,16 +144,16 @@ export function GarmentDetailScreen({ id }: { id: string }) {
           <View
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
           >
-            <IconButton icon="arrow-back" label="Volver" onPress={() => router.back()} />
+            <IconButton icon="arrow-back" label={t('Volver')} onPress={() => router.back()} />
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <IconButton
                 icon="create-outline"
-                label="Editar prenda"
+                label={t('Editar prenda')}
                 onPress={() => router.push({ pathname: '/garments/[id]/tags', params: { id } })}
               />
               <IconButton
                 icon="trash-outline"
-                label="Eliminar prenda"
+                label={t('Eliminar prenda')}
                 destructive
                 onPress={() => setConfirm(true)}
               />
@@ -163,7 +164,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
             <View style={[styles.card, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
               <Ionicons name="shirt-outline" size={26} color={colors.onPrimary} />
               <Text accessibilityLiveRegion="polite" style={styles.body}>
-                Cargando tu prenda…
+                {t('Cargando tu prenda…')}
               </Text>
             </View>
           )}
@@ -171,7 +172,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
           {detail.status === 'error' && (
             <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
               <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 15 }}>
-                {detail.error.message}
+                {t(detail.error.message)}
               </Text>
             </View>
           )}
@@ -186,7 +187,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
                   >
                     <Ionicons name="archive-outline" size={14} color={colors.onPrimary} />
                     <Text style={{ color: colors.onPrimary, fontSize: 13, fontWeight: '600' }}>
-                      Archivada
+                      {t('Archivada')}
                     </Text>
                   </View>
                 )}
@@ -194,25 +195,25 @@ export function GarmentDetailScreen({ id }: { id: string }) {
 
               <View style={{ gap: 6 }}>
                 <Text style={styles.eyebrow}>
-                  {CATEGORY_LABELS[detail.garment.category]}
-                  {detail.garment.colors.length > 0 ? ' · ' + detail.garment.colors.join(', ') : ''}
+                  {tWord(CATEGORY_LABELS[detail.garment.category])}
+                  {detail.garment.colors.length > 0 ? ' · ' + detail.garment.colors.map(tWord).join(', ') : ''}
                 </Text>
                 <Text accessibilityRole="header" style={styles.title}>
-                  {detail.garment.name ?? CATEGORY_LABELS[detail.garment.category]}
+                  {tWord(detail.garment.name ?? CATEGORY_LABELS[detail.garment.category])}
                 </Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
                   {detail.garment.colors.map((colorName) => (
                     <Tag
                       key={'color-' + colorName}
-                      label={colorName}
+                      label={tWord(colorName)}
                       swatch={swatchColor(colorName)}
                     />
                   ))}
                   {detail.garment.seasons.map((season) => (
-                    <Tag key={'season-' + season} label={season} swatch={seasonAccent(season)} />
+                    <Tag key={'season-' + season} label={tWord(season)} swatch={seasonAccent(season)} />
                   ))}
                   {detail.garment.styleTags.map((tag) => (
-                    <Tag key={'tag-' + tag} label={tag} />
+                    <Tag key={'tag-' + tag} label={tWord(tag)} />
                   ))}
                 </View>
               </View>
@@ -220,17 +221,16 @@ export function GarmentDetailScreen({ id }: { id: string }) {
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <Stat
                   title={wornLabel(detail.usage.wornCount)}
-                  subtitle="Desde el historial de uso"
+                  subtitle={t('Desde el historial de uso')}
                   tint
                 />
-                <Stat title={formatDate(detail.usage.lastWornAt)} subtitle="Última vez" />
+                <Stat title={formatDate(detail.usage.lastWornAt)} subtitle={t('Última vez')} />
               </View>
 
               {detail.garment.archived && (
                 <View style={[styles.card, { backgroundColor: colors.warningBg }]}>
                   <Text style={{ color: colors.warning, fontSize: 14, lineHeight: 21 }}>
-                    Esta prenda está archivada: conserva su historial pero no aparecerá en nuevas
-                    propuestas.
+                    {t('Esta prenda está archivada: conserva su historial pero no aparecerá en nuevas propuestas.')}
                   </Text>
                 </View>
               )}
@@ -252,7 +252,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
                   }}
                 >
                   <Text style={{ color: colors.ink, fontSize: 18, fontWeight: '700' }}>
-                    Outfits con esta prenda
+                    {t('Outfits con esta prenda')}
                   </Text>
                   <Text style={styles.small}>
                     {detail.usage.outfits.length}{' '}
@@ -263,7 +263,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
                   <View style={[styles.card, { alignItems: 'center', gap: 6 }]}>
                     <Ionicons name="albums-outline" size={28} color={colors.muted} />
                     <Text style={styles.body}>
-                      Aún no has vestido esta prenda en ningún outfit.
+                      {t('Aún no has vestido esta prenda en ningún outfit.')}
                     </Text>
                   </View>
                 ) : (
@@ -283,7 +283,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
               <Link href="/outfits/suggestions" asChild>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Crear outfit con esta prenda"
+                  accessibilityLabel={t('Crear outfit con esta prenda')}
                   accessibilityState={{ disabled: detail.garment.archived }}
                   disabled={detail.garment.archived}
                   style={{
@@ -299,7 +299,7 @@ export function GarmentDetailScreen({ id }: { id: string }) {
                 >
                   <Ionicons name="sparkles-outline" size={20} color={colors.onPrimary} />
                   <Text style={{ color: colors.onPrimary, fontSize: 15, fontWeight: '700' }}>
-                    Crear outfit con esta prenda
+                    {t('Crear outfit con esta prenda')}
                   </Text>
                 </Pressable>
               </Link>
@@ -328,15 +328,14 @@ export function GarmentDetailScreen({ id }: { id: string }) {
               accessibilityRole="header"
               style={{ color: colors.ink, fontSize: 20, fontWeight: '700' }}
             >
-              Gestionar prenda
+              {t('Gestionar prenda')}
             </Text>
             <Text style={styles.body}>
-              Archivar conserva el historial y la oculta de nuevas propuestas. Eliminar borra la
-              prenda y su imagen; no se podrá recuperar.
+              {t('Archivar conserva el historial y la oculta de nuevas propuestas. Eliminar borra la prenda y su imagen; no se podrá recuperar.')}
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Archivar prenda"
+              accessibilityLabel={t('Archivar prenda')}
               disabled={detail.action.busy === 'archive'}
               onPress={() => {
                 setConfirm(false);
@@ -350,11 +349,11 @@ export function GarmentDetailScreen({ id }: { id: string }) {
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ color: colors.onPrimary, fontWeight: '700' }}>Archivar</Text>
+              <Text style={{ color: colors.onPrimary, fontWeight: '700' }}>{t('Archivar')}</Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Eliminar definitivamente"
+              accessibilityLabel={t('Eliminar definitivamente')}
               disabled={detail.action.busy === 'delete'}
               onPress={() => {
                 setConfirm(false);
@@ -370,16 +369,16 @@ export function GarmentDetailScreen({ id }: { id: string }) {
               }}
             >
               <Text style={{ color: colors.error, fontWeight: '700' }}>
-                Eliminar definitivamente
+                {t('Eliminar definitivamente')}
               </Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Cancelar"
+              accessibilityLabel={t('Cancelar')}
               onPress={() => setConfirm(false)}
               style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}
             >
-              <Text style={{ color: colors.muted, fontWeight: '600' }}>Cancelar</Text>
+              <Text style={{ color: colors.muted, fontWeight: '600' }}>{t('Cancelar')}</Text>
             </Pressable>
           </View>
         </View>

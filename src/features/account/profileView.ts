@@ -1,5 +1,6 @@
 import type { ProfileRef } from '../../contracts/account/index.ts';
 import { STYLE_OPTIONS } from '../../contracts/account/style.ts';
+import { t, tWord } from '../../i18n/translate.ts';
 
 export function displayNameFromEmail(email: string): string {
   const local = email.split('@')[0] ?? '';
@@ -8,7 +9,7 @@ export function displayNameFromEmail(email: string): string {
     .trim()
     .split(/\s+/)
     .filter(Boolean);
-  if (words.length === 0) return 'Tu cuenta';
+  if (words.length === 0) return t('Tu cuenta');
   return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
 }
 
@@ -22,15 +23,16 @@ export function initialsFromEmail(email: string): string {
 }
 
 export function styleSummary(profile: ProfileRef): string {
-  if (profile.styleTags.length === 0) return 'Sin estilo todavía';
+  if (profile.styleTags.length === 0) return t('Sin estilo todavía');
   // Tags are stored as catalogue ids ('sporty'): show the label the user picked ('Deportivo').
   return profile.styleTags
     .map((tag) => STYLE_OPTIONS.find((option) => option.id === tag)?.label ?? tag)
+    .map((label) => tWord(label))
     .join(' · ');
 }
 
 export function citySummary(profile: ProfileRef): string {
-  return profile.city?.name ?? 'Sin ciudad todavía';
+  return profile.city?.name ?? t('Sin ciudad todavía');
 }
 
 export function preferenceSummary(profile: ProfileRef): string {
@@ -53,9 +55,9 @@ function timeAgo(date: Date, now: Date): string {
   const day = (value: Date) => Date.UTC(value.getFullYear(), value.getMonth(), value.getDate());
   const days = Math.round((day(now) - day(date)) / 86_400_000);
   const plural = (count: number, one: string, many: string) =>
-    'hace ' + count + ' ' + (count === 1 ? one : many);
-  if (days <= 0) return 'hoy';
-  if (days === 1) return 'ayer';
+    t('hace {count} ' + (count === 1 ? one : many), { count });
+  if (days <= 0) return t('hoy');
+  if (days === 1) return t('ayer');
   if (days < 7) return plural(days, 'día', 'días');
   if (days < 30) return plural(Math.floor(days / 7), 'semana', 'semanas');
   if (days < 365) return plural(Math.floor(days / 30), 'mes', 'meses');
@@ -63,9 +65,9 @@ function timeAgo(date: Date, now: Date): string {
 }
 
 export function bodyPhotoLabel(profile: ProfileRef, now: Date = new Date()): string {
-  if (!profile.bodyPhotoPath) return 'Añade una foto de cuerpo entero';
+  if (!profile.bodyPhotoPath) return t('Añade una foto de cuerpo entero');
   const date = bodyPhotoDate(profile.bodyPhotoPath);
-  return date ? 'Actualizada ' + timeAgo(date, now) : 'Foto añadida';
+  return date ? t('Actualizada ') + timeAgo(date, now) : t('Foto añadida');
 }
 
 export const PRIVACY_POINTS: string[] = [
@@ -79,7 +81,7 @@ export const DELETE_CONFIRM_WORD = 'ELIMINAR';
 
 /** Case and surrounding spaces are ignored so mobile autocapitalisation does not block it. */
 export function isDeleteConfirmed(input: string): boolean {
-  return input.trim().toUpperCase() === DELETE_CONFIRM_WORD;
+  return input.trim().toUpperCase() === t(DELETE_CONFIRM_WORD);
 }
 
 /** Name shown in the profile (and offered to C's greeting): chosen name, else derived from email. */

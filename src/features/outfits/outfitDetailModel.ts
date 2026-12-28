@@ -16,6 +16,7 @@ import type {
   SaveLookRequest,
   TryonRequest,
 } from '../../contracts/outfits/index.ts';
+import { t, tWord } from '../../i18n/translate.ts';
 
 /** US-11: detalle de outfit, cambio de prenda, uso idempotente y salida a Probar/Guardar. */
 
@@ -76,13 +77,13 @@ export function ownGarments(garments: GarmentRef[], userId: string): GarmentRef[
 
 export function colorsLabel(colors: string[]): string {
   const clean = colors.map((color) => color.trim()).filter(Boolean);
-  if (clean.length === 0) return 'Sin colores';
-  return clean.map(capitalize).join(', ');
+  if (clean.length === 0) return t('Sin colores');
+  return clean.map((color) => capitalize(tWord(color))).join(', ');
 }
 
 export function wornCountLabel(count: number): string {
-  if (count <= 0) return 'Sin usos todavía';
-  return count === 1 ? '1 uso' : count + ' usos';
+  if (count <= 0) return t('Sin usos todavía');
+  return t(count === 1 ? '1 uso' : '{count} usos', { count });
 }
 
 /**
@@ -94,13 +95,13 @@ export function lookTitle(pieces: DetailGarment[], occasion: string): string {
   for (const piece of pieces) {
     if (!piece.present) continue;
     for (const raw of piece.colors) {
-      const word = capitalize(raw.trim());
+      const word = capitalize(tWord(raw.trim()));
       if (word && !colors.includes(word)) colors.push(word);
     }
   }
   if (colors.length >= 2) return colors.slice(0, 2).join(' & ');
   if (colors.length === 1) return colors[0];
-  return 'Look · ' + capitalize(occasion);
+  return 'Look · ' + capitalize(tWord(occasion));
 }
 
 export function buildOutfitDetailView(
@@ -119,7 +120,7 @@ export function buildOutfitDetailView(
       return {
         id,
         category: null,
-        label: 'Prenda no disponible',
+        label: t('Prenda no disponible'),
         name: '',
         colors: [],
         present: false,
@@ -131,8 +132,8 @@ export function buildOutfitDetailView(
     const piece: DetailGarment = {
       id,
       category: garment.category,
-      label: CATEGORY_LABELS[garment.category],
-      name: garment.name?.trim() ?? '',
+      label: tWord(CATEGORY_LABELS[garment.category]),
+      name: tWord(garment.name?.trim() ?? ''),
       colors: [...garment.colors],
       present: true,
       archived,
@@ -145,12 +146,15 @@ export function buildOutfitDetailView(
 
   const missingIds = pieces.filter((piece) => !piece.present).map((piece) => piece.id);
   const archivedCount = pieces.filter((piece) => piece.archived).length;
-  const occasion = outfit.occasion.trim() || 'Sin ocasión';
+  const occasion = outfit.occasion.trim() || t('Sin ocasión');
   const explanation =
-    outfit.explanation.trim() ||
-    'Este look combina ' +
-      pieces.length +
-      (pieces.length === 1 ? ' prenda de tu armario.' : ' prendas de tu armario.');
+    t(outfit.explanation.trim()) ||
+    t(
+      pieces.length === 1
+        ? 'Este look combina 1 prenda de tu armario.'
+        : 'Este look combina {count} prendas de tu armario.',
+      { count: pieces.length },
+    );
 
   return {
     id: outfit.id,
@@ -208,11 +212,11 @@ export function replacementOptions(
       const option: ReplacementOption = {
         id: garment.id,
         category: garment.category,
-        label: CATEGORY_LABELS[garment.category],
+        label: tWord(CATEGORY_LABELS[garment.category]),
         colors: [...garment.colors],
         styleTags: [...garment.styleTags],
       };
-      if (garment.name?.trim()) option.name = garment.name.trim();
+      if (garment.name?.trim()) option.name = tWord(garment.name.trim());
       if (garment.imagePath) option.imagePath = garment.imagePath;
       return option;
     });
@@ -344,7 +348,7 @@ export function buildSaveLookRequest(
       'Este outfit no tiene imágenes guardadas para enviar al lookbook.',
     );
   }
-  const name = (suggestedName ?? 'Look · ' + capitalize(outfit.occasion)).trim().slice(0, 80);
+  const name = (suggestedName ?? 'Look · ' + capitalize(tWord(outfit.occasion))).trim().slice(0, 80);
   return parseSaveLookRequest({
     outfitId: outfit.id,
     garmentIds: [...outfit.garmentIds],
@@ -368,7 +372,7 @@ export function planTryon(outfit: OutfitRef): TryonPlan {
   } catch (error) {
     return {
       ok: false,
-      message: error instanceof DomainError ? error.message : 'No se puede probar este outfit.',
+      message: error instanceof DomainError ? error.message : t('No se puede probar este outfit.'),
     };
   }
 }
@@ -387,16 +391,16 @@ export function planSaveLook(outfit: OutfitRef, garments: GarmentRef[]): SaveLoo
       message:
         error instanceof DomainError
           ? error.message
-          : 'No se ha podido preparar el look para guardarlo.',
+          : t('No se ha podido preparar el look para guardarlo.'),
     };
   }
 }
 
 export function describeWear(marked: MarkedWear): string {
-  if (marked.replayed) return 'Este uso ya estaba registrado: no se ha sumado otro.';
+  if (marked.replayed) return t('Este uso ya estaba registrado: no se ha sumado otro.');
   const count = marked.outfit.wornCount;
-  if (count === 1) return 'Registrado. Lo has usado 1 vez.';
-  return 'Registrado. Lo has usado ' + count + ' veces.';
+  if (count === 1) return t('Registrado. Lo has usado 1 vez.');
+  return t('Registrado. Lo has usado {count} veces.', { count });
 }
 
 /** Valida la petición de uso antes de salir al puerto con la clave de idempotencia indicada. */

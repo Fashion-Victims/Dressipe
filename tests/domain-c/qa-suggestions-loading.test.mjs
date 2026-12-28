@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { fixtureGarments } from '../../src/features/outfits/fixtures.ts';
 import {
   createFixtureSuggestionsDeps,
@@ -11,7 +12,7 @@ import {
 } from '../../src/features/outfits/useSuggestionsScreen.ts';
 import { creatingLooksCopy } from '../../src/features/outfits/whatToWearModel.ts';
 
-const read = (path) => readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8');
+const read = (path) => plainSource(readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8'));
 const USER = 'demo-user-001';
 
 const own = (category, id) => {

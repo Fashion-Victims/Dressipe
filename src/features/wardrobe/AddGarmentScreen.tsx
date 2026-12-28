@@ -14,6 +14,7 @@ import { getWardrobeRuntime } from './runtime.ts';
 import { colors, DemoBadge, styles } from './ui.tsx';
 import { useAddGarment } from './useAddGarment.ts';
 import { Text } from '../../ui/Text.tsx';
+import { t } from '../../i18n/translate';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -83,7 +84,7 @@ function Preview({ uri }: { uri?: string }) {
     >
       {uri ? (
         <Image
-          accessibilityLabel="Imagen de la prenda capturada"
+          accessibilityLabel={t('Imagen de la prenda capturada')}
           source={{ uri }}
           resizeMode="contain"
           style={{ width: '100%', height: '100%' }}
@@ -115,11 +116,11 @@ function Guide() {
       >
         <Ionicons name="shirt-outline" size={72} color={colors.onPrimary} />
         <Text style={[styles.body, { textAlign: 'center', maxWidth: 240 }]}>
-          Centra una sola prenda sobre un fondo liso.
+          {t('Centra una sola prenda sobre un fondo liso.')}
         </Text>
       </View>
       <Text style={[styles.small, { textAlign: 'center', maxWidth: 320 }]}>
-        Recortaremos y comprimiremos la imagen automáticamente. El archivo final no supera 4 MB.
+        {t('Recortaremos y comprimiremos la imagen automáticamente. El archivo final no supera 4 MB.')}
       </Text>
     </View>
   );
@@ -144,14 +145,14 @@ export function AddGarmentScreen() {
       <View style={styles.inner}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 16 }}>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={styles.eyebrow}>Añade a tu armario</Text>
+            <Text style={styles.eyebrow}>{t('Añade a tu armario')}</Text>
             <Text accessibilityRole="header" style={styles.title}>
-              Añadir prenda
+              {t('Añadir prenda')}
             </Text>
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Cerrar y volver"
+            accessibilityLabel={t('Cerrar y volver')}
             onPress={flow.cancel}
             style={{
               width: 44,
@@ -172,13 +173,13 @@ export function AddGarmentScreen() {
           <>
             <Guide />
             <ActionButton
-              label="Hacer foto"
+              label={t('Hacer foto')}
               icon="camera-outline"
               disabled={flow.picking}
               onPress={() => void flow.select('camera')}
             />
             <ActionButton
-              label="Elegir de la galería"
+              label={t('Elegir de la galería')}
               icon="images-outline"
               variant="secondary"
               disabled={flow.picking}
@@ -186,7 +187,7 @@ export function AddGarmentScreen() {
             />
             {Platform.OS === 'web' && (
               <Text style={[styles.small, { textAlign: 'center' }]}>
-                En web, ambas opciones abren el selector de archivos.
+                {t('En web, ambas opciones abren el selector de archivos.')}
               </Text>
             )}
           </>
@@ -199,12 +200,12 @@ export function AddGarmentScreen() {
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <ActivityIndicator color={colors.onPrimary} />
                 <Text accessibilityLiveRegion="polite" style={styles.body}>
-                  {INTAKE_COPY[flow.status]}
+                  {t(INTAKE_COPY[flow.status])}
                 </Text>
               </View>
             </View>
             <ActionButton
-              label="Cancelar"
+              label={t('Cancelar')}
               icon="close-outline"
               variant="secondary"
               onPress={flow.cancel}
@@ -236,25 +237,25 @@ export function AddGarmentScreen() {
                     accessibilityLiveRegion="polite"
                     style={{ color: colors.ink, fontSize: 16, fontWeight: '700' }}
                   >
-                    Analizando tu prenda…
+                    {t('Analizando tu prenda…')}
                   </Text>
                   <Text style={styles.small}>
-                    Detectaremos la categoría, el color y la temporada. Después podrás revisarlo.
+                    {t('Detectaremos la categoría, el color y la temporada. Después podrás revisarlo.')}
                   </Text>
                   <Text style={styles.small}>
-                    Continuando con las etiquetas…
-                    {mode === 'fixture' ? ' Demo: el análisis es simulado.' : ''}
+                    {t('Continuando con las etiquetas…')}
+                    {mode === 'fixture' ? t(' Demo: el análisis es simulado.') : ''}
                   </Text>
                 </View>
               </View>
             </View>
             <ActionButton
-              label="Revisar etiquetas"
+              label={t('Revisar etiquetas')}
               icon="pricetags-outline"
               onPress={flow.goToTags}
             />
             <ActionButton
-              label="Cancelar"
+              label={t('Cancelar')}
               icon="close-outline"
               variant="secondary"
               onPress={flow.cancel}
@@ -275,23 +276,23 @@ export function AddGarmentScreen() {
                 accessibilityLiveRegion="polite"
                 style={{ color: colors.error, fontSize: 15, lineHeight: 22 }}
               >
-                {flow.error?.message ?? 'No se ha podido añadir la prenda.'}
+                {t(flow.error?.message ?? 'No se ha podido añadir la prenda.')}
               </Text>
               {flow.error?.code === 'PERMISSION_DENIED' && (
                 <Text style={styles.small}>
-                  Puedes activar el permiso en los ajustes del sistema y volver a intentarlo.
+                  {t('Puedes activar el permiso en los ajustes del sistema y volver a intentarlo.')}
                 </Text>
               )}
             </View>
             {canRetry && (
               <ActionButton
-                label="Reintentar"
+                label={t('Reintentar')}
                 icon="refresh-outline"
                 onPress={() => void flow.retry()}
               />
             )}
             <ActionButton
-              label="Elegir otra imagen"
+              label={t('Elegir otra imagen')}
               icon="images-outline"
               variant="secondary"
               onPress={flow.reset}

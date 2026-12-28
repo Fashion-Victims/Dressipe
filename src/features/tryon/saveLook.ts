@@ -5,6 +5,7 @@
 import { TRYON_IMAGE_BUCKET } from '../../contracts/account/index.ts';
 import { toSaveLookRequest } from '../../contracts/tryon/index.ts';
 import type { SaveLookRequest, TryonRef } from '../../contracts/tryon/index.ts';
+import { t } from '../../i18n/translate.ts';
 
 export const SAVE_LOOK_PATHNAME = '/lookbook/save';
 
@@ -15,7 +16,7 @@ export type SaveLookParams = SaveLookRequest & { assets: { bucket: string; path:
 export function saveLookParams(
   tryons: TryonRef[],
   outfitId?: string,
-  suggestedName = 'Mi prueba virtual',
+  suggestedName = t('Mi prueba virtual'),
 ): SaveLookParams | undefined {
   const latest = new Map<string, TryonRef>();
   for (const tryon of tryons) latest.set(tryon.garmentId, tryon);

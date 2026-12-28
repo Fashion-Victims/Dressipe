@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import {
   TRYON_HEIGHT,
   collageTileHeight,
@@ -64,10 +65,10 @@ test('collage photos have a fixed height and never grow past the try-on next to 
   assert.equal(collageTileHeight(1, true), TRYON_HEIGHT);
   assert.equal(collageTileHeight(2, true) * 2 + 6, TRYON_HEIGHT);
   assert.equal(collageTileHeight(1, false), 64);
-  const cards = readFileSync(
+  const cards = plainSource(readFileSync(
     new URL('../../src/features/lookbook/LookCards.tsx', import.meta.url),
     'utf8',
-  );
+  ));
   assert.match(cards, /style=\{\[s\.tile, \{ height \}\]\}/);
   assert.doesNotMatch(cards, /(collage|collageRow|tile|tryon|thumb): \{[^}]*flexGrow/);
 });
@@ -88,7 +89,7 @@ test('the highlight counts different garments of this month only', () => {
 
 test('cards open the look, share is a separate 44 px target and body photos ask first', () => {
   const read = (file) =>
-    readFileSync(new URL('../../src/features/lookbook/' + file, import.meta.url), 'utf8');
+    plainSource(readFileSync(new URL('../../src/features/lookbook/' + file, import.meta.url), 'utf8'));
   const cards = read('LookCards.tsx');
   assert.match(cards, /accessibilityLabel=\{'Ver ' \+ look\.name\}/);
   assert.match(cards, /accessibilityLabel=\{'Compartir ' \+ look\.name\}/);

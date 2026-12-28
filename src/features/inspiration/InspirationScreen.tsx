@@ -11,6 +11,7 @@ import { CropCapture } from './CropCapture';
 import type { Crop } from './captureCrop';
 import { fixtureInspiration } from './fixtures';
 import { Text, TextInput } from '../../ui/Text';
+import { t } from '../../i18n/translate';
 
 /** The illustrated example only exists in demo mode: the live service has no fixture to analyse. */
 function isDemo() {
@@ -38,23 +39,23 @@ export default function InspirationScreen({ headerAside }: { headerAside?: React
       router.push({ pathname: '/your-version/[id]', params: { id: inspiration.id } });
     } catch (e) { setError(caught(e)); } finally { setBusy(false); }
   }
-  return <Page eyebrow="Combina la inspiración con tu armario" title="Un look que te gusta. Un armario que ya tienes." aside={headerAside}>
-    <Text style={styles.body}>Convierte una idea en tu propia combinación. Empieza con un enlace o una captura del look.</Text>
+  return <Page eyebrow={t('Combina la inspiración con tu armario')} title={t('Un look que te gusta. Un armario que ya tienes.')} aside={headerAside}>
+    <Text style={styles.body}>{t('Convierte una idea en tu propia combinación. Empieza con un enlace o una captura del look.')}</Text>
     <View style={styles.card}>
-      <Text style={styles.heading}>Trae tu inspiración</Text><Text style={styles.small}>Enlace de Pinterest o de una página pública</Text>
-      <TextInput accessibilityLabel="Enlace de inspiración" placeholder="https://…" value={url} onChangeText={(value) => { setUrl(value); setImage(undefined); }} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={styles.input} editable={!busy} />
-      <Text style={styles.small}>Si una página no permite leer su imagen, utiliza una captura. Podrás recortarla para quedarte con una sola prenda.</Text>
-      <Button label={image ? 'Cambiar captura seleccionada' : 'Subir una captura'} onPress={() => void pickImage()} disabled={busy} secondary />
-      {image && <><Image source={{ uri: preview }} accessibilityLabel="Vista previa de la captura seleccionada" style={{ width: '100%', height: 240 }} resizeMode="contain" />
-        <Text style={styles.small}>Captura lista para analizar.</Text></>}
-      <Button label="Crear mi versión" onPress={() => void analyze()} disabled={busy || (!url.trim() && !image)} />
+      <Text style={styles.heading}>{t('Trae tu inspiración')}</Text><Text style={styles.small}>{t('Enlace de Pinterest o de una página pública')}</Text>
+      <TextInput accessibilityLabel={t('Enlace de inspiración')} placeholder="https://…" value={url} onChangeText={(value) => { setUrl(value); setImage(undefined); }} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={styles.input} editable={!busy} />
+      <Text style={styles.small}>{t('Si una página no permite leer su imagen, utiliza una captura. Podrás recortarla para quedarte con una sola prenda.')}</Text>
+      <Button label={image ? t('Cambiar captura seleccionada') : t('Subir una captura')} onPress={() => void pickImage()} disabled={busy} secondary />
+      {image && <><Image source={{ uri: preview }} accessibilityLabel={t('Vista previa de la captura seleccionada')} style={{ width: '100%', height: 240 }} resizeMode="contain" />
+        <Text style={styles.small}>{t('Captura lista para analizar.')}</Text></>}
+      <Button label={t('Crear mi versión')} onPress={() => void analyze()} disabled={busy || (!url.trim() && !image)} />
     </View>
-    {busy && <Loading label="Estamos identificando las prendas del look…" />}{error && <Notice message={error} />}
+    {busy && <Loading label={t('Estamos identificando las prendas del look…')} />}{error && <Notice message={error} />}
     {isDemo() && <View style={styles.card}>
-      <Text style={styles.eyebrow}>PRUEBA EL RECORRIDO</Text><Text style={styles.heading}>Más posibilidades con lo que ya tienes.</Text>
-      <Art asset={fixtureInspiration.asset} label="Ilustración de ejemplo: camiseta blanca, pantalón azul y zapatillas" />
-      <Text style={styles.small}>Ejemplo ilustrado. La demo no analiza tus imágenes ni consume créditos de IA.</Text>
-      <Button label="Explorar el ejemplo" onPress={() => void analyze(true)} disabled={busy} secondary />
+      <Text style={styles.eyebrow}>{t('PRUEBA EL RECORRIDO')}</Text><Text style={styles.heading}>{t('Más posibilidades con lo que ya tienes.')}</Text>
+      <Art asset={fixtureInspiration.asset} label={t('Ilustración de ejemplo: camiseta blanca, pantalón azul y zapatillas')} />
+      <Text style={styles.small}>{t('Ejemplo ilustrado. La demo no analiza tus imágenes ni consume créditos de IA.')}</Text>
+      <Button label={t('Explorar el ejemplo')} onPress={() => void analyze(true)} disabled={busy} secondary />
     </View>}
     {capture && <CropCapture capture={capture} onCancel={() => setCapture(null)} onUse={takeCrop} />}
   </Page>;

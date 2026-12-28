@@ -1,6 +1,8 @@
 import { CATEGORY_LABELS, isGarmentAvailable } from '../../contracts/outfits/index.ts';
 import type { GarmentRef, OutfitSuggestion } from '../../contracts/outfits/index.ts';
-import { describeWeather, isCold, isRainy, isWarm } from '../../contracts/weather/index.ts';
+import { isCold, isRainy, isWarm } from '../../contracts/weather/index.ts';
+import { t, tWord } from '../../i18n/translate.ts';
+import { weatherText } from '../../i18n/weather.ts';
 import type { WeatherRef } from '../../contracts/weather/index.ts';
 
 export type SuggestInput = {
@@ -107,14 +109,19 @@ function buildExplanation(
   garments: GarmentRef[],
   weather?: WeatherRef,
 ): string {
-  const categories = garments.map((item) => CATEGORY_LABELS[item.category]).join(', ');
+  const values = {
+    occasion: tWord(occasion),
+    garments: garments.map((item) => tWord(CATEGORY_LABELS[item.category])).join(', '),
+  };
   if (weather) {
-    return 'Para ' + occasion + ' con ' + describeWeather(weather) + ': ' + categories + '.';
+    return t('Para {occasion} con {weather}: {garments}.', {
+      ...values,
+      weather: weatherText(weather),
+    });
   }
-  return (
-    'Para ' + occasion + ' sin datos de tiempo; propuesta basada en la ocasión y tu armario: ' +
-    categories +
-    '.'
+  return t(
+    'Para {occasion} sin datos de tiempo; propuesta basada en la ocasión y tu armario: {garments}.',
+    values,
   );
 }
 

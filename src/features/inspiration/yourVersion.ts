@@ -1,6 +1,7 @@
 /** Pure rules of the «Tu versión» screen (Figma GWk0pP2q8E0lZ5l1wbmMY7, 1:1389). */
 import { CATEGORY_LABELS } from '../../contracts/wardrobe/index.ts';
 import type { GarmentRef, InspirationPiece } from '../../contracts/lookbook/index.ts';
+import { getLanguage, tWord } from '../../i18n/translate.ts';
 
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
@@ -64,13 +65,21 @@ export function similarity(piece: InspirationPiece, garment: Pick<GarmentRef, 'c
 export const HIGH_SIMILARITY = 75;
 
 export function garmentTitle(garment: Pick<GarmentRef, 'category' | 'name'>): string {
-  return garment.name?.trim() || CATEGORY_LABELS[garment.category];
+  return tWord(garment.name?.trim() ?? '') || tWord(CATEGORY_LABELS[garment.category]);
 }
 /** «Parte de arriba · Blanco»; without repeating the category when it is already the title. */
 export function garmentDetail(garment: Pick<GarmentRef, 'category' | 'colors' | 'name'>): string {
-  const color = garment.colors.join(', ');
-  const parts = garment.name?.trim() ? [CATEGORY_LABELS[garment.category], color] : [color];
+  const color = garment.colors.map(tWord).join(', ');
+  const parts = garment.name?.trim() ? [tWord(CATEGORY_LABELS[garment.category]), color] : [color];
   return parts.filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' · ');
+}
+
+/** The AI describes the pieces in Spanish; in English the colour and the category are shown. */
+export function pieceLabel(piece: InspirationPiece): string {
+  if (getLanguage() === 'es') return piece.description;
+  const words = [...piece.colors.slice(0, 1), CATEGORY_LABELS[piece.category]].map(tWord);
+  const label = words.join(' ').toLowerCase();
+  return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 export const COLLAGE_HEIGHT = 184;

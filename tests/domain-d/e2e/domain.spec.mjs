@@ -73,6 +73,8 @@ test('capture fallback accepts an original image without pretending that demo an
   await (await chooser).setFiles('assets/domain-d/inspiration.png');
   // Drag the bottom right corner to the middle: the preview must keep the proportions of the crop.
   await expect(page.getByText('Recorta la captura')).toBeVisible();
+  // The crop screen slides up: hover waits until the corner stops moving, so its position is final.
+  await page.getByTestId('crop-bottomRight').hover();
   const corner = await page.getByTestId('crop-bottomRight').boundingBox();
   const frame = await page.getByTestId('crop-frame').boundingBox();
   const start = { x: corner.x + corner.width / 2, y: corner.y + corner.height / 2 };

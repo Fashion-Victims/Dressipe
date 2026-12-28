@@ -26,6 +26,7 @@ import { DISPLAY_NAME_MAX } from '../../contracts/account/index.ts';
 import { destinationFor, type AuthResult } from './authMachine.ts';
 import { demoCredentials } from './runtime.ts';
 import { useAuth, type AuthMode } from './useAuth.ts';
+import { t } from '../../i18n/translate';
 
 const welcomeImages = {
   hero: require('../../../assets/account/welcome/hero-outfit.jpeg'),
@@ -193,7 +194,7 @@ export function WelcomeScreen() {
           </View>
 
           <View
-            accessibilityLabel="Collage de outfits de inspiración"
+            accessibilityLabel={t('Collage de outfits de inspiración')}
             style={{ flexDirection: 'row', gap: spacing.bento, minHeight: 300 }}
           >
             <View style={{ flex: 7 }}>
@@ -206,7 +207,7 @@ export function WelcomeScreen() {
                 }}
               >
                 <Image
-                  accessibilityLabel="Camisa de lino salvia con pantalón ancho color avena"
+                  accessibilityLabel={t('Camisa de lino salvia con pantalón ancho color avena')}
                   source={welcomeImages.hero}
                   resizeMode="cover"
                   style={{ width: '100%', height: '100%' }}
@@ -245,7 +246,7 @@ export function WelcomeScreen() {
                 }}
               >
                 <Image
-                  accessibilityLabel="Cárdigan de punto crema con vaqueros rectos claros"
+                  accessibilityLabel={t('Cárdigan de punto crema con vaqueros rectos claros')}
                   source={welcomeImages.top}
                   resizeMode="cover"
                   style={{ width: '100%', height: '100%' }}
@@ -261,7 +262,7 @@ export function WelcomeScreen() {
                 }}
               >
                 <Image
-                  accessibilityLabel="Americana gris sobre camiseta blanca y chinos beige"
+                  accessibilityLabel={t('Americana gris sobre camiseta blanca y chinos beige')}
                   source={welcomeImages.bottom}
                   resizeMode="cover"
                   style={{ width: '100%', height: '100%' }}
@@ -273,23 +274,23 @@ export function WelcomeScreen() {
           <View style={{ gap: spacing.lg }}>
             <View style={{ gap: spacing.sm }}>
               <AppText variant="bodyMd" tone="muted">
-                Estilo diario, tranquilo y sostenible
+                {t('Estilo diario, tranquilo y sostenible')}
               </AppText>
               <AppText variant="displayLgMobile" accessibilityRole="header">
-                Viste con lo que ya tienes
+                {t('Viste con lo que ya tienes')}
               </AppText>
             </View>
             <View style={{ gap: spacing.bento }}>
-              <Button label="Crear cuenta" onPress={() => openForm('signUp')} fullWidth />
+              <Button label={t('Crear cuenta')} onPress={() => openForm('signUp')} fullWidth />
               <Button
-                label="Iniciar sesión"
+                label={t('Iniciar sesión')}
                 variant="secondary"
                 onPress={() => openForm('signIn')}
                 fullWidth
               />
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Probar la cuenta demo"
+                accessibilityLabel={t('Probar la cuenta demo')}
                 disabled={submitting}
                 onPress={() => void demo()}
                 style={{
@@ -300,24 +301,24 @@ export function WelcomeScreen() {
                 }}
               >
                 <AppText variant="labelMd" tone="muted" style={{ textDecorationLine: 'underline' }}>
-                  {submitting ? 'Entrando…' : 'Probar la cuenta demo'}
+                  {submitting ? t('Entrando…') : t('Probar la cuenta demo')}
                 </AppText>
               </Pressable>
               {!formOpen && confirmation && (
                 <StatusBanner
                   tone="success"
-                  title="Revisa tu correo"
+                  title={t('Revisa tu correo')}
                   message={
-                    'Hemos enviado un enlace de confirmación a ' +
+                    t('Hemos enviado un enlace de confirmación a ') +
                     confirmation +
-                    '. Ábrelo y vuelve a iniciar sesión.'
+                    t('. Ábrelo y vuelve a iniciar sesión.')
                   }
                 />
               )}
               {!formOpen && auth.status === 'error' && auth.error && (
                 <StatusBanner
                   tone="error"
-                  title="No hemos podido entrar"
+                  title={t('No hemos podido entrar')}
                   message={auth.error.message}
                 />
               )}
@@ -343,21 +344,21 @@ export function WelcomeScreen() {
         >
           <Card style={{ width: '100%', maxWidth: 420, alignSelf: 'center', gap: spacing.md }}>
             <AppText variant="headlineMd" accessibilityRole="header">
-              {mode === 'signIn' ? 'Iniciar sesión' : 'Crear cuenta'}
+              {mode === 'signIn' ? t('Iniciar sesión') : t('Crear cuenta')}
             </AppText>
             <AppText variant="bodySm" tone="muted">
               {mode === 'signIn'
-                ? 'Vuelve a tu armario y a tus combinaciones.'
-                : 'Crea tu cuenta para guardar prendas y looks.'}
+                ? t('Vuelve a tu armario y a tus combinaciones.')
+                : t('Crea tu cuenta para guardar prendas y looks.')}
             </AppText>
 
             {mode === 'signUp' && (
               <View style={{ gap: 6 }}>
                 <AppText variant="labelMd" tone="muted">
-                  Nombre
+                  {t('Nombre')}
                 </AppText>
                 <TextInput
-                  accessibilityLabel="Nombre"
+                  accessibilityLabel={t('Nombre')}
                   value={name}
                   onChangeText={setName}
                   onFocus={() => setFocused('name')}
@@ -367,7 +368,7 @@ export function WelcomeScreen() {
                   textContentType="givenName"
                   autoComplete="name"
                   maxLength={DISPLAY_NAME_MAX}
-                  placeholder="¿Cómo quieres que te llamemos?"
+                  placeholder={t('¿Cómo quieres que te llamemos?')}
                   placeholderTextColor={colors.muted}
                   style={inputStyle(focused === 'name')}
                 />
@@ -389,7 +390,7 @@ export function WelcomeScreen() {
                 keyboardType="email-address"
                 textContentType="emailAddress"
                 autoComplete="email"
-                placeholder="tu@email.com"
+                placeholder={t('tu@email.com')}
                 placeholderTextColor={colors.muted}
                 style={inputStyle(focused === 'email')}
               />
@@ -397,11 +398,11 @@ export function WelcomeScreen() {
 
             <View style={{ gap: 6 }}>
               <AppText variant="labelMd" tone="muted">
-                Contraseña
+                {t('Contraseña')}
               </AppText>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <TextInput
-                  accessibilityLabel="Contraseña"
+                  accessibilityLabel={t('Contraseña')}
                   value={password}
                   onChangeText={setPassword}
                   onFocus={() => setFocused('password')}
@@ -411,13 +412,13 @@ export function WelcomeScreen() {
                   autoCorrect={false}
                   textContentType="password"
                   autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'}
-                  placeholder="Mínimo 8 caracteres"
+                  placeholder={t('Mínimo 8 caracteres')}
                   placeholderTextColor={colors.muted}
                   style={[inputStyle(focused === 'password'), { flex: 1, paddingRight: 44 }]}
                 />
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  accessibilityLabel={showPassword ? t('Ocultar contraseña') : t('Mostrar contraseña')}
                   onPress={() => setShowPassword((value) => !value)}
                   style={{
                     width: touchTarget,
@@ -439,13 +440,13 @@ export function WelcomeScreen() {
             {auth.status === 'error' && auth.error && (
               <StatusBanner
                 tone="error"
-                title="No hemos podido continuar"
+                title={t('No hemos podido continuar')}
                 message={auth.error.message}
               />
             )}
 
             <Button
-              label={mode === 'signIn' ? 'Entrar' : 'Crear cuenta'}
+              label={mode === 'signIn' ? t('Entrar') : t('Crear cuenta')}
               onPress={() => void submit()}
               loading={submitting}
               disabled={submitting}
@@ -455,7 +456,7 @@ export function WelcomeScreen() {
             {mode === 'signIn' && (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="He olvidado mi contraseña"
+                accessibilityLabel={t('He olvidado mi contraseña')}
                 onPress={() => {
                   setFormOpen(false);
                   router.push('/auth/reset-password');
@@ -463,7 +464,7 @@ export function WelcomeScreen() {
                 style={{ minHeight: touchTarget, justifyContent: 'center' }}
               >
                 <AppText variant="labelMd" style={{ textDecorationLine: 'underline' }}>
-                  ¿Olvidaste tu contraseña?
+                  {t('¿Olvidaste tu contraseña?')}
                 </AppText>
               </Pressable>
             )}
@@ -471,7 +472,7 @@ export function WelcomeScreen() {
             {mode === 'signIn' && (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Usar credenciales de la cuenta demo"
+                accessibilityLabel={t('Usar credenciales de la cuenta demo')}
                 onPress={() => {
                   setEmail(demoHint.email);
                   setPassword(demoHint.password);
@@ -479,14 +480,14 @@ export function WelcomeScreen() {
                 style={{ minHeight: touchTarget, justifyContent: 'center' }}
               >
                 <AppText variant="bodySm" tone="muted">
-                  Demo: {demoHint.email} · {demoHint.password}
+                  {t('Demo:')} {demoHint.email} · {demoHint.password}
                 </AppText>
               </Pressable>
             )}
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={mode === 'signIn' ? 'Ir a crear cuenta' : 'Ir a iniciar sesión'}
+              accessibilityLabel={mode === 'signIn' ? t('Ir a crear cuenta') : t('Ir a iniciar sesión')}
               onPress={() => {
                 auth.reset();
                 setMode(mode === 'signIn' ? 'signUp' : 'signIn');
@@ -495,19 +496,19 @@ export function WelcomeScreen() {
             >
               <AppText variant="labelMd" style={{ textDecorationLine: 'underline' }}>
                 {mode === 'signIn'
-                  ? '¿No tienes cuenta? Crear una'
-                  : '¿Ya tienes cuenta? Iniciar sesión'}
+                  ? t('¿No tienes cuenta? Crear una')
+                  : t('¿Ya tienes cuenta? Iniciar sesión')}
               </AppText>
             </Pressable>
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Cerrar formulario"
+              accessibilityLabel={t('Cerrar formulario')}
               onPress={() => setFormOpen(false)}
               style={{ minHeight: touchTarget, alignItems: 'center', justifyContent: 'center' }}
             >
               <AppText variant="labelMd" tone="muted">
-                Cancelar
+                {t('Cancelar')}
               </AppText>
             </Pressable>
           </Card>

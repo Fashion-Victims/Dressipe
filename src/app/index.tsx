@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { colors } from '@/ui';
 import { resolveStartRoute, type StartRoute } from '@/features/account/authLinkFlow';
 import { getAccountRuntime } from '@/features/account/runtime';
+import { t } from '../i18n/translate';
 
 // Entry point (US-01.3): restores the session and sends the user to Today, onboarding or welcome.
 export default function Index() {
@@ -22,7 +23,7 @@ export default function Index() {
   if (to) return <Redirect href={to} />;
   return (
     <View
-      accessibilityLabel="Cargando"
+      accessibilityLabel={t('Cargando')}
       style={{
         flex: 1,
         alignItems: 'center',

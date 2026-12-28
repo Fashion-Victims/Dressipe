@@ -4,12 +4,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { createFixtureWeather } from '../../src/lib/weather/mock.ts';
 import { createWeatherService } from '../../src/lib/weather/service.ts';
 import { loadTodayData } from '../../src/features/outfits/useTodayScreen.ts';
 import { latestLookFromLookbook } from '../../src/integration/todayLook.ts';
 
-const read = (path) => readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8');
+const read = (path) => plainSource(readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8'));
 const user = 'demo-user-001';
 const garment = (id, imagePath) => ({
   id,
@@ -92,7 +93,7 @@ test('savedAgoLabel and the occasion-free subtitle (pure helpers in the screen f
   const screen = read('features/outfits/TodayScreen.tsx');
   assert.match(screen, /'Guardado hoy'/);
   assert.match(screen, /'Guardado ayer'/);
-  assert.match(screen, /'Guardado hace ' \+ days \+ ' días'/);
+  assert.match(screen, /t\('Guardado hace \{days\} días', \{ days \}\)/);
   assert.match(screen, /outfitSubtitle\(outfit, outfit\.garmentIds\.length, false\)/);
 });
 

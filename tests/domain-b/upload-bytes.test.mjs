@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from '../ui/plainSource.mjs';
 import { createSupabaseWardrobe } from '../../src/features/wardrobe/api.ts';
 import {
   base64ToBytes,
@@ -96,16 +97,16 @@ test('uploadGarmentImage never stores a text error or an empty file as the photo
 
 test('the add flow passes the prepared bytes to the upload', () => {
   const source = (file) =>
-    readFileSync(new URL('../../src/features/wardrobe/' + file, import.meta.url), 'utf8');
+    plainSource(readFileSync(new URL('../../src/features/wardrobe/' + file, import.meta.url), 'utf8'));
   assert.match(source('useAddGarment.ts'), /base64: prepared\.base64/);
   assert.match(source('imageProcessing.ts'), /base64: stripDataUrl\(saved\.base64/);
 });
 
 test('Mi armario has a floating «Añadir prenda» button once it has garments', () => {
-  const screen = readFileSync(
+  const screen = plainSource(readFileSync(
     new URL('../../src/features/wardrobe/WardrobeScreen.tsx', import.meta.url),
     'utf8',
-  );
+  ));
   assert.match(screen, /function AddGarmentFab\(\)/);
   assert.match(screen, /href="\/garments\/new"/);
   assert.match(screen, /accessibilityLabel="Añadir prenda"/);

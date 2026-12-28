@@ -11,6 +11,7 @@ import {
 import { Chip, colors, GarmentPhoto, seasonAccent, styles, swatchColor } from './ui.tsx';
 import { useGarmentTags } from './useGarmentTags.ts';
 import { Text } from '../../ui/Text.tsx';
+import { t, tWord } from '../../i18n/translate';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -46,7 +47,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Volver"
+            accessibilityLabel={t('Volver')}
             onPress={() => router.back()}
             style={{
               width: 44,
@@ -59,7 +60,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
           >
             <Ionicons name="arrow-back" size={22} color={colors.onPrimary} />
           </Pressable>
-          <Text style={[styles.small, { flex: 1, textAlign: 'center' }]}>Confirmar detalles</Text>
+          <Text style={[styles.small, { flex: 1, textAlign: 'center' }]}>{t('Confirmar detalles')}</Text>
           <View style={{ width: 44 }} />
         </View>
 
@@ -85,15 +86,15 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                 <Ionicons name="checkmark" size={32} color={colors.onPrimary} />
               </View>
               <Text style={{ color: colors.ink, fontSize: 20, fontWeight: '700' }}>
-                Ya está en tu armario
+                {t('Ya está en tu armario')}
               </Text>
               <Text style={[styles.body, { textAlign: 'center', maxWidth: 360 }]}>
-                Hemos guardado las etiquetas. Podrás usar esta prenda en tus combinaciones.
+                {t('Hemos guardado las etiquetas. Podrás usar esta prenda en tus combinaciones.')}
               </Text>
             </View>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Ir a mi armario"
+              accessibilityLabel={t('Ir a mi armario')}
               onPress={tag.goToCloset}
               style={{
                 minHeight: 52,
@@ -104,7 +105,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
               }}
             >
               <Text style={{ color: colors.onPrimary, fontSize: 15, fontWeight: '700' }}>
-                Ir a mi armario
+                {t('Ir a mi armario')}
               </Text>
             </Pressable>
           </>
@@ -113,17 +114,17 @@ export function GarmentTagsScreen({ id }: { id: string }) {
             <View style={{ gap: 2 }}>
               <Text style={styles.eyebrow}>
                 {tag.status === 'loading'
-                  ? 'Analizando tu prenda…'
+                  ? t('Analizando tu prenda…')
                   : tag.source === 'ai'
-                    ? 'Toca cualquier etiqueta para ajustarla'
-                    : 'Completa los detalles'}
+                    ? t('Toca cualquier etiqueta para ajustarla')
+                    : t('Completa los detalles')}
               </Text>
               <Text accessibilityRole="header" style={styles.title}>
                 {tag.status === 'loading'
-                  ? 'Un momento'
+                  ? t('Un momento')
                   : tag.source === 'ai'
-                    ? 'Hemos detectado'
-                    : 'Revisa tu prenda'}
+                    ? t('Hemos detectado')
+                    : t('Revisa tu prenda')}
               </Text>
             </View>
 
@@ -131,7 +132,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
               <View style={[styles.pill, { flexDirection: 'row', alignItems: 'center', gap: 6 }]}>
                 <Ionicons name="sparkles" size={14} color={colors.onPrimary} />
                 <Text style={{ color: colors.onPrimary, fontSize: 13, fontWeight: '600' }}>
-                  Hecho con IA
+                  {t('Hecho con IA')}
                 </Text>
               </View>
             )}
@@ -143,13 +144,13 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                 </Text>
                 <Text style={styles.small}>
                   {retakePhoto
-                    ? 'Repite la foto con una sola prenda o rellena las etiquetas a mano.'
-                    : 'Puedes rellenar las etiquetas a mano o volver a intentar el análisis.'}
+                    ? t('Repite la foto con una sola prenda o rellena las etiquetas a mano.')
+                    : t('Puedes rellenar las etiquetas a mano o volver a intentar el análisis.')}
                 </Text>
                 {retakePhoto ? (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="Repetir foto"
+                    accessibilityLabel={t('Repetir foto')}
                     onPress={() => router.replace('/garments/new')}
                     style={{
                       alignSelf: 'flex-start',
@@ -162,12 +163,12 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                       backgroundColor: colors.card,
                     }}
                   >
-                    <Text style={{ color: colors.onPrimary, fontWeight: '600' }}>Repetir foto</Text>
+                    <Text style={{ color: colors.onPrimary, fontWeight: '600' }}>{t('Repetir foto')}</Text>
                   </Pressable>
                 ) : (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="Volver a analizar"
+                    accessibilityLabel={t('Volver a analizar')}
                     onPress={tag.retryAi}
                     style={{
                       alignSelf: 'flex-start',
@@ -181,7 +182,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                     }}
                   >
                     <Text style={{ color: colors.onPrimary, fontWeight: '600' }}>
-                      Volver a analizar
+                      {t('Volver a analizar')}
                     </Text>
                   </Pressable>
                 )}
@@ -192,57 +193,57 @@ export function GarmentTagsScreen({ id }: { id: string }) {
               <View style={[styles.card, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
                 <Ionicons name="sparkles-outline" size={26} color={colors.onPrimary} />
                 <Text accessibilityLiveRegion="polite" style={styles.body}>
-                  Detectando categoría, color, temporada y estilo…
+                  {t('Detectando categoría, color, temporada y estilo…')}
                 </Text>
               </View>
             ) : (
               <>
-                <Section title="Categoría">
+                <Section title={t('Categoría')}>
                   {CATEGORIES.map((category) => (
                     <Chip
                       key={category}
-                      label={CATEGORY_LABELS[category]}
+                      label={tWord(CATEGORY_LABELS[category])}
                       selected={tag.tags.category === category}
                       onPress={() => tag.setCategory(category)}
-                      accessibilityLabel={'Categoría: ' + CATEGORY_LABELS[category]}
+                      accessibilityLabel={t('Categoría: ') + tWord(CATEGORY_LABELS[category])}
                     />
                   ))}
                 </Section>
 
-                <Section title="Color">
+                <Section title={t('Color')}>
                   {colorOptions.map((colorName) => (
                     <Chip
                       key={colorName}
-                      label={colorName}
+                      label={tWord(colorName)}
                       swatch={swatchColor(colorName)}
                       selected={tag.tags.colors.includes(colorName)}
                       onPress={() => tag.toggleColor(colorName)}
-                      accessibilityLabel={'Color: ' + colorName}
+                      accessibilityLabel={t('Color: ') + tWord(colorName)}
                     />
                   ))}
                 </Section>
 
-                <Section title="Temporada">
+                <Section title={t('Temporada')}>
                   {seasonOptions.map((season) => (
                     <Chip
                       key={season}
-                      label={season}
+                      label={tWord(season)}
                       swatch={seasonAccent(season)}
                       selected={tag.tags.seasons.includes(season)}
                       onPress={() => tag.toggleSeason(season)}
-                      accessibilityLabel={'Temporada: ' + season}
+                      accessibilityLabel={t('Temporada: ') + tWord(season)}
                     />
                   ))}
                 </Section>
 
-                <Section title="Estilo">
+                <Section title={t('Estilo')}>
                   {styleOptions.map((style) => (
                     <Chip
                       key={style}
-                      label={style}
+                      label={tWord(style)}
                       selected={tag.tags.styleTags.includes(style)}
                       onPress={() => tag.toggleStyle(style)}
-                      accessibilityLabel={'Estilo: ' + style}
+                      accessibilityLabel={t('Estilo: ') + tWord(style)}
                     />
                   ))}
                 </Section>
@@ -250,7 +251,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                 {tag.status === 'error' && tag.error && (
                   <View style={[styles.card, { backgroundColor: colors.errorBg }]}>
                     <Text accessibilityRole="alert" style={{ color: colors.error, fontSize: 15 }}>
-                      {tag.error.message}
+                      {t(tag.error.message)}
                     </Text>
                   </View>
                 )}
@@ -264,7 +265,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
 
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Guardar en mi armario"
+                  accessibilityLabel={t('Guardar en mi armario')}
                   accessibilityState={{ disabled: !tag.canSave || isSaving }}
                   disabled={!tag.canSave || isSaving}
                   onPress={() => void tag.save()}
@@ -278,17 +279,17 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                   }}
                 >
                   <Text style={{ color: colors.onPrimary, fontSize: 15, fontWeight: '700' }}>
-                    {isSaving ? 'Guardando…' : 'Guardar en mi armario'}
+                    {isSaving ? t('Guardando…') : t('Guardar en mi armario')}
                   </Text>
                 </Pressable>
                 {!tag.canSave && (
                   <Text style={[styles.small, { textAlign: 'center' }]}>
-                    Elige al menos un color y una temporada para guardar.
+                    {t('Elige al menos un color y una temporada para guardar.')}
                   </Text>
                 )}
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Repetir foto"
+                  accessibilityLabel={t('Repetir foto')}
                   onPress={() => router.replace('/garments/new')}
                   style={{
                     minHeight: 52,
@@ -301,7 +302,7 @@ export function GarmentTagsScreen({ id }: { id: string }) {
                   }}
                 >
                   <Text style={{ color: colors.onPrimary, fontSize: 15, fontWeight: '700' }}>
-                    Repetir foto
+                    {t('Repetir foto')}
                   </Text>
                 </Pressable>
               </>

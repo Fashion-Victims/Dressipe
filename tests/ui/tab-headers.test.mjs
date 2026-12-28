@@ -3,8 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { plainSource } from './plainSource.mjs';
 
-const read = (path) => readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8');
+const read = (path) => plainSource(readFileSync(new URL('../../src/' + path, import.meta.url), 'utf8'));
 
 test('all five tabs hide the top bar and «Me pongo» is now called «Probador»', () => {
   const layout = read('app/(tabs)/_layout.tsx');
