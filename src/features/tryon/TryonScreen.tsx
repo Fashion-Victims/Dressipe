@@ -655,7 +655,7 @@ function ResultCarousel({
           />
           <FloatingAction
             icon="favorite"
-            label="Guardar en el lookbook"
+            label="Guardar la prueba en el lookbook"
             disabled={!canSave}
             onPress={onSave}
           />
